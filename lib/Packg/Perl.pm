@@ -1,0 +1,27 @@
+package Packg::Perl;
+
+use strict;
+use IPC::Run qw( run timeout ) ;
+use File::Basename;
+
+use base qw/Packg/;
+
+# this pkg is a perl pkg: contains Makefile.pl
+
+sub update {
+    my ($self) = @_;
+
+    if ($self->{UPDATED} == -1) {
+
+	$self->update_depend(); # update dependencies first
+	Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
+	$self->download(); # download sources
+	# create Makefile
+	$self->cmd( msg => "configure (with Perl)",
+		    cmd => "perl",
+		    options => ['Makefile.PL',"PREFIX=$Packg::LENV{PREFIX}"]
+		    ); 
+	$self->install(); # make, make install
+    }
+}
+1;
