@@ -4,9 +4,9 @@ use IPC::Run qw( run timeout ) ;
 use File::Basename;
 use AppConfig qw/:argcount :expand/;
 
-use Packg;
-use Packg::Perl;
-use Packg::Autotools;
+use lib::Packg;
+use lib::Packg::Perl;
+use lib::Packg::Autotools;
 
 use CPAN;
 
@@ -21,9 +21,9 @@ my $config = AppConfig->new(
 			    "run!"          => {DEFAULT => 1},
 			    "linux32!"      => {DEFAULT => 0},
 			    "port=s"        => {DEFAULT => 9043},
-			    "user=s"        => {DEFAULT => 'cabrera'},
+			    "user=s"        => {DEFAULT => ''},
 			    "group=s"       => {DEFAULT => 'atoll'},
-			    "gforge_user=s" => {DEFAULT => 'icabrera'}, # for svn+ssh
+			    "gforge_user=s" => {DEFAULT => ''}, # for svn+ssh
 			    "download=s"    => {DEFAULT => 'SVN'}, # SVN or FTP
                            );
 
@@ -184,12 +184,20 @@ Packg::register( { NAME        => 'mgtools',
 		   DEPEND      => { libxml2 => 1 }
 	       });
 
+Packg::register( { NAME        => 'alexina-tools',
+		   TYPE        => $autotools,
+		   SVN         => "$gforgesvn/alexina/alexina-tools/trunk",
+		   PROJECT     => 'alexina',
+		   DEPEND      => { lexed => 1 },	
+	           });
+
 Packg::register( { NAME        => 'lefff',
 		   TYPE        => $autotools,
-		   #FTP         =>
 		   SVN         => "$gforgesvn/alexina/lefff/trunk",
 		   PROJECT     => 'alexina',
-		   DEPEND      => { lexed => 1 },
+		   DEPEND      => { 'alexina-tools' => 1,
+				    lexed => 1 ,
+				    },
 		   PREPROCESS  => sub {
 		                    ## tmp: should be fixed by Benoit
 		                    system('touch avoirC1pC2.lex');
@@ -198,7 +206,6 @@ Packg::register( { NAME        => 'lefff',
 
 Packg::register( { NAME        => 'lefff-frmg',
 		   TYPE        =>  $autotools,
-                  #FTP         => 
 		   SVN         => "$gforgesvn/alexina/lefff-frmg/trunk",
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHARE}/lefff"],
 		   DEPEND      => { lexed => 1,
@@ -228,8 +235,6 @@ Packg::register( { NAME        => 'frmg',
 
 Packg::register( { NAME        => 'biomg',
 		   TYPE        => $autotools,
-		   # tar.gz not here
-		   #FTP         => "$atollftp/TAG/biomg-0.0.1.tar.gz",
 		   SVN         => "$gforgesvn/mgkit/biomg/trunk",
 		   PROJECT     => 'mgkit',
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}"],
@@ -500,16 +505,16 @@ EOF
   $script = "$basedir/doupdate";
   open(SCRIPT,">$script") || die "can't open $script: $!";
   print SCRIPT <<EOF;
-## To run again install.pl with correct arguments
+## To run again installatoll.pl with correct arguments
 
 host=`hostname`;
 
-## fetch new version of install.pl
+## fetch new version of installatoll.pl
 #if [ "\$host" != "bearn.inria.fr" ]; then
-#  ssh clerger\@bearn.inria.fr:exportbuild/install.pl
+#  ssh clerger\@bearn.inria.fr:exportbuild/installatoll.pl
 #fi
 
-exec $basedir/install.pl @SAVEDARGS \$@
+exec $basedir/installatoll.pl @SAVEDARGS \$@
 EOF
   close(SCRIPT);
   chmod 0755, $script;
@@ -517,53 +522,51 @@ EOF
 
 }
 
-__END__
-
 ## Following not yet working and too long !
 
-		syntax => {
-			   ftp => "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie/TAG/syntax.tar.gz",
-			   make => \&make_syntax,
-			   install => sub { } # no install
-			  },
+# 		syntax => {
+# 			   ftp => "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie/TAG/syntax.tar.gz",
+# 			   make => \&make_syntax,
+# 			   install => sub { } # no install
+# 			  },
 
-		sxspell => {
-			    ftp => "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie/TAG/sxspell.tar.gz",
-			    automake => 1,
-			    configure => ["--with-lefffdir=$LENV{SHARE}/lefff",
-					  "--with-syntaxdir=$LENV{sx}",
-					  "--with-syntaxver=$LENV{sxV}"
-					 ],
-			    depend => { 'syntax' => 1,
-					'lefff' => 1
-				      }
-			   },
+# 		sxspell => {
+# 			    ftp => "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie/TAG/sxspell.tar.gz",
+# 			    automake => 1,
+# 			    configure => ["--with-lefffdir=$LENV{SHARE}/lefff",
+# 					  "--with-syntaxdir=$LENV{sx}",
+# 					  "--with-syntaxver=$LENV{sxV}"
+# 					 ],
+# 			    depend => { 'syntax' => 1,
+# 					'lefff' => 1
+# 				      }
+# 			   },
 		
-		text2dag => {
-			     ftp => "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie/TAG/text2dag.tar.gz",
-			     automake => 1,
-			     configure => ["--with-lefffdir=$LENV{SHARE}/lefff",
-					   "--with-syntaxdir=$LENV{sx}",
-					   "--with-syntaxver=$LENV{sxV}"
-					  ],
-			     depend => { 'syntax' => 1,
-					 'lefff' => 1
-				       }
-			    },
+# 		text2dag => {
+# 			     ftp => "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie/TAG/text2dag.tar.gz",
+# 			     automake => 1,
+# 			     configure => ["--with-lefffdir=$LENV{SHARE}/lefff",
+# 					   "--with-syntaxdir=$LENV{sx}",
+# 					   "--with-syntaxver=$LENV{sxV}"
+# 					  ],
+# 			     depend => { 'syntax' => 1,
+# 					 'lefff' => 1
+# 				       }
+# 			    },
 
-		graphviz => {
-			     ftp => "http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-2.8.tar.gz",
-			     optional => 1
-			    }
+# 		graphviz => {
+# 			     ftp => "http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-2.8.tar.gz",
+# 			     optional => 1
+# 			    }
 
 
 =head1 NAME
 
-install.pl -- local install of ATOLL French linguistic processing chain
+installatoll.pl -- local install of ATOLL French linguistic processing chain
 
 =head1 SYNOPSIS
 
-    ./install.pl [options]
+    ./installatoll.pl [options]
 
 where the options are
 
@@ -591,7 +594,7 @@ where the options are
 
 =head1 DESCRIPTION
 
-B<install.pl> is a tentative Perl script to help users to install locally
+B<installatoll.pl> is a tentative Perl script to help users to install locally
 the ATOLL French linguistic processing chain based on DyALog, FRMG,
 lefff, lefff-frmg, sxpipe. A server of parser is also installed.
 
@@ -599,12 +602,12 @@ There is no need to be root to install the whole chain. Everything is
 installed under the path specified with option B<--basedir>
 [default=${HOME}/exportbuild].
 
-B<install.pl> tries to get the latest versions of some packages by using
+B<installatoll.pl> tries to get the latest versions of some packages by using
 the subversion repository on Gforge. In order to work correctly, you need to change the
 value of option B<--gforge_user>. 
 
-After running B<install.pl>, it is strongly recommended to look at log
-file <basedir>/install.log to search for errors, because B<install.pl>
+After running B<installatoll.pl>, it is strongly recommended to look at log
+file <basedir>/install.log to search for errors, because B<installatoll.pl>
 doesn't not explicitly mention them ! (Yes, this script should really
 be improved). In case of errors, look at the section B<DEPENDENCIES>
 to check if some package is missing.
@@ -651,7 +654,7 @@ options, most of them similar to the one used by B<testparser>
 
 =head2 A LINGUISTIC TOOLKIT TO DESIGN GRAMMARS
 
-B<install.pl> installs a linguistic development toolkit to build and
+B<installatoll.pl> installs a linguistic development toolkit to build and
 compile your own grammars. The best starting point is to look at the
 package B<frmg> (under <basedir>/src/).
 
@@ -677,7 +680,7 @@ with B<dyacc> (package B<DyALog>).
 
 =head1 PACKAGES
 
-B<install.pl> install the following packages
+B<installatoll.pl> install the following packages
 
 =over 4
 
@@ -731,14 +734,14 @@ detections, ... (use lingpipe, sxspell, text2dag)
 
 =head1 DEPENDENCIES
 
-B<install.pl> installs several packages, fetching them either through svn
+B<installatoll.pl> installs several packages, fetching them either through svn
 or by ftp. They are then compiled, which requires the use of a recent
 development toolkit including: automake (= 1.9) ; autoconf (> 2.59) ;
 libtool (> 1.5) ; pkg-config (> 0.15.0). This development toolkit is not
-installed by B<install.pl>.
+installed by B<installatoll.pl>.
 
 There are several other packages that are not (yet) installed by
-B<install.pl>, essentially Perl modules.
+B<installatoll.pl>, essentially Perl modules.
 
 =over 4
 
@@ -805,9 +808,10 @@ For viewing Meta-Grammars hierarchies (with mgviewer in package mgtools)
 
 =back
 
-=head1 AUTHOR
+=head1 AUTHORS
 
 Eric de la Clergerie, Eric.De_La_Clergerie@inria.fr
+Isabelle Cabrera, Isabelle.Cabrera@inria.fr
 
 =head1 SEE ALSO
 
