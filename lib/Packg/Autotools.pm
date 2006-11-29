@@ -40,12 +40,20 @@ sub configure
 sub update {
     my ($self) = @_;
 
-    if ($self->{UPDATED} == -1) {
+    while ($self->{UPDATED} != 1) {
+	
+	# if non local dep (like libxml2, libxslt...), check if installed in /usr/lib/
+	if (exists $self->{NONLOCALDEP}) {
+	    if ($self->{NONLOCALDEP}) {
+		$self->{UPDATED} = 1 ;
+		last;
+	    }
+	}
 
 	$self->update_depend(); # update dependencies first
 	Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
 	$self->download(); # download sources
-	$self->autoreconf();
+	$self->autoreconf() unless $self->{NONLOCALDEP};
 	
 	# change .pl files date
 	if ($self->{NAME} eq 'DyALog') {

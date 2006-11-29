@@ -56,7 +56,7 @@ my $gforgesvn = "scm.gforge.inria.fr/svn";
 
 my %LENV = (
 	    PREFIX          => "$basedir/root",
-	    BINDIR          => "$basedir/root/bin",
+	    BINDIR          => "$basedir/root/bin:$basedir/root/local/bin",
 	    LIBDIR          => "$basedir/root/lib",
 	    DYALOGLIBDIR    => "$basedir/root/lib/DyALog",
 	    INCLUDEDIR      => "$basedir/root/include",
@@ -64,7 +64,6 @@ my %LENV = (
 	    ACLOCAL         => "$basedir/root/share/aclocal",
 	    ETC             => "$basedir/root/etc",
 	    VAR             => "$vardir/var",
-	    BINDIR          => "$basedir/root/bin",
 	    PERL5LIB        => "$basedir/root/lib/perl5/site_perl:$basedir/root/lib/perl5/site_perl/$perlversion:$basedir/root/share/automake-1.9",
 	    CGIDIR          => "$basedir/root/var/www/cgi-bin",
 	    MODPERLDIR      => "$basedir/root/var/www/perl",
@@ -104,6 +103,7 @@ my $binary    = 'Binary';
 
 Packg::register( { NAME        => 'gc6.6',
 		   TYPE        => $autotools,
+		   NONLOCALDEP => "/usr/lib/libgc.so.1",
 		   FTP         => "http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc6.6.tar.gz"
 		   # CONFIGURE => ["--includedir=$LENV{INCLUDEDIR}/gc"]
 		   });
@@ -151,21 +151,24 @@ Packg::register( { NAME        => 'dyalog-sqlite',
 
 #non local dependencies
 Packg::register( { NAME        => 'sqlite',
+		   NONLOCALDEP => '/usr/lib/libsqlite3.so.0',
 		   TYPE        => $autotools,
 		   FTP         => 'http://www.sqlite.org/sqlite-3.3.4.tar.gz',
 		   CONFIGURE   => ['--disable-tcl'] 
 		   });
 
 Packg::register( { NAME        => 'libxml2',
+		   NONLOCALDEP => '/usr/lib/libxml2.so.2',
 		   TYPE        => $autotools,
 		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxml2-2.6.23.tar.gz'  
 		   });
 
 Packg::register( { NAME        => 'libxslt',
+		   NONLOCALDEP => '/usr/lib/libxslt.so.1',
 		   TYPE        => $autotools,
 		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxslt-1.1.9.tar.gz'
 		   });
-
+###
 
 Packg::register( { NAME        => 'mgcomp',
 		   TYPE        => $autotools,
@@ -812,6 +815,7 @@ For viewing Meta-Grammars hierarchies (with mgviewer in package mgtools)
 =head1 AUTHORS
 
 Eric de la Clergerie, Eric.De_La_Clergerie@inria.fr
+
 Isabelle Cabrera, Isabelle.Cabrera@inria.fr
 
 =head1 SEE ALSO
