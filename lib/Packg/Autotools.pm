@@ -43,12 +43,12 @@ sub update {
     while ($self->{UPDATED} != 1) {
 	
 	# if non local dep (like libxml2, libxslt...), check if installed in /usr/lib/
-	if (exists $self->{NONLOCALDEP}) {
-	    if ($self->{NONLOCALDEP}) {
-		$self->{UPDATED} = 1 ;
-		last;
-	    }
-	}
+# 	if (exists $self->{NONLOCALDEP}) {
+# 	    if ($self->{NONLOCALDEP}) {
+# 		$self->{UPDATED} = 1 ;
+# 		last;
+# 	    }
+# 	}
 
 	$self->update_depend(); # update dependencies first
 	Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";

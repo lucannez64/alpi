@@ -19,7 +19,13 @@ sub update {
 	# create Makefile
 	$self->cmd( msg => "configure (with Perl)",
 		    cmd => "perl",
-		    options => ['Makefile.PL',"PREFIX=$Packg::LENV{PREFIX}"]
+		    options => ['Makefile.PL',
+				"PREFIX=$Packg::LENV{PREFIX}", 
+				"INSTALLSITEBIN=$Packg::LENV{BINDIR}",
+				"INSTALLSITESCRIPT=$Packg::LENV{BINDIR}",
+				"INSTALLSITEMAN1DIR=$Packg::LENV{MANDIR}/man1",
+				"INSTALLSITEMAN3DIR=$Packg::LENV{MANDIR}/man3"
+				]
 		    ); 
 	$self->install(); # make, make install
     }

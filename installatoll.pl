@@ -56,11 +56,12 @@ my $gforgesvn = "scm.gforge.inria.fr/svn";
 
 my %LENV = (
 	    PREFIX          => "$basedir/root",
-	    BINDIR          => "$basedir/root/bin:$basedir/root/local/bin",
+	    BINDIR          => "$basedir/root/bin",
 	    LIBDIR          => "$basedir/root/lib",
 	    DYALOGLIBDIR    => "$basedir/root/lib/DyALog",
 	    INCLUDEDIR      => "$basedir/root/include",
 	    SHARE           => "$basedir/root/share",
+	    MANDIR          => "$basedir/root/man",
 	    ACLOCAL         => "$basedir/root/share/aclocal",
 	    ETC             => "$basedir/root/etc",
 	    VAR             => "$vardir/var",
@@ -113,6 +114,7 @@ Packg::register( { NAME        => 'DyALog',
 		   # PB with release because of incompatibility with gcc
 		   #FTP         => "$atollftp/DyALog/DyALog-1.11.0.tar.gz",
 		   SVN         => "$gforgesvn/dyalog/DyALog/trunk",
+		   CONFIGURE   => ["--includedir=/usr/lib"],
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { 'gc6.6'  => 1,
 				    #flex     => 1,
