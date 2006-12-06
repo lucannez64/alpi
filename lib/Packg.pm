@@ -58,13 +58,13 @@ sub cmd
     if (!run [@linux32,$cmd,@$options], '>',\*main::LOG,'2>',\*main::LOG) {
 	$self->{UPDATED} = 0; # modif en local ?
 	die "pb with cmd $info{cmd}, $self->{NAME} not installed\n", 
-	    "View log file for details\n";
+	    "Check log file for details\n";
     }
 }
 
 # download tarball from ftp
 sub fetch_from_ftp {
-    my ($self) = @_;
+    my $self = shift;
     my $url;
     if ($self->{FTP}){
 	$url = $self->{FTP};
@@ -110,7 +110,7 @@ sub fetch_from_ftp {
 # the developper gforge name is specified in doit.pl
 # the developper can specify a svn revision number in doit.pl
 sub fetch_from_svn {
-    my ($self) = @_;
+    my $self = shift;
     my $dev = $config->gforge_user;
 
     # revision: number specified by the developper or last revision (HEAD)
@@ -157,14 +157,15 @@ sub fetch_from_svn {
 # download sources, returns true if ok
 sub download
 {
-    my ($self) = @_;
-    my $ok = 0;
+    my $self = shift;
+
+    chdir $config->basedir."/src";
 
     if (!$self->{SVN} || $config->download eq 'FTP'){
-      $ok = $self->fetch_from_ftp;
+      $self->fetch_from_ftp;
     }
     elsif ($config->download eq 'SVN') {
-      $ok = $self->fetch_from_svn;
+      $self->fetch_from_svn;
     }
 }
 
@@ -186,7 +187,7 @@ sub pkgshareinstall
 {
     my ($self, @files) = @_;
 
-    my $pkgsharedir = "$LENV{SHARE}/$self->{NAME}";
+    my $pkgsharedir = "$LENV{SHAREDIR}/$self->{NAME}";
     mkdir $pkgsharedir;
 
     foreach my $file (@files) {
@@ -225,7 +226,7 @@ EOF
 # update dependencies of this pkg before updating it
 sub update_depend 
 {
-  my ($self) = @_;
+  my $self = shift;
 
   foreach my $dep ( sort keys %{$self->{DEPEND}} ) {
 
@@ -238,13 +239,43 @@ sub update_depend
       
   }
   
-  chdir $config->basedir."/src";
+
+}
+
+# checks if package is already installed
+# returns true if up to date, else returns false
+# if install force==1 then returns false
+sub uptodate
+{
+    my $self = shift;
+
+    return 0 if ($config->force);
+
+    # $install becomes true if a file is missing
+
+    if (exists $self->{INSTALLED}) {
+	my $install = 0;
+
+	foreach my $file (@{$self->{INSTALLED}}) {
+	    if (!-e $file) {
+		$install = 1;
+		last;
+	    }
+	}
+
+	if (!$install) {
+	    verbose $self->{NAME}, " is up to date.";
+	    $self->{UPDATED} = 1 ;
+	    return 1;
+	}
+    }
+    return 0;
 }
 
 # preprocess, make, make install, postprocess
 sub install 
 {
-    my ($self, $ok) = shift;
+    my $self = shift;
 
     $self->{PREPROCESS}->() if ( $self->{PREPROCESS} );
 

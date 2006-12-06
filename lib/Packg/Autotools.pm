@@ -12,10 +12,10 @@ use base qw/Packg/;
 # create file configure
 sub autoreconf
 {
-    my ($self) = @_;
+    my $self = shift;
 
     # export automake env variable
-    $ENV{AUTOMAKE} = "/usr/local/bin/automake-dyalog" if (exists $self->{DEPEND}->{DyALog});
+    $ENV{AUTOMAKE} = "$Packg::LENV{BINDIR}/automake-dyalog" if (exists $self->{DEPEND}->{DyALog});
 
     $self->cmd( msg => 'autoreconf', 
 			  cmd => 'autoreconf', 
@@ -27,7 +27,7 @@ sub autoreconf
 # create Makefile
 sub configure
 {
-    my ($self) = @_;
+    my $self = shift;
 
     my @options = ("--prefix=$Packg::LENV{PREFIX}");
     push(@options,@{$self->{CONFIGURE}}) if (exists $self->{CONFIGURE});
@@ -38,17 +38,11 @@ sub configure
 
 # install or update pkg
 sub update {
-    my ($self) = @_;
+    my $self = shift;
 
     while ($self->{UPDATED} != 1) {
-	
-	# if non local dep (like libxml2, libxslt...), check if installed in /usr/lib/
-# 	if (exists $self->{NONLOCALDEP}) {
-# 	    if ($self->{NONLOCALDEP}) {
-# 		$self->{UPDATED} = 1 ;
-# 		last;
-# 	    }
-# 	}
+
+	last if $self->uptodate();
 
 	$self->update_depend(); # update dependencies first
 	Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
