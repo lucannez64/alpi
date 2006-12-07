@@ -243,7 +243,7 @@ sub update_depend
 }
 
 # checks if package is already installed
-# returns true if up to date, else returns false
+# returns 1 if up to date, else returns 0
 # if install force==1 then returns false
 sub uptodate
 {
@@ -251,25 +251,43 @@ sub uptodate
 
     return 0 if ($config->force);
 
-    # $install becomes true if a file is missing
 
+    # check version
+    if (exists $self->{VERSION}) {
+
+	my ($cmd, $option, $version) = @{$self->{VERSION}};
+	
+	my @linux32 = ();
+	push(@linux32,'linux32') if ($config->linux32);
+	my ($in, $out, $err);
+	
+	#tmp:
+	return 0 if ((!-x "/usr/local/bin/$cmd") && (!-x "$LENV{BINDIR}/$cmd") ) ;
+
+	run [@linux32, $cmd, $option], \$in, \$out, \$err 
+	    or print "----------cmd $cmd not found\n";
+	chomp $out;
+	#print "out '$out'\n";
+	my @newversion  = split /./, $version;
+	my @instversion = split /./, $out;
+
+	foreach my $num (@newversion) {
+	    return 0 if ($num > shift @instversion);
+	}
+	return 1;
+    }
+
+    # check if a file is missing
     if (exists $self->{INSTALLED}) {
-	my $install = 0;
 
 	foreach my $file (@{$self->{INSTALLED}}) {
-	    if (!-e $file) {
-		$install = 1;
-		last;
-	    }
-	}
-
-	if (!$install) {
-	    verbose $self->{NAME}, " is up to date.";
-	    $self->{UPDATED} = 1 ;
-	    return 1;
+	    return 0 if (!-e $file);
 	}
     }
-    return 0;
+
+    verbose $self->{NAME}, " is up to date.";
+    $self->{UPDATED} = 1 ;
+    return 1;
 }
 
 # preprocess, make, make install, postprocess

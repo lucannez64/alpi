@@ -1,7 +1,6 @@
 package Packg::Binary;
+
 use strict;
-use IPC::Run qw( run timeout ) ;
-use File::Basename;
 use base qw/Packg/;
 
 # this pkg is a ftp release containing binaries
