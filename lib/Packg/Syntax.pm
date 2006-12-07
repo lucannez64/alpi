@@ -1,7 +1,6 @@
 package Packg::Syntax;
 
 use strict;
-use IPC::Run qw( run timeout ) ;
 use File::Basename;
 
 use base qw/Packg/;

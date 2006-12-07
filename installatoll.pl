@@ -128,11 +128,12 @@ Packg::register( { NAME        => 'DyALog',
 				    #byacc    => 1,
 				    #texinfo  => 1
 				},
-		   INSTALLED   => ["$LENV{BINDIR}/dyacc",
-				   "$LENV{BINDIR}/dyalog",
-				   "$LENV{BINDIR}/dyalog-config",
-				   "$LENV{BINDIR}/dyalog-template",
-				   "$LENV{BINDIR}/automake-dyalog"],
+# 		   INSTALLED   => ["$LENV{BINDIR}/dyacc",
+# 				   "$LENV{BINDIR}/dyalog",
+# 				   "$LENV{BINDIR}/dyalog-config",
+# 				   "$LENV{BINDIR}/dyalog-template",
+# 				   "$LENV{BINDIR}/automake-dyalog"],
+		   VERSION     => ["dyalog-config", "--version", "1.11.1"],
 		   #CPAN       => ['Test::Cmd'] ## optional
 	       });
 
@@ -142,8 +143,9 @@ Packg::register( { NAME        => 'lexed',
 		   SVN         => "$gforgesvn/lingwb/lexed/trunk", # OK
 		   #REVISION   => 996,
 		   PROJECT     => 'lingwb',
-		   INSTALLED   => ["$LENV{BINDIR}/lexed",
-				   "$LENV{BINDIR}/lexed-config"],
+# 		   INSTALLED   => ["$LENV{BINDIR}/lexed",
+# 				   "$LENV{BINDIR}/lexed-config"],
+		   VERSION     => ["lexed-config", "--version", "4.6"],
 		   });
 
 Packg::register( { NAME        => 'dyalog-xml',
@@ -177,26 +179,29 @@ Packg::register( { NAME        => 'sqlite',
 		   TYPE        => $autotools,
 		   FTP         => 'http://www.sqlite.org/sqlite-3.3.4.tar.gz',
 		   CONFIGURE   => ['--disable-tcl'],
-		   INSTALLED   => ["$LENV{LIBDIR}/libsqlite3.la",
-				   "$LENV{INCLUDEDIR}/sqlite3.h"],
+# 		   INSTALLED   => ["$LENV{LIBDIR}/libsqlite3.la",
+# 				   "$LENV{INCLUDEDIR}/sqlite3.h"],
+		   VERSION     => ["sqlite3", "-version", "3.3.4"],
 		   });
 
 Packg::register( { NAME        => 'libxml2',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
 		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxml2-2.6.23.tar.gz'  ,
-		   INSTALLED   => ["$LENV{LIBDIR}/libxml2.la", 
-				   "$LENV{INCLUDEDIR}/libxml2/libxml/",
-				   "$LENV{BINDIR}/xml2-config"],
+# 		   INSTALLED   => ["$LENV{LIBDIR}/libxml2.la", 
+# 				   "$LENV{INCLUDEDIR}/libxml2/libxml/",
+# 				   "$LENV{BINDIR}/xml2-config"],
+		   VERSION     => ["xml2-config", "--version", "2.6.23"],
 		   });
 
 Packg::register( { NAME        => 'libxslt',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
 		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxslt-1.1.9.tar.gz',
-		   INSTALLED   => ["$LENV{LIBDIR}/libxslt.la",
-				   "$LENV{INCLUDEDIR}/libxslt",
-				   "$LENV{BINDIR}/xslt-config"],
+# 		   INSTALLED   => ["$LENV{LIBDIR}/libxslt.la",
+# 				   "$LENV{INCLUDEDIR}/libxslt",
+# 				   "$LENV{BINDIR}/xslt-config"],
+		   VERSION     => ["xslt-config", "--version", "1.1.9"],
 		   });
 ###
 
@@ -218,6 +223,7 @@ Packg::register( { NAME        => 'mgtools',
 		   PROJECT     => 'mgkit',
 		   DEPEND      => { libxml2 => 1 },
 		   INSTALLED   => ["$LENV{BINDIR}/mgtools-config"],
+		   VERSION     => ["mgtools-config", "--version", "2.0.0"],
 	       });
 
 Packg::register( { NAME        => 'alexina-tools',
@@ -491,11 +497,10 @@ sub initenv {
   $ENV{LD_RUN_PATH}     = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
   $ENV{LD_LIBRARY_PATH} = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
   $ENV{LDFLAGS}         = "-L$LENV{LIBDIR}";
-  #$ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
-  $ENV{PERL5LIB}        = "$LENV{PERL5LIB}";
+  $ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
   $ENV{PATH}            = "$LENV{sx}/bin:$LENV{BINDIR}:$ENV{PATH}";
   $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR}";
-  $ENV{PKG_CONFIG_PATH} = "$LENV{PKG_CONFIG_PATH}";
+  $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};
   $ENV{sx}              = $LENV{sx};
   $ENV{sxV}             = $LENV{sxV};
   $ENV{ACLOCAL}         = "aclocal -I $LENV{ACLOCAL}"; # because option -I is not passed through autoreconf
@@ -543,7 +548,13 @@ sub update {
 
     @packages = keys(%Packg::package_list) unless (@packages);
     foreach my $package (@packages) {
-	$Packg::package_list{$package}->update();
+	if(!exists $Packg::package_list{$package}) {
+	    verbose "Package $package does not exist.";
+	    die;
+	}
+	else {
+	    $Packg::package_list{$package}->update();
+	}
     }
 }
 

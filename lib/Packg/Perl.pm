@@ -1,9 +1,6 @@
 package Packg::Perl;
 
 use strict;
-use IPC::Run qw( run timeout ) ;
-use File::Basename;
-
 use base qw/Packg/;
 
 # this pkg is a perl pkg: contains Makefile.pl
