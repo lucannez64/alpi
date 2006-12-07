@@ -264,17 +264,15 @@ sub uptodate
 	#tmp:
 	return 0 if ((!-x "/usr/local/bin/$cmd") && (!-x "$LENV{BINDIR}/$cmd") ) ;
 
-	run [@linux32, $cmd, $option], \$in, \$out, \$err 
-	    or print "----------cmd $cmd not found\n";
+	run [@linux32, $cmd, $option], \$in, \$out, \$err;
+	    #or print "----------cmd $cmd not found $err $?\n";
 	chomp $out;
-	#print "out '$out'\n";
 	my @newversion  = split /./, $version;
 	my @instversion = split /./, $out;
 
 	foreach my $num (@newversion) {
 	    return 0 if ($num > shift @instversion);
 	}
-	return 1;
     }
 
     # check if a file is missing
