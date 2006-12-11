@@ -36,27 +36,23 @@ my $conffile = 'install.conf';
 my @SAVEDARGS=@ARGV;
 
 if (@ARGV && $ARGV[0] =~ m/^--config/) {
-  shift @ARGV;
-  $conffile = shift @ARGV;
-  print STDERR "USING config file $conffile\n";
+    shift @ARGV;
+    $conffile = shift @ARGV;
+    print STDERR "USING config file $conffile\n";
 }
 
 if (-r $conffile) {
-  $config->file("$conffile")
-    || die "can't open or process configuration file $conffile";
+    $config->file("$conffile")
+	|| die "can't open or process configuration file $conffile";
 }
 
 $config->args();
 
 my $basedir     = $config->basedir;
-my $aclocal     = $config->aclocal;
 my $vardir      = $config->vardir;
-my $gforge_user = $config->gforge_user;
-
 my $perlversion = sprintf("%vd",$^V);
-
-my $atollftp = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie/";
-my $gforgesvn = "scm.gforge.inria.fr/svn";
+my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie/";
+my $atollsvn    = "scm.gforge.inria.fr/svn";
 
 my %LENV = (
 	    PREFIX          => "$basedir/root",
@@ -109,98 +105,103 @@ Packg::register( { NAME        => 'gc6.6',
 		   NONLOCALDEP => 1,
 		   FTP         => "http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc6.6.tar.gz",
 		   # CONFIGURE => ["--includedir=$LENV{INCLUDEDIR}/gc"]
-		   INSTALLED   => ["$LENV{LIBDIR}/libgc.so",
-				   "$LENV{INCLUDEDIR}/gc.h"],
+		   INSTALLED   => ["lib/libgc.la",
+				   "include/gc"],
 
 	       });
 
 Packg::register( { NAME        => 'DyALog',
 		   TYPE        => $autotools,
 		   # PB with release because of incompatibility with gcc
-		   #FTP         => "$atollftp/DyALog/DyALog-1.11.0.tar.gz",
-		   SVN         => "$gforgesvn/dyalog/DyALog/trunk",
-		   #REVISION   => 567,
+		   FTP         => "$atollftp/DyALog/DyALog-1.11.2.tar.gz",
+		   SVN         => "$atollsvn/dyalog/DyALog/trunk",
 		   CONFIGURE   => ["--includedir=/usr/lib"],
-				   #"--includedir=/usr/local/lib"],
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { 'gc6.6'  => 1,
 				    #flex     => 1,
 				    #byacc    => 1,
 				    #texinfo  => 1
 				},
-# 		   INSTALLED   => ["$LENV{BINDIR}/dyacc",
-# 				   "$LENV{BINDIR}/dyalog",
-# 				   "$LENV{BINDIR}/dyalog-config",
-# 				   "$LENV{BINDIR}/dyalog-template",
-# 				   "$LENV{BINDIR}/automake-dyalog"],
-		   VERSION     => ["dyalog-config", "--version", "1.11.1"],
-		   #CPAN       => ['Test::Cmd'] ## optional
+		   INSTALLED   => ["bin/dyacc",
+				   "bin/dyalog",
+				   "bin/dyalog-config",
+				   "bin/dyalog-template",
+				   "bin/automake-dyalog",
+				   "share/aclocal/dyalog.m4"],
+		   VERSION     => ["dyalog-config", "--version", "1.11.2"],
+		   CPAN       => ['Test::Cmd'] ## optional
 	       });
 
 Packg::register( { NAME        => 'lexed',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/lexed-4.6.tar.gz", # PB
-		   SVN         => "$gforgesvn/lingwb/lexed/trunk", # OK
+		   SVN         => "$atollsvn/lingwb/lexed/trunk", # OK
 		   #REVISION   => 996,
 		   PROJECT     => 'lingwb',
-# 		   INSTALLED   => ["$LENV{BINDIR}/lexed",
-# 				   "$LENV{BINDIR}/lexed-config"],
+ 		   INSTALLED   => ["bin/lexed",
+ 				   "bin/lexed-config",
+				   "include/liblexed.h",
+				   "share/aclocal/lexed.m4",],
 		   VERSION     => ["lexed-config", "--version", "4.6"],
 		   });
 
 Packg::register( { NAME        => 'dyalog-xml',
 		   TYPE        => $autotools,
-		   FTP         => "$atollftp/TAG/dyalog-xml-1.0.1.tar.gz",
-		   SVN         => "$gforgesvn/dyalog/dyalog-xml/trunk",
-		   #REVISION   => 567,
-		   #CONFIGURE   => ["--includedir=/usr/local/lib"],
+		   FTP         => "$atollftp/TAG/dyalog-xml-1.0.2.tar.gz",
+		   SVN         => "$atollsvn/dyalog/dyalog-xml/trunk",
+		   #CONFIGURE   => ["--includedir=/usr/lib"],
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { DyALog  => 1,
 				    libxml2 => 1,
 				    },
-		   INSTALLED   => ["$LENV{LIBDIR}/DyALog/dyalog-xml"],
+		   INSTALLED   => ["lib/DyALog/dyalog-xml"],
+		   VERSION     => ["dyalog-config", "--pkg=dyalog-xml --version", "1.0.2"],
 	       });
 
 Packg::register( { NAME        => 'dyalog-sqlite',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/dyalog-sqlite-1.0.0.tar.gz",
-		   SVN         => "$gforgesvn/dyalog/dyalog-sqlite/trunk",
+		   SVN         => "$atollsvn/dyalog/dyalog-sqlite/trunk",
 		   #REVISION   => 567,
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { DyALog   => 1,
 				    'sqlite' => 1,
 				},
-		   INSTALLED   => ["$LENV{LIBDIR}/DyALog/dyalog-sqlite"],
+		   INSTALLED   => ["lib/DyALog/dyalog-sqlite"],
+		   VERSION     => ["dyalog-config", "--pkg=dyalog-sqlite --version", "1.0.0"],
 	       });
 
 #non local dependencies
 Packg::register( { NAME        => 'sqlite',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
-		   FTP         => 'http://www.sqlite.org/sqlite-3.3.4.tar.gz',
+		   FTP         => 'http://www.sqlite.org/sqlite-3.3.6.tar.gz',
 		   CONFIGURE   => ['--disable-tcl'],
-# 		   INSTALLED   => ["$LENV{LIBDIR}/libsqlite3.la",
-# 				   "$LENV{INCLUDEDIR}/sqlite3.h"],
+ 		   INSTALLED   => ["lib/libsqlite3.la",
+ 				   "include/sqlite3.h",
+				   "bin/sqlite3"],
 		   VERSION     => ["sqlite3", "-version", "3.3.4"],
 		   });
 
 Packg::register( { NAME        => 'libxml2',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
-		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxml2-2.6.23.tar.gz'  ,
-# 		   INSTALLED   => ["$LENV{LIBDIR}/libxml2.la", 
-# 				   "$LENV{INCLUDEDIR}/libxml2/libxml/",
-# 				   "$LENV{BINDIR}/xml2-config"],
+		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxml2-2.6.26.tar.gz'  ,
+		   INSTALLED   => ["lib/libxml2.la", 
+				   "include/libxml2/libxml/",
+				   "bin/xml2-config",
+				   "share/aclocal/libxml.m4"],
 		   VERSION     => ["xml2-config", "--version", "2.6.23"],
 		   });
 
 Packg::register( { NAME        => 'libxslt',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
-		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxslt-1.1.9.tar.gz',
-# 		   INSTALLED   => ["$LENV{LIBDIR}/libxslt.la",
-# 				   "$LENV{INCLUDEDIR}/libxslt",
-# 				   "$LENV{BINDIR}/xslt-config"],
+		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxslt-1.1.17.tar.gz',
+		   INSTALLED   => ["lib/libxslt.la",
+				   "include/libxslt",
+				   "bin/xslt-config",
+				   "share/aclocal/libxslt.m4"],
 		   VERSION     => ["xslt-config", "--version", "1.1.9"],
 		   });
 ###
@@ -208,61 +209,60 @@ Packg::register( { NAME        => 'libxslt',
 Packg::register( { NAME        => 'mgcomp',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/mgcomp-1.4.1.tar.gz",
-		   SVN         => "$gforgesvn/mgkit/mgcomp/trunk",
+		   SVN         => "$atollsvn/mgkit/mgcomp/trunk",
 		   REVISION    => 119,
 		   PROJECT     => 'mgkit',
 		   DEPEND      => { DyALog => 1 },
-		   INSTALLED   => ["$LENV{BINDIR}/mgcomp"],
+		   INSTALLED   => ["bin/mgcomp"],
 	       });
 
 Packg::register( { NAME        => 'mgtools',
 		   TYPE        => $autotools,
-		   FTP         => "$atollftp/TAG/mgtools-1.0.1.tar.gz",
-		   SVN         => "$gforgesvn/mgkit/mgtools/trunk",
-		   #REVISION   => 301,
+		   FTP         => "$atollftp/TAG/mgtools-2.0.0.tar.gz",
+		   SVN         => "$atollsvn/mgkit/mgtools/trunk",
 		   PROJECT     => 'mgkit',
 		   DEPEND      => { libxml2 => 1 },
-		   INSTALLED   => ["$LENV{BINDIR}/mgtools-config"],
+		   INSTALLED   => ["share/aclocal/mgtools.m4"],
 		   VERSION     => ["mgtools-config", "--version", "2.0.0"],
 	       });
 
 Packg::register( { NAME        => 'alexina-tools',
 		   TYPE        => $autotools,
-		   SVN         => "$gforgesvn/alexina/alexina-tools/trunk",
+		   SVN         => "$atollsvn/alexina/alexina-tools/trunk",
 		   #REVISION   => 883,
 		   PROJECT     => 'alexina',
 		   DEPEND      => { lexed => 1 },
-		   INSTALLED   => ["$LENV{SHAREDIR}/alexina-tools"],
+		   INSTALLED   => ["share/alexina-tools",
+				   "share/aclocal/alexina.m4"],
 	           });
 
 Packg::register( { NAME        => 'lefff',
 		   TYPE        => $autotools,
-		   SVN         => "$gforgesvn/alexina/lefff/trunk",
+		   SVN         => "$atollsvn/alexina/lefff/trunk",
 		   #REVISION   => 883,
 		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools"],
 		   PROJECT     => 'alexina',
 		   DEPEND      => { 'alexina-tools' => 1,
 				    lexed => 1 ,
 				    },
-		   INSTALLED   => ["$LENV{SHAREDIR}/lefff"],
+		   INSTALLED   => ["share/lefff"],
 	           });
 
 Packg::register( { NAME        => 'lefff-frmg',
 		   TYPE        =>  $autotools,
-		   SVN         => "$gforgesvn/alexina/lefff-frmg/trunk",
+		   SVN         => "$atollsvn/alexina/lefff-frmg/trunk",
 		   #REVISION   => 883,
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff"],
 		   DEPEND      => { lexed => 1,
 				    lefff => 1,
 				    },
-		   INSTALLED   => ["$LENV{LIBDIR}/lefff-frmg"],
+		   INSTALLED   => ["lib/lefff-frmg"],
 	           });
 
 Packg::register( { NAME        => 'frmg',
 		   TYPE        => $autotools,
-		   FTP         => "$atollftp/TAG/frmg-1.0.0.tar.gz",
-		   SVN         => "$gforgesvn/mgkit/frmg/trunk",
-		   #REVISION   => 301,
+		   FTP         => "$atollftp/TAG/frmg-1.0.2.tar.gz",
+		   SVN         => "$atollsvn/mgkit/frmg/trunk",
 		   PROJECT     => 'mgkit',
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}"],
 		   DEPEND      => { DyALog          => 1,
@@ -277,12 +277,12 @@ Packg::register( { NAME        => 'frmg',
 				    'libxslt'       => 1,
 				},
 		   POSTPROCESS => { 'register_parsers' => 1},
-		   INSTALLED   => ["$LENV{SHAREDIR}/frmg"],
+		   INSTALLED   => ["share/frmg"],
 	       });
 
 Packg::register( { NAME        => 'biomg',
 		   TYPE        => $autotools,
-		   SVN         => "$gforgesvn/mgkit/biomg/trunk",
+		   SVN         => "$atollsvn/mgkit/biomg/trunk",
 		   #REVISION   => 301,
 		   PROJECT     => 'mgkit',
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}"],
@@ -299,28 +299,28 @@ Packg::register( { NAME        => 'biomg',
 				    'Lingua-Matcher' => 1,
 				},
 		   POSTPROCESS => { 'register_parsers' => 1},
-		   INSTALLED   => ["$LENV{SHAREDIR}/biomg"],
+		   INSTALLED   => ["share/biomg"],
 	       });
 
 Packg::register( { NAME        => 'tag_utils',
 		   TYPE        => $perl,
-		   FTP         => "$atollftp/TAG/tag_utils-1.10.tar.gz",
-		   SVN         => "$gforgesvn/mgkit/tag_utils/trunk",
-		   #REVISION   => 301,
+		   FTP         => "$atollftp/TAG/tag_utils-1.11.tar.gz",
+		   SVN         => "$atollsvn/mgkit/tag_utils/trunk",
 		   PROJECT     => 'mgkit',
 		   CPAN        => [ 'Getopt::Mixed',
 				    'XML::Parser',
 				    'DBI', 
 				    'XML::Generator',
+				    'Parse::Yapp',
+				    'Data::Grove',
 				    ],
-		   INSTALLED   => ["$LENV{BINDIR}/tag_converter"],
+		   INSTALLED   => ["bin/tag_converter"],
 		   });
 
 Packg::register( { NAME        => 'forest_utils',
 		   TYPE        => $perl,
-		   FTP         => "$atollftp/TAG/forest_utils-0.07.tar.gz",
-		   SVN         => "$gforgesvn/lingwb/forest_utils/trunk",
-		   #REVISION   => 1000,
+		   FTP         => "$atollftp/TAG/forest_utils-0.08.tar.gz",
+		   SVN         => "$atollsvn/lingwb/forest_utils/trunk",
 		   PROJECT     => 'lingwb',
 		   CPAN        => [ 'Getopt::Mixed',
 				    'XML::Parser',
@@ -328,15 +328,15 @@ Packg::register( { NAME        => 'forest_utils',
 				    'Data::Dumper',
 				    'Parse::RecDescent',
 				    ],
-		   INSTALLED   => ["$LENV{BINDIR}/forest_convert.pl",
-				   #"$basedir/root/lib/perl5/site_perl/$perlversion/Forest",
+		   INSTALLED   => ["bin/forest_convert.pl",
+				   #"lib/perl5/site_perl/$perlversion/Forest",
 				   ],
 		   });
 
 Packg::register( { NAME        => 'parserd',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/parserd-2.1.4.tar.gz",
-		   SVN         => "$gforgesvn/lingwb/parserd/trunk",
+		   SVN         => "$atollsvn/lingwb/parserd/trunk",
 		   #REVISION   => 984,
 		   PROJECT     => 'lingwb',
 		   DEPEND      => { 'forest_utils' => 1 },
@@ -353,14 +353,18 @@ Packg::register( { NAME        => 'parserd',
 				   "--with-cgidir=$LENV{CGIDIR}",
 				   "--with-initdir=$LENV{INITDIR}",
 				   "--localstatedir=$LENV{VAR}"],
-		   INSTALLED   => ["$LENV{BINDIR}/parser_client"],
+		   INSTALLED   => ["bin/parser_client",
+				   "sbin/parserd",
+				   "sbin/parserd_service",
+				   "share/parserd"
+				   ],
 		   });
 
 Packg::register( { NAME        => 'sxspell',
 		   TYPE        => $binary,
 		   #FTP         => "https://gforge.inria.fr/frs/download.php/1065/sxspell-1.1.0.tar.gz",
 		   FTP         => "$atollftp/TAG/sxspell-1.0.0.2006-06-16.tar.gz",
-		   #SVN         => "$gforgesvn/lingwb/sxspell/trunk",
+		   #SVN         => "$atollsvn/lingwb/sxspell/trunk",
 		   #REVISION    => 530, # ?
 		   PROJECT     => 'lingwb',
 # 		   DEPEND      => { lefff           => 1,
@@ -374,17 +378,17 @@ Packg::register( { NAME        => 'sxspell',
 		   POSTPROCESS => { bininstall      => ["ieme.out", "named_entity.out", "sxspeller.out"],
 				    pkgshareinstall => ["pctabr"]
 				    },
-		   INSTALLED   => [#"$LENV{BINDIR}/sxspell.out",
-				   "$LENV{BINDIR}/sxspeller.out",
-				   "$LENV{BINDIR}/ieme.out",
-				   "$LENV{BINDIR}/named_entity.out",
-				   "$LENV{SHAREDIR}/sxspell/pctabr",],
+		   INSTALLED   => [#"bin/sxspell.out",
+				   "bin/sxspeller.out",
+				   "bin/ieme.out",
+				   "bin/named_entity.out",
+				   "share/sxspell/pctabr",],
 	       });
 
 Packg::register( { NAME        => 'text2dag',
 		   TYPE        => $binary,
 		   FTP         => "$atollftp/TAG/text2dag-1.0.0.2006-06-16.tar.gz",
-		   #SVN         => "$gforgesvn/lingwb/text2dag/trunk",
+		   #SVN         => "$atollsvn/lingwb/text2dag/trunk",
 		   #REVISION    => 610, # ?
 		   PROJECT     => 'lingwb',
 # 		   DEPEND      => { lefff        => 1,
@@ -395,32 +399,34 @@ Packg::register( { NAME        => 'text2dag',
 # 				 "--with-syntaxver=$LENV{sxV}"
 # 				 ],
 		   POSTPROCESS => { bininstall   => ["text2dag.out", "unfold_dag.out"] },
-		   INSTALLED   => ["$LENV{BINDIR}/text2dag.out",
-				   "$LENV{BINDIR}/unfold_dag.out"],
+		   INSTALLED   => ["bin/text2dag.out",
+				   "bin/unfold_dag.out"],
 	       });
 
 Packg::register( { NAME        => 'lingpipe',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/lingpipe-0.2.tar.gz",
-		   SVN         => "$gforgesvn/lingwb/lingpipe/trunk",
+		   SVN         => "$atollsvn/lingwb/lingpipe/trunk",
 		   #REVISION   => 355,
 		   PROJECT     => 'lingwb',
-		   INSTALLED   => ["$LENV{BINDIR}/lingpipe",
-				   "$LENV{BINDIR}/lingpiped"],
+		   INSTALLED   => ["bin/lingpipe",
+				   "bin/lingpiped",
+				   "share/lingpipe/lingpipe.xsl",
+				   ],
 		   });
 
 Packg::register( { NAME        => 'sxpipe-data',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/sxpipe-data-1.0.1.tar.gz",
-		   INSTALLED   => ["$LENV{SHAREDIR}/sxpipe-data/bibliographic_references.txt",
-				   "$LENV{SHAREDIR}/sxpipe-data/biotimabr",
-				   "$LENV{SHAREDIR}/sxpipe-data/scientific_names.txt"],
+		   INSTALLED   => ["share/sxpipe-data/bibliographic_references.txt",
+				   "share/sxpipe-data/biotimabr",
+				   "share/sxpipe-data/scientific_names.txt"],
 	       });
 
 Packg::register( { NAME        => 'sxpipe',
 		   TYPE        => $autotools,
 		   FTP         => "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Benoit.Sagot/sxpipe-1.0.0.tar.gz",
-		   SVN         => "$gforgesvn/lingwb/sxpipe/trunk",
+		   SVN         => "$atollsvn/lingwb/sxpipe/trunk",
 		   #REVISION   => 922, # ?
 		   PROJECT     => 'lingwb',
 		   DEPEND      => { sxspell       => 1,
@@ -433,26 +439,26 @@ Packg::register( { NAME        => 'sxpipe',
 			       ## tmp: should be fixed by Benoit
 			       system('touch sxpipe-pol.conf.in');
 			   },
-		   INSTALLED   => ["$LENV{BINDIR}/sxpipe"],
+		   INSTALLED   => ["bin/sxpipe",
+				   "share/sxpipe"],
 	       });
 
 Packg::register( { NAME        => 'Lingua-Matcher',
 		   TYPE        => $perl,
-		   SVN         => "$gforgesvn/lingwb/Lingua-Matcher/trunk",
+		   SVN         => "$atollsvn/lingwb/Lingua-Matcher/trunk",
 		   #REVISION   => 990,
 		   PROJECT     => 'lingwb',
 		   CPAN        => ['Regexp::Assemble'],
-		   INSTALLED   => ["$basedir/root/lib/perl5/site_perl/$perlversion//Lingua/Matcher.pm"],
+		   INSTALLED   => ["lib/perl5/site_perl/$perlversion/Lingua/Matcher.pm"],
 	       });
 
 Packg::register( { NAME        => 'syntax',
 		   TYPE        => 'Syntax',
 		   FTP         => "$atollftp/TAG/syntax.tar.gz",
-		   SVN         => "$gforgesvn/syntax/trunk",
+		   SVN         => "$atollsvn/syntax/trunk",
 		   REVISION    => 159,
 		   PROJECT     => 'syntax',
-		   INSTALLED   => ["$LENV{ACLOCAL}/syntax.m4",
-				   "$LENV{sxSRC}/done_liens"],
+		   INSTALLED   => ["share/aclocal/syntax.m4"],
 	       });
 
 
@@ -460,7 +466,7 @@ Packg::register( { NAME        => 'graphviz',
 		   TYPE        => $autotools,
 		   NONLOCALDEP => 1,
 		   FTP         => 'http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-2.8.tar.gz',
-		   INSTALLED   => ["/usr/bin/dot"],
+		   INSTALLED   => ["bin/dot"],
 	       });
 
 
@@ -497,7 +503,8 @@ sub initenv {
   $ENV{LD_RUN_PATH}     = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
   $ENV{LD_LIBRARY_PATH} = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
   $ENV{LDFLAGS}         = "-L$LENV{LIBDIR}";
-  $ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
+  #$ENV{PERL5LIB}       = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
+  $ENV{PERL5LIB}        = $LENV{PERL5LIB};
   $ENV{PATH}            = "$LENV{sx}/bin:$LENV{BINDIR}:$ENV{PATH}";
   $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR}";
   $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};
@@ -530,17 +537,23 @@ sub update_cpan_modules {
 				"install_base=$basedir/root LIB=$basedir/root/lib INSTALLSITELIB=$basedir/root/lib/perl5/site_perl/$perlversion INSTALLMAN1DIR=$basedir/root/man/man1 INSTALLMAN3DIR=$basedir/root/man/man3 INSTALLPRIVLIB=$basedir/root/lib/perl5/site_perl/$perlversion INSTALLSCRIPT=$basedir/root/bin INSTALLBIN=$basedir/root/bin | tee -a $basedir/cpan.log"));
 	# don't ask if there are module prerequisites
 	CPAN::Shell->o("conf", ("prerequisites_policy", "follow")); 
-	CPAN::Shell->install(@modules);
+	CPAN::Shell->install(@modules, 
+			     'List::Compare', 
+			     'XML::Twig', 
+			     'IO::Tty', 
+			     'Lingua::Features',
+			     'Data::Compare',
+			     'Clone');
     }
     print "\n----------------------------------\n\n";
 }
 
-############################
-# install or update packages
-############################
+##############################
+# install or update packages #
+##############################
 sub update {
 
-    #update_cpan_modules(); # cpan dependencies
+    update_cpan_modules(); # cpan dependencies
 
     # install packages specified in config file / passed as args
     # or install all packages if no args
@@ -656,7 +669,7 @@ where the options are
 
 =item --port=<number>             [default 9043]
 
-=item --user=<user>               [default clerger]
+=item --user=<user>               [default '']
 
 =item --group=<group>             [default atoll]
 
@@ -678,19 +691,52 @@ B<installatoll.pl> is a tentative Perl script to help users to install locally
 the ATOLL French linguistic processing chain based on DyALog, FRMG,
 lefff, lefff-frmg, sxpipe. A server of parser is also installed.
 
+The latest version of this script can be retrieved from the Atoll Subversion repository typing:
+
+svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
+
 There is no need to be root to install the whole chain. Everything is
 installed under the path specified with option B<--basedir>
 [default=${HOME}/exportbuild].
 
-B<installatoll.pl> tries to get the latest versions of some packages by using
-the subversion repository on Gforge. In order to work correctly, you need to change the
-value of option B<--gforge_user>. 
+You can run B<installatoll.pl> either downloading the latest stable release from FTP, or
+retrieving the latest version from the subversion repository on Inria Gforge.
 
-After running B<installatoll.pl>, it is strongly recommended to look at log
-file <basedir>/install.log to search for errors, because B<installatoll.pl>
-doesn't not explicitly mention them ! (Yes, this script should really
+If you choose to get the stable version, you need to set the option B<--download> to FTP.
+
+If you choose to get the latest version from the Subversion repository, you need to change the value of option B<--gforge_user> to your GForge login. If you do not have a GForge account, you can create one filling the following form: L<https://gforge.inria.fr/account/register.php>. Then you should contact the author of this script to get access to the sources (some are public, other private).
+
+To force installation set B<--force> to 1, otherwise the script will not install a package if it is up to date.
+
+After running B<installatoll.pl>, type the following commands under the directory <basedir>/root/:
+
+=over 4
+
+=item source setenv.sh
+
+=item ./parserd_service start
+
+=back
+
+It is strongly recommended to look at log file <basedir>/install.log
+to search for errors, because B<installatoll.pl>
+does not explicitly mention them ! (Yes, this script should really
 be improved). In case of errors, look at the section B<DEPENDENCIES>
 to check if some package is missing.
+
+Examples:
+
+=over 4
+
+=item ./installatoll.pl --gforge_user=mygforgelogin
+
+to install the whole chain
+
+=item ./installatoll.pl --gforge_user=mygforgelogin --package=frmg
+
+to install frmg
+
+=back
 
 =head2 USING THE FRENCH PROCESSING CHAIN
 
@@ -800,7 +846,13 @@ produced by DyALog parsers. (ATOLL)
 segmentation, spelling corrections, lexicon lookup, named entities
 detections, ... (use lingpipe, sxspell, text2dag)
 
+=item * sxpipe-data
+
 =item * parserd: to set up a small server of parsers (ATOLL)
+
+=item * Lingua::Matcher: Natural language tagset conversion (ATOLL)
+
+=item * syntax: to build parsers (ATOLL)
 
 =item * sqlite
 
@@ -812,6 +864,8 @@ detections, ... (use lingpipe, sxspell, text2dag)
 
 =item * dyalog-sqlite: A small API in DyALog for sqlite
 
+=item * graphviz: For displaying derivation and dependency forests produced by the parsers
+
 =back
 
 =head1 DEPENDENCIES
@@ -822,62 +876,23 @@ development toolkit including: automake (= 1.9) ; autoconf (> 2.59) ;
 libtool (> 1.5) ; pkg-config (> 0.15.0). This development toolkit is not
 installed by B<installatoll.pl>.
 
+The Perl modules AppConfig, File and IPC::Run are necessary to run B<installatoll.pl>.
+
+You also need to have B<CPAN> (Comprehensive Perl Archive Network)
+installed for the script to install Perl modules. You can check by
+typing "cpan" in command prompt. If you run cpan for the first time,
+type "perl -MCPAN -e shell" and you will have to answer some questions
+to set your preferences in a configuration script. Then you need to
+save your configuration typing "o conf commit", otherwise, any time
+you run installatoll.pl, you will be prompted to edit the
+configuration file.
+
 There are several other packages that are not (yet) installed by
-B<installatoll.pl>, essentially Perl modules.
+B<installatoll.pl>.
 
 =over 4
 
 =item   * recode
-
-=item   * Parse::RecDescent
-
-=item   * Parse::Yapp
-
-=item   * List::Compare
-
-=item   * XML::Twig
-
-=item   * XML::Generator
-
-=item   * IO::Tty
-
-=item   * Lingua::Features
-
-=item   * Data::Compare
-
-=item   * List::Compare
-
-=item   * Clone
-
-=item   * Regexp::Assemble
-
-To be able to run sxpipe-biotim from biolexer.pl (package biomg)
-
-=item   * AppConfig
-
-=item   * Getopt::Mixed
-
-This one should be removed in favor of AppConfig, someday !
-
-=item   * Net::Server
-
-To be able to run the server of parsers
-
-=item   * CGI
-
-=item   * XML::Parser
-
-=item   * DBI
-
-Not useful, but needed for historical reasons !
-
-=item   * Data::Grove
-
-=item   * IPC::Run
-
-=item   * (optional) graphviz 
-
-For displaying derivation and dependency forests produced by the parsers 
 
 =item   * (optional) dillo
 
@@ -887,6 +902,8 @@ For displaying HTML streams produced by B<testparser>
 =item   * (optional) uDraw or daVinci
 
 For viewing Meta-Grammars hierarchies (with mgviewer in package mgtools)
+
+=item   * perlcc (for lefff)
 
 =back
 
@@ -899,6 +916,8 @@ Isabelle Cabrera, Isabelle.Cabrera@inria.fr
 =head1 SEE ALSO
 
 =over 4
+
+=item * Inria GForge project page L<http://lingwb.gforge.inria.fr>
 
 =item * ATOLL Home page L<http://atoll.inria.fr>
 

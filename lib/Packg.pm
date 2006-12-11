@@ -262,7 +262,7 @@ sub uptodate
 	my ($in, $out, $err);
 	
 	#tmp:
-	return 0 if ((!-x "/usr/local/bin/$cmd") && (!-x "$LENV{BINDIR}/$cmd") ) ;
+	return 0 if ((!-x "/usr/bin/$cmd") && (!-x "$LENV{BINDIR}/$cmd") ) ;
 
 	run [@linux32, $cmd, $option], \$in, \$out, \$err;
 	    #or print "----------cmd $cmd not found $err $?\n";
@@ -277,14 +277,26 @@ sub uptodate
 
     # check if a file is missing
     if (exists $self->{INSTALLED}) {
-
+	#print "$self->{NAME} check installed\n";
+	my $installed = 1;
 	foreach my $file (@{$self->{INSTALLED}}) {
-	    return 0 if (!-e $file);
+	    if (!-e "/usr/$file") {
+		$installed = 0;
+		last;
+	    }
 	}
+	unless ($installed) {
+	    foreach my $file (@{$self->{INSTALLED}}) {
+		return 0 if (!-e "$LENV{PREFIX}/$file");
+	    }
+	}
+    }
+    else {
+	return 0;
     }
 
     verbose $self->{NAME}, " is up to date.";
-    $self->{UPDATED} = 1 ;
+    $self->{UPDATED} = 1;
     return 1;
 }
 

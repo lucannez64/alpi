@@ -12,7 +12,7 @@ sub autoreconf
     my $self = shift;
 
     # export automake env variable
-    $ENV{AUTOMAKE} = "$Packg::LENV{BINDIR}/automake-dyalog" if (exists $self->{DEPEND}->{DyALog});
+    $ENV{AUTOMAKE} = "automake-dyalog" if (exists $self->{DEPEND}->{DyALog});
 
     $self->cmd( msg => 'autoreconf', 
 			  cmd => 'autoreconf', 
@@ -47,7 +47,7 @@ sub update {
 	$self->autoreconf() unless $self->{NONLOCALDEP};
 	
 	# change .pl files date
-	if ($self->{NAME} eq 'DyALog') {
+	if ($self->{NAME} eq 'DyALog' && $Packg::config->download eq 'SVN') {
 	    my $time = time() - 120;
 	    my @pl_files = glob ("Compiler/*.pl");
 	    utime($time,$time,@pl_files);
