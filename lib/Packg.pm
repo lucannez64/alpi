@@ -229,43 +229,33 @@ sub update_depend
   my $self = shift;
 
   foreach my $dep ( sort keys %{$self->{DEPEND}} ) {
-
       $package_list{$dep}->update();
-      # do not update other dependencies if this one cannot be updated
-      # and do not update this pkg
-#       if(!$package_list{$dep}->{UPDATED}) {
-# 	  last;
-#       }
-      
   }
-  
-
 }
 
 # checks if package is already installed
 # returns 1 if up to date, else returns 0
-# if install force==1 then returns false
 sub uptodate
 {
     my $self = shift;
 
     return 0 if ($config->force);
 
-
+    my $out;
     # check version
     if (exists $self->{VERSION}) {
 
-	my ($cmd, $option, $version) = @{$self->{VERSION}};
+	my ($cmd, $options, $version) = @{$self->{VERSION}};
 	
 	my @linux32 = ();
 	push(@linux32,'linux32') if ($config->linux32);
-	my ($in, $out, $err);
+	my ($in, $err);
 	
 	#tmp:
 	return 0 if ((!-x "/usr/bin/$cmd") && (!-x "$LENV{BINDIR}/$cmd") ) ;
 
-	run [@linux32, $cmd, $option], \$in, \$out, \$err;
-	    #or print "----------cmd $cmd not found $err $?\n";
+	run [@linux32, $cmd, split (/ /, $options) ], \$in, \$out, \$err;
+
 	chomp $out;
 	my @newversion  = split /./, $version;
 	my @instversion = split /./, $out;
@@ -277,7 +267,6 @@ sub uptodate
 
     # check if a file is missing
     if (exists $self->{INSTALLED}) {
-	#print "$self->{NAME} check installed\n";
 	my $installed = 1;
 	foreach my $file (@{$self->{INSTALLED}}) {
 	    if (!-e "/usr/$file") {
@@ -295,7 +284,9 @@ sub uptodate
 	return 0;
     }
 
-    verbose $self->{NAME}, " is up to date.";
+    my $uptodate = "$self->{NAME} is up to date ";
+    $uptodate .= "($out)" if ($out);
+    verbose $uptodate;
     $self->{UPDATED} = 1;
     return 1;
 }

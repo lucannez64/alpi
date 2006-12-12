@@ -28,7 +28,8 @@ my $config = AppConfig->new(
 			    "gforge_user=s" => {DEFAULT => ''}, # for svn+ssh
 			    "download=s"    => {DEFAULT => 'SVN'}, # SVN or FTP
 			    "makedist=s@ "  => {DEFAULT => []},
-			    "force=s"       => {DEFAULT => 0}, # force install
+			    "force!"        => {DEFAULT => 0}, # force install
+			    "dependencies!" => {DEFAULT => 0}, # list missing dependencies
                            );
 
 my $conffile = 'install.conf';
@@ -51,7 +52,7 @@ $config->args();
 my $basedir     = $config->basedir;
 my $vardir      = $config->vardir;
 my $perlversion = sprintf("%vd",$^V);
-my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie/";
+my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie";
 my $atollsvn    = "scm.gforge.inria.fr/svn";
 
 my %LENV = (
@@ -469,7 +470,6 @@ Packg::register( { NAME        => 'graphviz',
 		   INSTALLED   => ["bin/dot"],
 	       });
 
-
 open(LOG,">$basedir/install.log") || die "can't open log: $!";
 my $date = `date`;
 chomp $date;
@@ -483,6 +483,12 @@ EOF
 #     my @pkgs = @{$config->makedist};
 #     if (@pkgs) {
 #     }
+
+# list cpan dependencies
+if ($config->dependencies) {
+    print join("\n", cpan_dependencies()), "\n";
+    exit;
+}
 
 # run install
 if ($config->run) {
@@ -503,8 +509,8 @@ sub initenv {
   $ENV{LD_RUN_PATH}     = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
   $ENV{LD_LIBRARY_PATH} = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
   $ENV{LDFLAGS}         = "-L$LENV{LIBDIR}";
-  #$ENV{PERL5LIB}       = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
-  $ENV{PERL5LIB}        = $LENV{PERL5LIB};
+  $ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
+  #$ENV{PERL5LIB}       = $LENV{PERL5LIB};
   $ENV{PATH}            = "$LENV{sx}/bin:$LENV{BINDIR}:$ENV{PATH}";
   $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR}";
   $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};
@@ -515,15 +521,29 @@ sub initenv {
   use lib "$ENV{HOME}/exportbuild/root/lib/perl5/site_perl"; # pb with $basedir
 }
 
-sub update_cpan_modules {
+# put cpan dependencies in an array
+sub cpan_dependencies {
 
-    # get list of CPAN modules
-    my @modules;
+    my @modules = qw/List::Compare XML::Twig IO::Tty Lingua::Features Data::Compare Clone/;
+
     foreach my $package (values(%Packg::package_list)) {
 	foreach my $mod_name (@{$package->{CPAN}}) {
-	    push (@modules, CPAN::Shell->expand("Module",$mod_name));
+	    push (@modules, $mod_name);
 	}
     }
+
+    return @modules;
+}
+
+sub update_cpan_modules {
+
+    my @module_names = cpan_dependencies();
+    my @modules;
+    
+    foreach my $mod_name (@module_names) {
+	push (@modules, CPAN::Shell->expand("Module",$mod_name));
+    }
+
 
     if (@modules >= 1) {
 	# configure CPAN to install packages locally
@@ -537,13 +557,7 @@ sub update_cpan_modules {
 				"install_base=$basedir/root LIB=$basedir/root/lib INSTALLSITELIB=$basedir/root/lib/perl5/site_perl/$perlversion INSTALLMAN1DIR=$basedir/root/man/man1 INSTALLMAN3DIR=$basedir/root/man/man3 INSTALLPRIVLIB=$basedir/root/lib/perl5/site_perl/$perlversion INSTALLSCRIPT=$basedir/root/bin INSTALLBIN=$basedir/root/bin | tee -a $basedir/cpan.log"));
 	# don't ask if there are module prerequisites
 	CPAN::Shell->o("conf", ("prerequisites_policy", "follow")); 
-	CPAN::Shell->install(@modules, 
-			     'List::Compare', 
-			     'XML::Twig', 
-			     'IO::Tty', 
-			     'Lingua::Features',
-			     'Data::Compare',
-			     'Clone');
+	CPAN::Shell->install(@modules);
     }
     print "\n----------------------------------\n\n";
 }
@@ -687,11 +701,12 @@ where the options are
 
 =head1 DESCRIPTION
 
-B<installatoll.pl> is a tentative Perl script to help users to install locally
-the ATOLL French linguistic processing chain based on DyALog, FRMG,
-lefff, lefff-frmg, sxpipe. A server of parser is also installed.
+B<installatoll.pl> is a tentative Perl script to help users to install
+locally the ATOLL French linguistic processing chain based on DyALog,
+FRMG, lefff, lefff-frmg, sxpipe. A server of parser is also installed.
 
-The latest version of this script can be retrieved from the Atoll Subversion repository typing:
+The latest version of this script can be retrieved from the Atoll
+Subversion repository typing:
 
 svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
 
@@ -699,16 +714,26 @@ There is no need to be root to install the whole chain. Everything is
 installed under the path specified with option B<--basedir>
 [default=${HOME}/exportbuild].
 
-You can run B<installatoll.pl> either downloading the latest stable release from FTP, or
-retrieving the latest version from the subversion repository on Inria Gforge.
+You can run B<installatoll.pl> either downloading the latest stable
+release from FTP, or retrieving the latest version from the subversion
+repository on Inria Gforge.
 
-If you choose to get the stable version, you need to set the option B<--download> to FTP.
+If you choose to get the stable version, you need to set the option
+B<--download> to FTP.
 
-If you choose to get the latest version from the Subversion repository, you need to change the value of option B<--gforge_user> to your GForge login. If you do not have a GForge account, you can create one filling the following form: L<https://gforge.inria.fr/account/register.php>. Then you should contact the author of this script to get access to the sources (some are public, other private).
+If you choose to get the latest version from the Subversion
+repository, you need to change the value of option B<--gforge_user> to
+your GForge login. If you do not have a GForge account, you can create
+one filling the following form:
+L<https://gforge.inria.fr/account/register.php>. Then you should
+contact the author of this script to get access to the sources (some
+are public, other private).
 
-To force installation set B<--force> to 1, otherwise the script will not install a package if it is up to date.
+To force installation specify option B<--force>, otherwise the script
+will not install a package if it is up to date.
 
-After running B<installatoll.pl>, type the following commands under the directory <basedir>/root/:
+After running B<installatoll.pl>, type the following commands under
+the directory <basedir>/root/:
 
 =over 4
 
