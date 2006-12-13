@@ -30,6 +30,7 @@ my $config = AppConfig->new(
 			    "makedist=s@ "  => {DEFAULT => []},
 			    "force!"        => {DEFAULT => 0}, # force install
 			    "dependencies!" => {DEFAULT => 0}, # list missing dependencies
+			    "version!"      => {DEFAULT => 0}, 
                            );
 
 my $conffile = 'install.conf';
@@ -130,13 +131,13 @@ Packg::register( { NAME        => 'DyALog',
 				   "bin/automake-dyalog",
 				   "share/aclocal/dyalog.m4"],
 		   VERSION     => ["dyalog-config", "--version", "1.11.2"],
-		   CPAN       => ['Test::Cmd'] ## optional
+		   CPAN        => ['Test::Cmd'] ## optional
 	       });
 
 Packg::register( { NAME        => 'lexed',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/lexed-4.6.tar.gz", # PB
-		   SVN         => "$atollsvn/lingwb/lexed/trunk", # OK
+		   SVN         => "$atollsvn/lingwb/lexed/trunk",
 		   #REVISION   => 996,
 		   PROJECT     => 'lingwb',
  		   INSTALLED   => ["bin/lexed",
@@ -215,6 +216,7 @@ Packg::register( { NAME        => 'mgcomp',
 		   PROJECT     => 'mgkit',
 		   DEPEND      => { DyALog => 1 },
 		   INSTALLED   => ["bin/mgcomp"],
+		   VERSION     => ["pkg-config", "--modversion mgcomp", "1.4.1"], # revision 309
 	       });
 
 Packg::register( { NAME        => 'mgtools',
@@ -229,6 +231,7 @@ Packg::register( { NAME        => 'mgtools',
 
 Packg::register( { NAME        => 'alexina-tools',
 		   TYPE        => $autotools,
+		   #FTP
 		   SVN         => "$atollsvn/alexina/alexina-tools/trunk",
 		   #REVISION   => 883,
 		   PROJECT     => 'alexina',
@@ -239,6 +242,7 @@ Packg::register( { NAME        => 'alexina-tools',
 
 Packg::register( { NAME        => 'lefff',
 		   TYPE        => $autotools,
+		   #FTP
 		   SVN         => "$atollsvn/alexina/lefff/trunk",
 		   #REVISION   => 883,
 		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools"],
@@ -251,6 +255,7 @@ Packg::register( { NAME        => 'lefff',
 
 Packg::register( { NAME        => 'lefff-frmg',
 		   TYPE        =>  $autotools,
+		   #FTP
 		   SVN         => "$atollsvn/alexina/lefff-frmg/trunk",
 		   #REVISION   => 883,
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff"],
@@ -258,6 +263,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 				    lefff => 1,
 				    },
 		   INSTALLED   => ["lib/lefff-frmg"],
+		   #VERSION     => ["pkg-config", "--modversion lefff-frmg", "0.1"], # rev 896
 	           });
 
 Packg::register( { NAME        => 'frmg',
@@ -279,10 +285,12 @@ Packg::register( { NAME        => 'frmg',
 				},
 		   POSTPROCESS => { 'register_parsers' => 1},
 		   INSTALLED   => ["share/frmg"],
+		   VERSION     => ["pkg-config", "--modversion frmg", "1.0.2"], # rev 310
 	       });
 
 Packg::register( { NAME        => 'biomg',
 		   TYPE        => $autotools,
+		   #FTP
 		   SVN         => "$atollsvn/mgkit/biomg/trunk",
 		   #REVISION   => 301,
 		   PROJECT     => 'mgkit',
@@ -301,6 +309,7 @@ Packg::register( { NAME        => 'biomg',
 				},
 		   POSTPROCESS => { 'register_parsers' => 1},
 		   INSTALLED   => ["share/biomg"],
+		   #VERSION     => ["pkg-config", "--modversion biomg", "0.0.1"], # rev 311
 	       });
 
 Packg::register( { NAME        => 'tag_utils',
@@ -357,8 +366,9 @@ Packg::register( { NAME        => 'parserd',
 		   INSTALLED   => ["bin/parser_client",
 				   "sbin/parserd",
 				   "sbin/parserd_service",
-				   "share/parserd"
+				   "share/parserd",
 				   ],
+		   VERSION     => ["pkg-config", "--modversion parserd", "2.1.4"], # rev 1030
 		   });
 
 Packg::register( { NAME        => 'sxspell',
@@ -414,11 +424,13 @@ Packg::register( { NAME        => 'lingpipe',
 				   "bin/lingpiped",
 				   "share/lingpipe/lingpipe.xsl",
 				   ],
+		   VERSION     => ["pkg-config", "--modversion lingpipe", "0.2"],
 		   });
 
 Packg::register( { NAME        => 'sxpipe-data',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/sxpipe-data-1.0.1.tar.gz",
+		   #SVN
 		   INSTALLED   => ["share/sxpipe-data/bibliographic_references.txt",
 				   "share/sxpipe-data/biotimabr",
 				   "share/sxpipe-data/scientific_names.txt"],
@@ -442,10 +454,12 @@ Packg::register( { NAME        => 'sxpipe',
 			   },
 		   INSTALLED   => ["bin/sxpipe",
 				   "share/sxpipe"],
+		   VERSION     => ["pkg-config", "--modversion sxpipe", "1.0.0"], # rev 1031
 	       });
 
 Packg::register( { NAME        => 'Lingua-Matcher',
 		   TYPE        => $perl,
+		   #FTP
 		   SVN         => "$atollsvn/lingwb/Lingua-Matcher/trunk",
 		   #REVISION   => 990,
 		   PROJECT     => 'lingwb',
@@ -479,6 +493,14 @@ $date
 ----------------------------------
 EOF
 
+
+# print information for the user
+sub verbose {
+  return unless $config->verbose;
+  print STDERR @_, "\n";
+  print LOG @_,"\n";
+}
+
 #  # make distributions
 #     my @pkgs = @{$config->makedist};
 #     if (@pkgs) {
@@ -490,6 +512,27 @@ if ($config->dependencies) {
     exit;
 }
 
+# print versions of atoll packages
+if ($config->version) {
+
+    my @packages = @{$config->package};
+
+    @packages = keys(%Packg::package_list) unless (@packages);
+    foreach my $package (@packages) {
+	if(!exists $Packg::package_list{$package}) {
+	    verbose "Package $package does not exist.";
+	    die;
+	}
+	else {
+	    my $pkg = $Packg::package_list{$package};
+	    next if ($pkg->{NONLOCALDEP}); # only print versions of atoll pkg
+	    my $version = $pkg->version();
+	    verbose $pkg->{NAME}, " $version" if ($version) ;
+	}
+    }
+    exit;
+}
+
 # run install
 if ($config->run) {
     update();
@@ -497,20 +540,14 @@ if ($config->run) {
 }
 close(LOG);
 
-# print information for the user
-sub verbose {
-  return unless $config->verbose;
-  print STDERR @_, "\n";
-  print LOG @_,"\n";
-}
 
 sub initenv {
   $ENV{LC_ALL}          = "fr_FR";
   $ENV{LD_RUN_PATH}     = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
   $ENV{LD_LIBRARY_PATH} = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
   $ENV{LDFLAGS}         = "-L$LENV{LIBDIR}";
-  $ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
-  #$ENV{PERL5LIB}       = $LENV{PERL5LIB};
+  #$ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
+  $ENV{PERL5LIB}       = $LENV{PERL5LIB};
   $ENV{PATH}            = "$LENV{sx}/bin:$LENV{BINDIR}:$ENV{PATH}";
   $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR}";
   $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};

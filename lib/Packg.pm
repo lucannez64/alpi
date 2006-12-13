@@ -103,7 +103,6 @@ sub fetch_from_ftp {
 	    or warn "can't rename\n";
     }
     chdir $self->{NAME};
-    return 1;
 }
 
 # svn checkout: download sources
@@ -151,7 +150,6 @@ sub fetch_from_svn {
 		    options => [qw/up ./, $rev]
 		    );
     }
-    return 1;
 }
 
 # download sources, returns true if ok
@@ -233,6 +231,28 @@ sub update_depend
   }
 }
 
+sub version
+{
+    my $self = shift;
+    
+    if (exists $self->{VERSION}) {
+
+	my ($cmd, $options) = @{$self->{VERSION}};
+	
+	my @linux32 = ();
+	push(@linux32,'linux32') if ($config->linux32);
+	my ($in, $out);
+
+	#tmp:
+	return 0 if ((!-x "/usr/bin/$cmd") && (!-x "$LENV{BINDIR}/$cmd") ) ;
+	
+	run [@linux32, $cmd, split (/ /, $options) ], \$in, \$out;
+	chomp $out;
+	return $out if($out);
+    }
+    return 0;
+}
+
 # checks if package is already installed
 # returns 1 if up to date, else returns 0
 sub uptodate
@@ -241,32 +261,21 @@ sub uptodate
 
     return 0 if ($config->force);
 
-    my $out;
     # check version
-    if (exists $self->{VERSION}) {
+    my $version = $self->version();
+    if ($version) {
 
-	my ($cmd, $options, $version) = @{$self->{VERSION}};
+	my @newversion  = split /\./, ${$self->{VERSION}}[2];
+	my @instversion = split /\./, $version;
 	
-	my @linux32 = ();
-	push(@linux32,'linux32') if ($config->linux32);
-	my ($in, $err);
-	
-	#tmp:
-	return 0 if ((!-x "/usr/bin/$cmd") && (!-x "$LENV{BINDIR}/$cmd") ) ;
-
-	run [@linux32, $cmd, split (/ /, $options) ], \$in, \$out, \$err;
-
-	chomp $out;
-	my @newversion  = split /./, $version;
-	my @instversion = split /./, $out;
-
 	foreach my $num (@newversion) {
-	    return 0 if ($num > shift @instversion);
+	    my $inst = shift @instversion;
+	    return 0 if ($num > $inst);
 	}
     }
 
     # check if a file is missing
-    if (exists $self->{INSTALLED}) {
+    elsif (exists $self->{INSTALLED}) {
 	my $installed = 1;
 	foreach my $file (@{$self->{INSTALLED}}) {
 	    if (!-e "/usr/$file") {
@@ -284,8 +293,8 @@ sub uptodate
 	return 0;
     }
 
-    my $uptodate = "$self->{NAME} is up to date ";
-    $uptodate .= "($out)" if ($out);
+    my $uptodate = "$self->{NAME} is up to date";
+    $uptodate .= " ($version)" if ($version);
     verbose $uptodate;
     $self->{UPDATED} = 1;
     return 1;
