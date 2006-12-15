@@ -3,6 +3,7 @@ use strict;
 use IPC::Run qw( run timeout ) ;
 use File::Basename;
 use AppConfig qw/:argcount :expand/;
+use ExtUtils::Install;
 
 use lib::Packg;
 use lib::Packg::Perl;
@@ -136,7 +137,7 @@ Packg::register( { NAME        => 'DyALog',
 
 Packg::register( { NAME        => 'lexed',
 		   TYPE        => $autotools,
-		   FTP         => "$atollftp/TAG/lexed-4.6.tar.gz", # PB
+		   FTP         => "$atollftp/TAG/lexed-4.7.tar.gz",
 		   SVN         => "$atollsvn/lingwb/lexed/trunk",
 		   #REVISION   => 996,
 		   PROJECT     => 'lingwb',
@@ -216,7 +217,7 @@ Packg::register( { NAME        => 'mgcomp',
 		   PROJECT     => 'mgkit',
 		   DEPEND      => { DyALog => 1 },
 		   INSTALLED   => ["bin/mgcomp"],
-		   VERSION     => ["pkg-config", "--modversion mgcomp", "1.4.1"], # revision 309
+		   #VERSION     => ["pkg-config", "--modversion mgcomp", "1.4.1"], # revision 309
 	       });
 
 Packg::register( { NAME        => 'mgtools',
@@ -285,7 +286,7 @@ Packg::register( { NAME        => 'frmg',
 				},
 		   POSTPROCESS => { 'register_parsers' => 1},
 		   INSTALLED   => ["share/frmg"],
-		   VERSION     => ["pkg-config", "--modversion frmg", "1.0.2"], # rev 310
+		   #VERSION     => ["pkg-config", "--modversion frmg", "1.0.2"], # rev 310
 	       });
 
 Packg::register( { NAME        => 'biomg',
@@ -341,6 +342,7 @@ Packg::register( { NAME        => 'forest_utils',
 		   INSTALLED   => ["bin/forest_convert.pl",
 				   #"lib/perl5/site_perl/$perlversion/Forest",
 				   ],
+		   VERSION     => ["Forest", "0.08"],
 		   });
 
 Packg::register( { NAME        => 'parserd',
@@ -368,7 +370,7 @@ Packg::register( { NAME        => 'parserd',
 				   "sbin/parserd_service",
 				   "share/parserd",
 				   ],
-		   VERSION     => ["pkg-config", "--modversion parserd", "2.1.4"], # rev 1030
+		   #VERSION     => ["pkg-config", "--modversion parserd", "2.1.4"], # rev 1030
 		   });
 
 Packg::register( { NAME        => 'sxspell',
@@ -424,7 +426,7 @@ Packg::register( { NAME        => 'lingpipe',
 				   "bin/lingpiped",
 				   "share/lingpipe/lingpipe.xsl",
 				   ],
-		   VERSION     => ["pkg-config", "--modversion lingpipe", "0.2"],
+		   #VERSION     => ["pkg-config", "--modversion lingpipe", "0.2"],
 		   });
 
 Packg::register( { NAME        => 'sxpipe-data',
@@ -454,7 +456,7 @@ Packg::register( { NAME        => 'sxpipe',
 			   },
 		   INSTALLED   => ["bin/sxpipe",
 				   "share/sxpipe"],
-		   VERSION     => ["pkg-config", "--modversion sxpipe", "1.0.0"], # rev 1031
+		   #VERSION     => ["pkg-config", "--modversion sxpipe", "1.0.0"], # rev 1031
 	       });
 
 Packg::register( { NAME        => 'Lingua-Matcher',
@@ -542,7 +544,7 @@ close(LOG);
 
 
 sub initenv {
-  $ENV{LC_ALL}          = "fr_FR";
+  #$ENV{LC_ALL}          = "fr_FR";
   $ENV{LD_RUN_PATH}     = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
   $ENV{LD_LIBRARY_PATH} = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
   $ENV{LDFLAGS}         = "-L$LENV{LIBDIR}";
@@ -588,10 +590,26 @@ sub update_cpan_modules {
 	CPAN::Shell->o("conf", ("make_arg", 
 				"-I$basedir/root | tee -a $basedir/cpan.log") );
 	CPAN::Shell->o("conf", ("make_install_arg", 
-				"-I$basedir/root | tee -a $basedir/cpan.log") );
-	CPAN::Shell->o("conf", ("makepl_arg", 
-				#"install_base=$basedir/root LIB=$basedir/root/lib INSTALLSITELIB=$basedir/root/lib/perl5/site_perl/$perlversion INSTALLMAN1DIR=$basedir/root/man/man1 INSTALLMAN3DIR=$basedir/root/man/man3 | tee -a $basedir/cpan.log"));
-				"install_base=$basedir/root LIB=$basedir/root/lib INSTALLSITELIB=$basedir/root/lib/perl5/site_perl/$perlversion INSTALLMAN1DIR=$basedir/root/man/man1 INSTALLMAN3DIR=$basedir/root/man/man3 INSTALLPRIVLIB=$basedir/root/lib/perl5/site_perl/$perlversion INSTALLSCRIPT=$basedir/root/bin INSTALLBIN=$basedir/root/bin | tee -a $basedir/cpan.log"));
+				"-I$basedir/root/lib/perl5/site_perl/$perlversion | tee -a $basedir/cpan.log") );
+# 	CPAN::Shell->o("conf", ("makepl_arg", 
+# 				#install_base=$basedir/root
+# 				"LIB=$basedir/root/lib INSTALLSITELIB=$basedir/root/lib/perl5/site_perl/$perlversion INSTALLBIN=$basedir/root/bin INSTALLSITEBIN=$basedir/root/bin INSTALLMAN1DIR=$basedir/root/man/man1 INSTALLSITEMAN1DIR=$basedir/root/man/man1 INSTALLMAN3DIR=$basedir/root/man/man3 INSTALLSITEMAN3DIR=$basedir/root/man/man3 INSTALLPRIVLIB=$basedir/root/lib/perl5/site_perl/$perlversion INSTALLSCRIPT=$basedir/root/bin INSTALLBIN=$basedir/root/bin | tee -a $basedir/cpan.log" ));
+
+	  CPAN::Shell->o("conf", ("makepl_arg", 
+				  #"install_base=$basedir/root LIB=$basedir/root/lib INSTALLSITELIB=$basedir/root/lib/perl5/site_perl/$perlversion INSTALLMAN1DIR=$basedir/root/man/man1 INSTALLMAN3DIR=$basedir/root/man/man3 | tee -a $basedir/cpan.log"));
+				  "install_base=$basedir/root/ 
+LIB=$basedir/root/lib/ 
+INSTALLSITELIB=$basedir/root/lib/perl5/site_perl/$perlversion 
+INSTALLMAN1DIR=$basedir/root/man/man1 
+INSTALLMAN3DIR=$basedir/root/man/man3 
+INSTALLSITEMAN1DIR=$basedir/root/man/man1 
+INSTALLSITEMAN3DIR=$basedir/root/man/man3 
+INSTALLPRIVLIB=$basedir/root/lib/perl5/site_perl/$perlversion 
+INSTALLSITEBIN=$basedir/root/bin 
+INSTALLSCRIPT=$basedir/root/bin 
+INSTALLBIN=$basedir/root/bin | tee -a $basedir/cpan.log"));
+	  
+
 	# don't ask if there are module prerequisites
 	CPAN::Shell->o("conf", ("prerequisites_policy", "follow")); 
 	CPAN::Shell->install(@modules);
@@ -604,7 +622,7 @@ sub update_cpan_modules {
 ##############################
 sub update {
 
-    update_cpan_modules(); # cpan dependencies
+    #update_cpan_modules(); # cpan dependencies
 
     # install packages specified in config file / passed as args
     # or install all packages if no args
@@ -644,7 +662,7 @@ sub emit_setenv_script {
 export ATOLL_PREFIX="$LENV{PREFIX}"
 
 ## Following variables should be ok
-export LC_ALL=fr_FR
+#export LC_ALL=fr_FR
 export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
 export PATH="\$ATOLL_PREFIX/bin/:\$ATOLL_PREFIX/share/frmg/:\$PATH"
@@ -667,7 +685,7 @@ EOF
 export ATOLL_PREFIX="$LENV{PREFIX}"
 
 ## Following variables should be ok
-export LC_ALL=fr_FR
+#export LC_ALL=fr_FR
 export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
 export PATH="\$ATOLL_PREFIX/bin/:\$PATH"
