@@ -159,10 +159,10 @@ sub download
 
     chdir $config->basedir."/src";
 
-    if (!$self->{SVN} || $config->download eq 'FTP'){
+    if (!$self->{SVN} || $config->gforge_user eq ''){
       $self->fetch_from_ftp;
     }
-    elsif ($config->download eq 'SVN') {
+    else {
       $self->fetch_from_svn;
     }
 }
@@ -231,25 +231,8 @@ sub update_depend
   }
 }
 
-sub version
+sub version 
 {
-    my $self = shift;
-    
-    if (exists $self->{VERSION}) {
-
-	my ($cmd, $options) = @{$self->{VERSION}};
-	
-	my @linux32 = ();
-	push(@linux32,'linux32') if ($config->linux32);
-	my ($in, $out);
-
-	#tmp:
-	return 0 if ((!-x "/usr/bin/$cmd") && (!-x "$LENV{BINDIR}/$cmd") ) ;
-	
-	run [@linux32, $cmd, split (/ /, $options) ], \$in, \$out;
-	chomp $out;
-	return $out if($out);
-    }
     return 0;
 }
 

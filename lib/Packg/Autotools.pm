@@ -33,6 +33,34 @@ sub configure
 		options => [ @options ]);
 }
 
+# return version number
+sub version
+{
+    my $self = shift;
+    
+    if (exists $self->{VERSION}) {
+
+	my ($cmd, $options) = @{$self->{VERSION}};
+	
+	my @linux32 = ();
+	push(@linux32,'linux32') if ($Packg::config->linux32);
+	my ($in, $out, $err);
+
+	#tmp:
+	return 0 if ((!-x "/usr/bin/$cmd") && (!-x $Packg::LENV{BINDIR}."/$cmd") ) ;
+	
+	Packg::run [@linux32, $cmd, split (/ /, $options) ], \$in, \$out, \$err;
+	chomp $out;
+	return $out if($out);
+
+# 	$self->cmd( msg     => 'check version',
+# 		    cmd     => $cmd,
+# 		    options => (split (/ /, $options)));
+
+    }
+    return 0;
+}
+
 # install or update pkg
 sub update {
     my $self = shift;
@@ -47,7 +75,7 @@ sub update {
 	$self->autoreconf() unless $self->{NONLOCALDEP};
 	
 	# change .pl files date
-	if ($self->{NAME} eq 'DyALog' && $Packg::config->download eq 'SVN') {
+	if ($self->{NAME} eq 'DyALog' && $Packg::config->gforge_user ne '') {
 	    my $time = time() - 120;
 	    my @pl_files = glob ("Compiler/*.pl");
 	    utime($time,$time,@pl_files);

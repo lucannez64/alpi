@@ -5,6 +5,15 @@ use base qw/Packg/;
 
 # this pkg is a perl pkg: contains Makefile.pl
 
+sub version {
+    my $self = shift;
+
+    if (exists $self->{VERSION}) {
+	my ($mod, $newversion) = @{$self->{VERSION}};
+	
+    }
+}
+
 sub update {
     my $self = shift;
 
