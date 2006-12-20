@@ -46,7 +46,7 @@ sub update {
 	Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
 	$self->download(); # download sources
 	$self->autoreconf() 
-	    if ($Packg::config->gforge_user || $self->{SVN});
+	    if ($Packg::config->gforge_user && $self->{SVN});
 	
 	# change .pl files date
 	if ($self->{NAME} eq 'DyALog' && $Packg::config->gforge_user ne '') {
