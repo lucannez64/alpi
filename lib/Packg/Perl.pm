@@ -8,10 +8,9 @@ use base qw/Packg/;
 sub version {
     my $self = shift;
 
-    if (exists $self->{VERSION}) {
-	my ($mod, $newversion) = @{$self->{VERSION}};
-	
-    }
+    my $mod = @{$self->{VERSION}}[1];
+    require "$mod.pm";
+    return "$mod"->VERSION;
 }
 
 sub update {

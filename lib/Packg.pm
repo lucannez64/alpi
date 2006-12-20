@@ -33,12 +33,13 @@ sub verbose {
     main::verbose (@_);
 }
 
+
 # create pkg and add it to package_list
 sub register
 {
     my($fields) = @_;
-    my $class = 'Packg::';
-    $class .= ${%$fields}{TYPE};
+    my $class = 'Packg';
+    $class .= '::'.${%$fields}{TYPE} if (${%$fields}{TYPE});
 
     # create and register
     $package_list{${%$fields}{NAME}} = $class->new($fields);
@@ -54,12 +55,20 @@ sub cmd
     my @linux32 = ();
     push(@linux32,'linux32') if ($config->linux32);
 
+    my $err = my $out = '';
+
     # TODO passer LOG en arg
-    if (!run [@linux32,$cmd,@$options], '>',\*main::LOG,'2>',\*main::LOG) {
-	$self->{UPDATED} = 0; # modif en local ?
+    my $ok = run [@linux32,$cmd,@$options], '>', \$out,'2>',\*main::LOG;
+    print( main::LOG $out);
+
+    if (!$ok) {
+	#$self->{UPDATED} = 0;
 	die "pb with cmd $info{cmd}, $self->{NAME} not installed\n", 
-	    "Check log file for details\n";
+	    "Check ", $config->basedir , "/install.log for details\n";
     }
+
+    return $out;
+
 }
 
 # download tarball from ftp
@@ -159,11 +168,12 @@ sub download
 
     chdir $config->basedir."/src";
 
-    if (!$self->{SVN} || $config->gforge_user eq ''){
-      $self->fetch_from_ftp;
+    if ($config->gforge_user && $self->{SVN}){
+	$self->fetch_from_svn;
     }
     else {
-      $self->fetch_from_svn;
+	die "There is no release for this package." if (!$self->{FTP});
+	$self->fetch_from_ftp;
     }
 }
 
@@ -231,8 +241,23 @@ sub update_depend
   }
 }
 
-sub version 
+# return version number
+sub version
 {
+    my $self = shift;
+
+    my $cmd = @{$self->{VERSION}}[1];
+    my @options = split (/ /, @{$self->{VERSION}}[2]);
+
+    #return 0 if ((!-x "/usr/bin/$cmd") && (!-x $Packg::LENV{BINDIR}."/$cmd") ) ;
+    my $version = $self->cmd( cmd     => $cmd,
+			      options => [ @options ]);
+    
+    chomp $version;
+    
+    ($version) = ( $version =~ m/(\d[\.\d]*)/ ) if ($version =~ m/^\D/); # extract version number
+
+    return $version if($version);
     return 0;
 }
 
@@ -242,13 +267,16 @@ sub uptodate
 {
     my $self = shift;
 
-    return 0 if ($config->force);
+    return 0 if ($config->force && !$self->{ATOLLDEP});
 
     # check version
-    my $version = $self->version();
-    if ($version) {
+    my $version;
 
-	my @newversion  = split /\./, ${$self->{VERSION}}[2];
+    if (exists $self->{VERSION}) {
+
+	$version = $self->version();
+	return 0 if (!$version);
+	my @newversion  = split /\./, ${$self->{VERSION}}[0];
 	my @instversion = split /\./, $version;
 	
 	foreach my $num (@newversion) {
@@ -277,7 +305,7 @@ sub uptodate
     }
 
     my $uptodate = "$self->{NAME} is up to date";
-    $uptodate .= " ($version)" if ($version);
+    $uptodate   .= " ($version)" if ($version);
     verbose $uptodate;
     $self->{UPDATED} = 1;
     return 1;

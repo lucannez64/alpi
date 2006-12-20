@@ -15,8 +15,8 @@ sub autoreconf
     $ENV{AUTOMAKE} = "automake-dyalog" if (exists $self->{DEPEND}->{DyALog});
 
     $self->cmd( msg => 'autoreconf', 
-			  cmd => 'autoreconf', 
-			  options => ["-i"]);
+		cmd => 'autoreconf', 
+		options => ["-i"]);
     
     delete $ENV{AUTOMAKE};
 }
@@ -33,33 +33,6 @@ sub configure
 		options => [ @options ]);
 }
 
-# return version number
-sub version
-{
-    my $self = shift;
-    
-    if (exists $self->{VERSION}) {
-
-	my ($cmd, $options) = @{$self->{VERSION}};
-	
-	my @linux32 = ();
-	push(@linux32,'linux32') if ($Packg::config->linux32);
-	my ($in, $out, $err);
-
-	#tmp:
-	return 0 if ((!-x "/usr/bin/$cmd") && (!-x $Packg::LENV{BINDIR}."/$cmd") ) ;
-	
-	Packg::run [@linux32, $cmd, split (/ /, $options) ], \$in, \$out, \$err;
-	chomp $out;
-	return $out if($out);
-
-# 	$self->cmd( msg     => 'check version',
-# 		    cmd     => $cmd,
-# 		    options => (split (/ /, $options)));
-
-    }
-    return 0;
-}
 
 # install or update pkg
 sub update {
@@ -72,7 +45,8 @@ sub update {
 	$self->update_depend(); # update dependencies first
 	Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
 	$self->download(); # download sources
-	$self->autoreconf() unless $self->{NONLOCALDEP};
+	$self->autoreconf() 
+	    if ($Packg::config->gforge_user || $self->{SVN});
 	
 	# change .pl files date
 	if ($self->{NAME} eq 'DyALog' && $Packg::config->gforge_user ne '') {

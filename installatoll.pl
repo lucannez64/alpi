@@ -3,7 +3,7 @@ use strict;
 use IPC::Run qw( run timeout ) ;
 use File::Basename;
 use AppConfig qw/:argcount :expand/;
-use ExtUtils::Install;
+#use ExtUtils::Install;
 
 use lib::Packg;
 use lib::Packg::Perl;
@@ -123,7 +123,7 @@ Packg::register( { NAME        => 'DyALog',
 				   "bin/dyalog-template",
 				   "bin/automake-dyalog",
 				   "share/aclocal/dyalog.m4"],
-		   VERSION     => ["dyalog-config", "--version", "1.11.2"],
+		   VERSION     => ["1.11.2", "dyalog-config", "--version"],
 		   CPAN        => ['Test::Cmd'] ## optional
 	       });
 
@@ -137,20 +137,19 @@ Packg::register( { NAME        => 'dyalog-xml',
 				    libxml2 => 1,
 				    },
 		   INSTALLED   => ["lib/DyALog/dyalog-xml"],
-		   VERSION     => ["dyalog-config", "--pkg=dyalog-xml --version", "1.0.2"],
+		   VERSION     => ["1.0.2", "dyalog-config", "--pkg=dyalog-xml --version"],
 	       });
 
 Packg::register( { NAME        => 'dyalog-sqlite',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/dyalog-sqlite-1.0.0.tar.gz",
 		   SVN         => "$atollsvn/dyalog/dyalog-sqlite/trunk",
-		   #REVISION   => 567,
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { DyALog   => 1,
 				    'sqlite' => 1,
 				},
 		   INSTALLED   => ["lib/DyALog/dyalog-sqlite"],
-		   VERSION     => ["dyalog-config", "--pkg=dyalog-sqlite --version", "1.0.0"],
+		   VERSION     => ["1.0.0", "dyalog-config", "--pkg=dyalog-sqlite --version"],
 	       });
 
 
@@ -161,20 +160,18 @@ Packg::register( { NAME        => 'lexed',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/lexed-4.7.tar.gz",
 		   SVN         => "$atollsvn/lingwb/lexed/trunk",
-		   #REVISION   => 996,
 		   PROJECT     => 'lingwb',
  		   INSTALLED   => ["bin/lexed",
  				   "bin/lexed-config",
 				   "include/liblexed.h",
 				   "share/aclocal/lexed.m4",],
-		   VERSION     => ["lexed-config", "--version", "4.6"],
+		   VERSION     => ["4.6", "lexed-config", "--version"],
 	       });
 
 Packg::register( { NAME        => 'sxpipe',
 		   TYPE        => $autotools,
 		   FTP         => "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Benoit.Sagot/sxpipe-1.0.0.tar.gz",
 		   SVN         => "$atollsvn/lingwb/sxpipe/trunk",
-		   #REVISION   => 922, # ?
 		   PROJECT     => 'lingwb',
 		   DEPEND      => { sxspell       => 1,
 				    text2dag      => 1,
@@ -186,19 +183,27 @@ Packg::register( { NAME        => 'sxpipe',
 			       ## tmp: should be fixed by Benoit
 			       system('touch sxpipe-pol.conf.in');
 			   },
-		   INSTALLED   => ["bin/sxpipe",
-				   "share/sxpipe"],
-		   VERSION     => ["pkg-config", "--modversion sxpipe", "1.0.0"], # rev 1031
+		   INSTALLED   => ["bin/sxpipe", "share/sxpipe"],
+		   VERSION     => ["1.0.0", "pkg-config", "--modversion sxpipe"],
+	       });
+
+Packg::register( { NAME        => 'sxpipe-data',
+		   TYPE        => $autotools,
+		   FTP         => "$atollftp/TAG/sxpipe-data-1.0.1.tar.gz",
+		   SVN         => "$atollsvn/lingwb/sxpipe-data/trunk",
+		   INSTALLED   => ["share/sxpipe-data/bibliographic_references.txt",
+				   "share/sxpipe-data/biotimabr",
+				   "share/sxpipe-data/scientific_names.txt"],
 	       });
 
 Packg::register( { NAME        => 'Lingua-Matcher',
 		   TYPE        => $perl,
-		   #FTP
+		   #FTP TODO : release
 		   SVN         => "$atollsvn/lingwb/Lingua-Matcher/trunk",
-		   #REVISION   => 990,
 		   PROJECT     => 'lingwb',
 		   CPAN        => ['Regexp::Assemble'],
 		   INSTALLED   => ["lib/perl5/site_perl/$perlversion/Lingua/Matcher.pm"],
+		   #VERSION     => ["0.1", "Lingua::Matcher"],
 	       });
 
 Packg::register( { NAME        => 'forest_utils',
@@ -212,17 +217,14 @@ Packg::register( { NAME        => 'forest_utils',
 				    'Data::Dumper',
 				    'Parse::RecDescent',
 				    ],
-		   INSTALLED   => ["bin/forest_convert.pl",
-				   #"lib/perl5/site_perl/$perlversion/Forest",
-				   ],
-		   #VERSION     => ["Forest", "0.08"],
+		   INSTALLED   => ["bin/forest_convert.pl"],
+		   VERSION     => ["0.08", "Forest"],
 	       });
 
 Packg::register( { NAME        => 'parserd',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/parserd-2.1.4.tar.gz",
 		   SVN         => "$atollsvn/lingwb/parserd/trunk",
-		   #REVISION   => 984,
 		   PROJECT     => 'lingwb',
 		   DEPEND      => { 'forest_utils' => 1 },
 		   CPAN        => [ 'IO::Socket',
@@ -243,7 +245,7 @@ Packg::register( { NAME        => 'parserd',
 				   "sbin/parserd_service",
 				   "share/parserd",
 				   ],
-		   VERSION     => ["pkg-config", "--modversion parserd", "2.1.4"], # rev 1030
+		   VERSION     => ["2.1.4", "pkg-config", "--modversion parserd"], 
 	       });
 
 Packg::register( { NAME        => 'sxspell',
@@ -251,11 +253,9 @@ Packg::register( { NAME        => 'sxspell',
 		   #FTP         => "https://gforge.inria.fr/frs/download.php/1065/sxspell-1.1.0.tar.gz",
 		   FTP         => "$atollftp/TAG/sxspell-1.0.0.2006-06-16.tar.gz",
 		   #SVN         => "$atollsvn/lingwb/sxspell/trunk",
-		   #REVISION    => 530, # ?
 		   PROJECT     => 'lingwb',
 # 		   DEPEND      => { lefff           => 1,
 # 				    syntax          => 1,
-# 				    # if sxspell is a bin dist, syntax is not a dep
 # 				}, 
 # 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff",
 # 				   "--with-syntaxdir=$LENV{sx}",
@@ -264,8 +264,7 @@ Packg::register( { NAME        => 'sxspell',
 		   POSTPROCESS => { bininstall      => ["ieme.out", "named_entity.out", "sxspeller.out"],
 				    pkgshareinstall => ["pctabr"]
 				    },
-		   INSTALLED   => [#"bin/sxspell.out",
-				   "bin/sxspeller.out",
+		   INSTALLED   => ["bin/sxspeller.out",
 				   "bin/ieme.out",
 				   "bin/named_entity.out",
 				   "share/sxspell/pctabr",],
@@ -275,10 +274,9 @@ Packg::register( { NAME        => 'text2dag',
 		   TYPE        => $binary,
 		   FTP         => "$atollftp/TAG/text2dag-1.0.0.2006-06-16.tar.gz",
 		   #SVN         => "$atollsvn/lingwb/text2dag/trunk",
-		   #REVISION    => 610, # ?
 		   PROJECT     => 'lingwb',
 # 		   DEPEND      => { lefff        => 1,
-# 				    syntax       => 1, # if text2dag is a bin dist, syntax is not a dep
+# 				    syntax       => 1, 
 # 				},
 # 		   CONFIGURE => ["--with-lefffdir=$LENV{SHAREDIR}/lefff",
 # 				 "--with-syntaxdir=$LENV{sx}",
@@ -293,13 +291,12 @@ Packg::register( { NAME        => 'lingpipe',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/lingpipe-0.2.tar.gz",
 		   SVN         => "$atollsvn/lingwb/lingpipe/trunk",
-		   #REVISION   => 355,
 		   PROJECT     => 'lingwb',
 		   INSTALLED   => ["bin/lingpipe",
 				   "bin/lingpiped",
 				   "share/lingpipe/lingpipe.xsl",
 				   ],
-		   VERSION     => ["pkg-config", "--modversion lingpipe", "0.2"],
+		   VERSION     => ["0.2", "pkg-config", "--modversion lingpipe"],
 		   });
 
 
@@ -310,11 +307,10 @@ Packg::register( { NAME        => 'mgcomp',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/mgcomp-1.4.1.tar.gz",
 		   SVN         => "$atollsvn/mgkit/mgcomp/trunk",
-		   REVISION    => 119,
 		   PROJECT     => 'mgkit',
 		   DEPEND      => { DyALog => 1 },
 		   INSTALLED   => ["bin/mgcomp"],
-		   VERSION     => ["pkg-config", "--modversion mgcomp", "1.4.1"], # revision 309
+		   VERSION     => ["1.4.1", "pkg-config", "--modversion mgcomp"],
 	       });
 
 Packg::register( { NAME        => 'mgtools',
@@ -324,7 +320,7 @@ Packg::register( { NAME        => 'mgtools',
 		   PROJECT     => 'mgkit',
 		   DEPEND      => { libxml2 => 1 },
 		   INSTALLED   => ["share/aclocal/mgtools.m4"],
-		   VERSION     => ["mgtools-config", "--version", "2.0.0"],
+		   VERSION     => ["2.0.0", "mgtools-config", "--version"],
 	       });
 
 Packg::register( { NAME        => 'frmg',
@@ -346,14 +342,13 @@ Packg::register( { NAME        => 'frmg',
 				},
 		   POSTPROCESS => { 'register_parsers' => 1},
 		   INSTALLED   => ["share/frmg"],
-		   VERSION     => ["pkg-config", "--modversion frmg", "1.0.2"], # rev 310
+		   VERSION     => ["1.0.2", "pkg-config", "--modversion frmg"], # rev 310
 	       });
 
 Packg::register( { NAME        => 'biomg',
 		   TYPE        => $autotools,
-		   #FTP
+		   #FTP TODO : release
 		   SVN         => "$atollsvn/mgkit/biomg/trunk",
-		   #REVISION   => 301,
 		   PROJECT     => 'mgkit',
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}"],
 		   DEPEND      => { DyALog           => 1,
@@ -370,7 +365,7 @@ Packg::register( { NAME        => 'biomg',
 				},
 		   POSTPROCESS => { 'register_parsers' => 1},
 		   INSTALLED   => ["share/biomg"],
-		   VERSION     => ["pkg-config", "--modversion biomg", "0.0.1"], # rev 311
+		   VERSION     => ["0.0.1", "pkg-config", "--modversion biomg"], 
 	       });
 
 Packg::register( { NAME        => 'tag_utils',
@@ -386,6 +381,7 @@ Packg::register( { NAME        => 'tag_utils',
 				    'Data::Grove',
 				    ],
 		   INSTALLED   => ["bin/tag_converter"],
+		   VERSION     => ['1.11', 'TAG'],
 		   });
 
 
@@ -394,9 +390,8 @@ Packg::register( { NAME        => 'tag_utils',
 
 Packg::register( { NAME        => 'alexina-tools',
 		   TYPE        => $autotools,
-		   #FTP
+		   #FTP TODO : release
 		   SVN         => "$atollsvn/alexina/alexina-tools/trunk",
-		   #REVISION   => 883,
 		   PROJECT     => 'alexina',
 		   DEPEND      => { lexed => 1 },
 		   INSTALLED   => ["share/alexina-tools",
@@ -405,9 +400,8 @@ Packg::register( { NAME        => 'alexina-tools',
 
 Packg::register( { NAME        => 'lefff',
 		   TYPE        => $autotools,
-		   #FTP
+		   #FTP TODO : release
 		   SVN         => "$atollsvn/alexina/lefff/trunk",
-		   #REVISION   => 883,
 		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools"],
 		   PROJECT     => 'alexina',
 		   DEPEND      => { 'alexina-tools' => 1,
@@ -420,42 +414,28 @@ Packg::register( { NAME        => 'lefff-frmg',
 		   TYPE        =>  $autotools,
 		   #FTP
 		   SVN         => "$atollsvn/alexina/lefff-frmg/trunk",
-		   #REVISION   => 883,
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff"],
 		   DEPEND      => { lexed => 1,
 				    lefff => 1,
 				    },
 		   INSTALLED   => ["lib/lefff-frmg"],
-		   VERSION     => ["pkg-config", "--modversion lefff-frmg", "0.1"], # rev 896
+		   VERSION     => ["0.1", "pkg-config", "--modversion lefff-frmg"],
 	           });
-
-
-
-# ?
-#################################################################
-
-Packg::register( { NAME        => 'sxpipe-data',
-		   TYPE        => $autotools,
-		   FTP         => "$atollftp/TAG/sxpipe-data-1.0.1.tar.gz",
-		   #SVN
-		   INSTALLED   => ["share/sxpipe-data/bibliographic_references.txt",
-				   "share/sxpipe-data/biotimabr",
-				   "share/sxpipe-data/scientific_names.txt"],
-	       });
-
 
 
 # SYNTAX
 #################################################################
 
-Packg::register( { NAME        => 'syntax',
-		   TYPE        => 'Syntax',
-		   FTP         => "$atollftp/TAG/syntax.tar.gz",
-		   SVN         => "$atollsvn/syntax/trunk",
-		   REVISION    => 159,
-		   PROJECT     => 'syntax',
-		   INSTALLED   => ["share/aclocal/syntax.m4"],
-	       });
+# Packg::register( { NAME        => 'syntax',
+# 		   TYPE        => 'Syntax',
+# 		   FTP         => "$atollftp/TAG/syntax.tar.gz",
+# 		   SVN         => "$atollsvn/syntax/trunk",
+# 		   REVISION    => 159,
+# 		   PROJECT     => 'syntax',
+# 		   INSTALLED   => ["share/aclocal/syntax.m4"],
+# 	       });
+
+
 
 # non local dependencies
 #################################################################
@@ -478,7 +458,7 @@ Packg::register( { NAME        => 'sqlite',
  		   INSTALLED   => ["lib/libsqlite3.la",
  				   "include/sqlite3.h",
 				   "bin/sqlite3"],
-		   VERSION     => ["sqlite3", "-version", "3.3.4"],
+		   VERSION     => ["3.3.4", "sqlite3", "-version"],
 	       });
 
 Packg::register( { NAME        => 'libxml2',
@@ -489,7 +469,7 @@ Packg::register( { NAME        => 'libxml2',
 				   "include/libxml2/libxml/",
 				   "bin/xml2-config",
 				   "share/aclocal/libxml.m4"],
-		   VERSION     => ["xml2-config", "--version", "2.6.23"],
+		   VERSION     => ["2.6.23", "xml2-config", "--version"],
 	       });
 
 Packg::register( { NAME        => 'libxslt',
@@ -500,7 +480,7 @@ Packg::register( { NAME        => 'libxslt',
 				   "include/libxslt",
 				   "bin/xslt-config",
 				   "share/aclocal/libxslt.m4"],
-		   VERSION     => ["xslt-config", "--version", "1.1.9"],
+		   VERSION     => ["1.1.9", "xslt-config", "--version"],
 	       });
 
 Packg::register( { NAME        => 'graphviz',
@@ -510,12 +490,29 @@ Packg::register( { NAME        => 'graphviz',
 		   INSTALLED   => ["bin/dot"],
 	       });
 
-# Packg::register( { NAME        => 'pkg-config',
-# 		   NONLOCALDEP => 1,
-# 		   TYPE        => $autotools,
-# 		   FTP         => 'http://pkgconfig.freedesktop.org/releases/pkg-config-0.20.tar.gz',
-# 		   VERSION     => ["pkg-config", "--version", "0.20"],
-# 	       });
+# INSTALLATOLL dependencies (if script is run by developper)
+#################################################################
+
+Packg::register( { NAME        => 'pkg-config',
+		   ATOLLDEP    => 1,
+ 		   NONLOCALDEP => 1,
+		   TYPE        => '',
+ 		   VERSION     => ["0.15", "pkg-config", "--version"],
+ 	       });
+
+Packg::register( { NAME        => 'autoconf',
+		   ATOLLDEP    => 1,
+ 		   NONLOCALDEP => 1,
+		   TYPE        => '',
+ 		   VERSION     => ["2.59", "autoconf", "--version"],
+ 	       });
+
+Packg::register( { NAME        => 'automake',
+		   ATOLLDEP    => 1,
+ 		   NONLOCALDEP => 1,
+		   TYPE        => '',
+ 		   VERSION     => ["1.9", "automake", "--version"],
+ 	       });
 
 
 #################################################################
@@ -539,11 +536,6 @@ sub verbose {
   print LOG @_,"\n";
 }
 
-#  # make distributions
-#     my @pkgs = @{$config->makedist};
-#     if (@pkgs) {
-#     }
-
 # list cpan dependencies
 if ($config->dependencies) {
     print join("\n", cpan_dependencies()), "\n";
@@ -555,7 +547,7 @@ if ($config->version) {
 
     my @packages = @{$config->package};
 
-    @packages = keys(%Packg::package_list) unless (@packages);
+    @packages = sort keys(%Packg::package_list) unless (@packages);
     foreach my $package (@packages) {
 	if(!exists $Packg::package_list{$package}) {
 	    verbose "Package $package does not exist.";
@@ -564,15 +556,35 @@ if ($config->version) {
 	else {
 	    my $pkg = $Packg::package_list{$package};
 	    next if ($pkg->{NONLOCALDEP}); # only print versions of atoll pkg
-	    my $version = $pkg->version();
-	    verbose $pkg->{NAME}, " $version" if ($version) ;
+	    if (exists $pkg->{VERSION}) {
+		my $version = $pkg->version();
+		verbose $pkg->{NAME}, " $version" if ($version) ;
+	    }
+
 	}
     }
     exit;
 }
 
+# check dependencies of this script
+# print message to user and exit if a dependency is missing or not up to date
+sub check_atoll_dep {
+    my @packages = values (%Packg::package_list);
+    my $message = '';
+    foreach my $pkg (@packages) {
+	if ($pkg->{ATOLLDEP}) {
+	    $message .= "$pkg->{NAME} @{$pkg->{VERSION}}[0]\n" if (!$pkg->uptodate) ;
+	}
+    }
+    if ($message) {
+	print "In order to run $0 you need:\n", $message;
+	exit;
+    }
+}
+
 # run install
 if ($config->run) {
+    check_atoll_dep() if ($config->gforge_user);
     update();
     emit_setenv_script();
 }
@@ -584,8 +596,7 @@ sub initenv {
   $ENV{LD_RUN_PATH}     = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
   $ENV{LD_LIBRARY_PATH} = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
   $ENV{LDFLAGS}         = "-L$LENV{LIBDIR}";
-  #$ENV{PERL5LIB}       = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
-  $ENV{PERL5LIB}        = $LENV{PERL5LIB};
+  $ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
   $ENV{PATH}            = "$LENV{sx}/bin:$LENV{BINDIR}:$ENV{PATH}";
   $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR}";
   $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};
@@ -664,14 +675,15 @@ sub update {
     # or install all packages if no args
     my @packages = @{$config->package};
 
-    @packages = keys(%Packg::package_list) unless (@packages);
+    @packages = sort keys(%Packg::package_list) unless (@packages);
     foreach my $package (@packages) {
 	if(!exists $Packg::package_list{$package}) {
 	    verbose "Package $package does not exist.";
 	    die;
 	}
 	else {
-	    $Packg::package_list{$package}->update();
+	    $Packg::package_list{$package}->update()
+		if ($Packg::package_list{$package}->{TYPE});
 	}
     }
 }
