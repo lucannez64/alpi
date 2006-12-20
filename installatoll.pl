@@ -488,6 +488,7 @@ Packg::register( { NAME        => 'graphviz',
 		   TYPE        => $autotools,
 		   FTP         => 'http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-2.8.tar.gz',
 		   INSTALLED   => ["bin/dot"],
+		   #VERSION     => ['2.8', 'dot', '-V'],
 	       });
 
 # INSTALLATOLL dependencies (if script is run by developper)
@@ -505,6 +506,13 @@ Packg::register( { NAME        => 'autoconf',
  		   NONLOCALDEP => 1,
 		   TYPE        => '',
  		   VERSION     => ["2.59", "autoconf", "--version"],
+ 	       });
+
+Packg::register( { NAME        => 'libtool',
+		   ATOLLDEP    => 1,
+ 		   NONLOCALDEP => 1,
+		   TYPE        => '',
+ 		   VERSION     => ["1.5", "libtool", "--version"],
  	       });
 
 Packg::register( { NAME        => 'automake',
@@ -536,9 +544,37 @@ sub verbose {
   print LOG @_,"\n";
 }
 
-# list cpan dependencies
+# print required non local dependencies
+sub check_nonlocaldep {
+
+    foreach my $package (@_) {
+	my $pkg = $Packg::package_list{$package};
+	next if ($pkg->{DEPCHECK});
+	next if ($pkg->{ATOLLDEP} && !$config->gforge_user);
+	check_nonlocaldep($pkg->{DEPEND}) if $pkg->{DEPEND};
+
+	if ($pkg->{NONLOCALDEP} && !$pkg->uptodate()) {
+	    my $dep = $pkg->{NAME};
+	    $dep .= ' '.${$pkg->{VERSION}}[0] if $pkg->{VERSION};
+	    print $dep, "\n";
+	}
+	$pkg->{DEPCHECK} = 1;
+    }
+
+}
+
+# list dependencies
 if ($config->dependencies) {
-    print join("\n", cpan_dependencies()), "\n";
+
+    my @packages = @{$config->package};
+    @packages = sort keys(%Packg::package_list) unless (@packages);
+    
+    # print cpan dependencies
+    print join("\n", cpan_dependencies(@packages)), "\n\n";
+    
+    # print non local dependencies
+    check_nonlocaldep(@packages);
+
     exit;
 }
 
@@ -546,8 +582,8 @@ if ($config->dependencies) {
 if ($config->version) {
 
     my @packages = @{$config->package};
-
     @packages = sort keys(%Packg::package_list) unless (@packages);
+
     foreach my $package (@packages) {
 	if(!exists $Packg::package_list{$package}) {
 	    verbose "Package $package does not exist.";
@@ -585,6 +621,7 @@ sub check_atoll_dep {
 # run install
 if ($config->run) {
     check_atoll_dep() if ($config->gforge_user);
+    verbose "\n----------------------------------\n";
     update();
     emit_setenv_script();
 }
@@ -610,23 +647,30 @@ sub initenv {
 # put cpan dependencies in an array
 sub cpan_dependencies {
 
-    my @modules = qw/List::Compare XML::Twig IO::Tty Lingua::Features Data::Compare Clone/;
+    #my @modules = qw/List::Compare XML::Twig IO::Tty Lingua::Features Data::Compare Clone/;
+    my @mod_list;
 
-    foreach my $package (values(%Packg::package_list)) {
-	foreach my $mod_name (@{$package->{CPAN}}) {
-	    push (@modules, $mod_name);
-	}
+    foreach my $package (@_) {
+
+	my $pkg = $Packg::package_list{$package};
+	next if($pkg->{CPANCHECK});
+
+	push (@mod_list, cpan_dependencies( keys %{$pkg->{DEPEND}} )) if ( $pkg->{DEPEND} );
+	push (@mod_list, @{$pkg->{CPAN}}) if ( $pkg->{CPAN} );
+
+	$pkg->{CPANCHECK} = 1;
     }
 
-    return @modules;
+    # remove duplicate entries
+    my %new_list = ();
+    return grep {!$new_list{$_}++} sort @mod_list;
 }
 
 sub update_cpan_modules {
-
-    my @module_names = cpan_dependencies();
+    my @packages = @_;
     my @modules;
-    
-    foreach my $mod_name (@module_names) {
+
+    foreach my $mod_name (cpan_dependencies(@packages)) {
 	push (@modules, CPAN::Shell->expand("Module",$mod_name));
     }
 
@@ -669,13 +713,13 @@ INSTALLBIN=$basedir/root/bin | tee -a $basedir/cpan.log"));
 ##############################
 sub update {
 
-    #update_cpan_modules(); # cpan dependencies
-
     # install packages specified in config file / passed as args
     # or install all packages if no args
     my @packages = @{$config->package};
-
     @packages = sort keys(%Packg::package_list) unless (@packages);
+
+    update_cpan_modules(@packages); # cpan dependencies
+
     foreach my $package (@packages) {
 	if(!exists $Packg::package_list{$package}) {
 	    verbose "Package $package does not exist.";

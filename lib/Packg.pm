@@ -68,7 +68,6 @@ sub cmd
     }
 
     return $out;
-
 }
 
 # download tarball from ftp
@@ -252,9 +251,8 @@ sub version
     #return 0 if ((!-x "/usr/bin/$cmd") && (!-x $Packg::LENV{BINDIR}."/$cmd") ) ;
     my $version = $self->cmd( cmd     => $cmd,
 			      options => [ @options ]);
-    
     chomp $version;
-    
+
     ($version) = ( $version =~ m/(\d[\.\d]*)/ ) if ($version =~ m/^\D/); # extract version number
 
     return $version if($version);
@@ -267,7 +265,7 @@ sub uptodate
 {
     my $self = shift;
 
-    return 0 if ($config->force && !$self->{ATOLLDEP});
+    return 0 if ($config->force && !$self->{NONLOCALDEP});
 
     # check version
     my $version;
@@ -306,7 +304,7 @@ sub uptodate
 
     my $uptodate = "$self->{NAME} is up to date";
     $uptodate   .= " ($version)" if ($version);
-    verbose $uptodate;
+    verbose $uptodate unless $config->dependencies;
     $self->{UPDATED} = 1;
     return 1;
 }
