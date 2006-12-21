@@ -9,7 +9,10 @@ sub version {
     my $self = shift;
 
     my $mod = @{$self->{VERSION}}[1];
-    require "$mod.pm";
+
+    return 0 unless (-e $Packg::LENV{PERLDIRV}."/$mod.pm");
+
+    require "$Packg::LENV{PERLDIRV}/$mod.pm";
     return "$mod"->VERSION;
 }
 

@@ -68,6 +68,8 @@ my %LENV = (
 	    ETC             => "$basedir/root/etc",
 	    VAR             => "$vardir/var",
 	    PERL5LIB        => "$basedir/root/lib/perl5/site_perl:$basedir/root/lib/perl5/site_perl/$perlversion:$basedir/root/share/automake-1.9",
+	    PERLDIR         => "$basedir/root/lib/perl5/site_perl",
+	    PERLDIRV        => "$basedir/root/lib/perl5/site_perl/$perlversion",
 	    CGIDIR          => "$basedir/root/var/www/cgi-bin",
 	    MODPERLDIR      => "$basedir/root/var/www/perl",
 	    INITDIR         => "$basedir/root/etc/init.d",
@@ -641,7 +643,7 @@ sub initenv {
   $ENV{sxV}             = $LENV{sxV};
   $ENV{ACLOCAL}         = "aclocal -I $LENV{ACLOCAL}"; # because option -I is not passed through autoreconf
 
-  use lib "$ENV{HOME}/exportbuild/root/lib/perl5/site_perl"; # pb with $basedir
+  use lib "$LENV{PERLDIR}"; # pb with $basedir
 }
 
 # put cpan dependencies in an array
@@ -842,6 +844,10 @@ where the options are
 
 =item --force                     [default 0]
 
+=item --dependencies              (to list the dependencies needed to run this script)
+
+=item --version                   (to print versions of Atoll packages)
+
 =back
 
 =head1 DESCRIPTION
@@ -897,9 +903,13 @@ Examples:
 
 =over 4
 
+=item ./installatoll.pl
+
+to install the whole chain from the releases
+
 =item ./installatoll.pl --gforge_user=mygforgelogin
 
-to install the whole chain
+to install the whole chain from the Subversion repository
 
 =item ./installatoll.pl --gforge_user=mygforgelogin --package=frmg
 
@@ -1015,7 +1025,7 @@ produced by DyALog parsers. (ATOLL)
 segmentation, spelling corrections, lexicon lookup, named entities
 detections, ... (use lingpipe, sxspell, text2dag)
 
-=item * sxpipe-data
+=item * sxpipe-data (ATOLL)
 
 =item * parserd: to set up a small server of parsers (ATOLL)
 
@@ -1041,8 +1051,21 @@ detections, ... (use lingpipe, sxspell, text2dag)
 
 B<installatoll.pl> installs several packages, fetching them either through svn
 or by ftp. They are then compiled, which requires the use of a recent
-development toolkit including: automake (= 1.9) ; autoconf (> 2.59) ;
-libtool (> 1.5) ; pkg-config (> 0.15.0). This development toolkit is not
+development toolkit including: 
+
+=over 4
+
+=item * automake (= 1.9)
+
+=item * autoconf (> 2.59)
+
+=item * libtool (> 1.5) 
+
+=item * pkg-config (> 0.15.0)
+
+=back
+
+This development toolkit is not
 installed by B<installatoll.pl>.
 
 The Perl modules AppConfig, File and IPC::Run are necessary to run B<installatoll.pl>.
@@ -1056,7 +1079,7 @@ save your configuration typing "o conf commit", otherwise, any time
 you run installatoll.pl, you will be prompted to edit the
 configuration file.
 
-There are several other packages that are not (yet) installed by
+There are several other packages that are not installed by
 B<installatoll.pl>.
 
 =over 4
