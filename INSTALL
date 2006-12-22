@@ -35,7 +35,7 @@
 
     There is no need to be root to install the whole chain. 
 
-    - svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk atoll
+    - svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk atoll
     - cd atoll
     - ./installatoll.pl
     - cd <basedir>/root # <basedir> default is <HOME>/exportbuild
