@@ -816,108 +816,14 @@ EOF
 
 installatoll.pl -- local install of ATOLL French linguistic processing chain
 
-=head1 SYNOPSIS
-
-    ./installatoll.pl [options]
-
-where the options are
-
-=over 4
-
-=item --config=F<file>            (to read a specific config file [default F<install.conf>])
-
-=item --basedir=F<path>           [default F<${HOME}/exportbuild>]
-
-=item --vardir=F<path>            [default F</tmp/exportbuild>]
-
-=item --port=<number>             [default 9043]
-
-=item --user=<user>               [default '']
-
-=item --group=<group>             [default atoll]
-
-=item --gforge_user=<gforge_user> (to download sources from the svn repository on Gforge)
-
-=item --package=<package>         (to download a specific package)
-
-=item --linux32                   (to force 32bit emulation mode on 64bit machines)
-
-=item --force                     [default 0]
-
-=item --dependencies              (to list the dependencies needed to run this script)
-
-=item --version                   (to print versions of Atoll packages)
-
-=back
-
 =head1 DESCRIPTION
 
 B<installatoll.pl> is a tentative Perl script to help users to install
 locally the ATOLL French linguistic processing chain based on DyALog,
 FRMG, lefff, lefff-frmg, sxpipe. A server of parser is also installed.
 
-The latest version of this script can be retrieved from the Atoll
-Subversion repository typing:
 
-svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
-
-There is no need to be root to install the whole chain. Everything is
-installed under the path specified with option B<--basedir>
-[default=${HOME}/exportbuild].
-
-You can run B<installatoll.pl> either downloading the latest stable
-release from FTP, or retrieving the latest version from the subversion
-repository on Inria Gforge.
-
-The stable version is retrieved by default.
-
-If you choose to get the latest version from the Subversion
-repository, you need to change the value of option B<--gforge_user> to
-your GForge login. If you do not have a GForge account, you can create
-one filling the following form:
-L<https://gforge.inria.fr/account/register.php>. Then you should
-contact the author of this script to get access to the sources (some
-are public, other private).
-
-To force installation specify option B<--force>, otherwise the script
-will not install a package if it is up to date.
-
-After running B<installatoll.pl>, type the following commands under
-the directory <basedir>/root/:
-
-=over 4
-
-=item source setenv.sh
-
-=item ./parserd_service start
-
-=back
-
-It is strongly recommended to look at log file <basedir>/install.log
-to search for errors, because B<installatoll.pl>
-does not explicitly mention them ! (Yes, this script should really
-be improved). In case of errors, look at the section B<DEPENDENCIES>
-to check if some package is missing.
-
-Examples:
-
-=over 4
-
-=item ./installatoll.pl
-
-to install the whole chain from the releases
-
-=item ./installatoll.pl --gforge_user=mygforgelogin
-
-to install the whole chain from the Subversion repository
-
-=item ./installatoll.pl --gforge_user=mygforgelogin --package=frmg
-
-to install frmg
-
-=back
-
-=head2 USING THE FRENCH PROCESSING CHAIN
+=head1 USING THE FRENCH PROCESSING CHAIN
 
 The server of parser may be started and stopped by the following commands
      <basedir>/root/parserd_service start
@@ -957,7 +863,7 @@ To get a graphical view of the forest, try something like
 B<forest_convert.pl> (package B<forest_utils>) has many conversion
 options, most of them similar to the one used by B<testparser>
 
-=head2 A LINGUISTIC TOOLKIT TO DESIGN GRAMMARS
+=head1 A LINGUISTIC TOOLKIT TO DESIGN GRAMMARS
 
 B<installatoll.pl> installs a linguistic development toolkit to build and
 compile your own grammars. The best starting point is to look at the
@@ -989,49 +895,49 @@ B<installatoll.pl> install the following packages
 
 =over 4
 
-=item * gc6.6 : Boehm's Garbage Collector
+=item * gc6.6           : Boehm's Garbage Collector
 
-=item * DyALog : a parser compiler and logic programming enviromnent (ATOLL)
+=item * DyALog          : a parser compiler and logic programming enviromnent (ATOLL)
 
-=item * mgcomp : A Meta-Grammar compiler written in DyALog (ATOLL)
+=item * mgcomp          : A Meta-Grammar compiler written in DyALog (ATOLL)
 
-=item * mgtools : An enviromnent to edit and view Meta-Grammars (ATOLL)
+=item * mgtools         : An enviromnent to edit and view Meta-Grammars (ATOLL)
 
-=item * tag_utils : Perl modules to convert TAG grammars from TAGML
+=item * tag_utils       : Perl modules to convert TAG grammars from TAGML
 format to other formats (ATOLL)
 
-=item * forest_utils : Perl modules to convert parsing forests
+=item * forest_utils    : Perl modules to convert parsing forests
 produced by DyALog parsers. (ATOLL)
 
-=item * lexed: lexion builder for fast accesses (ATOLL)
+=item * lexed           : lexion builder for fast accesses (ATOLL)
 
-=item * lefff: A French lexicon (ATOLL)
+=item * lefff           : A French lexicon (ATOLL)
 
-=item * alexina-tools: to compile lefff (ATOLL)
+=item * alexina-tools   : to compile lefff (ATOLL)
 
-=item * frmg: A French meta-grammar (ATOLL)
+=item * frmg            : A French meta-grammar (ATOLL)
 
-=item * biomg: Another French meta-grammar specialized for botanical descriptions (ATOLL)
+=item * biomg           : Another French meta-grammar specialized for botanical descriptions (ATOLL)
 
-=item * lefff-frmg: Adaptation of Lefff for FRMG (ATOLL)
+=item * lefff-frmg      : Adaptation of Lefff for FRMG (ATOLL)
 
-=item * lingpipe: to setup pre-parsing chains (ATOLL)
+=item * lingpipe        : to setup pre-parsing chains (ATOLL)
 
-=item * sxspell: A French spelling corrector (use Lefff)
+=item * sxspell         : A French spelling corrector (use Lefff)
  
-=item * text2dag: A French segmentor (use Lefff)
+=item * text2dag        : A French segmentor (use Lefff)
 
-=item * sxpipe: a pre-parsing chain for French (ATOLL) including
+=item * sxpipe          : a pre-parsing chain for French (ATOLL) including
 segmentation, spelling corrections, lexicon lookup, named entities
 detections, ... (use lingpipe, sxspell, text2dag)
 
 =item * sxpipe-data (ATOLL)
 
-=item * parserd: to set up a small server of parsers (ATOLL)
+=item * parserd         : to set up a small server of parsers (ATOLL)
 
-=item * Lingua::Matcher: Natural language tagset conversion (ATOLL)
+=item * Lingua::Matcher : Natural language tagset conversion (ATOLL)
 
-=item * syntax: to build parsers (ATOLL)
+=item * syntax          : to build parsers (ATOLL)
 
 =item * sqlite
 
@@ -1039,63 +945,11 @@ detections, ... (use lingpipe, sxspell, text2dag)
 
 =item * libxslt
 
-=item * dyalog-xml: A small API in DyALog for libxml2
+=item * dyalog-xml      : A small API in DyALog for libxml2
 
-=item * dyalog-sqlite: A small API in DyALog for sqlite
+=item * dyalog-sqlite   : A small API in DyALog for sqlite
 
-=item * graphviz: For displaying derivation and dependency forests produced by the parsers
-
-=back
-
-=head1 DEPENDENCIES
-
-B<installatoll.pl> installs several packages, fetching them either through svn
-or by ftp. They are then compiled, which requires the use of a recent
-development toolkit including: 
-
-=over 4
-
-=item * automake (= 1.9)
-
-=item * autoconf (> 2.59)
-
-=item * libtool (> 1.5) 
-
-=item * pkg-config (> 0.15.0)
-
-=back
-
-This development toolkit is not
-installed by B<installatoll.pl>.
-
-The Perl modules AppConfig, File and IPC::Run are necessary to run B<installatoll.pl>.
-
-You also need to have B<CPAN> (Comprehensive Perl Archive Network)
-installed for the script to install Perl modules. You can check by
-typing "cpan" in command prompt. If you run cpan for the first time,
-type "perl -MCPAN -e shell" and you will have to answer some questions
-to set your preferences in a configuration script. Then you need to
-save your configuration typing "o conf commit", otherwise, any time
-you run installatoll.pl, you will be prompted to edit the
-configuration file.
-
-There are several other packages that are not installed by
-B<installatoll.pl>.
-
-=over 4
-
-=item   * recode
-
-=item   * (optional) dillo
-
-For displaying HTML streams produced by B<testparser> 
-
-
-=item   * (optional) uDraw or daVinci
-
-For viewing Meta-Grammars hierarchies (with mgviewer in package mgtools)
-
-=item   * perlcc (for lefff)
+=item * graphviz        : For displaying derivation and dependency forests produced by the parsers
 
 =back
 

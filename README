@@ -1,0 +1,44 @@
+		INSTALLATOLL
+
+
+*** What is INSTALLATOLL ? ***
+
+    installatoll.pl is a tentative Perl script to help users install
+    locally the ATOLL French linguistic processing chain based on
+    DyALog, FRMG, lefff, lefff-frmg, sxpipe. A server of parser is
+    also installed.
+    All of the documentation is currently in POD format in the
+    installatoll.pl file. If you install the module using the
+    standard method you should be able to read it by typing
+
+    perldoc installatoll.pl
+
+    at a command prompt.
+
+
+*** Installation ***
+
+    See the INSTALL file for the installation procedure.
+
+
+*** Latest version ***
+
+    The latest version of this script can be retrieved from the Atoll
+    Subversion repository typing:
+
+    svn checkout
+    svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk atoll
+
+    where 'atoll' is the directory where the script will be
+    downloaded.
+
+    If you have already made a checkout of installatoll, in order to
+    check that you have the last version, cd in its directory and type
+
+    svn update
+
+
+*** Authors ***
+
+    Eric de la Clergerie <Eric.De_La_Clergerie@inria.fr>
+    Isabelle Cabrera <Isabelle.Cabrera@inria.fr>

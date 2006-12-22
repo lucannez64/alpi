@@ -1,0 +1,136 @@
+	INSTALLATOLL installation
+
+*** What you need ***
+
+    - Subversion
+    - autoconf 2.59
+    - automake 1.9
+    - libtool 1.5
+    - pkg-config 0.15.0
+    - perlcc [ For lefff ]
+    - recode
+    - bison
+    - flex
+    - dillo (optional) 
+        For displaying HTML streams produced by testparser
+    - uDraw or daVinci (optional)
+        For viewing Meta-Grammars hierarchies (with mgviewer in package mgtools)
+
+    Perl modules:
+    - AppConfig
+    - IPC::Run
+    - CPAN
+
+    You need to have CPAN (Comprehensive Perl Archive Network)
+    installed for the script to install Perl modules. You can check by
+    typing "cpan" at a command prompt. If you run cpan for the first time,
+    type "perl -MCPAN -e shell" and you will have to answer some questions
+    to set your preferences in a configuration script. Then you need to
+    save your configuration typing "o conf commit", otherwise, any time
+    you run installatoll.pl, you will be prompted to edit the
+    configuration file.
+
+
+*** How to install ***
+
+    There is no need to be root to install the whole chain. 
+
+    - svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk atoll
+    - cd atoll
+    - ./installatoll.pl
+    - cd <basedir>/root # <basedir> default is <HOME>/exportbuild
+    - source setenv.sh
+    - ./parserd_service start
+
+    It is strongly recommended to look at log file <basedir>/install.log
+    to search for errors, because installatoll.pl does not explicitly
+    mention them !
+
+    To update your version of installatoll.pl:
+
+    - cd atoll
+    - svn update
+
+
+*** options ***
+
+    --config=file               (to read a specific config file [default install.conf])
+    --basedir=path              [default ${HOME}/exportbuild]
+    --vardir=path               [default /tmp/exportbuild]
+    --port=<number>             [default 9043]
+    --user=<user>               [default '']
+    --group=<group>             [default atoll]
+    --gforge_user=<gforge_user> (to download sources from the svn repository on Gforge)
+    --package=<package>         (to download a specific package)
+    --linux32                   (to force 32bit emulation mode on 64bit machines)
+    --force                     (to force installation)
+    --dependencies              (to list the dependencies needed to run this script)
+    --version                   (to print versions of Atoll packages)
+
+
+--config
+
+    You can write a small configuration script called install.conf and
+    placed in the same directory as installatoll.pl. This script could
+    look like this:
+
+    package= DyALog
+    force
+    basedir= /home/toto/somedir
+
+    Then you only need to type ./installatoll.pl to run the script. If
+    you want to add an option, place it in this configuration file.
+
+
+--basedir
+    
+    Everything is installed under the path specified with option
+    --basedir [default=${HOME}/exportbuild].
+
+
+--gforge_user
+
+    You can run installatoll.pl either downloading the latest stable
+    release from FTP, or retrieving the latest version from the Subversion
+    repository on Inria Gforge.
+
+    The stable version is retrieved by default.
+
+    If you choose to get the latest version from the Subversion
+    repository, you need to change the value of option --gforge_user to
+    your GForge login. Example:
+
+    - ./installatoll --gforge_user=me
+
+    If you do not have a GForge account, you can create one filling
+    the following form:
+    https://gforge.inria.fr/account/register.php. 
+    Then you should contact the author of this script to get access to
+    the sources (some are public, other private). You will be
+    registered as a 'referenced user' in our GForge projects Atoll
+    Linguistic Workbench, DyALog, Metagrammar Toolkit and Alexina.
+
+    Then you need to set up ssh. See the GForge FAQ:
+    http://siteadmin.gforge.inria.fr/FAQ.html#Q6
+
+    Finally you should set up a ssh agent, so that you will not be
+    prompted to type your passphrase each time installatoll.pl
+    accesses the Subversion repository:
+    
+    - eval `ssh-agent`
+    - cp /etc/ssh/ssh_config .ssh/config # ForwardAgent variable is set to``yes''
+    - ssh-add
+
+    The ssh-agent is started in the beginning of an X-session or a
+    login session.
+
+
+--package
+
+    To install a specific package: --package=pkg
+    Examples:
+
+    - ./installatoll --package=DyALog
+    - ./installatoll --package=DyALog --package=frmg
+
+    
