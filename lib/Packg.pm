@@ -55,7 +55,7 @@ sub cmd
     my @linux32 = ();
     push(@linux32,'linux32') if ($config->linux32);
 
-    my $err = my $out = '';
+    my $out = '';
 
     # TODO passer LOG en arg
     my $ok = run [@linux32,$cmd,@$options], '>', \$out,'2>',\*main::LOG;
@@ -63,8 +63,10 @@ sub cmd
 
     if (!$ok) {
 	#$self->{UPDATED} = 0;
-	die "pb with cmd $info{cmd}, $self->{NAME} not installed\n", 
-	    "Check ", $config->basedir , "/install.log for details\n";
+	return 0 if ($cmd eq 'pkg-config' || $cmd eq 'dyalog-config'); # don't exit on this error
+	warn "\n$self->{NAME} not installed\n",
+	     "Check ", $config->prefix , "/install.log for details\n";
+	exit;
     }
 
     return $out;
@@ -165,7 +167,7 @@ sub download
 {
     my $self = shift;
 
-    chdir $config->basedir."/src";
+    chdir $config->src;
 
     if ($config->gforge_user && $self->{SVN}){
 	$self->fetch_from_svn;
@@ -248,7 +250,7 @@ sub version
     my $cmd = @{$self->{VERSION}}[1];
     my @options = split (/ /, @{$self->{VERSION}}[2]);
 
-    #return 0 if ((!-x "/usr/bin/$cmd") && (!-x $Packg::LENV{BINDIR}."/$cmd") ) ;
+    return 0 if ((!-x "/usr/bin/$cmd") && (!-x $Packg::LENV{BINDIR}."/$cmd") ) ;
     my $version = $self->cmd( cmd     => $cmd,
 			      options => [ @options ]);
     chomp $version;
@@ -348,7 +350,7 @@ sub install
 	}
     }
 
-    chdir "$config->basedir/";
+    chdir "$config->prefix/";
     $self->{UPDATED} = 1;   
     verbose "done";
 }

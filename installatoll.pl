@@ -1,9 +1,6 @@
 #!/usr/bin/perl -w
 use strict;
-use IPC::Run qw( run timeout ) ;
-use File::Basename;
 use AppConfig qw/:argcount :expand/;
-#use ExtUtils::Install;
 
 use lib::Packg;
 use lib::Packg::Perl;
@@ -16,7 +13,8 @@ use CPAN;
 # read configuration file / parse command line arguments
 my $config = AppConfig->new(
                             "verbose!"      => {DEFAULT => 1},
-			    "basedir=f"     => {DEFAULT => "$ENV{HOME}/exportbuild"},
+			    "prefix=f"      => {DEFAULT => "$ENV{HOME}/exportbuild"},
+			    "src=f"         => {DEFAULT => "$ENV{HOME}/exportbuild/src"},
 			    "aclocal=f"     => {DEFAULT => "aclocal-1.9"},
 			    "archive=f"     => {DEFAULT => "frmgchain"},
 			    "package=s@ "   => {DEFAULT => []}, 
@@ -50,49 +48,51 @@ if (-r $conffile) {
 
 $config->args();
 
-my $basedir     = $config->basedir;
+my $prefix      = $config->prefix;
+my $src         = $config->src;
 my $vardir      = $config->vardir;
 my $perlversion = sprintf("%vd",$^V);
 my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie";
 my $atollsvn    = "scm.gforge.inria.fr/svn";
 
 my %LENV = (
-	    PREFIX          => "$basedir/root",
-	    BINDIR          => "$basedir/root/bin",
-	    LIBDIR          => "$basedir/root/lib",
-	    DYALOGLIBDIR    => "$basedir/root/lib/DyALog",
-	    INCLUDEDIR      => "$basedir/root/include",
-	    SHAREDIR        => "$basedir/root/share",
-	    MANDIR          => "$basedir/root/man",
-	    ACLOCAL         => "$basedir/root/share/aclocal",
-	    ETC             => "$basedir/root/etc",
+	    PREFIX          => "$prefix",
+	    BINDIR          => "$prefix/bin",
+	    SBINDIR         => "$prefix/sbin",
+	    LIBDIR          => "$prefix/lib",
+	    DYALOGLIBDIR    => "$prefix/lib/DyALog",
+	    INCLUDEDIR      => "$prefix/include",
+	    SHAREDIR        => "$prefix/share",
+	    MANDIR          => "$prefix/man",
+	    ACLOCAL         => "$prefix/share/aclocal",
+	    ETC             => "$prefix/etc",
 	    VAR             => "$vardir/var",
-	    PERL5LIB        => "$basedir/root/lib/perl5/site_perl:$basedir/root/lib/perl5/site_perl/$perlversion:$basedir/root/share/automake-1.9",
-	    PERLDIR         => "$basedir/root/lib/perl5/site_perl",
-	    PERLDIRV        => "$basedir/root/lib/perl5/site_perl/$perlversion",
-	    CGIDIR          => "$basedir/root/var/www/cgi-bin",
-	    MODPERLDIR      => "$basedir/root/var/www/perl",
-	    INITDIR         => "$basedir/root/etc/init.d",
-	    PKG_CONFIG_PATH => "$basedir/root/lib/pkgconfig",
-	    sx              => "$basedir/src/syntax/linux-i386",
+	    PERL5LIB        => "$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/share/automake-1.9",
+	    PERLDIR         => "$prefix/lib/perl5/site_perl",
+	    PERLDIRV        => "$prefix/lib/perl5/site_perl/$perlversion",
+	    CGIDIR          => "$prefix/var/www/cgi-bin",
+	    MODPERLDIR      => "$prefix/var/www/perl",
+	    INITDIR         => "$prefix/etc/init.d",
+	    PKG_CONFIG_PATH => "$prefix/lib/pkgconfig",
+	    sx              => "$src/syntax/linux-i386",
 	    sxV             => "6.0",
-	    sxSRC           => "$basedir/src/syntax/"
+	    sxSRC           => "$src/syntax/"
 	   );
 
 initenv();
 
-print STDERR "basedir=$basedir\n";
-mkdir "$basedir";
-mkdir "$vardir";
+print STDERR "prefix=$prefix\n";
+mkdir "$prefix" unless (-d $prefix);
+mkdir "$vardir"  unless (-d $vardir);
 chdir "$vardir";
 foreach my $dir (qw{var var/log var/run}) {
-  mkdir $dir;
+  mkdir $dir unless (-d $dir);
  }
-chdir "$basedir";
-foreach my $dir (qw{src root root/share root/share/aclocal 
-		    root/lib root/bin root/etc root/etc/init.d}) {
-  mkdir $dir;
+chdir "$prefix";
+foreach my $dir (qw{share share/aclocal lib bin sbin etc etc/init.d}) {
+  mkdir $dir unless (-d $dir);
 }
+mkdir $src unless (-d $src);
 
 #initialize global variables in module Packg
 Packg::ini($config, \%LENV);
@@ -529,7 +529,7 @@ Packg::register( { NAME        => 'automake',
 
 
 
-open(LOG,">$basedir/install.log") || die "can't open log: $!";
+open(LOG,">$prefix/install.log") || die "can't open log: $!";
 my $date = `date`;
 chomp $date;
 verbose(<<EOF);
@@ -623,7 +623,6 @@ sub check_atoll_dep {
 # run install
 if ($config->run) {
     check_atoll_dep() if ($config->gforge_user);
-    verbose "\n----------------------------------\n";
     update();
     emit_setenv_script();
 }
@@ -643,7 +642,7 @@ sub initenv {
   $ENV{sxV}             = $LENV{sxV};
   $ENV{ACLOCAL}         = "aclocal -I $LENV{ACLOCAL}"; # because option -I is not passed through autoreconf
 
-  use lib "$LENV{PERLDIR}"; # pb with $basedir
+  use lib "$LENV{PERLDIR}"; 
 }
 
 # put cpan dependencies in an array
@@ -681,26 +680,26 @@ sub update_cpan_modules {
 	# configure CPAN to install packages locally
 
 	CPAN::Shell->o("conf", ("make_arg", 
-				"-I$basedir/root | tee -a $basedir/cpan.log") );
+				"-I$prefix | tee -a $prefix/cpan.log") );
 	CPAN::Shell->o("conf", ("make_install_arg", 
-				"-I$basedir/root/lib/perl5/site_perl/$perlversion | tee -a $basedir/cpan.log") );
+				"-I$prefix/lib/perl5/site_perl/$perlversion | tee -a $prefix/cpan.log") );
 # 	CPAN::Shell->o("conf", ("makepl_arg", 
-# 				#install_base=$basedir/root
-# 				"LIB=$basedir/root/lib INSTALLSITELIB=$basedir/root/lib/perl5/site_perl/$perlversion INSTALLBIN=$basedir/root/bin INSTALLSITEBIN=$basedir/root/bin INSTALLMAN1DIR=$basedir/root/man/man1 INSTALLSITEMAN1DIR=$basedir/root/man/man1 INSTALLMAN3DIR=$basedir/root/man/man3 INSTALLSITEMAN3DIR=$basedir/root/man/man3 INSTALLPRIVLIB=$basedir/root/lib/perl5/site_perl/$perlversion INSTALLSCRIPT=$basedir/root/bin INSTALLBIN=$basedir/root/bin | tee -a $basedir/cpan.log" ));
+# 				#install_base=$prefix
+# 				"LIB=$prefix/lib INSTALLSITELIB=$prefix/lib/perl5/site_perl/$perlversion INSTALLBIN=$prefix/bin INSTALLSITEBIN=$prefix/bin INSTALLMAN1DIR=$prefix/man/man1 INSTALLSITEMAN1DIR=$prefix/man/man1 INSTALLMAN3DIR=$prefix/man/man3 INSTALLSITEMAN3DIR=$prefix/man/man3 INSTALLPRIVLIB=$prefix/lib/perl5/site_perl/$perlversion INSTALLSCRIPT=$prefix/bin INSTALLBIN=$prefix/bin | tee -a $prefix/cpan.log" ));
 
 	  CPAN::Shell->o("conf", ("makepl_arg", 
-				  #"install_base=$basedir/root LIB=$basedir/root/lib INSTALLSITELIB=$basedir/root/lib/perl5/site_perl/$perlversion INSTALLMAN1DIR=$basedir/root/man/man1 INSTALLMAN3DIR=$basedir/root/man/man3 | tee -a $basedir/cpan.log"));
-				  "install_base=$basedir/root/ 
-LIB=$basedir/root/lib/ 
-INSTALLSITELIB=$basedir/root/lib/perl5/site_perl/$perlversion 
-INSTALLMAN1DIR=$basedir/root/man/man1 
-INSTALLMAN3DIR=$basedir/root/man/man3 
-INSTALLSITEMAN1DIR=$basedir/root/man/man1 
-INSTALLSITEMAN3DIR=$basedir/root/man/man3 
-INSTALLPRIVLIB=$basedir/root/lib/perl5/site_perl/$perlversion 
-INSTALLSITEBIN=$basedir/root/bin 
-INSTALLSCRIPT=$basedir/root/bin 
-INSTALLBIN=$basedir/root/bin | tee -a $basedir/cpan.log"));
+				  #"install_base=$prefix LIB=$prefix/lib INSTALLSITELIB=$prefix/lib/perl5/site_perl/$perlversion INSTALLMAN1DIR=$prefix/man/man1 INSTALLMAN3DIR=$prefix/man/man3 | tee -a $prefix/cpan.log"));
+				  "install_base=$prefix/ 
+LIB=$prefix/lib/ 
+INSTALLSITELIB=$prefix/lib/perl5/site_perl/$perlversion 
+INSTALLMAN1DIR=$prefix/man/man1 
+INSTALLMAN3DIR=$prefix/man/man3 
+INSTALLSITEMAN1DIR=$prefix/man/man1 
+INSTALLSITEMAN3DIR=$prefix/man/man3 
+INSTALLPRIVLIB=$prefix/lib/perl5/site_perl/$perlversion 
+INSTALLSITEBIN=$prefix/bin 
+INSTALLSCRIPT=$prefix/bin 
+INSTALLBIN=$prefix/bin | tee -a $prefix/cpan.log"));
 	  
 
 	# don't ask if there are module prerequisites
@@ -747,7 +746,7 @@ sub emit_setenv_script {
   my $version = sprintf("%vd",$^V);
 
   ## setenv script
-  my $script = "$basedir/root/setenv.sh";
+  my $script = $LENV{SBINDIR}."/setenv.sh";
   open(SCRIPT,">$script") || die "can't open $script: $!";
   print SCRIPT <<EOF;
 ## Source this file or add it to your .bash_profile
@@ -770,7 +769,7 @@ EOF
   verbose("**** Please source $script before using packages");
 
   ## parserd_service script
-  $script = "$basedir/root/parserd_service";
+  $script = $LENV{SBINDIR}."/parserd_service";
   open(SCRIPT,">$script") || die "can't open $script: $!";
   print SCRIPT <<EOF;
 ## Source this file or add it to your .bash_profile
@@ -792,7 +791,7 @@ EOF
   verbose("**** Please run $script to start/stop parserd server");
 
 #   ## doupdate.pl script
-#   $script = "$basedir/doupdate";
+#   $script = "$prefix/doupdate";
 #   open(SCRIPT,">$script") || die "can't open $script: $!";
 #   print SCRIPT <<EOF;
 # ## To run again installatoll.pl with correct arguments
@@ -804,7 +803,7 @@ EOF
 #   ssh clerger\@bearn.inria.fr:exportbuild/installatoll.pl
 # fi
 
-# exec $basedir/installatoll.pl @SAVEDARGS \$@
+# exec $prefix/installatoll.pl @SAVEDARGS \$@
 # EOF
 #   close(SCRIPT);
 #   chmod 0755, $script;
@@ -816,6 +815,38 @@ EOF
 
 installatoll.pl -- local install of ATOLL French linguistic processing chain
 
+=head1 SYNOPSIS 	 
+  	 
+./installatoll.pl [options] 	 
+  	 
+where the options are 	 
+ 	 
+=over 4 	 
+  	 
+=item --config=F<file>            (to read a specific config file [default F<install.conf>]) 	 
+  	 
+=item --vardir=F<path>            [default F</tmp/exportbuild>] 	 
+  	 
+=item --port=<number>             [default 9043] 	 
+  	 
+=item --user=<user>               [default ''] 	 
+  	 
+=item --group=<group>             [default atoll] 	 
+  	 
+=item --gforge_user=<gforge_user> (to download sources from the svn repository on Gforge) 	 
+  	 
+=item --package=<package>         (to download a specific package) 	 
+  	 
+=item --linux32                   (to force 32bit emulation mode on 64bit machines) 	 
+  	 
+=item --force                     [default 0] 	 
+  	 
+=item --dependencies              (to list the dependencies needed to run this script) 	 
+  	 
+=item --version                   (to print versions of Atoll packages) 	 
+  	 
+=back
+
 =head1 DESCRIPTION
 
 B<installatoll.pl> is a tentative Perl script to help users to install
@@ -826,8 +857,8 @@ FRMG, lefff, lefff-frmg, sxpipe. A server of parser is also installed.
 =head1 USING THE FRENCH PROCESSING CHAIN
 
 The server of parser may be started and stopped by the following commands
-     <basedir>/root/parserd_service start
-     <basedir>/root/parserd_service stop
+     <prefix>/sbin/parserd_service start
+     <prefix>/sbin/parserd_service stop
 
 The server runs on port specified by the option B<--port> [default 9043] under
 identity specified by B<--user> and B<--group>
@@ -843,7 +874,7 @@ HTML, XML, raw, dot, ...)
 Of course, the parsers may also be directly used, without relying on
 the server of parsers. To do that, you first need to setup environment
 variables:
-      source <basedir>/root/setenv.sh
+      source <prefix>/sbin/setenv.sh
 
 note: the content of F<setenv.sh> may also be directly included in your F<.bash_profile>
 
@@ -867,7 +898,7 @@ options, most of them similar to the one used by B<testparser>
 
 B<installatoll.pl> installs a linguistic development toolkit to build and
 compile your own grammars. The best starting point is to look at the
-package B<frmg> (under <basedir>/src/).
+package B<frmg> (under <prefix>/src/).
 
 A meta-grammar (MG) in format SMG [file extension I<.smg>] may be
 edited under Emacs with a syntactic mode provided by B<mg.el> (in
@@ -953,11 +984,57 @@ detections, ... (use lingpipe, sxspell, text2dag)
 
 =back
 
+B<installatoll.pl> install the following Perl modules
+
+=over 4
+
+=item * AppConfig
+
+=item * CGI
+
+=item * DBI
+
+=item * Data::Dumper
+
+=item * Data::Grove
+
+=item * ExtUtils::configPL
+
+=item * Getopt::Mixed
+
+=item * IO::Socket
+
+=item * IPC::Open2
+
+=item * IPC::Open3
+
+=item * IPC::Run
+
+=item * Net::Server
+
+=item * Parse::RecDescent
+
+=item * Parse::Yapp
+
+=item * Regexp::Assemble
+
+=item * Test::Cmd
+
+=item * XML::Generator
+
+=item * XML::Parser
+
+=back
+
 =head1 AUTHORS
 
-Eric de la Clergerie, Eric.De_La_Clergerie@inria.fr
+=over 4
 
-Isabelle Cabrera, Isabelle.Cabrera@inria.fr
+=item Eric de la Clergerie, Eric.De_La_Clergerie@inria.fr
+
+=item Isabelle Cabrera, Isabelle.Cabrera@inria.fr
+
+=back
 
 =head1 SEE ALSO
 

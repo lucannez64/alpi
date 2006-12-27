@@ -52,7 +52,7 @@ sub update {
 	$self->download(); # download sources
 	
 	$self->make();
-	chdir "$Packg::config->basedir/";
+	chdir "$Packg::config->prefix/";
 
 	Packg::verbose "done";
 	$self->{UPDATED} = 1;
