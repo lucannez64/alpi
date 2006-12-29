@@ -15,6 +15,13 @@
 
     at a command prompt.
 
+    Once the linguistic processing chain installed, you can view a
+    graph that shows the different tools installed and their
+    dependencies. This png file should be under the source directory:
+
+    <src>/ATOLL.png
+    <home>/exportbuild/src/ATOLL.png [DEFAULT]
+
 
 *** Installation ***
 
@@ -33,7 +40,7 @@
     downloaded.
 
     If you have already made a checkout of installatoll, in order to
-    check that you have the last version, cd in its directory and type
+    check that you have the latest version, cd in its directory and type
 
     svn update
 
@@ -41,4 +48,4 @@
 *** Authors ***
 
     Eric de la Clergerie <Eric.De_La_Clergerie@inria.fr>
-    Isabelle Cabrera <Isabelle.Cabrera@inria.fr>
+    Isabelle Cabrera     <Isabelle.Cabrera@inria.fr>

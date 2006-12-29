@@ -38,11 +38,11 @@
     - svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk atoll
     - cd atoll
     - ./installatoll.pl
-    - cd <basedir>/root # <basedir> default is <HOME>/exportbuild
+    - cd <prefix>/sbin # <prefix> default is <HOME>/exportbuild
     - source setenv.sh
     - ./parserd_service start
 
-    It is strongly recommended to look at log file <basedir>/install.log
+    It is strongly recommended to look at log file <prefix>/install.log
     to search for errors, because installatoll.pl does not explicitly
     mention them !
 
@@ -55,7 +55,8 @@
 *** options ***
 
     --config=file               (to read a specific config file [default install.conf])
-    --basedir=path              [default ${HOME}/exportbuild]
+    --prefix=path               [default ${HOME}/exportbuild]
+    --src=path			[default ${HOME}/exportbuild/src]
     --vardir=path               [default /tmp/exportbuild]
     --port=<number>             [default 9043]
     --user=<user>               [default '']
@@ -76,16 +77,22 @@
 
     package= DyALog
     force
-    basedir= /home/toto/somedir
+    prefix= /home/toto/somedir
 
     Then you only need to type ./installatoll.pl to run the script. If
     you want to add an option, place it in this configuration file.
 
 
---basedir
+--prefix
     
     Everything is installed under the path specified with option
-    --basedir [default=${HOME}/exportbuild].
+    --prefix [default=${HOME}/exportbuild].
+
+
+--src
+
+    All the sources will be under the path specified with option --src
+    [default ${HOME}/exportbuild/src].
 
 
 --gforge_user

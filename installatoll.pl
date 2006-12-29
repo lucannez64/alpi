@@ -1,6 +1,7 @@
 #!/usr/bin/perl -w
 use strict;
 use AppConfig qw/:argcount :expand/;
+use GraphViz;
 
 use lib::Packg;
 use lib::Packg::Perl;
@@ -181,10 +182,6 @@ Packg::register( { NAME        => 'sxpipe',
 				    'sxpipe-data' => 1,
 				},
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff"],
-		   PREPROCESS  => sub {
-			       ## tmp: should be fixed by Benoit
-			       system('touch sxpipe-pol.conf.in');
-			   },
 		   INSTALLED   => ["bin/sxpipe", "share/sxpipe"],
 		   VERSION     => ["1.0.0", "pkg-config", "--modversion sxpipe"],
 	       });
@@ -674,6 +671,7 @@ sub update_cpan_modules {
     foreach my $mod_name (cpan_dependencies(@packages)) {
 	push (@modules, CPAN::Shell->expand("Module",$mod_name));
     }
+    push(@modules, "GraphViz"); # to build the graph of dependencies
 
 
     if (@modules >= 1) {
@@ -731,6 +729,35 @@ sub update {
 		if ($Packg::package_list{$package}->{TYPE});
 	}
     }
+
+    build_graph(@packages);
+}
+
+# build the graph of dependencies
+sub build_graph {
+
+    my @packages = @_;
+    my $g = GraphViz->new(node => { shape    => 'box', 
+				    color    => 'lightblue', 
+				    style    => 'setlinewidth(2)',
+				    height   => '0.4',
+				    width    => '0.5',
+				    fontname => 'Courier',
+				    fontsize => '11.0'
+				});
+    
+    foreach my $pkgname (@packages) {
+
+	my $pkg = $Packg::package_list{$pkgname};
+	$g->add_node($pkgname, color => 'darkseagreen3') 
+	    if ($pkg->{NONLOCALDEP} && !$pkg->{ATOLLDEP});
+	my @dep = keys %{$pkg->{DEPEND}};
+	
+	foreach my $dep (@dep) {
+	    $g->add_edge($dep => $pkgname, color => 'deepskyblue3');
+	}
+    }
+    $g->as_png($config->src."/ATOLL.png");
 }
 
 sub emit_setenv_script {
