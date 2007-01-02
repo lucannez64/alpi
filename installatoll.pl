@@ -1,7 +1,6 @@
 #!/usr/bin/perl -w
 use strict;
 use AppConfig qw/:argcount :expand/;
-use GraphViz;
 
 use lib::Packg;
 use lib::Packg::Perl;
@@ -681,14 +680,8 @@ sub update_cpan_modules {
 				"-I$prefix | tee -a $prefix/cpan.log") );
 	CPAN::Shell->o("conf", ("make_install_arg", 
 				"-I$prefix/lib/perl5/site_perl/$perlversion | tee -a $prefix/cpan.log") );
-# 	CPAN::Shell->o("conf", ("makepl_arg", 
-# 				#install_base=$prefix
-# 				"LIB=$prefix/lib INSTALLSITELIB=$prefix/lib/perl5/site_perl/$perlversion INSTALLBIN=$prefix/bin INSTALLSITEBIN=$prefix/bin INSTALLMAN1DIR=$prefix/man/man1 INSTALLSITEMAN1DIR=$prefix/man/man1 INSTALLMAN3DIR=$prefix/man/man3 INSTALLSITEMAN3DIR=$prefix/man/man3 INSTALLPRIVLIB=$prefix/lib/perl5/site_perl/$perlversion INSTALLSCRIPT=$prefix/bin INSTALLBIN=$prefix/bin | tee -a $prefix/cpan.log" ));
-
-	  CPAN::Shell->o("conf", ("makepl_arg", 
-				  #"install_base=$prefix LIB=$prefix/lib INSTALLSITELIB=$prefix/lib/perl5/site_perl/$perlversion INSTALLMAN1DIR=$prefix/man/man1 INSTALLMAN3DIR=$prefix/man/man3 | tee -a $prefix/cpan.log"));
-				  "install_base=$prefix/ 
-LIB=$prefix/lib/ 
+	CPAN::Shell->o("conf", ("makepl_arg", 
+				"LIB=$prefix/lib/ 
 INSTALLSITELIB=$prefix/lib/perl5/site_perl/$perlversion 
 INSTALLMAN1DIR=$prefix/man/man1 
 INSTALLMAN3DIR=$prefix/man/man3 
@@ -699,7 +692,6 @@ INSTALLSITEBIN=$prefix/bin
 INSTALLSCRIPT=$prefix/bin 
 INSTALLBIN=$prefix/bin | tee -a $prefix/cpan.log"));
 	  
-
 	# don't ask if there are module prerequisites
 	CPAN::Shell->o("conf", ("prerequisites_policy", "follow")); 
 	CPAN::Shell->install(@modules);
@@ -733,10 +725,43 @@ sub update {
     build_graph(@packages);
 }
 
+
+# add nodes to the graph
+sub addnodes {
+    my ($g, @packages) = @_;
+
+    foreach my $pkgname (@packages) {
+
+	my $pkg = $Packg::package_list{$pkgname};
+	next if ($pkg->{NODE});
+
+	if ($pkg->{NONLOCALDEP} && !$pkg->{ATOLLDEP}) {
+	    $g->add_node($pkgname, color => 'darkseagreen3'); 
+	}
+	elsif ($pkg->{TYPE} eq $perl) {
+	    $g->add_node($pkgname, color => 'gold'); 
+	}
+	elsif ($pkg->{TYPE} eq $binary) {
+	    $g->add_node($pkgname, color => 'darkorange'); 
+	}
+
+	$pkg->{NODE} = 1;
+
+	my @dep = keys %{$pkg->{DEPEND}};
+	addnodes($g, @dep);
+	foreach my $dep (@dep) {
+	    $g->add_edge($dep => $pkgname, color => 'deepskyblue3');
+	}
+    }
+}
+
 # build the graph of dependencies
 sub build_graph {
 
     my @packages = @_;
+
+    require GraphViz;
+
     my $g = GraphViz->new(node => { shape    => 'box', 
 				    color    => 'lightblue', 
 				    style    => 'setlinewidth(2)',
@@ -744,19 +769,12 @@ sub build_graph {
 				    width    => '0.5',
 				    fontname => 'Courier',
 				    fontsize => '11.0'
-				});
+				},
+			  #width  => '14',
+			  #height => '6'
+			  );
     
-    foreach my $pkgname (@packages) {
-
-	my $pkg = $Packg::package_list{$pkgname};
-	$g->add_node($pkgname, color => 'darkseagreen3') 
-	    if ($pkg->{NONLOCALDEP} && !$pkg->{ATOLLDEP});
-	my @dep = keys %{$pkg->{DEPEND}};
-	
-	foreach my $dep (@dep) {
-	    $g->add_edge($dep => $pkgname, color => 'deepskyblue3');
-	}
-    }
+    addnodes($g, @packages);
     $g->as_png($config->src."/ATOLL.png");
 }
 

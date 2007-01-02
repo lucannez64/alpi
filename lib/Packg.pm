@@ -311,12 +311,10 @@ sub uptodate
     return 1;
 }
 
-# preprocess, make, make install, postprocess
+# make, make install, postprocess
 sub install 
 {
     my $self = shift;
-
-    $self->{PREPROCESS}->() if ( $self->{PREPROCESS} );
 
     # make, make install
     if (-f "Makefile") {
