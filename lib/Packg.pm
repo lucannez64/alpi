@@ -9,12 +9,10 @@ our %package_list;
 our $config;
 our %LENV;
 
-# TODO a simplifier:
 sub ini
 {
-    my ($conf, $LENV) = @_;
-    $config = $conf;
-    %LENV = %$LENV;
+    $config = shift;
+    %LENV   = %{$_[0]};
 }
 
 # create and return object Packg 
@@ -22,7 +20,6 @@ sub new
 {
     my ($class, $fields) = @_;
     my $self = bless $fields, $class;
-    $self->{UPDATED} = -1;
 
     return $self;
 }
@@ -62,7 +59,6 @@ sub cmd
     print( main::LOG $out);
 
     if (!$ok) {
-	#$self->{UPDATED} = 0;
 	return 0 if ($cmd eq 'pkg-config' || $cmd eq 'dyalog-config'); # don't exit on this error
 	warn "\n$self->{NAME} not installed\n",
 	     "Check ", $config->prefix , "/install.log for details\n";
@@ -178,35 +174,6 @@ sub download
     }
 }
 
-# postprocess
-sub bininstall 
-{
-    my ($self, @binaries) = @_;
-
-    foreach my $binary (@binaries) {
-	$self->cmd( msg => "install $binary",
-		    cmd => 'install',
-		    options => ["$binary","$LENV{BINDIR}/$binary"]
-		    );
-	}
-}
-
-# postprocess
-sub pkgshareinstall 
-{
-    my ($self, @files) = @_;
-
-    my $pkgsharedir = "$LENV{SHAREDIR}/$self->{NAME}";
-    mkdir $pkgsharedir;
-
-    foreach my $file (@files) {
-	$self->cmd( msg => "install $file",
-		    cmd => 'install',
-		    options => ["$file","$pkgsharedir/$file"]
-		    );
-	}
-}
-
 sub update_conf 
 {
     ## done in parserd
@@ -311,45 +278,71 @@ sub uptodate
     return 1;
 }
 
-# make, make install, postprocess
-sub install 
+sub postprocess 
 {
     my $self = shift;
 
-    # make, make install
-    if (-f "Makefile") {
+    while ( my ($process, $args) = each( %{$self->{POSTPROCESS}} ) ) {
+
+	if    ($process eq 'bininstall') {
+	    foreach my $binary (@$args) {
+		$self->cmd( msg => "install $binary",
+			    cmd => 'install',
+			    options => ["$binary","$LENV{BINDIR}/$binary"]
+			    );
+	    }
+	}
+	elsif ($process eq 'pkgshareinstall') {
+	    my $pkgsharedir = "$LENV{SHAREDIR}/$self->{NAME}";
+	    mkdir $pkgsharedir;
+
+	    foreach my $file (@$args) {
+		$self->cmd( msg => "install $file",
+			    cmd => 'install',
+			    options => ["$file","$pkgsharedir/$file"]
+			    );
+	    }
+	}
+	elsif ($process eq 'cmd') {
+	    $self->cmd(%$args);
+	}
+	elsif ($process eq 'update_conf') {
+	    $self->update_conf();
+	}
+	elsif ($process eq 'register_parsers') {
+	    $self->cmd(msg => 'register parsers',
+		       cmd => 'register_parsers',
+		       options => [qw/-a parserd.conf/, "$LENV{ETC}/parserd.conf"]
+		       );
+	}
+    }
+}
+
+
+# update package
+sub update 
+{
+    my $self = shift;
+
+    return if ( ($self->{UPDATED}) || $self->uptodate() );
+
+    $self->update_depend(); # update dependencies first
+    Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
+    $self->download(); # download sources
+
+    $self->install(); # different install according to pkg type (Autotools, Perl...)
+
+    if (-f "Makefile" && $self->{TYPE} ne 'Syntax') {
 	$self->cmd( msg => "make", cmd => 'make');
 	$self->cmd( msg => "install", cmd => 'make', options => ['install']);
     }
 
-    if ($self->{POSTPROCESS}) {
-
-	while ( my ($process, $args) = each( %{$self->{POSTPROCESS}} ) ) {
-
-	    # TODO simplifier 
-	    if    ($process eq 'bininstall') {
-		$self->bininstall(@$args);
-	    }
-	    elsif ($process eq 'pkgshareinstall') {
-		$self->pkgshareinstall(@$args);
-	    }
-	    elsif ($process eq 'cmd') {
-		$self->cmd(%$args);
-	    }
-	    elsif ($process eq 'update_conf') {
-		$self->update_conf();
-	    }
-	    elsif ($process eq 'register_parsers') {
-		$self->cmd(msg => 'register parsers',
-			   cmd => 'register_parsers',
-			   options => [qw/-a parserd.conf/, "$LENV{ETC}/parserd.conf"]
-			   );
-	    }
-	}
-    }
+    $self->postprocess if ($self->{POSTPROCESS});
 
     chdir "$config->prefix/";
     $self->{UPDATED} = 1;   
     verbose "done";
+    
 }
+
 1;

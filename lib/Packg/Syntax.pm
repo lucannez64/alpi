@@ -7,10 +7,9 @@ use base qw/Packg/;
 
 # installs syntax
 
-sub make {
+sub install {
     my $self = shift;
     
-    ## we are in syntax top directory
     unless (-r 'done_liens') {
 	$self->cmd( msg => 'Faire_les_liens_dans_SYNTAX',
 		    cmd => './Faire_les_liens_dans_SYNTAX'
@@ -38,24 +37,5 @@ sub make {
 #     $self->cmd( msg => 'build libsx6.0.O2.a',
 # 		cmd => './build_O2_libsx.sh'
 # 		);
-}
-
-sub update {
-    my $self = shift;
-
-    while ($self->{UPDATED} == -1) {
-
-	last if $self->uptodate();
-	
-	Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
-
-	$self->download(); # download sources
-	
-	$self->make();
-	chdir "$Packg::config->prefix/";
-
-	Packg::verbose "done";
-	$self->{UPDATED} = 1;
-    }
 }
 1;

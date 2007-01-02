@@ -733,9 +733,9 @@ sub addnodes {
     foreach my $pkgname (@packages) {
 
 	my $pkg = $Packg::package_list{$pkgname};
-	next if ($pkg->{NODE});
+	next if ($pkg->{NODE} || $pkg->{ATOLLDEP});
 
-	if ($pkg->{NONLOCALDEP} && !$pkg->{ATOLLDEP}) {
+	if ($pkg->{NONLOCALDEP}) {
 	    $g->add_node($pkgname, color => 'darkseagreen3'); 
 	}
 	elsif ($pkg->{TYPE} eq $perl) {
@@ -985,7 +985,7 @@ format to other formats (ATOLL)
 =item * forest_utils    : Perl modules to convert parsing forests
 produced by DyALog parsers. (ATOLL)
 
-=item * lexed           : lexion builder for fast accesses (ATOLL)
+=item * lexed           : lexicon builder for fast accesses (ATOLL)
 
 =item * lefff           : A French lexicon (ATOLL)
 
@@ -999,9 +999,9 @@ produced by DyALog parsers. (ATOLL)
 
 =item * lingpipe        : to setup pre-parsing chains (ATOLL)
 
-=item * sxspell         : A French spelling corrector (use Lefff)
+=item * sxspell         : A French spelling corrector (use Lefff) (ATOLL)
  
-=item * text2dag        : A French segmentor (use Lefff)
+=item * text2dag        : A French segmentor (use Lefff) (ATOLL)
 
 =item * sxpipe          : a pre-parsing chain for French (ATOLL) including
 segmentation, spelling corrections, lexicon lookup, named entities

@@ -35,28 +35,18 @@ sub configure
 
 
 # install or update pkg
-sub update {
+sub install {
     my $self = shift;
 
-    while ($self->{UPDATED} != 1) {
-
-	last if $self->uptodate();
-
-	$self->update_depend(); # update dependencies first
-	Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
-	$self->download(); # download sources
-	$self->autoreconf() 
-	    if ($Packg::config->gforge_user && $self->{SVN});
-	
-	# change .pl files date
-	if ($self->{NAME} eq 'DyALog' && $Packg::config->gforge_user ne '') {
-	    my $time = time() - 120;
-	    my @pl_files = glob ("Compiler/*.pl");
-	    utime($time,$time,@pl_files);
-	}
-
-	$self->configure();
-	$self->install(); # make, make install, in Packg.pm
+    $self->autoreconf() if ($Packg::config->gforge_user && $self->{SVN});
+    
+    # change .pl files date
+    if ($self->{NAME} eq 'DyALog' && $Packg::config->gforge_user ne '') {
+	my $time = time() - 120;
+	my @pl_files = glob ("Compiler/*.pl");
+	utime($time,$time,@pl_files);
     }
+
+    $self->configure();
 }
 1;
