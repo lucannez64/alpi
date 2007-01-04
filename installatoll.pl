@@ -54,6 +54,7 @@ my $vardir      = $config->vardir;
 my $perlversion = sprintf("%vd",$^V);
 my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie";
 my $atollsvn    = "scm.gforge.inria.fr/svn";
+my $graphviz    = 0;
 
 my %LENV = (
 	    PREFIX          => "$prefix",
@@ -67,8 +68,7 @@ my %LENV = (
 	    ACLOCAL         => "$prefix/share/aclocal",
 	    ETC             => "$prefix/etc",
 	    VAR             => "$vardir/var",
-	    PERL5LIB        => "$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/share/automake-1.9",
-	    PERLDIR         => "$prefix/lib/perl5/site_perl",
+	    PERL5LIB        => "$prefix/lib/perl5:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/share/automake-1.9",
 	    PERLDIRV        => "$prefix/lib/perl5/site_perl/$perlversion",
 	    CGIDIR          => "$prefix/var/www/cgi-bin",
 	    MODPERLDIR      => "$prefix/var/www/perl",
@@ -624,13 +624,12 @@ if ($config->run) {
 }
 close(LOG);
 
-
 sub initenv {
   #$ENV{LC_ALL}         = "fr_FR";
   $ENV{LD_RUN_PATH}     = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
   $ENV{LD_LIBRARY_PATH} = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
   $ENV{LDFLAGS}         = "-L$LENV{LIBDIR}";
-  $ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
+  #$ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
   $ENV{PATH}            = "$LENV{sx}/bin:$LENV{BINDIR}:$ENV{PATH}";
   $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR}";
   $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};
@@ -638,7 +637,11 @@ sub initenv {
   $ENV{sxV}             = $LENV{sxV};
   $ENV{ACLOCAL}         = "aclocal -I $LENV{ACLOCAL}"; # because option -I is not passed through autoreconf
 
-  use lib "$LENV{PERLDIR}"; 
+  use lib "$ENV{HOME}/exportbuild/lib/perl5/site_perl"; # to be able to check modules versions
+  use lib "$ENV{HOME}/exportbuild/lib/perl5"; # to check modules locally installed with cpan
+  #use lib "$LENV{PERL5LIB}"; # to check installed modules
+  #use lib "$ENV{PERL5LIB}"; # to check installed modules
+  #note: $prefix empty at compile time, cannot use it here
 }
 
 # put cpan dependencies in an array
@@ -670,28 +673,40 @@ sub update_cpan_modules {
     foreach my $mod_name (cpan_dependencies(@packages)) {
 	push (@modules, CPAN::Shell->expand("Module",$mod_name));
     }
-    push(@modules, "GraphViz"); # to build the graph of dependencies
 
-
+    # build the graph of dependencies
+    # pb: GraphViz.pm can only be installed if GraphViz is installed
+    my $gv = $Packg::package_list{graphviz};
+    if ($gv->uptodate()) {
+	push(@modules, "GraphViz"); 
+	$graphviz = 1;
+    }
     if (@modules >= 1) {
 	# configure CPAN to install packages locally
 
 	CPAN::Shell->o("conf", ("make_arg", 
 				"-I$prefix | tee -a $prefix/cpan.log") );
 	CPAN::Shell->o("conf", ("make_install_arg", 
-				"-I$prefix/lib/perl5/site_perl/$perlversion | tee -a $prefix/cpan.log") );
+				"-I$prefix | tee -a $prefix/cpan.log") );
 	CPAN::Shell->o("conf", ("makepl_arg", 
-				"LIB=$prefix/lib/ 
-INSTALLSITELIB=$prefix/lib/perl5/site_perl/$perlversion 
-INSTALLMAN1DIR=$prefix/man/man1 
-INSTALLMAN3DIR=$prefix/man/man3 
-INSTALLSITEMAN1DIR=$prefix/man/man1 
-INSTALLSITEMAN3DIR=$prefix/man/man3 
-INSTALLPRIVLIB=$prefix/lib/perl5/site_perl/$perlversion 
-INSTALLSITEBIN=$prefix/bin 
+				"install_base=$prefix
+PREFIX=$prefix
+LIB=$prefix/lib
+INSTALLPRIVLIB=$prefix/lib
+INSTALLARCHLIB=$prefix/lib/arch
+INSTALLSITEARCH=$prefix/lib/arch
+INSTALLSITELIB=$prefix/lib
 INSTALLSCRIPT=$prefix/bin 
-INSTALLBIN=$prefix/bin | tee -a $prefix/cpan.log"));
+INSTALLBIN=$prefix/bin
+INSTALLSITEBIN=$prefix/bin 
+INSTALLMAN1DIR=$prefix/man/man1 
+INSTALLSITEMAN1DIR=$prefix/man/man1 
+INSTALLMAN3DIR=$prefix/man/man3 
+INSTALLSITEMAN3DIR=$prefix/man/man3 | tee -a $prefix/cpan.log"));
 	  
+# pb: modules installed under lib/perl5/
+# not under lib/perl5/site_perl/<perlversion>/
+
 	# don't ask if there are module prerequisites
 	CPAN::Shell->o("conf", ("prerequisites_policy", "follow")); 
 	CPAN::Shell->install(@modules);
@@ -722,7 +737,7 @@ sub update {
 	}
     }
 
-    build_graph(@packages);
+    build_graph(@packages) if $graphviz;
 }
 
 
@@ -775,7 +790,7 @@ sub build_graph {
 			  );
     
     addnodes($g, @packages);
-    $g->as_png($config->src."/ATOLL.png");
+    $g->as_gif($config->src."/ATOLL.gif");
 }
 
 sub emit_setenv_script {
@@ -805,7 +820,7 @@ export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
 export PATH="\$ATOLL_PREFIX/bin/:\$ATOLL_PREFIX/share/frmg/:\$PATH"
 export LDFLAGS="-L\${ATOLL_PREFIX}/lib"
-export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl/:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\${ATOLL_PREFIX}/share/automake-1.9/:\$PERL5LIB"
+export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl/:\${ATOLL_PREFIX}/lib/perl5:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\${ATOLL_PREFIX}/share/automake-1.9/:\$PERL5LIB"
 export PKG_CONFIG_PATH="\${ATOLL_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
 
 EOF
@@ -827,7 +842,7 @@ export ATOLL_PREFIX="$LENV{PREFIX}"
 export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
 export PATH="\$ATOLL_PREFIX/bin/:\$PATH"
-export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl/:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\$PERL5LIB"
+export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl/:\${ATOLL_PREFIX}/lib/perl5:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\$PERL5LIB"
 
 exec \$ATOLL_PREFIX/sbin/parserd_service \$*
 EOF
