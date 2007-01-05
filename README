@@ -7,6 +7,7 @@
     locally the ATOLL French linguistic processing chain based on
     DyALog, FRMG, lefff, lefff-frmg, sxpipe. A server of parser is
     also installed.
+
     All of the documentation is currently in POD format in the
     installatoll.pl file. If you install the module using the
     standard method you should be able to read it by typing
@@ -14,13 +15,6 @@
     perldoc installatoll.pl
 
     at a command prompt.
-
-    Once the linguistic processing chain installed, you can view a
-    graph that shows the different tools installed and their
-    dependencies. This png file should be under the source directory:
-
-    <src>/ATOLL.png
-    <home>/exportbuild/src/ATOLL.png [DEFAULT]
 
 
 *** Installation ***
@@ -33,8 +27,7 @@
     The latest version of this script can be retrieved from the Atoll
     Subversion repository typing:
 
-    svn checkout
-    svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk atoll
+    svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk atoll
 
     where 'atoll' is the directory where the script will be
     downloaded.

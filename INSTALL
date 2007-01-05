@@ -2,12 +2,16 @@
 
 *** What you need ***
 
+    - connection to Internet :) (because the script retrieves the
+      packages through FTP or Subversion)
+
     - Subversion
     - autoconf 2.59
     - automake 1.9
     - libtool 1.5
     - pkg-config 0.15.0
-    - perlcc [ For lefff ]
+    - perlcc [ For lefff ] is part of the rpm perl-devel
+    - xsltproc [ For biotim ] is part of the rpm libxslt-proc
     - recode
     - bison
     - flex
@@ -19,32 +23,52 @@
     Perl modules:
     - AppConfig
     - IPC::Run
-    - CPAN
+    - CPAN (Perl Archive browse and download)
 
-    You need to have CPAN (Comprehensive Perl Archive Network)
-    installed for the script to install Perl modules. You can check by
-    typing "cpan" at a command prompt. If you run cpan for the first time,
-    type "perl -MCPAN -e shell" and you will have to answer some questions
-    to set your preferences in a configuration script. Then you need to
-    save your configuration typing "o conf commit", otherwise, any time
-    you run installatoll.pl, you will be prompted to edit the
-    configuration file.
+    You need to have CPAN module installed for the script to install
+    Perl modules. You can check by typing "cpan" at a command
+    prompt. If you run cpan for the first time, type "perl -MCPAN -e
+    shell" and you will have to answer some questions to set your
+    preferences in a configuration script. Then you need to save your
+    configuration typing "o conf commit", otherwise, any time you run
+    installatoll.pl, you will be prompted to edit the configuration
+    file. Since installatoll is run locally, not as root, you should
+    not set up CPAN as root.
 
 
 *** How to install ***
 
-    There is no need to be root to install the whole chain. 
+    You should not run the script as root to install the whole
+    chain. It is installed locally. If you wish to install certain
+    dependencies as root, please check section 'install as root'
+    below.
 
+    There are two possibilities to install the linguistic processing
+    chain. installatoll.pl either retrieves the stable version
+    downloading the tar.gz releases through FTP or gets the latest
+    version dowloading the sources from our Subversion repository. 
+    The default behaviour of installatoll is to download from FTP. 
+    If you want the processing chain to be installed from the last sources,
+    then you should have a GForge account. See section <GForge
+    account> below.
+
+
+    To retrieve installatoll:
     - svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk atoll
+
     - cd atoll
-    - ./installatoll.pl
-    - cd <prefix>/sbin # <prefix> default is <HOME>/exportbuild
+
+    - ./installatoll.pl # download the packages from FTP
+    or
+    - ./installatoll.pl --gforge_user=mylogin # download from SVN
+
+    - cd <prefix>/sbin # <prefix>/ default is <HOME>/exportbuild/
     - source setenv.sh
     - ./parserd_service start
 
-    It is strongly recommended to look at log file <prefix>/install.log
-    to search for errors, because installatoll.pl does not explicitly
-    mention them !
+    It is strongly recommended to look at file install.log (which is
+    in same directory as installatoll script) to search for errors,
+    because installatoll.pl does not explicitly mention them !
 
     To update your version of installatoll.pl:
 
@@ -75,6 +99,7 @@
     placed in the same directory as installatoll.pl. This script could
     look like this:
 
+    gforge_user= mylogin
     package= DyALog
     force
     prefix= /home/toto/somedir
@@ -107,7 +132,7 @@
     repository, you need to change the value of option --gforge_user to
     your GForge login. Example:
 
-    - ./installatoll --gforge_user=me
+    - ./installatoll --gforge_user=mylogin
 
     If you do not have a GForge account, you can create one filling
     the following form:
@@ -140,4 +165,94 @@
     - ./installatoll --package=DyALog
     - ./installatoll --package=DyALog --package=frmg
 
+
+--dependencies
+ 
+    This will print: 
+      - the required Perl modules.
+      - missing non local dependencies (such as libxml2, libxslt, etc.)
+
     
+*** GForge account ***
+
+    If you want the processing chain to be installed from the last sources,
+    then you should have a GForge account and ask the author of the script
+    to grant you an access to some of the ATOLL repositories that are
+    private.
+
+    - Create a GForge account:
+      You can create a GForge account on this page:
+
+      https://gforge.inria.fr/account/register.php
+
+    - Then you should be registered in our different projects, which
+      are:
+        Alexina (private)
+        ATOLL Linguistic Workbench
+        DyALog
+        MetaGrammar Toolkit
+      
+      For this purpose please send an email to the author of installatoll
+      with your Gforge login.
+
+    - As the connection to the Subversion repository is made through
+      ssh, you need to set up ssh on your machine. See GForge FAQ:
+
+      http://siteadmin.gforge.inria.fr/FAQ.html#Q6
+
+    - Finally you should create a ssh-agent so that installatoll will
+      not ask for your passphrase every time it reaches one of our
+      Subversion repositories (i.e. each time a package is dowloaded):
+
+       - eval `ssh-agent`
+       - cp /etc/ssh/ssh_config .ssh/config # ForwardAgent variable is set to 'yes'
+       - ssh-add
+
+      The ssh-agent runs during a X session.
+
+
+*** Install as root ***
+
+    You can choose to install some dependencies as root before running
+    installatoll.pl, so that these will not be installed locally. These
+    packages are:
+
+    - libgc1-devel
+    - libsqlite3_0-devel
+    - libxml2-devel
+    - libxslt1-devel
+    - libxslt-proc
+    - graphviz
+
+    The following command (for Mandrake) will install the rpm:
+    - urpmi <pkgname>
+
+    And here are the Perl dependencies you can install as root:
+
+    - AppConfig
+    - CGI
+    - DBI
+    - Data::Dumper
+    - Data::Grove
+    - ExtUtils::configPL
+    - Getopt::Mixed
+    - GraphViz
+    - IO::Socket
+    - IPC::Open2
+    - IPC::Open3
+    - IPC::Run
+    - Net::Server
+    - Parse::RecDescent
+    - Parse::Yapp
+    - Regexp::Assemble
+    - Test::Cmd
+    - XML::Generator
+    - XML::Parser
+
+    To install a Perl module drom CPAN, type:
+
+    - cpan
+    or
+    - perl -MCPAN -e shell
+
+    - install <module>

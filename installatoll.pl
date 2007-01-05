@@ -55,44 +55,47 @@ my $perlversion = sprintf("%vd",$^V);
 my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie";
 my $atollsvn    = "scm.gforge.inria.fr/svn";
 my $graphviz    = 0;
-
-my %LENV = (
-	    PREFIX          => "$prefix",
-	    BINDIR          => "$prefix/bin",
-	    SBINDIR         => "$prefix/sbin",
-	    LIBDIR          => "$prefix/lib",
-	    DYALOGLIBDIR    => "$prefix/lib/DyALog",
-	    INCLUDEDIR      => "$prefix/include",
-	    SHAREDIR        => "$prefix/share",
-	    MANDIR          => "$prefix/man",
-	    ACLOCAL         => "$prefix/share/aclocal",
-	    ETC             => "$prefix/etc",
-	    VAR             => "$vardir/var",
-	    PERL5LIB        => "$prefix/lib/perl5:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/share/automake-1.9",
-	    PERLDIRV        => "$prefix/lib/perl5/site_perl/$perlversion",
-	    CGIDIR          => "$prefix/var/www/cgi-bin",
-	    MODPERLDIR      => "$prefix/var/www/perl",
-	    INITDIR         => "$prefix/etc/init.d",
-	    PKG_CONFIG_PATH => "$prefix/lib/pkgconfig",
-	    sx              => "$src/syntax/linux-i386",
-	    sxV             => "6.0",
-	    sxSRC           => "$src/syntax/"
-	   );
+my %LENV;
 
 initenv();
 
 print STDERR "prefix=$prefix\n";
-mkdir "$prefix" unless (-d $prefix);
-mkdir "$vardir"  unless (-d $vardir);
-chdir "$vardir";
-foreach my $dir (qw{var var/log var/run}) {
-  mkdir $dir unless (-d $dir);
- }
-chdir "$prefix";
-foreach my $dir (qw{share share/aclocal lib bin sbin etc etc/init.d}) {
-  mkdir $dir unless (-d $dir);
+
+
+# open log file
+open(LOG,">install.log") || die "can't open log: $!";
+my $date = `date`;
+chomp $date;
+verbose(<<EOF);
+Running $0 @SAVEDARGS
+$date
+----------------------------------
+EOF
+
+# print information for the user and write it in log file
+sub verbose {
+  return unless $config->verbose;
+  print STDERR @_, "\n";
+  print LOG @_,"\n";
 }
-mkdir $src unless (-d $src);
+
+
+# create directories
+mkdir "$prefix";
+mkdir "$vardir";
+chdir "$vardir";
+
+foreach my $dir (qw{var var/log var/run}) {
+    mkdir $dir;
+}
+chdir "$prefix";
+
+foreach my $dir (qw{share share/aclocal lib bin sbin etc etc/init.d}) {
+    mkdir $dir;
+}
+mkdir $src;
+
+
 
 #initialize global variables in module Packg
 Packg::ini($config, \%LENV);
@@ -525,21 +528,22 @@ Packg::register( { NAME        => 'automake',
 
 
 
-open(LOG,">$prefix/install.log") || die "can't open log: $!";
-my $date = `date`;
-chomp $date;
-verbose(<<EOF);
-Running $0 @SAVEDARGS
-$date
-----------------------------------
-EOF
 
 
-# print information for the user
-sub verbose {
-  return unless $config->verbose;
-  print STDERR @_, "\n";
-  print LOG @_,"\n";
+# option dependencies
+# list dependencies
+if ($config->dependencies) {
+
+    my @packages = @{$config->package};
+    @packages = sort keys(%Packg::package_list) unless (@packages);
+    
+    # required Perl modules
+    print join("\n", cpan_dependencies(@packages)), "\n\n";
+    
+    # print non local dependencies
+    check_nonlocaldep(@packages);
+
+    exit;
 }
 
 # print required non local dependencies
@@ -547,9 +551,12 @@ sub check_nonlocaldep {
 
     foreach my $package (@_) {
 	my $pkg = $Packg::package_list{$package};
+
+	
 	next if ($pkg->{DEPCHECK});
 	next if ($pkg->{ATOLLDEP} && !$config->gforge_user);
-	check_nonlocaldep($pkg->{DEPEND}) if $pkg->{DEPEND};
+
+	check_nonlocaldep( keys %{$pkg->{DEPEND}} ) if $pkg->{DEPEND};
 
 	if ($pkg->{NONLOCALDEP} && !$pkg->uptodate()) {
 	    my $dep = $pkg->{NAME};
@@ -561,21 +568,7 @@ sub check_nonlocaldep {
 
 }
 
-# list dependencies
-if ($config->dependencies) {
-
-    my @packages = @{$config->package};
-    @packages = sort keys(%Packg::package_list) unless (@packages);
-    
-    # print cpan dependencies
-    print join("\n", cpan_dependencies(@packages)), "\n\n";
-    
-    # print non local dependencies
-    check_nonlocaldep(@packages);
-
-    exit;
-}
-
+# option version
 # print versions of atoll packages
 if ($config->version) {
 
@@ -594,7 +587,6 @@ if ($config->version) {
 		my $version = $pkg->version();
 		verbose $pkg->{NAME}, " $version" if ($version) ;
 	    }
-
 	}
     }
     exit;
@@ -621,49 +613,36 @@ if ($config->run) {
     check_atoll_dep() if ($config->gforge_user);
     update();
     emit_setenv_script();
+    verbose "\nThe ATOLL linguistic processing chain is installed under $prefix.\n";
 }
 close(LOG);
 
-sub initenv {
-  #$ENV{LC_ALL}         = "fr_FR";
-  $ENV{LD_RUN_PATH}     = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
-  $ENV{LD_LIBRARY_PATH} = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
-  $ENV{LDFLAGS}         = "-L$LENV{LIBDIR}";
-  #$ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
-  $ENV{PATH}            = "$LENV{sx}/bin:$LENV{BINDIR}:$ENV{PATH}";
-  $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR}";
-  $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};
-  $ENV{sx}              = $LENV{sx};
-  $ENV{sxV}             = $LENV{sxV};
-  $ENV{ACLOCAL}         = "aclocal -I $LENV{ACLOCAL}"; # because option -I is not passed through autoreconf
 
-  use lib "$ENV{HOME}/exportbuild/lib/perl5/site_perl"; # to be able to check modules versions
-  use lib "$ENV{HOME}/exportbuild/lib/perl5"; # to check modules locally installed with cpan
-  #use lib "$LENV{PERL5LIB}"; # to check installed modules
-  #use lib "$ENV{PERL5LIB}"; # to check installed modules
-  #note: $prefix empty at compile time, cannot use it here
-}
 
-# put cpan dependencies in an array
-sub cpan_dependencies {
+##############################
+# install or update packages #
+##############################
+sub update {
 
-    #my @modules = qw/List::Compare XML::Twig IO::Tty Lingua::Features Data::Compare Clone/;
-    my @mod_list;
+    # install packages specified in config file / passed as args
+    # or install all packages if no args
+    my @packages = @{$config->package};
+    @packages = sort keys(%Packg::package_list) unless (@packages);
 
-    foreach my $package (@_) {
+    update_cpan_modules(@packages); # cpan dependencies
 
-	my $pkg = $Packg::package_list{$package};
-	next if($pkg->{CPANCHECK});
-
-	push (@mod_list, cpan_dependencies( keys %{$pkg->{DEPEND}} )) if ( $pkg->{DEPEND} );
-	push (@mod_list, @{$pkg->{CPAN}}) if ( $pkg->{CPAN} );
-
-	$pkg->{CPANCHECK} = 1;
+    foreach my $package (@packages) {
+	if(!exists $Packg::package_list{$package}) {
+	    verbose "Package $package does not exist.";
+	    die;
+	}
+	else {
+	    $Packg::package_list{$package}->update()
+		if ($Packg::package_list{$package}->{TYPE});
+	}
     }
 
-    # remove duplicate entries
-    my %new_list = ();
-    return grep {!$new_list{$_}++} sort @mod_list;
+    build_graph(@packages) if $graphviz;
 }
 
 sub update_cpan_modules {
@@ -714,32 +693,51 @@ INSTALLSITEMAN3DIR=$prefix/man/man3 | tee -a $prefix/cpan.log"));
     print "\n----------------------------------\n\n";
 }
 
-##############################
-# install or update packages #
-##############################
-sub update {
+# put cpan dependencies in an array
+sub cpan_dependencies {
 
-    # install packages specified in config file / passed as args
-    # or install all packages if no args
-    my @packages = @{$config->package};
-    @packages = sort keys(%Packg::package_list) unless (@packages);
+    #my @modules = qw/List::Compare XML::Twig IO::Tty Lingua::Features Data::Compare Clone/;
+    my @mod_list;
 
-    update_cpan_modules(@packages); # cpan dependencies
+    foreach my $package (@_) {
 
-    foreach my $package (@packages) {
-	if(!exists $Packg::package_list{$package}) {
-	    verbose "Package $package does not exist.";
-	    die;
-	}
-	else {
-	    $Packg::package_list{$package}->update()
-		if ($Packg::package_list{$package}->{TYPE});
-	}
+	my $pkg = $Packg::package_list{$package};
+	next if($pkg->{CPANCHECK});
+
+	push (@mod_list, cpan_dependencies( keys %{$pkg->{DEPEND}} )) if ( $pkg->{DEPEND} );
+	push (@mod_list, @{$pkg->{CPAN}}) if ( $pkg->{CPAN} );
+
+	$pkg->{CPANCHECK} = 1;
     }
 
-    build_graph(@packages) if $graphviz;
+    # remove duplicate entries
+    my %new_list = ();
+    return grep {!$new_list{$_}++} sort @mod_list;
 }
 
+
+# build the graph of dependencies
+sub build_graph {
+
+    my @packages = @_;
+
+    require GraphViz;
+
+    my $g = GraphViz->new(node => { shape    => 'box', 
+				    color    => 'lightblue', 
+				    style    => 'setlinewidth(2)',
+				    height   => '0.4',
+				    width    => '0.5',
+				    fontname => 'Courier',
+				    fontsize => '11.0'
+				},
+			  #width  => '14',
+			  #height => '6'
+			  );
+    
+    addnodes($g, @packages);
+    $g->as_gif($config->src."/ATOLL.gif");
+}
 
 # add nodes to the graph
 sub addnodes {
@@ -770,27 +768,49 @@ sub addnodes {
     }
 }
 
-# build the graph of dependencies
-sub build_graph {
+# initialize environment
+sub initenv {
 
-    my @packages = @_;
+    %LENV = (
+	     PREFIX          => "$prefix",
+	     BINDIR          => "$prefix/bin",
+	     SBINDIR         => "$prefix/sbin",
+	     LIBDIR          => "$prefix/lib",
+	     DYALOGLIBDIR    => "$prefix/lib/DyALog",
+	     INCLUDEDIR      => "$prefix/include",
+	     SHAREDIR        => "$prefix/share",
+	     MANDIR          => "$prefix/man",
+	     ACLOCAL         => "$prefix/share/aclocal",
+	     ETC             => "$prefix/etc",
+	     VAR             => "$vardir/var",
+	     PERL5LIB        => "$prefix/lib/perl5:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/share/automake-1.9",
+	     PERLDIRV        => "$prefix/lib/perl5/site_perl/$perlversion",
+	     CGIDIR          => "$prefix/var/www/cgi-bin",
+	     MODPERLDIR      => "$prefix/var/www/perl",
+	     INITDIR         => "$prefix/etc/init.d",
+	     PKG_CONFIG_PATH => "$prefix/lib/pkgconfig",
+	     sx              => "$src/syntax/linux-i386",
+	     sxV             => "6.0",
+	     sxSRC           => "$src/syntax/"
+	     );
 
-    require GraphViz;
+    #$ENV{LC_ALL}         = "fr_FR";
+    $ENV{LD_RUN_PATH}     = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
+    $ENV{LD_LIBRARY_PATH} = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
+    $ENV{LDFLAGS}         = "-L$LENV{LIBDIR}";
+    $ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
+    $ENV{PATH}            = "$LENV{sx}/bin:$LENV{BINDIR}:$ENV{PATH}";
+    $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR}";
+    $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};
+    $ENV{sx}              = $LENV{sx};
+    $ENV{sxV}             = $LENV{sxV};
+    $ENV{ACLOCAL}         = "aclocal -I $LENV{ACLOCAL}"; # because option -I is not passed through autoreconf
 
-    my $g = GraphViz->new(node => { shape    => 'box', 
-				    color    => 'lightblue', 
-				    style    => 'setlinewidth(2)',
-				    height   => '0.4',
-				    width    => '0.5',
-				    fontname => 'Courier',
-				    fontsize => '11.0'
-				},
-			  #width  => '14',
-			  #height => '6'
-			  );
-    
-    addnodes($g, @packages);
-    $g->as_gif($config->src."/ATOLL.gif");
+    #note: $prefix empty at compile time, cannot use it here
+    use lib "$ENV{HOME}/exportbuild/lib/perl5/site_perl"; # to be able to check modules versions
+    use lib "$ENV{HOME}/exportbuild/lib/perl5"; # to check modules locally installed with cpan
+    use lib "$ENV{PERL5LIB}"; # to check installed modules
+
 }
 
 sub emit_setenv_script {
@@ -804,6 +824,7 @@ sub emit_setenv_script {
 			}
 		      );
   my $version = sprintf("%vd",$^V);
+
 
   ## setenv script
   my $script = $LENV{SBINDIR}."/setenv.sh";
@@ -825,8 +846,10 @@ export PKG_CONFIG_PATH="\${ATOLL_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
 
 EOF
   close(SCRIPT);
+
   chmod 0755, $script;
-  verbose("**** Please source $script before using packages");
+  verbose("\n**** Please source $script before using packages");
+
 
   ## parserd_service script
   $script = $LENV{SBINDIR}."/parserd_service";
@@ -847,27 +870,11 @@ export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl/:\${ATOLL_PREFIX}/lib/perl
 exec \$ATOLL_PREFIX/sbin/parserd_service \$*
 EOF
   close(SCRIPT);
+
   chmod 0755, $script;
   verbose("**** Please run $script to start/stop parserd server");
 
-#   ## doupdate.pl script
-#   $script = "$prefix/doupdate";
-#   open(SCRIPT,">$script") || die "can't open $script: $!";
-#   print SCRIPT <<EOF;
-# ## To run again installatoll.pl with correct arguments
-
-# host=`hostname`;
-
-# ## fetch new version of installatoll.pl
-# if [ "\$host" != "bearn.inria.fr" ]; then
-#   ssh clerger\@bearn.inria.fr:exportbuild/installatoll.pl
-# fi
-
-# exec $prefix/installatoll.pl @SAVEDARGS \$@
-# EOF
-#   close(SCRIPT);
-#   chmod 0755, $script;
-#   verbose("**** Please run $script to update this local installation");
+  verbose("**** Type 'svn update' to update this local installation.");
 
 }
 
@@ -913,6 +920,39 @@ B<installatoll.pl> is a tentative Perl script to help users to install
 locally the ATOLL French linguistic processing chain based on DyALog,
 FRMG, lefff, lefff-frmg, sxpipe. A server of parser is also installed.
 
+B<installatoll.pl> either installs the whole processing chain or only
+the packages specified by the user. It first installs the required
+Perl modules, retrieving them from the CPAN archive (Comprehensive
+Perl Archive Network). Then, for each package, it installs its
+dependencies and then the package. The packages are retrieved by FTP
+(default) or SVN.
+
+Once the linguistic processing chain is installed, you can view a
+graph that shows the different tools installed and their
+dependencies. This gif file should be under the source directory
+<src>/ [default: <home>/exportbuild/src/]
+
+The B<documentation> for each package installed by B<installatoll.pl>
+should be under the directory where the sources of the packages
+were downloaded. The default location is
+<home>/exportbuild/src/<package>.
+
+You can also find various papers and some documentation on these
+pages:
+
+=over 4
+
+=item DyALog                      : http://dyalog.gforge.inria.fr
+
+=item "  "                        : http://atoll.inria.fr/~clerger/DyALog/DyALog.html
+
+=item ATOLL Linguistic Workbench  : http://lingwb.gforge.inria.fr 
+
+=item Metagrammar Toolkit         : http://mgkit.gforge.inria.fr
+
+=item Lefff                       : www.lefff.net
+
+=back
 
 =head1 USING THE FRENCH PROCESSING CHAIN
 
@@ -1061,6 +1101,8 @@ B<installatoll.pl> install the following Perl modules
 =item * ExtUtils::configPL
 
 =item * Getopt::Mixed
+
+=item * GraphViz
 
 =item * IO::Socket
 
