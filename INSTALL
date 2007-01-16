@@ -6,7 +6,7 @@
       packages through FTP or Subversion)
 
     - Subversion
-    - autoconf 2.59
+    - autoconf 2.59 (command 'autoreconf' should work)
     - automake 1.9
     - libtool 1.5
     - pkg-config 0.15.0

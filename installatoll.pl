@@ -28,7 +28,8 @@ my $config = AppConfig->new(
 			    "makedist=s@ "  => {DEFAULT => []},
 			    "force!"        => {DEFAULT => 0}, # force install
 			    "dependencies!" => {DEFAULT => 0}, # list missing dependencies
-			    "version!"      => {DEFAULT => 0}, 
+			    "version!"      => {DEFAULT => 0},
+			    "skip_cpan!"    => {DEFAULT => 0}, # skip cpan connection/update
                            );
 
 my $conffile = 'install.conf';
@@ -45,17 +46,20 @@ if (-r $conffile) {
     $config->file("$conffile")
 	|| die "can't open or process configuration file $conffile";
 }
-
+#print "\ninc\n\n", sort keys %INC, "\n\n";
 $config->args();
 
 my $prefix      = $config->prefix;
-my $src         = $config->src;
+#my $src         = $config->src;
+my $src         = "$prefix/src";
 my $vardir      = $config->vardir;
 my $perlversion = sprintf("%vd",$^V);
 my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie";
 my $atollsvn    = "scm.gforge.inria.fr/svn";
 my $graphviz    = 0;
 my %LENV;
+my $setenv_script;
+my $parserd_service_script;
 
 initenv();
 
@@ -611,9 +615,12 @@ sub check_atoll_dep {
 # run install
 if ($config->run) {
     check_atoll_dep() if ($config->gforge_user);
-    update();
     emit_setenv_script();
+    update();
     verbose "\nThe ATOLL linguistic processing chain is installed under $prefix.\n";
+    verbose("\n**** Please source $setenv_script before using packages");
+    verbose("**** Please run $parserd_service_script to start/stop parserd server");
+    verbose("**** Type 'svn update' to update this local installation.");
 }
 close(LOG);
 
@@ -629,7 +636,7 @@ sub update {
     my @packages = @{$config->package};
     @packages = sort keys(%Packg::package_list) unless (@packages);
 
-    update_cpan_modules(@packages); # cpan dependencies
+    update_cpan_modules(@packages) unless ($config->skip_cpan); # cpan dependencies
 
     foreach my $package (@packages) {
 	if(!exists $Packg::package_list{$package}) {
@@ -827,8 +834,8 @@ sub emit_setenv_script {
 
 
   ## setenv script
-  my $script = $LENV{SBINDIR}."/setenv.sh";
-  open(SCRIPT,">$script") || die "can't open $script: $!";
+  $setenv_script = $LENV{SBINDIR}."/setenv.sh";
+  open(SCRIPT,">$setenv_script") || die "can't open $setenv_script: $!";
   print SCRIPT <<EOF;
 ## Source this file or add it to your .bash_profile
 
@@ -847,13 +854,13 @@ export PKG_CONFIG_PATH="\${ATOLL_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
 EOF
   close(SCRIPT);
 
-  chmod 0755, $script;
-  verbose("\n**** Please source $script before using packages");
+  chmod 0755, $setenv_script;
+  #verbose("\n**** Please source $setenv_script before using packages");
 
 
   ## parserd_service script
-  $script = $LENV{SBINDIR}."/parserd_service";
-  open(SCRIPT,">$script") || die "can't open $script: $!";
+  $parserd_service_script = $LENV{SBINDIR}."/parserd_service";
+  open(SCRIPT,">$parserd_service_script") || die "can't open $parserd_service_script: $!";
   print SCRIPT <<EOF;
 ## Source this file or add it to your .bash_profile
 
@@ -871,11 +878,8 @@ exec \$ATOLL_PREFIX/sbin/parserd_service \$*
 EOF
   close(SCRIPT);
 
-  chmod 0755, $script;
-  verbose("**** Please run $script to start/stop parserd server");
-
-  verbose("**** Type 'svn update' to update this local installation.");
-
+  chmod 0755, $parserd_service_script;
+  #verbose("**** Please run $parserd_service_script to start/stop parserd server");
 }
 
 =head1 NAME
