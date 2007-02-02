@@ -26,10 +26,11 @@ my $config = AppConfig->new(
 			    "group=s"       => {DEFAULT => 'atoll'},
 			    "gforge_user=s" => {DEFAULT => ''}, # for svn+ssh
 			    "makedist=s@ "  => {DEFAULT => []},
-			    "force!"        => {DEFAULT => 0}, # force install
+			    "force!"        => {DEFAULT => 0},
 			    "dependencies!" => {DEFAULT => 0}, # list missing dependencies
 			    "version!"      => {DEFAULT => 0},
 			    "skip_cpan!"    => {DEFAULT => 0}, # skip cpan connection/update
+			    "project!"      => {DEFAULT => 0}, # give project name for ATOLL packages
                            );
 
 my $conffile = 'install.conf';
@@ -109,6 +110,9 @@ my $autotools = 'Autotools';
 my $perl      = 'Perl';
 my $binary    = 'Binary';
 
+my $lingwb    = 'ATOLL Linguistic Workbench';
+my $mgkit     = 'Metagrammar Toolkit';
+
 # create and register ATOLL packages:
 
 # project DyALog
@@ -162,14 +166,14 @@ Packg::register( { NAME        => 'dyalog-sqlite',
 	       });
 
 
-# project ATOLL linguistic workbench
+# project ATOLL Linguistic Workbench
 #################################################################
 
 Packg::register( { NAME        => 'lexed',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/lexed-4.7.tar.gz",
 		   SVN         => "$atollsvn/lingwb/lexed/trunk",
-		   PROJECT     => 'lingwb',
+		   PROJECT     => $lingwb,
  		   INSTALLED   => ["bin/lexed",
  				   "bin/lexed-config",
 				   "include/liblexed.h",
@@ -181,7 +185,7 @@ Packg::register( { NAME        => 'sxpipe',
 		   TYPE        => $autotools,
 		   FTP         => "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Benoit.Sagot/sxpipe-1.0.0.tar.gz",
 		   SVN         => "$atollsvn/lingwb/sxpipe/trunk",
-		   PROJECT     => 'lingwb',
+		   PROJECT     => $lingwb,
 		   DEPEND      => { sxspell       => 1,
 				    text2dag      => 1,
 				    lingpipe      => 1,
@@ -196,6 +200,7 @@ Packg::register( { NAME        => 'sxpipe-data',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/sxpipe-data-1.0.1.tar.gz",
 		   SVN         => "$atollsvn/lingwb/sxpipe-data/trunk",
+		   PROJECT     => $lingwb,
 		   INSTALLED   => ["share/sxpipe-data/bibliographic_references.txt",
 				   "share/sxpipe-data/biotimabr",
 				   "share/sxpipe-data/scientific_names.txt"],
@@ -205,7 +210,7 @@ Packg::register( { NAME        => 'Lingua-Matcher',
 		   TYPE        => $perl,
 		   #FTP TODO : release
 		   SVN         => "$atollsvn/lingwb/Lingua-Matcher/trunk",
-		   PROJECT     => 'lingwb',
+		   PROJECT     => $lingwb,
 		   CPAN        => ['Regexp::Assemble'],
 		   INSTALLED   => ["lib/perl5/site_perl/$perlversion/Lingua/Matcher.pm"],
 		   #VERSION     => ["0.1", "Lingua::Matcher"],
@@ -215,7 +220,7 @@ Packg::register( { NAME        => 'forest_utils',
 		   TYPE        => $perl,
 		   FTP         => "$atollftp/TAG/forest_utils-0.08.tar.gz",
 		   SVN         => "$atollsvn/lingwb/forest_utils/trunk",
-		   PROJECT     => 'lingwb',
+		   PROJECT     => $lingwb,
 		   CPAN        => [ 'Getopt::Mixed',
 				    'XML::Parser',
 				    'XML::Generator',
@@ -230,7 +235,7 @@ Packg::register( { NAME        => 'parserd',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/parserd-2.1.4.tar.gz",
 		   SVN         => "$atollsvn/lingwb/parserd/trunk",
-		   PROJECT     => 'lingwb',
+		   PROJECT     => $lingwb,
 		   DEPEND      => { 'forest_utils' => 1 },
 		   CPAN        => [ 'IO::Socket',
 				    'AppConfig',
@@ -258,7 +263,7 @@ Packg::register( { NAME        => 'sxspell',
 		   #FTP         => "https://gforge.inria.fr/frs/download.php/1065/sxspell-1.1.0.tar.gz",
 		   FTP         => "$atollftp/TAG/sxspell-1.0.0.2006-06-16.tar.gz",
 		   #SVN         => "$atollsvn/lingwb/sxspell/trunk",
-		   PROJECT     => 'lingwb',
+		   PROJECT     => $lingwb,
 # 		   DEPEND      => { lefff           => 1,
 # 				    syntax          => 1,
 # 				}, 
@@ -279,7 +284,7 @@ Packg::register( { NAME        => 'text2dag',
 		   TYPE        => $binary,
 		   FTP         => "$atollftp/TAG/text2dag-1.0.0.2006-06-16.tar.gz",
 		   #SVN         => "$atollsvn/lingwb/text2dag/trunk",
-		   PROJECT     => 'lingwb',
+		   PROJECT     => $lingwb,
 # 		   DEPEND      => { lefff        => 1,
 # 				    syntax       => 1, 
 # 				},
@@ -296,7 +301,7 @@ Packg::register( { NAME        => 'lingpipe',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/lingpipe-0.2.tar.gz",
 		   SVN         => "$atollsvn/lingwb/lingpipe/trunk",
-		   PROJECT     => 'lingwb',
+		   PROJECT     => $lingwb,
 		   INSTALLED   => ["bin/lingpipe",
 				   "bin/lingpiped",
 				   "share/lingpipe/lingpipe.xsl",
@@ -305,14 +310,14 @@ Packg::register( { NAME        => 'lingpipe',
 		   });
 
 
-# project metagrammar toolkit
+# project Metagrammar Toolkit
 #################################################################
 
 Packg::register( { NAME        => 'mgcomp',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/mgcomp-1.4.1.tar.gz",
 		   SVN         => "$atollsvn/mgkit/mgcomp/trunk",
-		   PROJECT     => 'mgkit',
+		   PROJECT     => $mgkit,
 		   DEPEND      => { DyALog => 1 },
 		   INSTALLED   => ["bin/mgcomp"],
 		   VERSION     => ["1.4.1", "pkg-config", "--modversion mgcomp"],
@@ -322,7 +327,7 @@ Packg::register( { NAME        => 'mgtools',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/mgtools-2.0.0.tar.gz",
 		   SVN         => "$atollsvn/mgkit/mgtools/trunk",
-		   PROJECT     => 'mgkit',
+		   PROJECT     => $mgkit,
 		   DEPEND      => { libxml2 => 1 },
 		   INSTALLED   => ["share/aclocal/mgtools.m4"],
 		   VERSION     => ["2.0.0", "mgtools-config", "--version"],
@@ -332,7 +337,7 @@ Packg::register( { NAME        => 'frmg',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/frmg-1.0.2.tar.gz",
 		   SVN         => "$atollsvn/mgkit/frmg/trunk",
-		   PROJECT     => 'mgkit',
+		   PROJECT     => $mgkit,
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}"],
 		   DEPEND      => { DyALog          => 1,
 				    'dyalog-xml'    => 1,
@@ -354,7 +359,7 @@ Packg::register( { NAME        => 'biomg',
 		   TYPE        => $autotools,
 		   #FTP TODO : release
 		   SVN         => "$atollsvn/mgkit/biomg/trunk",
-		   PROJECT     => 'mgkit',
+		   PROJECT     => $mgkit,
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}"],
 		   DEPEND      => { DyALog           => 1,
 				    'dyalog-xml'     => 1,
@@ -377,7 +382,7 @@ Packg::register( { NAME        => 'tag_utils',
 		   TYPE        => $perl,
 		   FTP         => "$atollftp/TAG/tag_utils-1.11.tar.gz",
 		   SVN         => "$atollsvn/mgkit/tag_utils/trunk",
-		   PROJECT     => 'mgkit',
+		   PROJECT     => $mgkit,
 		   CPAN        => [ 'Getopt::Mixed',
 				    'XML::Parser',
 				    'DBI', 
@@ -397,7 +402,7 @@ Packg::register( { NAME        => 'alexina-tools',
 		   TYPE        => $autotools,
 		   #FTP TODO : release
 		   SVN         => "$atollsvn/alexina/alexina-tools/trunk",
-		   PROJECT     => 'alexina',
+		   PROJECT     => 'Alexina',
 		   DEPEND      => { lexed => 1 },
 		   INSTALLED   => ["share/alexina-tools",
 				   "share/aclocal/alexina.m4"],
@@ -408,7 +413,7 @@ Packg::register( { NAME        => 'lefff',
 		   #FTP TODO : release
 		   SVN         => "$atollsvn/alexina/lefff/trunk",
 		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools"],
-		   PROJECT     => 'alexina',
+		   PROJECT     => 'Alexina',
 		   DEPEND      => { 'alexina-tools' => 1,
 				    lexed => 1 ,
 				    },
@@ -420,6 +425,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 		   #FTP
 		   SVN         => "$atollsvn/alexina/lefff-frmg/trunk",
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff"],
+		   PROJECT     => 'Alexina',
 		   DEPEND      => { lexed => 1,
 				    lefff => 1,
 				    },
@@ -596,6 +602,19 @@ if ($config->version) {
     exit;
 }
 
+if ($config->project) {
+
+    my @packages = sort keys (%Packg::package_list);
+
+    foreach my $pkg_name (@packages) {
+	my $pkg = $Packg::package_list{$pkg_name};
+	print $pkg->{NAME}, " => ", $pkg->{PROJECT}, "\n"
+	    if (!$pkg->{NONLOCALDEP} && $pkg->{PROJECT});
+    }
+
+    exit;
+}
+
 # check dependencies of this script
 # print message to user and exit if a dependency is missing or not up to date
 sub check_atoll_dep {
@@ -610,6 +629,13 @@ sub check_atoll_dep {
 	print "In order to run $0 you need:\n", $message;
 	exit;
     }
+
+    my $autoconf = $Packg::package_list{autoconf};
+    if ($autoconf->version eq '2.59') {
+	my $lexed = $Packg::package_list{lexed};
+	$lexed->{REVISION} = '1076';
+    }
+    
 }
 
 # run install
@@ -640,7 +666,7 @@ sub update {
 
     foreach my $package (@packages) {
 	if(!exists $Packg::package_list{$package}) {
-	    verbose "Package $package does not exist.";
+	    verbose "\nPackage '$package' does not exist...\n";
 	    die;
 	}
 	else {
@@ -914,7 +940,11 @@ where the options are
   	 
 =item --dependencies              (to list the dependencies needed to run this script) 	 
   	 
-=item --version                   (to print versions of Atoll packages) 	 
+=item --version                   (to print versions of Atoll packages) 
+
+=item --skip_cpan		  (to skip installation of CPAN modules)
+
+=item --project                   (to print Gforge project name of each package)
   	 
 =back
 

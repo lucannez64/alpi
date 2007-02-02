@@ -5,14 +5,16 @@
     - connection to Internet :) (because the script retrieves the
       packages through FTP or Subversion)
 
-    - Subversion
+    - Subversion (if you choose to retrieve the sources from our SVN repository)
     - autoconf 2.59 (command 'autoreconf' should work)
     - automake 1.9
     - libtool 1.5
     - pkg-config 0.15.0
-    - perlcc [ For lefff ] is part of the rpm perl-devel
+
+    - makeinfo [ for DyALog ] is part of rpm texinfo
+    - perlcc [ For Lefff ] is part of the rpm perl-devel
+    - recode [ For Lefff ]
     - xsltproc [ For biotim ] is part of the rpm libxslt-proc
-    - recode
     - bison
     - flex
     - dillo (optional) 
@@ -39,7 +41,7 @@
 *** How to install ***
 
     You should not run the script as root to install the whole
-    chain. It is installed locally. If you wish to install certain
+    chain. It is installed locally. If you wish to install some
     dependencies as root, please check section 'install as root'
     below.
 
@@ -91,6 +93,8 @@
     --force                     (to force installation)
     --dependencies              (to list the dependencies needed to run this script)
     --version                   (to print versions of Atoll packages)
+    --skip_cpan			(to skip installation of CPAN modules)
+    --project			(to print Gforge project name of each package)
 
 
 --config
@@ -215,17 +219,17 @@
 
     You can choose to install some dependencies as root before running
     installatoll.pl, so that these will not be installed locally. These
-    packages are:
+    packages are (Mandriva rpm in parentheses):
 
-    - libgc1-devel
-    - libsqlite3_0-devel
-    - libxml2-devel
-    - libxslt1-devel
-    - libxslt-proc
+    - Boehm's Garbage Collector (libgc1-devel)
+    - sqlite3 (libsqlite3_0-devel, sqlite3-tools)
+    - sqlite3 (sqlite3-tools)
+    - libxml2 (libxml2-devel)
+    - libxslt (libxslt1-devel, libxslt-proc)
     - graphviz
 
-    The following command (for Mandrake) will install the rpm:
-    - urpmi <pkgname>
+    The following command (for Mandriva) will install the rpm:
+    - urpmi <rpm_name>
 
     And here are the Perl dependencies you can install as root:
 

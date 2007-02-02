@@ -3,7 +3,6 @@ use strict;
 use IPC::Run qw( run timeout ) ;
 use File::Basename;
 
-# super class of each package
 
 our %package_list;
 our $config;
@@ -61,14 +60,13 @@ sub cmd
     if (!$ok) {
 	return 0 if ($cmd eq 'pkg-config' || $cmd eq 'dyalog-config'); # don't exit on this error
 	warn "\n$self->{NAME} not installed\n",
-	     "Check ", $config->prefix , "/install.log for details\n";
+	     "Check install.log for details\n";
 	exit;
     }
 
     return $out;
 }
 
-# download tarball from ftp
 sub fetch_from_ftp {
     my $self = shift;
     my $url;
@@ -97,7 +95,6 @@ sub fetch_from_ftp {
 	system "rm -rf $self->{NAME}\n"; # TODO do not use system
     }
 
-    # untar
     $self->cmd( msg => "untar",
 		cmd => "tar",
 		options => ["xzvf","$local"]
@@ -111,9 +108,6 @@ sub fetch_from_ftp {
     chdir $self->{NAME};
 }
 
-# svn checkout: download sources
-# the developper gforge name is specified in doit.pl
-# the developper can specify a svn revision number in doit.pl
 sub fetch_from_svn {
     my $self = shift;
     my $dev = $config->gforge_user;
@@ -158,7 +152,7 @@ sub fetch_from_svn {
     }
 }
 
-# download sources, returns true if ok
+# download sources
 sub download
 {
     my $self = shift;
@@ -229,7 +223,6 @@ sub version
 }
 
 # checks if package is already installed
-# returns 1 if up to date, else returns 0
 sub uptodate
 {
     my $self = shift;
@@ -319,7 +312,6 @@ sub postprocess
 }
 
 
-# update package
 sub update 
 {
     my $self = shift;
