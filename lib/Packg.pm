@@ -69,6 +69,9 @@ sub cmd
 
 sub fetch_from_ftp {
     my $self = shift;
+
+    return 0 if ($self->uptodate());
+
     my $url;
     if ($self->{FTP}){
 	$url = $self->{FTP};
@@ -136,7 +139,6 @@ sub fetch_from_svn {
 	     eq '0' ) {
 	    
 	    print STDERR "cannot fetch from svn: check gforge name or ssh key\n";
-	    return 0;
 	}
 
 	chdir $self->{NAME};
@@ -145,14 +147,19 @@ sub fetch_from_svn {
     # else update
     elsif (-d "$self->{NAME}/.svn/"){ 
 	chdir $self->{NAME};	
-	$self->cmd( msg => "updating from svn",
-		    cmd => 'svn',
-		    options => [qw/up ./, $rev]
-		    );
+	my $out = $self->cmd( msg => "updating from svn",
+			      cmd => 'svn',
+			      options => [qw/up ./, $rev]
+			      );
+
+	my $n = () = ($out =~ m/\n/g);
+	return 0 if ($n == 1);
     }
+
+    return 1;
 }
 
-# download sources
+# download sources: return 1 if new installation is necessary
 sub download
 {
     my $self = shift;
@@ -160,11 +167,11 @@ sub download
     chdir $config->src;
 
     if ($config->gforge_user && $self->{SVN}){
-	$self->fetch_from_svn;
+	return $self->fetch_from_svn;
     }
     else {
 	die "There is no release for this package." if (!$self->{FTP});
-	$self->fetch_from_ftp;
+	return $self->fetch_from_ftp;
     }
 }
 
@@ -222,7 +229,6 @@ sub version
     return 0;
 }
 
-# checks if package is already installed
 sub uptodate
 {
     my $self = shift;
@@ -246,7 +252,7 @@ sub uptodate
     }
 
     # check if a file is missing
-    elsif (exists $self->{INSTALLED}) {
+    if (exists $self->{INSTALLED}) {
 	my $installed = 1;
 	foreach my $file (@{$self->{INSTALLED}}) {
 	    if (!-e "/usr/$file") {
@@ -260,14 +266,10 @@ sub uptodate
 	    }
 	}
     }
-    else {
-	return 0;
-    }
 
     my $uptodate = "$self->{NAME} is up to date";
     $uptodate   .= " ($version)" if ($version);
     verbose $uptodate unless $config->dependencies;
-    $self->{UPDATED} = 1;
     return 1;
 }
 
@@ -315,26 +317,33 @@ sub postprocess
 sub update 
 {
     my $self = shift;
-
-    return if ( ($self->{UPDATED}) || $self->uptodate() );
+    return if ($self->{UPDATED});
 
     $self->update_depend(); # update dependencies first
+
     Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
-    $self->download(); # download sources
 
-    $self->install(); # different install according to pkg type (Autotools, Perl...)
-
-    if (-f "Makefile" && $self->{TYPE} ne 'Syntax') {
-	$self->cmd( msg => "make", cmd => 'make');
-	$self->cmd( msg => "install", cmd => 'make', options => ['install']);
+    if ($self->download()) {
+	$self->install(); # different install according to pkg type (Autotools, Perl...)
+	if (-f "Makefile" && $self->{TYPE} ne 'Syntax') {
+	    $self->cmd( msg => "make", cmd => 'make');
+	    $self->cmd( msg => "install", cmd => 'make', options => ['install']);
+	}
+	$self->postprocess if ($self->{POSTPROCESS});
     }
-
-    $self->postprocess if ($self->{POSTPROCESS});
 
     chdir "$config->prefix/";
     $self->{UPDATED} = 1;   
     verbose "done";
-    
+}
+
+sub makedist
+{
+    my $self = shift;
+    Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";    
+    chdir $config->prefix."/src/".$self->{NAME};
+    $self->cmd( msg => "make dist", cmd => 'make', options => ['dist']);
+    verbose "done";
 }
 
 1;
