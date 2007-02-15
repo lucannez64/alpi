@@ -121,18 +121,13 @@ my $mgkit     = 'Metagrammar Toolkit';
 
 Packg::register( { NAME        => 'DyALog',
 		   TYPE        => $autotools,
-		   # PB with release because of incompatibility with gcc
 		   FTP         => "$atollftp/DyALog/DyALog-1.11.2.tar.gz",
 		   SVN         => "$atollsvn/dyalog/DyALog/trunk",
 		   CONFIGURE   => ["--includedir=/usr/lib"],
 		   PROJECT     => 'dyalog',
-		   DEPEND      => { 'gc6.6'  => 1,
-				    #flex     => 1,
-				    #byacc    => 1,
-				    #texinfo  => 1
-				},
+		   DEPEND      => { 'gc6.6'  => 1 },
 		   VERSION     => ["1.11.2", "dyalog-config", "--version"],
-		   CPAN        => ['Test::Cmd'] ## optional
+		   CPAN        => ['Test::Cmd'],
 	       });
 
 Packg::register( { NAME        => 'dyalog-xml',
@@ -196,7 +191,7 @@ Packg::register( { NAME        => 'sxpipe-data',
 
 Packg::register( { NAME        => 'Lingua-Matcher',
 		   TYPE        => $perl,
-		   #FTP TODO : release
+		   FTP         => "$atollftp/TAG/Lingua-Matcher-0.1.tar.gz",
 		   SVN         => "$atollsvn/lingwb/Lingua-Matcher/trunk",
 		   PROJECT     => $lingwb,
 		   CPAN        => ['Regexp::Assemble'],
@@ -332,7 +327,7 @@ Packg::register( { NAME        => 'frmg',
 
 Packg::register( { NAME        => 'biomg',
 		   TYPE        => $autotools,
-		   #FTP TODO : release
+		   FTP         => "$atollftp/TAG/biomg-0.0.1.tar.gz",
 		   SVN         => "$atollsvn/mgkit/biomg/trunk",
 		   PROJECT     => $mgkit,
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}"],
@@ -955,7 +950,7 @@ pages:
 
 =item DyALog                      : http://dyalog.gforge.inria.fr
 
-=item "  "                        : http://atoll.inria.fr/~clerger/DyALog/DyALog.html
+=item "  "                        : http://atoll.inria.fr/dyalog.en.html
 
 =item ATOLL Linguistic Workbench  : http://lingwb.gforge.inria.fr 
 
