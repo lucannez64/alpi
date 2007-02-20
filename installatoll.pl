@@ -1,11 +1,11 @@
 #!/usr/bin/perl -w
 use strict;
 use AppConfig qw/:argcount :expand/;
-use lib::Packg;
-use lib::Packg::Perl;
-use lib::Packg::Autotools;
-use lib::Packg::Syntax;
-use lib::Packg::Binary;
+use Packg;
+use Packg::Perl;
+use Packg::Autotools;
+use Packg::Syntax;
+use Packg::Binary;
 use CPAN;
 
 # read configuration file / parse command line arguments
