@@ -11,10 +11,10 @@
     - libtool 1.5
     - pkg-config 0.15.0
 
-    - makeinfo [ for DyALog ] is part of rpm texinfo
-    - perlcc [ For Lefff ] is part of the rpm perl-devel
+    - makeinfo [ for DyALog ] is part of Mandriva rpm texinfo
+    - perlcc [ For Lefff ] is part of Mandriva rpm perl-devel
     - recode [ For Lefff ]
-    - xsltproc [ For biotim ] is part of the rpm libxslt-proc
+    - xsltproc [ For biotim ] is part of Mandriva rpm libxslt-proc
     - bison
     - flex
     - dillo (optional) 
@@ -226,7 +226,7 @@
     - sqlite3 (sqlite3-tools)
     - libxml2 (libxml2-devel)
     - libxslt (libxslt1-devel, libxslt-proc)
-    - graphviz
+    - GraphViz
 
     The following command (for Mandriva) will install the rpm:
     - urpmi <rpm_name>

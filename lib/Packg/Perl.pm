@@ -3,7 +3,7 @@ package Packg::Perl;
 use strict;
 use base qw/Packg/;
 
-# this pkg is a perl pkg: contains Makefile.pl
+# this pkg is a perl pkg: contains Makefile.PL
 
 sub version {
     my $self = shift;

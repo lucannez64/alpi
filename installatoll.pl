@@ -1,13 +1,11 @@
 #!/usr/bin/perl -w
 use strict;
 use AppConfig qw/:argcount :expand/;
-
 use lib::Packg;
 use lib::Packg::Perl;
 use lib::Packg::Autotools;
 use lib::Packg::Syntax;
 use lib::Packg::Binary;
-
 use CPAN;
 
 # read configuration file / parse command line arguments
@@ -24,13 +22,13 @@ my $config = AppConfig->new(
 			    "port=s"        => {DEFAULT => 9043},
 			    "user=s"        => {DEFAULT => ''},
 			    "group=s"       => {DEFAULT => 'atoll'},
-			    "gforge_user=s" => {DEFAULT => ''}, # for svn+ssh
+			    "gforge_user=s" => {DEFAULT => ''},
 			    "makedist=s@ "  => {DEFAULT => []},
 			    "force!"        => {DEFAULT => 0},
-			    "dependencies!" => {DEFAULT => 0}, # list missing dependencies
+			    "dependencies!" => {DEFAULT => 0},
 			    "version!"      => {DEFAULT => 0},
-			    "skip_cpan!"    => {DEFAULT => 0}, # skip cpan connection/update
-			    "project!"      => {DEFAULT => 0}, # give project name for ATOLL packages
+			    "skip_cpan!"    => {DEFAULT => 0},
+			    "project!"      => {DEFAULT => 0},
 			    "makedist!"     => {DEFAULT => 0},
                            );
 
@@ -48,12 +46,11 @@ if (-r $conffile) {
     $config->file("$conffile")
 	|| die "can't open or process configuration file $conffile";
 }
-#print "\ninc\n\n", sort keys %INC, "\n\n";
+
 $config->args();
 
 my $prefix      = $config->prefix;
-#my $src         = $config->src;
-my $src         = "$prefix/src";
+my $src         = $config->src;
 my $vardir      = $config->vardir;
 my $perlversion = sprintf("%vd",$^V);
 my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie";
@@ -496,49 +493,35 @@ Packg::register( { NAME        => 'automake',
 
 #################################################################
 
+my @packages = @{$config->package};
+@packages = sort keys(%Packg::package_list) unless (@packages);
 
 
 if ($config->makedist) {
-
-    my @packages = @{$config->package};
-    @packages = sort keys(%Packg::package_list) unless (@packages);
-    
     foreach my $package (@packages) {
 	my $pkg = $Packg::package_list{$package};
 	$pkg->makedist;
     }
-
     exit;
 }
 
 
-# option dependencies
-# list dependencies
+# print dependencies
 if ($config->dependencies) {
-
-    my @packages = @{$config->package};
-    @packages = sort keys(%Packg::package_list) unless (@packages);
-    
-    # required Perl modules
     print join("\n", cpan_dependencies(@packages)), "\n\n";
-    
-    # print non local dependencies
-    check_nonlocaldep(@packages);
-
+    print_nonlocaldep(@packages);
     exit;
 }
 
-# print required non local dependencies
-sub check_nonlocaldep {
+sub print_nonlocaldep {
 
     foreach my $package (@_) {
 	my $pkg = $Packg::package_list{$package};
-
 	
 	next if ($pkg->{DEPCHECK});
 	next if ($pkg->{ATOLLDEP} && !$config->gforge_user);
 
-	check_nonlocaldep( keys %{$pkg->{DEPEND}} ) if $pkg->{DEPEND};
+	print_nonlocaldep( keys %{$pkg->{DEPEND}} ) if $pkg->{DEPEND};
 
 	if ($pkg->{NONLOCALDEP} && !$pkg->uptodate()) {
 	    my $dep = $pkg->{NAME};
@@ -550,16 +533,12 @@ sub check_nonlocaldep {
 
 }
 
-# option version
 # print versions of atoll packages
 if ($config->version) {
 
-    my @packages = @{$config->package};
-    @packages = sort keys(%Packg::package_list) unless (@packages);
-
     foreach my $package (@packages) {
 	if(!exists $Packg::package_list{$package}) {
-	    verbose "Package $package does not exist.";
+	    verbose "Package '$package' does not exist.";
 	    die;
 	}
 	else {
@@ -576,19 +555,15 @@ if ($config->version) {
 
 if ($config->project) {
 
-    my @packages = sort keys (%Packg::package_list);
-
     foreach my $pkg_name (@packages) {
 	my $pkg = $Packg::package_list{$pkg_name};
 	print $pkg->{NAME}, " => ", $pkg->{PROJECT}, "\n"
 	    if (!$pkg->{NONLOCALDEP} && $pkg->{PROJECT});
     }
-
     exit;
 }
 
 # check dependencies of this script
-# print message to user and exit if a dependency is missing or not up to date
 sub check_atoll_dep {
     my @packages = values (%Packg::package_list);
     my $message = '';
@@ -607,10 +582,8 @@ sub check_atoll_dep {
 	my $lexed = $Packg::package_list{lexed};
 	$lexed->{REVISION} = '1076';
     }
-    
 }
 
-# run install
 if ($config->run) {
     check_atoll_dep() if ($config->gforge_user);
     emit_setenv_script();
@@ -629,12 +602,7 @@ close(LOG);
 ##############################
 sub update {
 
-    # install packages specified in config file / passed as args
-    # or install all packages if no args
-    my @packages = @{$config->package};
-    @packages = sort keys(%Packg::package_list) unless (@packages);
-
-    update_cpan_modules(@packages) unless ($config->skip_cpan); # cpan dependencies
+    update_cpan_modules(@packages) unless ($config->skip_cpan); 
 
     foreach my $package (@packages) {
 	if(!exists $Packg::package_list{$package}) {
@@ -736,10 +704,7 @@ sub build_graph {
 				    fontname => 'Courier',
 				    fontsize => '11.0'
 				},
-			  #width  => '14',
-			  #height => '6'
 			  );
-    
     addnodes($g, @packages);
     $g->as_gif($config->src."/ATOLL.gif");
 }
@@ -948,9 +913,7 @@ pages:
 
 =over 4
 
-=item DyALog                      : http://dyalog.gforge.inria.fr
-
-=item "  "                        : http://atoll.inria.fr/dyalog.en.html
+=item DyALog                      : http://atoll.inria.fr/dyalog.en.html
 
 =item ATOLL Linguistic Workbench  : http://lingwb.gforge.inria.fr 
 
@@ -987,12 +950,12 @@ note: the content of F<setenv.sh> may also be directly included in your F<.bash_
 Then, something like the following line should work !
       echo "il mange une pomme" |\
       easy.pl |\
-      tig_parser ${ATOLL_PREFIX}/share/frmg/smallheader.tag - -forest
+      tig_parser ${ATOLL_PREFIX}/share/frmg/small_header.tag - -forest
 
 To get a graphical view of the forest, try something like
       echo "il mange une pomme" | \
       easy.pl | \
-      tig_parser ${ATOLL_PREFIX}/share/frmg/smallheader.tag - -forest |\
+      tig_parser ${ATOLL_PREFIX}/share/frmg/small_header.tag - -forest |\
       forest_convert.pl -f lp -t dep |\
       dot -Tgif |\
       display
@@ -1076,11 +1039,11 @@ detections, ... (use lingpipe, sxspell, text2dag)
 
 =item * syntax          : to build parsers (ATOLL)
 
-=item * sqlite
+=item * sqlite          : C library that implements an SQL database engine
 
-=item * libxml2
+=item * libxml2         : XML C parser and toolkit
 
-=item * libxslt
+=item * libxslt         : XSLT C library
 
 =item * dyalog-xml      : A small API in DyALog for libxml2
 
@@ -1168,4 +1131,3 @@ where you can access the following informations
 
 
 =cut
-

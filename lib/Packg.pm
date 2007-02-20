@@ -14,21 +14,17 @@ sub ini
     %LENV   = %{$_[0]};
 }
 
-# create and return object Packg 
 sub new
 {
     my ($class, $fields) = @_;
     my $self = bless $fields, $class;
-
     return $self;
 }
-
 
 # TODO changer verbose
 sub verbose {
     main::verbose (@_);
 }
-
 
 # create pkg and add it to package_list
 sub register
@@ -144,7 +140,6 @@ sub fetch_from_svn {
 	chdir $self->{NAME};
     }
 
-    # else update
     elsif (-d "$self->{NAME}/.svn/"){ 
 	chdir $self->{NAME};	
 	my $out = $self->cmd( msg => "updating from svn",
@@ -342,7 +337,7 @@ sub makedist
     my $self = shift;
     Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";    
     chdir $config->prefix."/src/".$self->{NAME};
-    $self->cmd( msg => "make dist", cmd => 'make', options => ['dist']);
+    $self->cmd( msg => "make dist", cmd => 'make', options => ['distcheck']);
     verbose "done";
 }
 

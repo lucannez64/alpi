@@ -2,10 +2,7 @@ package Packg::Syntax;
 
 use strict;
 use File::Basename;
-
 use base qw/Packg/;
-
-# installs syntax
 
 sub install {
     my $self = shift;
@@ -33,9 +30,5 @@ sub install {
 		cmd => 'make',
 		options => [qw/nickel chrome -f hypergenese/]
 		);
-    #chdir("../");
-#     $self->cmd( msg => 'build libsx6.0.O2.a',
-# 		cmd => './build_O2_libsx.sh'
-# 		);
 }
 1;
