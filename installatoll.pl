@@ -58,7 +58,7 @@ my $atollsvn    = "scm.gforge.inria.fr/svn";
 my $graphviz    = 0;
 my %LENV;
 my $setenv_script;
-my $parserd_service_script;
+my $parserd_setenv_script;
 
 initenv();
 
@@ -590,7 +590,7 @@ if ($config->run) {
     update();
     verbose "\nThe ATOLL linguistic processing chain is installed under $prefix.\n";
     verbose("\n**** Please source $setenv_script before using packages");
-    verbose("**** Please run $parserd_service_script to start/stop parserd server");
+    verbose("**** Please run $parserd_setenv_script to start/stop parserd server");
     verbose("**** Type 'svn update' to update this local installation.");
 }
 close(LOG);
@@ -821,9 +821,9 @@ EOF
   #verbose("\n**** Please source $setenv_script before using packages");
 
 
-  ## parserd_service script
-  $parserd_service_script = $LENV{SBINDIR}."/parserd_service";
-  open(SCRIPT,">$parserd_service_script") || die "can't open $parserd_service_script: $!";
+  ## parserd_setenv script
+  $parserd_setenv_script = $LENV{SBINDIR}."/parserd_setenv";
+  open(SCRIPT,">$parserd_setenv_script") || die "can't open $parserd_setenv_script: $!";
   print SCRIPT <<EOF;
 ## Source this file or add it to your .bash_profile
 
@@ -841,8 +841,8 @@ exec \$ATOLL_PREFIX/sbin/parserd_service \$*
 EOF
   close(SCRIPT);
 
-  chmod 0755, $parserd_service_script;
-  #verbose("**** Please run $parserd_service_script to start/stop parserd server");
+  chmod 0755, $parserd_setenv_script;
+  #verbose("**** Please run $parserd_setenv_script to start/stop parserd server");
 }
 
 =head1 NAME
@@ -926,8 +926,8 @@ pages:
 =head1 USING THE FRENCH PROCESSING CHAIN
 
 The server of parser may be started and stopped by the following commands
-     <prefix>/sbin/parserd_service start
-     <prefix>/sbin/parserd_service stop
+     <prefix>/sbin/parserd_setenv start
+     <prefix>/sbin/parserd_setenv stop
 
 The server runs on port specified by the option B<--port> [default 9043] under
 identity specified by B<--user> and B<--group>
@@ -961,7 +961,7 @@ To get a graphical view of the forest, try something like
       display
 
 B<forest_convert.pl> (package B<forest_utils>) has many conversion
-options, most of them similar to the one used by B<testparser>
+options, most of them similar to the ones used by B<testparser>
 
 =head1 A LINGUISTIC TOOLKIT TO DESIGN GRAMMARS
 
