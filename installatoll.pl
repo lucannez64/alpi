@@ -577,8 +577,7 @@ sub check_atoll_dep {
 	exit;
     }
 
-    my $autoconf = $Packg::package_list{autoconf};
-    if ($autoconf->version eq '2.59') {
+    if ($Packg::package_list{autoconf}->version ne '2.60') {
 	my $lexed = $Packg::package_list{lexed};
 	$lexed->{REVISION} = '1076';
     }

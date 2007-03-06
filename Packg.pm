@@ -318,7 +318,7 @@ sub update
 
     Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
 
-    if ($self->download()) {
+    if ($self->download() || ($config->force && !$self->{NONLOCALDEP})) {
 	$self->install(); # different install according to pkg type (Autotools, Perl...)
 	if (-f "Makefile" && $self->{TYPE} ne 'Syntax') {
 	    $self->cmd( msg => "make", cmd => 'make');

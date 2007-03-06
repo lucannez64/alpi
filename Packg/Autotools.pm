@@ -1,6 +1,7 @@
 package Packg::Autotools;
 
 use strict;
+use File::Basename;
 use base qw/Packg/;
 
 # this pkg uses autotools
@@ -10,6 +11,28 @@ use base qw/Packg/;
 sub autoreconf
 {
     my $self = shift;
+
+    # incompatibility with autoconf 2.60
+    # _AC_SRCPATHS replaced by _AC_SRCDIRS in configure.ac
+    if($self->{NAME} eq 'DyALog' && $Packg::package_list{autoconf}->version eq '2.60') {
+	my $dir = fileparse($Packg::config->src."/DyAlog/");
+	my $old = $dir."configure.ac";
+	my $new = $dir."configure.ac.new";
+	open(OLD, "<", $old) or die "can't open $old: $!";
+	open(NEW, ">", $new) or die "can't open $new: $!";
+	while (<OLD>) {
+	    if (/^_AC_SRCPATHS/) {
+		print NEW "_AC_SRCDIRS([\".\"])";
+	    }
+	    else {
+		print NEW $_;
+	    }
+	}
+	close(OLD)                or die "can't close $old: $!";
+	close(NEW)                or die "can't close $new: $!";
+	rename($old, "$old.orig") or die "can't rename $old to $old.orig: $!";
+	rename($new, $old)        or die "can't rename $new to $old: $!";
+    }
 
     # export automake env variable
     $ENV{AUTOMAKE} = "automake-dyalog" if (exists $self->{DEPEND}->{DyALog});
