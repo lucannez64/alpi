@@ -306,7 +306,8 @@ Packg::register( { NAME        => 'frmg',
 		   FTP         => "$atollftp/TAG/frmg-1.0.2.tar.gz",
 		   SVN         => "$atollsvn/mgkit/frmg/trunk",
 		   PROJECT     => $mgkit,
-		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}"],
+		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
+				   "--sysconfdir=$LENV{ETC}"],
 		   DEPEND      => { DyALog          => 1,
 				    'dyalog-xml'    => 1,
 				    'dyalog-sqlite' => 1,
@@ -318,8 +319,7 @@ Packg::register( { NAME        => 'frmg',
 				    'forest_utils'  => 1,
 				    'libxslt'       => 1,
 				},
-		   POSTPROCESS => { 'register_parsers' => 1},
-		   VERSION     => ["1.0.2", "pkg-config", "--modversion frmg"], # rev 310
+		   VERSION     => ["1.0.2", "pkg-config", "--modversion frmg"],
 	       });
 
 Packg::register( { NAME        => 'biomg',
@@ -340,7 +340,6 @@ Packg::register( { NAME        => 'biomg',
 				    'libxslt'        => 1,
 				    'Lingua-Matcher' => 1,
 				},
-		   POSTPROCESS => { 'register_parsers' => 1},
 		   VERSION     => ["0.0.1", "pkg-config", "--modversion biomg"], 
 	       });
 
@@ -931,7 +930,7 @@ The server of parser may be started and stopped by the following commands
 The server runs on port specified by the option B<--port> [default 9043] under
 identity specified by B<--user> and B<--group>
 
-The server may be directly accessed (with telnet for instance) or
+The server may be directly accessed (with telnet for instance, with command 'telnet localhost 9043') or
 indirectly through the command B<testparser>
 
       echo "il mange une pomme" | testparser -t - -p <port> -time -stats -d dep [options*]

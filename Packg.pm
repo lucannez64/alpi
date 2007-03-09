@@ -299,12 +299,6 @@ sub postprocess
 	elsif ($process eq 'update_conf') {
 	    $self->update_conf();
 	}
-	elsif ($process eq 'register_parsers') {
-	    $self->cmd(msg => 'register parsers',
-		       cmd => 'register_parsers',
-		       options => [qw/-a parserd.conf/, "$LENV{ETC}/parserd.conf"]
-		       );
-	}
     }
 }
 
