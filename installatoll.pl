@@ -808,7 +808,7 @@ export ATOLL_PREFIX="$LENV{PREFIX}"
 #export LC_ALL=fr_FR
 export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
-export PATH="\$ATOLL_PREFIX/bin/:\$ATOLL_PREFIX/share/frmg/:\$PATH"
+export PATH="\$ATOLL_PREFIX/bin/:\$ATOLL_PREFIX/share/frmg/:\$ATOLL_PREFIX/share/biomg/:\$ATOLL_PREFIX/sbin/:\$PATH"
 export LDFLAGS="-L\${ATOLL_PREFIX}/lib"
 export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl/:\${ATOLL_PREFIX}/lib/perl5:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\${ATOLL_PREFIX}/share/automake-1.9/:\$PERL5LIB"
 export PKG_CONFIG_PATH="\${ATOLL_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
@@ -833,7 +833,7 @@ export ATOLL_PREFIX="$LENV{PREFIX}"
 #export LC_ALL=fr_FR
 export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
-export PATH="\$ATOLL_PREFIX/bin/:\$PATH"
+export PATH="\$ATOLL_PREFIX/bin/:\$ATOLL_PREFIX/sbin/:\$PATH"
 export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl/:\${ATOLL_PREFIX}/lib/perl5:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\$PERL5LIB"
 
 exec \$ATOLL_PREFIX/sbin/parserd_service \$*
