@@ -146,8 +146,24 @@
     registered as a 'referenced user' in our GForge projects Atoll
     Linguistic Workbench, DyALog, Metagrammar Toolkit and Alexina.
 
-    Then you need to set up ssh. See the GForge FAQ:
-    http://siteadmin.gforge.inria.fr/FAQ.html#Q6
+    Then you need to set up ssh (this section comes from the GForge FAQ
+    http://siteadmin.gforge.inria.fr/FAQ.html#Q6):
+      Generate a pair of rsa public/private keys:
+    - ssh-keygen -t rsa
+      Paste your public key (/.ssh/id_rsa.pub) in the gforge website. To
+    do this, you need to go to your account and then go to the Account
+    maintainance tab. At the bottom of the Account maintainance tab,
+    you should see a Shell Account Information section which contains
+    an [Edit keys] link. Paste your public key(s) in the empty field
+    below and click the Update  button.
+      ! A common problem is that the Shell Account Information field does
+    not appear in your account page. This usually happens because
+    you do not belong to any gforge project.
+      ! Please, be aware that uploading your ssh public key on the
+    server will not allow you to connect to the server immediately
+    through ssh. To do so, you will need to wait at most 24h. If your
+    connection is impossible 24h later, please, contact the server
+    administrators.
 
     Finally you should set up a ssh agent, so that you will not be
     prompted to type your passphrase each time installatoll.pl
