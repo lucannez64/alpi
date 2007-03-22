@@ -16,7 +16,7 @@ my $config = AppConfig->new(
 			    "aclocal=f"         => {DEFAULT => "aclocal-1.9"},
 			    "archive=f"         => {DEFAULT => "frmgchain"},
 			    "package|pkg=s@ "   => {DEFAULT => []}, 
-			    "vardir=f"          => {DEFAULT => "/tmp/exportbuild"},
+			    "vardir=f"          => {DEFAULT => ''},
 			    "run!"              => {DEFAULT => 1},
 			    "linux32!"          => {DEFAULT => 0},
 			    "port=s"            => {DEFAULT => 9043},
@@ -35,6 +35,7 @@ my $config = AppConfig->new(
 
 my $conffile = 'install.conf';
 
+## check a few options
 # test if 64b
 if (!$config->linux32) {
     my $bit = `uname -m`;
@@ -42,6 +43,15 @@ if (!$config->linux32) {
 	die "Please set option linux32 to 1.\n";
     }
 }
+if ($config->user eq '') {
+    $config->set('user', `echo \$USER` );
+}
+if ($config->vardir eq '') {
+    my $user = $config->user;
+    chomp $user;
+    $config->set('vardir', "tmp/$user/exportbuild");
+}
+
 
 my @SAVEDARGS=@ARGV;
 
