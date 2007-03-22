@@ -1,6 +1,7 @@
 #!/usr/bin/perl -w
 use strict;
 use AppConfig qw/:argcount :expand/;
+use File::Basename;
 use Packg;
 use Packg::Perl;
 use Packg::Autotools;
@@ -10,29 +11,37 @@ use CPAN;
 
 # read configuration file / parse command line arguments
 my $config = AppConfig->new(
-                            "verbose!"      => {DEFAULT => 1},
-			    "prefix=f"      => {DEFAULT => "$ENV{HOME}/exportbuild"},
-			    "src=f"         => {DEFAULT => "$ENV{HOME}/exportbuild/src"},
-			    "aclocal=f"     => {DEFAULT => "aclocal-1.9"},
-			    "archive=f"     => {DEFAULT => "frmgchain"},
-			    "package=s@ "   => {DEFAULT => []}, 
-			    "vardir=f"      => {DEFAULT => "/tmp/exportbuild"},
-			    "run!"          => {DEFAULT => 1},
-			    "linux32!"      => {DEFAULT => 0},
-			    "port=s"        => {DEFAULT => 9043},
-			    "user=s"        => {DEFAULT => ''},
-			    "group=s"       => {DEFAULT => 'atoll'},
-			    "gforge_user=s" => {DEFAULT => ''},
-			    "makedist=s@ "  => {DEFAULT => []},
-			    "force!"        => {DEFAULT => 0},
-			    "dependencies!" => {DEFAULT => 0},
-			    "version!"      => {DEFAULT => 0},
-			    "skip_cpan!"    => {DEFAULT => 0},
-			    "project!"      => {DEFAULT => 0},
-			    "makedist!"     => {DEFAULT => 0},
+                            "verbose!"          => {DEFAULT => 1},
+			    "prefix=f"          => {DEFAULT => "$ENV{HOME}/exportbuild"},
+			    "aclocal=f"         => {DEFAULT => "aclocal-1.9"},
+			    "archive=f"         => {DEFAULT => "frmgchain"},
+			    "package|pkg=s@ "   => {DEFAULT => []}, 
+			    "vardir=f"          => {DEFAULT => "/tmp/exportbuild"},
+			    "run!"              => {DEFAULT => 1},
+			    "linux32!"          => {DEFAULT => 0},
+			    "port=s"            => {DEFAULT => 9043},
+			    "user=s"            => {DEFAULT => ''},
+			    "group=s"           => {DEFAULT => 'atoll'},
+			    "gforge_user|gf=s"  => {DEFAULT => ''},
+			    "makedist=s@ "      => {DEFAULT => []},
+			    "force|f!"          => {DEFAULT => 0},
+			    "dependencies|dep!" => {DEFAULT => 0},
+			    "version|v!"        => {DEFAULT => 0},
+			    "skip_cpan!"        => {DEFAULT => 0},
+			    "project!"          => {DEFAULT => 0},
+			    "makedist!"         => {DEFAULT => 0},
+			    "rev|r!"            => {DEFAULT => 0},
                            );
 
 my $conffile = 'install.conf';
+
+# test if 64b
+if (!$config->linux32) {
+    my $bit = `uname -m`;
+    if ($bit =~ m/64/) {
+	die "Please set option linux32 to 1.\n";
+    }
+}
 
 my @SAVEDARGS=@ARGV;
 
@@ -50,7 +59,7 @@ if (-r $conffile) {
 $config->args();
 
 my $prefix      = $config->prefix;
-my $src         = $config->src;
+my $src         = "$prefix/src";
 my $vardir      = $config->vardir;
 my $perlversion = sprintf("%vd",$^V);
 my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie";
@@ -68,10 +77,13 @@ print STDERR "prefix=$prefix\n";
 # open log file
 open(LOG,">install.log") || die "can't open log: $!";
 my $date = `date`;
+my $info = `uname -a`;
 chomp $date;
+chomp $info;
 verbose(<<EOF);
 Running $0 @SAVEDARGS
 $date
+$info
 ----------------------------------
 EOF
 
@@ -587,6 +599,14 @@ if ($config->run) {
     check_atoll_dep() if ($config->gforge_user);
     emit_setenv_script();
     update();
+
+    if ($config->rev) {
+	chdir $src;
+	open(FILE, ">versions.log") or die "can't open file: $!";
+	printf(FILE "@Packg::version");
+	close(FILE);
+    }
+
     verbose "\nThe ATOLL linguistic processing chain is installed under $prefix.\n";
     verbose("\n**** Please source $setenv_script before using packages");
     verbose("**** Please run $parserd_setenv_script to start/stop parserd server");
@@ -703,9 +723,12 @@ sub build_graph {
 				    fontname => 'Courier',
 				    fontsize => '11.0'
 				},
+			  height => 8,
+			  width  => 14
 			  );
     addnodes($g, @packages);
-    $g->as_gif($config->src."/ATOLL.gif");
+    $g->as_gif("$src/atoll.gif");
+    $g->as_text("$src/atoll.dot");
 }
 
 # add nodes to the graph
@@ -857,6 +880,8 @@ where the options are
 =over 4 	 
   	 
 =item --config=F<file>            (to read a specific config file [default F<install.conf>]) 	 
+
+=item --prefix=F<path>            [default F</home/toto/exportbuild>] 	 
   	 
 =item --vardir=F<path>            [default F</tmp/exportbuild>] 	 
   	 
@@ -900,7 +925,7 @@ dependencies and then the package. The packages are retrieved by FTP
 Once the linguistic processing chain is installed, you can view a
 graph that shows the different tools installed and their
 dependencies. This gif file should be under the source directory
-<src>/ [default: <home>/exportbuild/src/]
+[default: <home>/exportbuild/src/]
 
 The B<documentation> for each package installed by B<installatoll.pl>
 should be under the directory where the sources of the packages
@@ -935,6 +960,10 @@ The server may be directly accessed (with telnet for instance, with command 'tel
 indirectly through the command B<testparser>
 
       echo "il mange une pomme" | testparser -t - -p <port> -time -stats -d dep [options*]
+
+To run a sentence file (one per line):
+
+      cat <file> | testparser -t - -p <port> -time -stats -d dep [options*]
 
 B<testparser> has many options to visualize the parsing output (as
 HTML, XML, raw, dot, ...)

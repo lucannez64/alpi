@@ -5,6 +5,7 @@ use File::Basename;
 
 
 our %package_list;
+our @version;
 our $config;
 our %LENV;
 
@@ -66,6 +67,8 @@ sub cmd
 sub fetch_from_ftp {
     my $self = shift;
 
+    push (@version, "$self->{FTP}\n");
+
     return 0 if ($self->uptodate());
 
     my $url;
@@ -78,7 +81,7 @@ sub fetch_from_ftp {
     }
     my $local = basename($url);
     my $localdir = basename($local,'.tar.gz');
-    
+
     # fetch tarball unless it is already there
     unless (-e $local) {
 	$self->cmd( msg => "fetching online",
@@ -138,6 +141,10 @@ sub fetch_from_svn {
 	}
 
 	chdir $self->{NAME};
+	my $v = $self->cmd( cmd => 'svnversion',
+			    options => ["."]
+			    );
+	push (@version, "$self->{NAME}\t$v");
     }
 
     elsif (-d "$self->{NAME}/.svn/"){ 
@@ -148,6 +155,12 @@ sub fetch_from_svn {
 			      );
 
 	my $n = () = ($out =~ m/\n/g);
+
+	my $v = $self->cmd( cmd => 'svnversion',
+			    options => ["."]
+			    );
+	push (@version, "$self->{NAME}\t$v");
+
 	return 0 if ($n == 1);
     }
 
@@ -159,7 +172,7 @@ sub download
 {
     my $self = shift;
 
-    chdir $config->src;
+    chdir $config->prefix."/src/";
 
     if ($config->gforge_user && $self->{SVN}){
 	return $self->fetch_from_svn;

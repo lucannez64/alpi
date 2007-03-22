@@ -19,8 +19,9 @@
     - flex
     - dillo (optional) 
         For displaying HTML streams produced by testparser
-    - uDraw or daVinci (optional)
+    - uDraw (formerly daVinci) (optional) :
         For viewing Meta-Grammars hierarchies (with mgviewer in package mgtools)
+	http://www.informatik.uni-bremen.de/uDrawGraph/en/uDrawGraph/uDrawGraph.html
 
     Perl modules:
     - AppConfig
