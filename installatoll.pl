@@ -33,7 +33,7 @@ my $config = AppConfig->new(
 			    "rev|r!"            => {DEFAULT => 0},
                            );
 
-my $conffile = 'install.conf';
+my $conffile = 'installatoll.conf';
 
 ## check a few options
 # test if 64b
@@ -85,7 +85,7 @@ print STDERR "prefix=$prefix\n";
 
 
 # open log file
-open(LOG,">install.log") || die "can't open log: $!";
+open(LOG,">installatoll.log") || die "can't open log: $!";
 my $date = `date`;
 my $info = `uname -a`;
 chomp $date;
@@ -889,7 +889,7 @@ where the options are
  	 
 =over 4 	 
   	 
-=item --config=F<file>            (to read a specific config file [default F<install.conf>]) 	 
+=item --config=F<file>            (to read a specific config file [default F<installatoll.conf>]) 	 
 
 =item --prefix=F<path>            [default F</home/toto/exportbuild>] 	 
   	 

@@ -69,7 +69,7 @@
     - source setenv.sh
     - ./parserd_setenv start
 
-    It is strongly recommended to look at file install.log (which is
+    It is strongly recommended to look at file installatoll.log (which is
     in same directory as installatoll script) to search for errors,
     because installatoll.pl does not explicitly mention them !
 
@@ -81,7 +81,7 @@
 
 *** options ***
 
-    --config=file               (to read a specific config file [default install.conf])
+    --config=file               (to read a specific config file [default installatoll.conf])
     --prefix=path               [default ${HOME}/exportbuild]
     --src=path			[default ${HOME}/exportbuild/src]
     --vardir=path               [default /tmp/exportbuild]
@@ -100,7 +100,7 @@
 
 --config
 
-    You can write a small configuration script called install.conf and
+    You can write a small configuration script called installatoll.conf and
     placed in the same directory as installatoll.pl. This script could
     look like this:
 
