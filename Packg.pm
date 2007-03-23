@@ -57,7 +57,7 @@ sub cmd
     if (!$ok) {
 	return 0 if ($cmd eq 'pkg-config' || $cmd eq 'dyalog-config'); # don't exit on this error
 	warn "\n$self->{NAME} not installed\n",
-	     "Check install.log for details\n";
+	     "Check installatoll.log for details\n";
 	exit;
     }
 
@@ -190,8 +190,8 @@ sub update_conf
 
     my $conffile = "$LENV{ETC}/parserd.conf";
     open(CONF,">>$conffile") || die "can't postprocess $conffile: $!";
-    my $port = $config->port;
-    my $user = $config->user;
+    my $port  = $config->port;
+    my $user  = $config->user;
     my $group = $config->group;
     print CONF <<EOF;
 

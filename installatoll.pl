@@ -19,9 +19,9 @@ my $config = AppConfig->new(
 			    "vardir=f"          => {DEFAULT => ''},
 			    "run!"              => {DEFAULT => 1},
 			    "linux32!"          => {DEFAULT => 0},
-			    "port=s"            => {DEFAULT => 9043},
-			    "user=s"            => {DEFAULT => ''},
-			    "group=s"           => {DEFAULT => 'atoll'},
+			    "port|p=s"          => {DEFAULT => 9043},
+			    "user|u=s"          => {DEFAULT => ''},
+			    "group|g=s"         => {DEFAULT => 'atoll'},
 			    "gforge_user|gf=s"  => {DEFAULT => ''},
 			    "makedist=s@ "      => {DEFAULT => []},
 			    "force|f!"          => {DEFAULT => 0},
@@ -49,7 +49,7 @@ if ($config->user eq '') {
 if ($config->vardir eq '') {
     my $user = $config->user;
     chomp $user;
-    $config->set('vardir', "tmp/$user/exportbuild");
+    $config->set('vardir', "/tmp/$user/exportbuild");
 }
 
 
@@ -889,33 +889,33 @@ where the options are
  	 
 =over 4 	 
   	 
-=item --config=F<file>            (to read a specific config file [default F<installatoll.conf>]) 	 
+=item --config=F<file>                  (to read a specific config file [default F<installatoll.conf>]) 	 
 
-=item --prefix=F<path>            [default F</home/toto/exportbuild>] 	 
+=item --prefix=F<path>                  [default F</home/toto/exportbuild>] 	 
   	 
-=item --vardir=F<path>            [default F</tmp/exportbuild>] 	 
+=item --vardir=F<path>                  [default F</tmp/toto/exportbuild>] 	 
   	 
-=item --port=<number>             [default 9043] 	 
+=item --port|p=<number>              [default 9043] 	 
   	 
-=item --user=<user>               [default ''] 	 
-  	 
-=item --group=<group>             [default atoll] 	 
-  	 
-=item --gforge_user=<gforge_user> (to download sources from the svn repository on Gforge) 	 
-  	 
-=item --package=<package>         (to download a specific package) 	 
-  	 
-=item --linux32                   (to force 32bit emulation mode on 64bit machines) 	 
-  	 
-=item --force                     [default 0] 	 
-  	 
-=item --dependencies              (to list the dependencies needed to run this script) 	 
-  	 
-=item --version                   (to print versions of Atoll packages) 
+=item --user|u=<user>
 
-=item --skip_cpan		  (to skip installation of CPAN modules)
+=item --group|g=<group>              [default atoll] 	 
+  	 
+=item --gforge_user|gf=<gforge_user> (to download sources from the svn repository on Gforge) 	 
+  	 
+=item --package|pkg=<package>        (to download a specific package) 	 
+  	 
+=item --linux32                      (to force 32bit emulation mode on 64bit machines) 	 
+  	 
+=item --force|f
+  	 
+=item --dependencies|dep             (to list the dependencies needed to run this script) 	 
+  	 
+=item --version|v                    (to print versions of Atoll packages) 
 
-=item --project                   (to print Gforge project name of each package)
+=item --skip_cpan		           (to skip installation of CPAN modules)
+
+=item --project                      (to print Gforge project name of each package)
   	 
 =back
 
@@ -967,16 +967,21 @@ The server runs on port specified by the option B<--port> [default 9043] under
 identity specified by B<--user> and B<--group>
 
 The server may be directly accessed (with telnet for instance, with command 'telnet localhost 9043') or
-indirectly through the command B<testparser>
+indirectly through the command B<callparser>
 
-      echo "il mange une pomme" | testparser -t - -p <port> -time -stats -d dep [options*]
+      echo "il mange une pomme" | callparser -in - -p <port> -time -stats -d dep [options*]
 
 To run a sentence file (one per line):
 
-      cat <file> | testparser -t - -p <port> -time -stats -d dep [options*]
+      cat <file> | callparser -in - -p <port> -time -stats -d dep [options*]
 
-B<testparser> has many options to visualize the parsing output (as
-HTML, XML, raw, dot, ...)
+B<callparser> has many options to visualize the parsing output (as
+HTML, XML, raw, dot, ...). To find more information regarding callparser use, 
+please type:
+
+perldoc callparser
+
+at a command prompt.
 
 Of course, the parsers may also be directly used, without relying on
 the server of parsers. To do that, you first need to setup environment
@@ -999,7 +1004,7 @@ To get a graphical view of the forest, try something like
       display
 
 B<forest_convert.pl> (package B<forest_utils>) has many conversion
-options, most of them similar to the ones used by B<testparser>
+options, most of them similar to the ones used by B<callparser>
 
 =head1 A LINGUISTIC TOOLKIT TO DESIGN GRAMMARS
 
