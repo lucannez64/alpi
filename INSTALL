@@ -5,23 +5,25 @@
     - connection to Internet :) (because the script retrieves the
       packages through FTP or Subversion)
 
-    - Subversion (if you choose to retrieve the sources from our SVN repository)
+    - Subversion    (if you choose to retrieve the sources from our SVN repository)
     - autoconf 2.59 (command 'autoreconf' should work)
     - automake 1.9
     - libtool 1.5
     - pkg-config 0.15.0
 
-    - makeinfo [ for DyALog ] is part of Mandriva rpm texinfo
-    - perlcc [ For Lefff ] is part of Mandriva rpm perl-devel
-    - recode [ For Lefff ]
-    - xsltproc [ For biotim ] is part of Mandriva rpm libxslt-proc
+    - makeinfo      [ for DyALog ] is part of Mandriva rpm texinfo
+    - perlcc        [ For Lefff ] is part of Mandriva rpm perl-devel
+    - recode        [ For Lefff ]
+    - xsltproc      [ For biotim ] is part of Mandriva rpm libxslt-proc
     - bison
     - flex
     - dillo (optional) 
-        For displaying HTML streams produced by callparser
+                    For displaying HTML streams produced by callparser
     - uDraw (formerly daVinci) (optional) :
-        For viewing Meta-Grammars hierarchies (with mgviewer in package mgtools)
-	http://www.informatik.uni-bremen.de/uDrawGraph/en/uDrawGraph/uDrawGraph.html
+      http://www.informatik.uni-bremen.de/uDrawGraph/en/uDrawGraph/uDrawGraph.html
+                    For viewing Meta-Grammars hierarchies (with
+		    mgviewer in package mgtools)
+    - telnet        to connect to the server of parsers
 
     Perl modules:
     - AppConfig
@@ -256,17 +258,22 @@
     - Data::Dumper
     - Data::Grove
     - ExtUtils::configPL
+    - File::Temp
     - Getopt::Mixed
     - GraphViz
+    - IO::All
     - IO::Socket
     - IPC::Open2
     - IPC::Open3
     - IPC::Run
     - Net::Server
+    - Net::Telnet
     - Parse::RecDescent
     - Parse::Yapp
     - Regexp::Assemble
+    - Term::Report
     - Test::Cmd
+    - Time::HiRes
     - XML::Generator
     - XML::Parser
 
@@ -277,3 +284,7 @@
     - perl -MCPAN -e shell
 
     - install <module>
+
+    To install all modules at the same time type this on a single line:
+
+    - install AppConfig CGI DBI Data::Dumper Data::Grove ExtUtils::configPL File::Temp Getopt::Mixed GraphViz IO::All IO::Socket IPC::Open2 IPC::Open3 IPC::Run Net::Server Net::Telnet Parse::RecDescent Parse::Yapp Regexp::Assemble Term::Report Test::Cmd Time::HiRes XML::Generator XML::Parser
