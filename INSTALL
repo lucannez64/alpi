@@ -250,34 +250,12 @@
     The following command (for Mandriva) will install the rpm:
     - urpmi <rpm_name>
 
-    And here are the Perl dependencies you can install as root:
+    You can get the list of the Perl modules installed by the
+    linguistic processing chain by typing:
 
-    - AppConfig
-    - CGI
-    - DBI
-    - Data::Dumper
-    - Data::Grove
-    - ExtUtils::configPL
-    - File::Temp
-    - Getopt::Mixed
-    - GraphViz
-    - IO::All
-    - IO::Socket
-    - IPC::Open2
-    - IPC::Open3
-    - IPC::Run
-    - Net::Server
-    - Net::Telnet
-    - Parse::RecDescent
-    - Parse::Yapp
-    - Regexp::Assemble
-    - Term::Report
-    - Test::Cmd
-    - Time::HiRes
-    - XML::Generator
-    - XML::Parser
+    - ./installatoll.pl --dep
 
-    To install a Perl module drom CPAN, type:
+    To install a Perl module from CPAN, type:
 
     - cpan
     or
@@ -285,6 +263,7 @@
 
     - install <module>
 
-    To install all modules at the same time type this on a single line:
+    You can install all the modules with a single command:
 
-    - install AppConfig CGI DBI Data::Dumper Data::Grove ExtUtils::configPL File::Temp Getopt::Mixed GraphViz IO::All IO::Socket IPC::Open2 IPC::Open3 IPC::Run Net::Server Net::Telnet Parse::RecDescent Parse::Yapp Regexp::Assemble Term::Report Test::Cmd Time::HiRes XML::Generator XML::Parser
+    - install <module1> <module2> ... <modulen>
+

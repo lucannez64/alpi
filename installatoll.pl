@@ -31,6 +31,7 @@ my $config = AppConfig->new(
 			    "project!"          => {DEFAULT => 0},
 			    "makedist!"         => {DEFAULT => 0},
 			    "rev|r!"            => {DEFAULT => 0},
+			    "info|i!"           => {DEFAULT => 0},
                            );
 
 my $conffile = 'installatoll.conf';
@@ -139,6 +140,7 @@ my $mgkit     = 'Metagrammar Toolkit';
 #################################################################
 
 Packg::register( { NAME        => 'DyALog',
+		   DESC        => 'a parser compiler and logic programming enviromnent',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/DyALog/DyALog-1.11.2.tar.gz",
 		   SVN         => "$atollsvn/dyalog/DyALog/trunk",
@@ -150,6 +152,7 @@ Packg::register( { NAME        => 'DyALog',
 	       });
 
 Packg::register( { NAME        => 'dyalog-xml',
+		   DESC        => 'A DyALog module to access LibXML',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/dyalog-xml-1.0.2.tar.gz",
 		   SVN         => "$atollsvn/dyalog/dyalog-xml/trunk",
@@ -162,6 +165,7 @@ Packg::register( { NAME        => 'dyalog-xml',
 	       });
 
 Packg::register( { NAME        => 'dyalog-sqlite',
+		   DESC        => 'A DyALog module to access SQLITE3 databases',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/dyalog-sqlite-1.0.0.tar.gz",
 		   SVN         => "$atollsvn/dyalog/dyalog-sqlite/trunk",
@@ -177,6 +181,7 @@ Packg::register( { NAME        => 'dyalog-sqlite',
 #################################################################
 
 Packg::register( { NAME        => 'lexed',
+		   DESC        => 'A lexicon manager',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/lexed-4.7.tar.gz",
 		   SVN         => "$atollsvn/lingwb/lexed/trunk",
@@ -185,20 +190,53 @@ Packg::register( { NAME        => 'lexed',
 	       });
 
 Packg::register( { NAME        => 'sxpipe',
+		   DESC        => 'a pre-parsing chain for French including segmentation, spelling corrections, lexicon lookup, named entities detections, ... (use lingpipe, sxspell, text2dag)',
 		   TYPE        => $autotools,
 		   FTP         => "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Benoit.Sagot/sxpipe-1.0.0.tar.gz",
 		   SVN         => "$atollsvn/lingwb/sxpipe/trunk",
 		   PROJECT     => $lingwb,
-		   DEPEND      => { sxspell       => 1,
-				    text2dag      => 1,
-				    lingpipe      => 1,
-				    'sxpipe-data' => 1,
+		   DEPEND      => { sxspell           => 1,
+				    text2dag          => 1,
+				    lingpipe          => 1,
+				    'sxpipe-data'     => 1,
+				    'Dict-Lexed'      => 1,
+				    'Lingua-Features' => 1,
+				    'Lingua-TagSet'   => 1,
+				    'Lingua-MAF'      => 1,
+				    'Event-XML-Sync'  => 1,
 				},
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff"],
+		   CPAN        => [ 'Algorithm::Diff',
+				    'AppConfig',
+				    'CGI',
+				    'Class::Generate',
+				    'Data::Dumper',
+				    'DateTime',
+				    #'DB_File',
+				    'Encode',
+				    'File::Basename',
+				    'FindBin',
+				    'Getopt::Long',
+				    'Getopt::Mixed',
+				    'IO::Handle',
+				    'IO::Pipe',
+				    'IO::Select',
+				    'IPC::Open2',
+				    'IPC::Open3',
+				    'IPC::Run',
+				    'List::Compare',
+				    'List::MoreUtils',
+				    'Net::Server',
+				    'Regexp::Assemble',
+				    'XML::Generator',
+				    'XML::Parser',
+				    'XML::Twig',
+				    ],
 		   VERSION     => ["1.0.0", "pkg-config", "--modversion sxpipe"],
 	       });
 
 Packg::register( { NAME        => 'sxpipe-data',
+		   DESC        => '',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/sxpipe-data-1.0.1.tar.gz",
 		   SVN         => "$atollsvn/lingwb/sxpipe-data/trunk",
@@ -209,6 +247,7 @@ Packg::register( { NAME        => 'sxpipe-data',
 	       });
 
 Packg::register( { NAME        => 'Lingua-Matcher',
+		   DESC        => 'Data-based named entity matcher',
 		   TYPE        => $perl,
 		   FTP         => "$atollftp/TAG/Lingua-Matcher-0.1.tar.gz",
 		   SVN         => "$atollsvn/lingwb/Lingua-Matcher/trunk",
@@ -218,7 +257,49 @@ Packg::register( { NAME        => 'Lingua-Matcher',
 		   #VERSION     => ["0.1", "Lingua::Matcher"],
 	       });
 
+Packg::register( { NAME        => 'Lingua-Features',
+		   DESC        => 'Natural languages features',
+		   TYPE        => $perl,
+		   FTP         => "$atollftp/TAG/Lingua-Features-0.3.1.tar.gz",
+		   SVN         => "$atollsvn/lingwb/Lingua-Features/trunk",
+		   PROJECT     => $lingwb,
+		   CPAN        => ['XML::Generator',
+				   'Tie::IxHash',
+				   'List::Compare'],
+	       });
+
+Packg::register( { NAME        => 'Lingua-TagSet',
+		   DESC        => 'Natural language tagset conversion',
+		   TYPE        => $perl,
+		   FTP         => "$atollftp/TAG/Lingua-TagSet-0.3.2.tar.gz",
+		   SVN         => "$atollsvn/lingwb/Lingua-TagSet/trunk",
+		   PROJECT     => $lingwb,
+		   DEPEND      => { 'Lingua-Features' => 1 },
+		   CPAN        => ['List::Compare',
+				   'XML::Generator',
+				   ],
+	       });
+
+Packg::register( { NAME        => 'Lingua-MAF',
+		   DESC        => 'Natural language MAF-format documents writer',
+		   TYPE        => $perl,
+		   FTP         => "$atollftp/TAG/Lingua-MAF-0.1.1.tar.gz",
+		   SVN         => "$atollsvn/lingwb/Lingua-MAF/trunk",
+		   PROJECT     => $lingwb,
+		   DEPEND      => { 'Lingua-Features' => 1 },
+		   CPAN        => ['DateTime',
+				   'Encode',
+				   'List::Compare',
+				   'List::Util',
+				   'XML::Generator',
+				   'XML::Parser',
+				   'XML::Twig',
+				   'XSLoader',
+				   ],
+	       });
+
 Packg::register( { NAME        => 'forest_utils',
+		   DESC        => 'Perl conversion scripts for Shared Derivation Forests',
 		   TYPE        => $perl,
 		   FTP         => "$atollftp/TAG/forest_utils-0.08.tar.gz",
 		   SVN         => "$atollsvn/lingwb/forest_utils/trunk",
@@ -226,6 +307,7 @@ Packg::register( { NAME        => 'forest_utils',
 		   CPAN        => [ 'Getopt::Mixed',
 				    'XML::Parser',
 				    'XML::Generator',
+				    'Data::Grove',
 				    'Data::Dumper',
 				    'Parse::RecDescent',
 				    ],
@@ -233,12 +315,14 @@ Packg::register( { NAME        => 'forest_utils',
 	       });
 
 Packg::register( { NAME        => 'parserd',
+		   DESC        => 'A server of parsers with clients',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/parserd-2.1.4.tar.gz",
 		   SVN         => "$atollsvn/lingwb/parserd/trunk",
 		   PROJECT     => $lingwb,
 		   DEPEND      => { 'forest_utils' => 1 },
 		   CPAN        => [ 'IO::Socket',
+				    'Getopt::Mixed',
 				    'AppConfig',
 				    'File::Temp',
 				    'Net::Server',
@@ -248,6 +332,8 @@ Packg::register( { NAME        => 'parserd',
 				    'IPC::Run',
 				    'IPC::Open2',
 				    'IPC::Open3',
+				    'ExtUtils::configPL',
+				    'XSLoader',
 				    'Term::Report',
 				    'Time::HiRes',
 				    'ExtUtils::configPL'],
@@ -260,6 +346,7 @@ Packg::register( { NAME        => 'parserd',
 	       });
 
 Packg::register( { NAME        => 'sxspell',
+		   DESC        => 'A spelling error corrector',
 		   TYPE        => $binary,
 		   #FTP         => "https://gforge.inria.fr/frs/download.php/1065/sxspell-1.1.0.tar.gz",
 		   FTP         => "$atollftp/TAG/sxspell-1.0.0.2006-06-16.tar.gz",
@@ -282,6 +369,7 @@ Packg::register( { NAME        => 'sxspell',
 	       });
 
 Packg::register( { NAME        => 'text2dag',
+		   DESC        => 'A non-deterministic lexer',
 		   TYPE        => $binary,
 		   FTP         => "$atollftp/TAG/text2dag-1.0.0.2006-06-16.tar.gz",
 		   #SVN         => "$atollsvn/lingwb/text2dag/trunk",
@@ -299,6 +387,7 @@ Packg::register( { NAME        => 'text2dag',
 	       });
 
 Packg::register( { NAME        => 'lingpipe',
+		   DESC        => 'to setup pre-parsing chains',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/lingpipe-0.2.tar.gz",
 		   SVN         => "$atollsvn/lingwb/lingpipe/trunk",
@@ -306,11 +395,27 @@ Packg::register( { NAME        => 'lingpipe',
 		   VERSION     => ["0.2", "pkg-config", "--modversion lingpipe"],
 		   });
 
+Packg::register( { NAME        => 'Dict-Lexed',
+		   DESC        => 'Lexed wrapper',
+		   TYPE        => $perl,
+		   FTP         => "$atollftp/TAG/Dict-Lexed-0.2.2.tar.gz",
+		   SVN         => "$atollsvn/lingwb/Dict-Lexed/trunk",
+		   PROJECT     => $lingwb,
+		   });
+
+Packg::register( { NAME        => 'Event-XML-Sync',
+		   DESC        => 'A Perl module to synchronize XML streams',
+		   TYPE        => $perl,
+		   FTP         => "$atollftp/TAG/Event-XML-Sync-1.0.tar.gz",
+		   #SVN         => "$atollsvn/lingwb/Event-XML-Sync/trunk",
+		   PROJECT     => $lingwb,
+		   });
 
 # project Metagrammar Toolkit
 #################################################################
 
 Packg::register( { NAME        => 'mgcomp',
+		   DESC        => 'A Meta-Grammar compiler written in DyALog',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/mgcomp-1.4.1.tar.gz",
 		   SVN         => "$atollsvn/mgkit/mgcomp/trunk",
@@ -320,58 +425,91 @@ Packg::register( { NAME        => 'mgcomp',
 	       });
 
 Packg::register( { NAME        => 'mgtools',
+		   DESC        => 'An enviromnent to edit and view Meta-Grammars',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/mgtools-2.0.0.tar.gz",
 		   SVN         => "$atollsvn/mgkit/mgtools/trunk",
 		   PROJECT     => $mgkit,
 		   DEPEND      => { libxml2 => 1 },
+		   CPAN        => [ 'XML::LibXML',
+				    'AppConfig',
+				    'Event'],
 		   VERSION     => ["2.0.0", "mgtools-config", "--version"],
 	       });
 
 Packg::register( { NAME        => 'frmg',
+		   DESC        => 'A French Meta Grammar',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/frmg-1.0.2.tar.gz",
 		   SVN         => "$atollsvn/mgkit/frmg/trunk",
 		   PROJECT     => $mgkit,
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
 				   "--sysconfdir=$LENV{ETC}"],
-		   DEPEND      => { DyALog          => 1,
-				    'dyalog-xml'    => 1,
-				    'dyalog-sqlite' => 1,
-				    mgcomp          => 1,
-				    mgtools         => 1,
-				    'lefff-frmg'    => 1,
-				    'tag_utils'     => 1,
-				    'parserd'       => 1,
-				    'forest_utils'  => 1,
-				    'libxslt'       => 1,
+		   DEPEND      => { DyALog            => 1,
+				    'dyalog-xml'      => 1,
+				    'dyalog-sqlite'   => 1,
+				    mgcomp            => 1,
+				    mgtools           => 1,
+				    'lefff-frmg'      => 1,
+				    'tag_utils'       => 1,
+				    'parserd'         => 1,
+				    'forest_utils'    => 1,
+				    'libxslt'         => 1,
+				    'Lingua-Features' => 1,
 				},
+		   CPAN        => [ 'AppConfig',
+				    'Clone',
+				    'Data::Compare',
+				    'Data::Dumper',
+				    'Encode',
+				    'Event',
+				    'IO::Handle',
+				    'IO::Pty',
+				    'IPC::Open2',
+				    'XML::Twig',
+				    'XSLoader',
+				   ],
 		   VERSION     => ["1.0.2", "pkg-config", "--modversion frmg"],
 	       });
 
 Packg::register( { NAME        => 'biomg',
+		   DESC        => 'A French Meta Grammar for botanical descriptions',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/biomg-0.0.1.tar.gz",
 		   SVN         => "$atollsvn/mgkit/biomg/trunk",
 		   PROJECT     => $mgkit,
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
 				   "--sysconfdir=$LENV{ETC}"],
-		   DEPEND      => { DyALog           => 1,
-				    'dyalog-xml'     => 1,
-				    'dyalog-sqlite'  => 1,
-				    mgcomp           => 1,
-				    mgtools          => 1,
-				    'lefff-frmg'     => 1,
-				    'tag_utils'      => 1,
-				    'parserd'        => 1,
-				    'forest_utils'   => 1,
-				    'libxslt'        => 1,
-				    'Lingua-Matcher' => 1,
+		   DEPEND      => { DyALog            => 1,
+				    'dyalog-xml'      => 1,
+				    'dyalog-sqlite'   => 1,
+				    mgcomp            => 1,
+				    mgtools           => 1,
+				    'lefff-frmg'      => 1,
+				    'tag_utils'       => 1,
+				    'parserd'         => 1,
+				    'forest_utils'    => 1,
+				    'libxslt'         => 1,
+				    'Lingua-Matcher'  => 1,
+				    'Lingua-Features' => 1,
 				},
+		   CPAN        => [ 'AppConfig',
+				    'Clone',
+				    'Data::Compare',
+				    'Data::Dumper',
+				    'Encode',
+				    'Event',
+				    'IO::Handle',
+				    'IO::Pty',
+				    'IPC::Open2',
+				    'XML::Twig',
+				    'XSLoader',
+				    ],
 		   VERSION     => ["0.0.1", "pkg-config", "--modversion biomg"], 
 	       });
 
 Packg::register( { NAME        => 'tag_utils',
+		   DESC        => 'Perl conversion scripts for Tree Adjoining Grammars',
 		   TYPE        => $perl,
 		   FTP         => "$atollftp/TAG/tag_utils-1.11.tar.gz",
 		   SVN         => "$atollsvn/mgkit/tag_utils/trunk",
@@ -399,6 +537,7 @@ Packg::register( { NAME        => 'alexina-tools',
 	           });
 
 Packg::register( { NAME        => 'lefff',
+		   DESC        => 'A French Morphological and Syntactic Lexicon',
 		   TYPE        => $autotools,		   
 		   #FTP TODO : release
 		   SVN         => "$atollsvn/alexina/lefff/trunk",
@@ -410,6 +549,7 @@ Packg::register( { NAME        => 'lefff',
 	           });
 
 Packg::register( { NAME        => 'lefff-frmg',
+		   DESC        => 'Adaptation of Lefff for FRMG',
 		   TYPE        =>  $autotools,
 		   FTP         => "$atollftp/TAG/lefff-frmg-0.1.tar.gz",
 		   SVN         => "$atollsvn/alexina/lefff-frmg/trunk",
@@ -426,6 +566,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 #################################################################
 
 # Packg::register( { NAME        => 'syntax',
+#                  DESC        => 'to build parsers',
 # 		   TYPE        => 'Syntax',
 # 		   FTP         => "$atollftp/TAG/syntax.tar.gz",
 # 		   SVN         => "$atollsvn/syntax/trunk",
@@ -440,6 +581,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 #################################################################
 
 Packg::register( { NAME        => 'gc6.6',
+		   DESC        => "Boehm\'s Garbage Collector",
 		   TYPE        => $autotools,
 		   NONLOCALDEP => 1,
 		   FTP         => "http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc6.6.tar.gz",
@@ -450,6 +592,7 @@ Packg::register( { NAME        => 'gc6.6',
 	       });
 
 Packg::register( { NAME        => 'sqlite',
+		   DESC        => 'C library that implements an SQL database engine',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
 		   FTP         => 'http://www.sqlite.org/sqlite-3.3.10.tar.gz',
@@ -461,6 +604,7 @@ Packg::register( { NAME        => 'sqlite',
 	       });
 
 Packg::register( { NAME        => 'libxml2',
+		   DESC        => 'XML C parser and toolkit',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
 		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxml2-2.6.26.tar.gz'  ,
@@ -472,6 +616,7 @@ Packg::register( { NAME        => 'libxml2',
 	       });
 
 Packg::register( { NAME        => 'libxslt',
+		   DESC        => 'XSLT C library',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
 		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxslt-1.1.17.tar.gz',
@@ -479,6 +624,7 @@ Packg::register( { NAME        => 'libxslt',
 	       });
 
 Packg::register( { NAME        => 'graphviz',
+		   DESC        => '',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
 		   FTP         => 'http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-2.8.tar.gz',
@@ -523,6 +669,15 @@ Packg::register( { NAME        => 'automake',
 my @packages = @{$config->package};
 @packages = sort keys(%Packg::package_list) unless (@packages);
 
+if ($config->info) {
+    foreach my $package (@packages) {
+	my $pkg = $Packg::package_list{$package};
+	if (exists $pkg->{DESC}) {
+	    print $pkg->{NAME}, "\t\t", $pkg->{DESC}, "\n";
+	}
+    }
+    exit;
+}
 
 if ($config->makedist) {
     foreach my $package (@packages) {
@@ -921,6 +1076,8 @@ where the options are
 =item --skip_cpan		           (to skip installation of CPAN modules)
 
 =item --project                      (to print Gforge project name of each package)
+
+=item --info                         (information about the packages installed by installatoll)
   	 
 =back
 
@@ -1039,109 +1196,13 @@ with B<dyacc> (package B<DyALog>).
 
 =head1 PACKAGES
 
-B<installatoll.pl> install the following packages
+To see which packages are installed by B<installatoll.pl>, please type:
 
-=over 4
+./installatoll --info
 
-=item * gc6.6           : Boehm's Garbage Collector
+To see which Perl dependencies are installed by B<installatoll.pl>, please type:
 
-=item * DyALog          : a parser compiler and logic programming enviromnent (ATOLL)
-
-=item * mgcomp          : A Meta-Grammar compiler written in DyALog (ATOLL)
-
-=item * mgtools         : An enviromnent to edit and view Meta-Grammars (ATOLL)
-
-=item * tag_utils       : Perl modules to convert TAG grammars from TAGML
-format to other formats (ATOLL)
-
-=item * forest_utils    : Perl modules to convert parsing forests
-produced by DyALog parsers. (ATOLL)
-
-=item * lexed           : lexicon builder for fast accesses (ATOLL)
-
-=item * lefff           : A French lexicon (ATOLL)
-
-=item * alexina-tools   : to compile lefff (ATOLL)
-
-=item * frmg            : A French meta-grammar (ATOLL)
-
-=item * biomg           : Another French meta-grammar specialized for botanical descriptions (ATOLL)
-
-=item * lefff-frmg      : Adaptation of Lefff for FRMG (ATOLL)
-
-=item * lingpipe        : to setup pre-parsing chains (ATOLL)
-
-=item * sxspell         : A French spelling corrector (use Lefff) (ATOLL)
- 
-=item * text2dag        : A French segmentor (use Lefff) (ATOLL)
-
-=item * sxpipe          : a pre-parsing chain for French (ATOLL) including
-segmentation, spelling corrections, lexicon lookup, named entities
-detections, ... (use lingpipe, sxspell, text2dag)
-
-=item * sxpipe-data (ATOLL)
-
-=item * parserd         : to set up a small server of parsers (ATOLL)
-
-=item * Lingua::Matcher : Natural language tagset conversion (ATOLL)
-
-=item * syntax          : to build parsers (ATOLL)
-
-=item * sqlite          : C library that implements an SQL database engine
-
-=item * libxml2         : XML C parser and toolkit
-
-=item * libxslt         : XSLT C library
-
-=item * dyalog-xml      : A small API in DyALog for libxml2
-
-=item * dyalog-sqlite   : A small API in DyALog for sqlite
-
-=item * graphviz        : For displaying derivation and dependency forests produced by the parsers
-
-=back
-
-B<installatoll.pl> install the following Perl modules
-
-=over 4
-
-=item * AppConfig
-
-=item * CGI
-
-=item * DBI
-
-=item * Data::Dumper
-
-=item * Data::Grove
-
-=item * ExtUtils::configPL
-
-=item * Getopt::Mixed
-
-=item * GraphViz
-
-=item * IO::Socket
-
-=item * IPC::Open2
-
-=item * IPC::Open3
-
-=item * IPC::Run
-
-=item * Net::Server
-
-=item * Parse::RecDescent
-
-=item * Parse::Yapp
-
-=item * Regexp::Assemble
-
-=item * Test::Cmd
-
-=item * XML::Generator
-
-=item * XML::Parser
+./installatoll --dep
 
 =back
 
