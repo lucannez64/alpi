@@ -86,7 +86,7 @@ print STDERR "prefix=$prefix\n";
 
 
 # open log file
-open(LOG,">installatoll.log") || die "can't open log: $!";
+open(LOG,">installatoll.log") or die "can't open log: $!";
 my $date = `date`;
 my $info = `uname -a`;
 chomp $date;
@@ -186,7 +186,7 @@ Packg::register( { NAME        => 'lexed',
 		   FTP         => "$atollftp/TAG/lexed-4.7.tar.gz",
 		   SVN         => "$atollsvn/lingwb/lexed/trunk",
 		   PROJECT     => $lingwb,
-		   VERSION     => ["4.6", "lexed-config", "--version"],
+		   VERSION     => ["4.7", "lexed-config", "--version"],
 	       });
 
 Packg::register( { NAME        => 'sxpipe',
@@ -417,24 +417,24 @@ Packg::register( { NAME        => 'Event-XML-Sync',
 Packg::register( { NAME        => 'mgcomp',
 		   DESC        => 'A Meta-Grammar compiler written in DyALog',
 		   TYPE        => $autotools,
-		   FTP         => "$atollftp/TAG/mgcomp-1.4.1.tar.gz",
+		   FTP         => "$atollftp/TAG/mgcomp-1.4.2.tar.gz",
 		   SVN         => "$atollsvn/mgkit/mgcomp/trunk",
 		   PROJECT     => $mgkit,
 		   DEPEND      => { DyALog => 1 },
-		   VERSION     => ["1.4.1", "pkg-config", "--modversion mgcomp"],
+		   VERSION     => ["1.4.2", "pkg-config", "--modversion mgcomp"],
 	       });
 
 Packg::register( { NAME        => 'mgtools',
 		   DESC        => 'An enviromnent to edit and view Meta-Grammars',
 		   TYPE        => $autotools,
-		   FTP         => "$atollftp/TAG/mgtools-2.0.0.tar.gz",
+		   FTP         => "$atollftp/TAG/mgtools-2.1.0.tar.gz",
 		   SVN         => "$atollsvn/mgkit/mgtools/trunk",
 		   PROJECT     => $mgkit,
 		   DEPEND      => { libxml2 => 1 },
 		   CPAN        => [ 'XML::LibXML',
 				    'AppConfig',
 				    'Event'],
-		   VERSION     => ["2.0.0", "mgtools-config", "--version"],
+		   VERSION     => ["2.1.0", "mgtools-config", "--version"],
 	       });
 
 Packg::register( { NAME        => 'frmg',
@@ -1077,7 +1077,7 @@ where the options are
 
 =item --project                      (to print Gforge project name of each package)
 
-=item --info                         (information about the packages installed by installatoll)
+=item --info                         (information about packages installed by installatoll)
   	 
 =back
 
@@ -1121,6 +1121,8 @@ pages:
 
 =head1 USING THE FRENCH PROCESSING CHAIN
 
+=head2 USING THE PARSERS THROUGH THE SERVER OF PARSERS
+
 The server of parser may be started and stopped by the following commands
      <prefix>/sbin/parserd_setenv start
      <prefix>/sbin/parserd_setenv stop
@@ -1128,45 +1130,48 @@ The server of parser may be started and stopped by the following commands
 The server runs on port specified by the option B<--port> [default 9043] under
 identity specified by B<--user> and B<--group>
 
-The server may be directly accessed (with telnet for instance, with command 'telnet localhost 9043') or
-indirectly through the command B<callparser>
+* The server of parser can be indirectly accessed 
+through the command B<callparser> (to use command callparser,
+you need to set up environment variables typing: source <prefix>/sbin/setenv.sh):
 
-      echo "il mange une pomme" | callparser -in - -p <port> -time -stats -d dep [options*]
+      echo "il mange une pomme" | callparser -in - -p <port> -time -stats -d dep [options]
 
 To run a sentence file (one per line):
 
-      cat <file> | callparser -in - -p <port> -time -stats -d dep [options*]
+      cat <file> | callparser -in - -p <port> -time -stats -d dep [options]
 
 B<callparser> has many options to visualize the parsing output (as
-HTML, XML, raw, dot, ...). To find more information regarding callparser use, 
+HTML, XML, raw, dot, ...). To find more information regarding B<callparser> use, 
 please type:
 
-perldoc callparser
+      perldoc callparser
 
-at a command prompt.
+* The server may also be directly accessed with telnet:
+      telnet localhost 9043
 
-Of course, the parsers may also be directly used, without relying on
-the server of parsers. To do that, you first need to setup environment
-variables:
+Then press the return key twice an try:
+      frmgtel il mange une pommme
+
+=head2 USING THE PARSERS DIRECTLY
+
+Of course, the parsers may be directly used. To do that, you first need
+to setup environment variables:
+
       source <prefix>/sbin/setenv.sh
 
 note: the content of F<setenv.sh> may also be directly included in your F<.bash_profile>
 
 Then, something like the following line should work !
-      echo "il mange une pomme" |\
-      easy.pl |\
+      echo "il mange une pomme" | easy.pl |\
       tig_parser ${ATOLL_PREFIX}/share/frmg/small_header.tag - -forest
 
 To get a graphical view of the forest, try something like
-      echo "il mange une pomme" | \
-      easy.pl | \
+      echo "il mange une pomme" | easy.pl |\
       tig_parser ${ATOLL_PREFIX}/share/frmg/small_header.tag - -forest |\
-      forest_convert.pl -f lp -t dep |\
-      dot -Tgif |\
-      display
+      forest_convert.pl -f lp -t dep | dot -Tgif | display
 
 B<forest_convert.pl> (package B<forest_utils>) has many conversion
-options, most of them similar to the ones used by B<callparser>
+options, most of them similar to the ones used by B<callparser>.
 
 =head1 A LINGUISTIC TOOLKIT TO DESIGN GRAMMARS
 
@@ -1177,7 +1182,7 @@ package B<frmg> (under <prefix>/src/).
 A meta-grammar (MG) in format SMG [file extension I<.smg>] may be
 edited under Emacs with a syntactic mode provided by B<mg.el> (in
 package B<mgtools>). The class hierarchy may be visualized with
-B<mgviewer> (packgage B<mgtools>), provided B<uDraw> or B<daVinci> are
+B<mgviewer> (packgage B<mgtools>), provided B<uDraw> (formerly B<daVinci>) is
 installed.
 
 The meta-grammar may then be converted in XML format with B<smg2xml>
@@ -1204,8 +1209,6 @@ To see which Perl dependencies are installed by B<installatoll.pl>, please type:
 
 ./installatoll --dep
 
-=back
-
 =head1 AUTHORS
 
 =over 4
@@ -1219,6 +1222,9 @@ To see which Perl dependencies are installed by B<installatoll.pl>, please type:
 =head1 SEE ALSO
 
 =over 4
+
+=item * Check installatoll FAQ if you encounter any problem installing or using the linguistic processing chain : 
+L<http://atoll.inria.fr/installatoll_faq.en.html>
 
 =item * Inria GForge project page L<http://lingwb.gforge.inria.fr>
 

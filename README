@@ -27,7 +27,7 @@
     The latest version of this script can be retrieved from the Atoll
     Subversion repository typing:
 
-    svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk atoll
+    svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
 
     where 'atoll' is the directory where the script will be
     downloaded.

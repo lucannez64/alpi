@@ -58,10 +58,10 @@ sub configure
 
 
 # install or update pkg
-sub install {
+sub create_make {
     my $self = shift;
 
-    $self->autoreconf() if ($Packg::config->gforge_user && $self->{SVN});
+    $self->autoreconf() if ( $Packg::autoreconf == 1 || $Packg::config->force );
     
     # change .pl files date
     if ($self->{NAME} eq 'DyALog' && $Packg::config->gforge_user ne '') {

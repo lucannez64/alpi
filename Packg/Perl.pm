@@ -17,7 +17,7 @@ sub version {
     return "$mod"->VERSION;
 }
 
-sub install {
+sub create_make {
     my $self = shift;
 
     # create Makefile

@@ -8,6 +8,9 @@ our %package_list;
 our @version;
 our $config;
 our %LENV;
+our $autoreconf = 0; # if 1 then do autoreconf
+my $ftp = 0; # if 1 (tar.gz already present) then don't install
+
 
 sub ini
 {
@@ -69,21 +72,23 @@ sub fetch_from_ftp {
 
     push (@version, "$self->{FTP}\n");
 
-    return 0 if ($self->uptodate());
+    #return 0 if ($self->uptodate());
 
     my $url;
     if ($self->{FTP}){
 	$url = $self->{FTP};
     }
     else {
-	print STDERR "cannot fetch from FTP: no FTP address provided in main file\n";
-	return 0;
+	die "cannot fetch from FTP: no FTP address provided in main file\n";
     }
     my $local = basename($url);
     my $localdir = basename($local,'.tar.gz');
 
     # fetch tarball unless it is already there
-    unless (-e $local) {
+    if (-e $local){
+	$ftp = 1;
+    }
+    else{
 	$self->cmd( msg => "fetching online",
 		    cmd => "wget",
 		    # last option to be able to download from gforge
@@ -145,6 +150,7 @@ sub fetch_from_svn {
 			    options => ["."]
 			    );
 	push (@version, "$self->{NAME}\t$v");
+	$autoreconf = 1;
     }
 
     elsif (-d "$self->{NAME}/.svn/"){ 
@@ -161,10 +167,12 @@ sub fetch_from_svn {
 			    );
 	push (@version, "$self->{NAME}\t$v");
 
-	return 0 if ($n == 1);
+	#return 0 if ($n == 1);
+	$autoreconf = 1 if ($n > 1);
     }
 
-    return 1;
+    #return 1;
+
 }
 
 # download sources: return 1 if new installation is necessary
@@ -175,11 +183,11 @@ sub download
     chdir $config->prefix."/src/";
 
     if ($config->gforge_user && $self->{SVN}){
-	return $self->fetch_from_svn;
+	$self->fetch_from_svn;
     }
     else {
 	die "There is no release for this package." if (!$self->{FTP});
-	return $self->fetch_from_ftp;
+	$self->fetch_from_ftp;
     }
 }
 
@@ -278,6 +286,7 @@ sub uptodate
     my $uptodate = "$self->{NAME} is up to date";
     $uptodate   .= " ($version)" if ($version);
     verbose $uptodate unless $config->dependencies;
+    $self->{UPDATED} = 1;
     return 1;
 }
 
@@ -319,20 +328,22 @@ sub postprocess
 sub update 
 {
     my $self = shift;
-    return if ($self->{UPDATED});
+    return if ($self->{UPDATED} || ($self->{NONLOCALDEP} && $self->uptodate));
 
     $self->update_depend(); # update dependencies first
 
     Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
 
-    if ($self->download() || ($config->force && !$self->{NONLOCALDEP})) {
-	$self->install(); # different install according to pkg type (Autotools, Perl...)
-	if (-f "Makefile" && $self->{TYPE} ne 'Syntax') {
-	    $self->cmd( msg => "make", cmd => 'make');
-	    $self->cmd( msg => "install", cmd => 'make', options => ['install']);
-	}
-	$self->postprocess if ($self->{POSTPROCESS});
+    $self->download();
+
+    # different according to pkg type (Autotools, Perl...)
+    $self->create_make(); 
+    
+    if (-f "Makefile" && $self->{TYPE} ne 'Syntax') {
+	$self->cmd( msg => "make", cmd => 'make');
+	$self->cmd( msg => "install", cmd => 'make', options => ['install']);
     }
+    $self->postprocess if ($self->{POSTPROCESS});
 
     chdir "$config->prefix/";
     $self->{UPDATED} = 1;   
