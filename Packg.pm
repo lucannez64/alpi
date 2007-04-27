@@ -8,8 +8,6 @@ our %package_list;
 our @version;
 our $config;
 our %LENV;
-our $autoreconf = 0; # if 1 then do autoreconf
-my $ftp = 0; # if 1 (tar.gz already present) then don't install
 
 
 sub ini
@@ -17,6 +15,9 @@ sub ini
     $config = shift;
     %LENV   = %{$_[0]};
 }
+
+############################################
+# Purpose    : create new object package
 
 sub new
 {
@@ -30,7 +31,10 @@ sub verbose {
     main::verbose (@_);
 }
 
-# create pkg and add it to package_list
+############################################
+# Purpose    : create and register package in %package_list
+# Parameters : %package
+
 sub register
 {
     my($fields) = @_;
@@ -40,6 +44,11 @@ sub register
     # create and register
     $package_list{${%$fields}{NAME}} = $class->new($fields);
 }
+
+############################################
+# Purpose    : execute command, print output to log file
+# Parameters : $self, %info which contains msg (message to be printed 
+#              at execution), cmd and options
 
 sub cmd 
 {
@@ -67,12 +76,14 @@ sub cmd
     return $out;
 }
 
+############################################
+# Purpose    : fetch tar.gz from ftp
+# Returns    : 1 if tar.gz not already present
+
 sub fetch_from_ftp {
     my $self = shift;
 
     push (@version, "$self->{FTP}\n");
-
-    #return 0 if ($self->uptodate());
 
     my $url;
     if ($self->{FTP}){
@@ -86,7 +97,7 @@ sub fetch_from_ftp {
 
     # fetch tarball unless it is already there
     if (-e $local){
-	$ftp = 1;
+	return 0;
     }
     else{
 	$self->cmd( msg => "fetching online",
@@ -113,7 +124,12 @@ sub fetch_from_ftp {
 	    or warn "can't rename\n";
     }
     chdir $self->{NAME};
+    return 1;
 }
+
+############################################
+# Purpose    : checkout or update sources from Subversion repository
+# Returns    : 1 if new revision was retrieved
 
 sub fetch_from_svn {
     my $self = shift;
@@ -150,7 +166,7 @@ sub fetch_from_svn {
 			    options => ["."]
 			    );
 	push (@version, "$self->{NAME}\t$v");
-	$autoreconf = 1;
+	
     }
 
     elsif (-d "$self->{NAME}/.svn/"){ 
@@ -167,15 +183,15 @@ sub fetch_from_svn {
 			    );
 	push (@version, "$self->{NAME}\t$v");
 
-	#return 0 if ($n == 1);
-	$autoreconf = 1 if ($n > 1);
+	return 0 if ($n == 1);
     }
-
-    #return 1;
-
+    return 1;
 }
 
-# download sources: return 1 if new installation is necessary
+############################################
+# Purpose    : Download package sources
+# Returns    : 1 if new version was retrieved
+
 sub download
 {
     my $self = shift;
@@ -183,13 +199,16 @@ sub download
     chdir $config->prefix."/src/";
 
     if ($config->gforge_user && $self->{SVN}){
-	$self->fetch_from_svn;
+	return $self->fetch_from_svn;
     }
     else {
 	die "There is no release for this package." if (!$self->{FTP});
-	$self->fetch_from_ftp;
+	return $self->fetch_from_ftp;
     }
 }
+
+############################################
+# Purpose    : Update parserd.conf
 
 sub update_conf 
 {
@@ -216,7 +235,9 @@ path  = /usr/ucb
 EOF
 }
 
-# update dependencies of this pkg before updating it
+############################################
+# Purpose    : Update dependencies of this pkg before updating it
+
 sub update_depend 
 {
   my $self = shift;
@@ -226,7 +247,10 @@ sub update_depend
   }
 }
 
-# return version number
+############################################
+# Purpose    : Get version number
+# Returns    : Version number
+
 sub version
 {
     my $self = shift;
@@ -244,6 +268,10 @@ sub version
     return $version if($version);
     return 0;
 }
+
+############################################
+# Purpose    : Check if package is up to date
+# Returns    : 1 if up to date, else 0
 
 sub uptodate
 {
@@ -290,6 +318,10 @@ sub uptodate
     return 1;
 }
 
+
+############################################
+# Purpose    : Postprocess after make install
+
 sub postprocess 
 {
     my $self = shift;
@@ -324,6 +356,8 @@ sub postprocess
     }
 }
 
+############################################
+# Purpose    : Install or update package
 
 sub update 
 {
@@ -334,21 +368,26 @@ sub update
 
     Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
 
-    $self->download();
+    if ( $self->download() ) {
 
-    # different according to pkg type (Autotools, Perl...)
-    $self->create_make(); 
-    
-    if (-f "Makefile" && $self->{TYPE} ne 'Syntax') {
-	$self->cmd( msg => "make", cmd => 'make');
-	$self->cmd( msg => "install", cmd => 'make', options => ['install']);
+	# different according to pkg type (Autotools, Perl...)
+	$self->create_make(); 
+	
+	if (-f "Makefile" && $self->{TYPE} ne 'Syntax') {
+	    $self->cmd( msg => "make", cmd => 'make');
+	    $self->cmd( msg => "install", cmd => 'make', options => ['install']);
+	}
+	$self->postprocess if ($self->{POSTPROCESS});
+
     }
-    $self->postprocess if ($self->{POSTPROCESS});
 
     chdir "$config->prefix/";
     $self->{UPDATED} = 1;   
     verbose "done";
 }
+
+############################################
+# Purpose    : Create distribution
 
 sub makedist
 {

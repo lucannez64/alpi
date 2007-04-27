@@ -3,7 +3,10 @@ package Packg::Perl;
 use strict;
 use base qw/Packg/;
 
-# this pkg is a perl pkg: contains Makefile.PL
+# this pkg is a perl pkg
+
+############################################
+# Purpose    : Get version number
 
 sub version {
     my $self = shift;
@@ -16,6 +19,9 @@ sub version {
     require "$mod.pm";
     return "$mod"->VERSION;
 }
+
+############################################
+# Purpose    : Generate Makefile
 
 sub create_make {
     my $self = shift;

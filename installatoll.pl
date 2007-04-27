@@ -98,7 +98,9 @@ $info
 ----------------------------------
 EOF
 
-# print information for the user and write it in log file
+############################################
+# Purpose    : print information for the user and write it in log file
+
 sub verbose {
   return unless $config->verbose;
   print STDERR @_, "\n";
@@ -144,6 +146,7 @@ Packg::register( { NAME        => 'DyALog',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/DyALog/DyALog-1.11.2.tar.gz",
 		   SVN         => "$atollsvn/dyalog/DyALog/trunk",
+ 		   #REVISION    => 595,
 		   CONFIGURE   => ["--includedir=/usr/lib"],
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { 'gc6.6'  => 1 },
@@ -195,10 +198,7 @@ Packg::register( { NAME        => 'sxpipe',
 		   FTP         => "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Benoit.Sagot/sxpipe-1.0.0.tar.gz",
 		   SVN         => "$atollsvn/lingwb/sxpipe/trunk",
 		   PROJECT     => $lingwb,
-		   DEPEND      => { sxspell           => 1,
-				    text2dag          => 1,
-				    lingpipe          => 1,
-				    'sxpipe-data'     => 1,
+		   DEPEND      => { 'sxpipe-data'     => 1,
 				    'Dict-Lexed'      => 1,
 				    'Lingua-Features' => 1,
 				    'Lingua-TagSet'   => 1,
@@ -345,56 +345,6 @@ Packg::register( { NAME        => 'parserd',
 		   VERSION     => ["2.1.4", "pkg-config", "--modversion parserd"], 
 	       });
 
-Packg::register( { NAME        => 'sxspell',
-		   DESC        => 'A spelling error corrector',
-		   TYPE        => $binary,
-		   #FTP         => "https://gforge.inria.fr/frs/download.php/1065/sxspell-1.1.0.tar.gz",
-		   FTP         => "$atollftp/TAG/sxspell-1.0.0.2006-06-16.tar.gz",
-		   #SVN         => "$atollsvn/lingwb/sxspell/trunk",
-		   PROJECT     => $lingwb,
-# 		   DEPEND      => { lefff           => 1,
-# 				    syntax          => 1,
-# 				}, 
-# 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff",
-# 				   "--with-syntaxdir=$LENV{sx}",
-# 				   "--with-syntaxver=$LENV{sxV}",
-# 				   ],
-		   POSTPROCESS => { bininstall      => ["ieme.out", "named_entity.out", "sxspeller.out"],
-				    pkgshareinstall => ["pctabr"]
-				    },
-		   INSTALLED   => ["bin/sxspeller.out",
-				   "bin/ieme.out",
-				   "bin/named_entity.out",
-				   "share/sxspell/pctabr",],
-	       });
-
-Packg::register( { NAME        => 'text2dag',
-		   DESC        => 'A non-deterministic lexer',
-		   TYPE        => $binary,
-		   FTP         => "$atollftp/TAG/text2dag-1.0.0.2006-06-16.tar.gz",
-		   #SVN         => "$atollsvn/lingwb/text2dag/trunk",
-		   PROJECT     => $lingwb,
-# 		   DEPEND      => { lefff        => 1,
-# 				    syntax       => 1, 
-# 				},
-# 		   CONFIGURE => ["--with-lefffdir=$LENV{SHAREDIR}/lefff",
-# 				 "--with-syntaxdir=$LENV{sx}",
-# 				 "--with-syntaxver=$LENV{sxV}"
-# 				 ],
-		   POSTPROCESS => { bininstall   => ["text2dag.out", "unfold_dag.out"] },
-		   INSTALLED   => ["bin/text2dag.out",
-				   "bin/unfold_dag.out"],
-	       });
-
-Packg::register( { NAME        => 'lingpipe',
-		   DESC        => 'to setup pre-parsing chains',
-		   TYPE        => $autotools,
-		   FTP         => "$atollftp/TAG/lingpipe-0.2.tar.gz",
-		   SVN         => "$atollsvn/lingwb/lingpipe/trunk",
-		   PROJECT     => $lingwb,
-		   VERSION     => ["0.2", "pkg-config", "--modversion lingpipe"],
-		   });
-
 Packg::register( { NAME        => 'Dict-Lexed',
 		   DESC        => 'Lexed wrapper',
 		   TYPE        => $perl,
@@ -434,7 +384,7 @@ Packg::register( { NAME        => 'mgtools',
 		   CPAN        => [ 'XML::LibXML',
 				    'AppConfig',
 				    'Event'],
-		   VERSION     => ["2.1.0", "mgtools-config", "--version"],
+		   VERSION     => ["2.1.0", "pkg-config", "--modversion mgtools"],
 	       });
 
 Packg::register( { NAME        => 'frmg',
@@ -445,7 +395,7 @@ Packg::register( { NAME        => 'frmg',
 		   PROJECT     => $mgkit,
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
 				   "--sysconfdir=$LENV{ETC}"],
-		   DEPEND      => { DyALog            => 1,
+ 		   DEPEND      => { DyALog            => 1,
 				    'dyalog-xml'      => 1,
 				    'dyalog-sqlite'   => 1,
 				    mgcomp            => 1,
@@ -456,7 +406,7 @@ Packg::register( { NAME        => 'frmg',
 				    'forest_utils'    => 1,
 				    'libxslt'         => 1,
 				    'Lingua-Features' => 1,
-				},
+ 				},
 		   CPAN        => [ 'AppConfig',
 				    'Clone',
 				    'Data::Compare',
@@ -575,6 +525,11 @@ Packg::register( { NAME        => 'lefff-frmg',
 # 		   INSTALLED   => ["share/aclocal/syntax.m4"],
 # 	       });
 
+# Packg::register( { NAME        => 'syntax-core',
+# 		   DESC        => "To compile tools that rely on SYNTAX",
+# 		   TYPE        => $autotools,
+# 		   FTP         => "",
+# 	       });
 
 
 # non local dependencies
@@ -690,7 +645,7 @@ if ($config->makedist) {
 
 # print dependencies
 if ($config->dependencies) {
-    print join("\n", cpan_dependencies(@packages)), "\n\n";
+    print join("\n", cpan_dep(@packages)), "\n\n";
     print_nonlocaldep(@packages);
     exit;
 }
@@ -745,7 +700,9 @@ if ($config->project) {
     exit;
 }
 
-# check dependencies of this script
+############################################
+# Purpose    : Check ATOLL dependencies of this script
+
 sub check_atoll_dep {
     my @packages = values (%Packg::package_list);
     my $message = '';
@@ -785,10 +742,9 @@ if ($config->run) {
 close(LOG);
 
 
+############################################
+# Purpose    : Install or update packages
 
-##############################
-# install or update packages #
-##############################
 sub update {
 
     update_cpan_modules(@packages) unless ($config->skip_cpan); 
@@ -807,11 +763,15 @@ sub update {
     build_graph(@packages) if $graphviz;
 }
 
+############################################
+# Purpose    : Update cpan modules
+# Comments   : Connects to the CPAN and install modules through CPAN Shell
+
 sub update_cpan_modules {
     my @packages = @_;
     my @modules;
 
-    foreach my $mod_name (cpan_dependencies(@packages)) {
+    foreach my $mod_name (cpan_dep(@packages)) {
 	push (@modules, CPAN::Shell->expand("Module",$mod_name));
     }
 
@@ -855,10 +815,12 @@ INSTALLSITEMAN3DIR=$prefix/man/man3 | tee -a $prefix/cpan.log"));
     print "\n----------------------------------\n\n";
 }
 
-# put cpan dependencies in an array
-sub cpan_dependencies {
+############################################
+# Purpose    : Get list of CPAN dependencies
 
-    #my @modules = qw/List::Compare XML::Twig IO::Tty Lingua::Features Data::Compare Clone/;
+sub cpan_dep {
+
+    #my @modules = qw/IO::Tty/; # which package required this dep ??
     my @mod_list;
 
     foreach my $package (@_) {
@@ -866,7 +828,7 @@ sub cpan_dependencies {
 	my $pkg = $Packg::package_list{$package};
 	next if($pkg->{CPANCHECK});
 
-	push (@mod_list, cpan_dependencies( keys %{$pkg->{DEPEND}} )) if ( $pkg->{DEPEND} );
+	push (@mod_list, cpan_dep( keys %{$pkg->{DEPEND}} )) if ( $pkg->{DEPEND} );
 	push (@mod_list, @{$pkg->{CPAN}}) if ( $pkg->{CPAN} );
 
 	$pkg->{CPANCHECK} = 1;
@@ -877,8 +839,11 @@ sub cpan_dependencies {
     return grep {!$new_list{$_}++} sort @mod_list;
 }
 
+############################################
+# Purpose    : Build graph of dependencies of packages installed 
+#              by this script
+# Parameters : List of packages
 
-# build the graph of dependencies
 sub build_graph {
 
     my @packages = @_;
@@ -930,7 +895,9 @@ sub addnodes {
     }
 }
 
-# initialize environment
+############################################
+# Purpose    : Initialize environment variables
+
 sub initenv {
 
     %LENV = (
@@ -974,6 +941,12 @@ sub initenv {
     use lib "$ENV{PERL5LIB}"; # to check installed modules
 
 }
+
+############################################
+# Purpose    : Emit script to initialize environment variables
+# Comments   : The user will need to type
+#                 source <prefix>/sbin/setenv.sh
+#              or add the file to his .bash_profile
 
 sub emit_setenv_script {
   ## Some of the following paths should not be necessary thanks to libtool
@@ -1039,7 +1012,7 @@ EOF
 
 =head1 NAME
 
-installatoll.pl -- local install of ATOLL French linguistic processing chain
+installatoll.pl -- Local install of ATOLL French linguistic processing chain
 
 =head1 SYNOPSIS 	 
   	 
