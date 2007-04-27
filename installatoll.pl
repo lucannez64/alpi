@@ -198,7 +198,8 @@ Packg::register( { NAME        => 'sxpipe',
 		   FTP         => "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Benoit.Sagot/sxpipe-1.0.0.tar.gz",
 		   SVN         => "$atollsvn/lingwb/sxpipe/trunk",
 		   PROJECT     => $lingwb,
-		   DEPEND      => { 'sxpipe-data'     => 1,
+		   DEPEND      => { 'syntax-core'     => 1,
+				    'sxpipe-data'     => 1,
 				    'Dict-Lexed'      => 1,
 				    'Lingua-Features' => 1,
 				    'Lingua-TagSet'   => 1,
@@ -525,11 +526,12 @@ Packg::register( { NAME        => 'lefff-frmg',
 # 		   INSTALLED   => ["share/aclocal/syntax.m4"],
 # 	       });
 
-# Packg::register( { NAME        => 'syntax-core',
-# 		   DESC        => "To compile tools that rely on SYNTAX",
-# 		   TYPE        => $autotools,
-# 		   FTP         => "",
-# 	       });
+Packg::register( { NAME        => 'syntax-core',
+		   DESC        => "To compile tools that rely on SYNTAX",
+ 		   TYPE        => $autotools,
+ 		   FTP         => "http://atoll.inria.fr/~sagot/downloads/syntax-core-6.0b.tar.gz",
+		   PROJECT     => 'syntax',
+ 	       });
 
 
 # non local dependencies
