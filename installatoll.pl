@@ -5,7 +5,6 @@ use File::Basename;
 use Packg;
 use Packg::Perl;
 use Packg::Autotools;
-use Packg::Syntax;
 use Packg::Binary;
 use CPAN;
 
@@ -146,7 +145,6 @@ Packg::register( { NAME        => 'DyALog',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/DyALog/DyALog-1.11.2.tar.gz",
 		   SVN         => "$atollsvn/dyalog/DyALog/trunk",
- 		   #REVISION    => 595,
 		   CONFIGURE   => ["--includedir=/usr/lib"],
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { 'gc6.6'  => 1 },
@@ -159,7 +157,6 @@ Packg::register( { NAME        => 'dyalog-xml',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/dyalog-xml-1.0.2.tar.gz",
 		   SVN         => "$atollsvn/dyalog/dyalog-xml/trunk",
-		   #CONFIGURE   => ["--includedir=/usr/lib"],
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { DyALog  => 1,
 				    libxml2 => 1,
@@ -486,7 +483,6 @@ Packg::register( { NAME        => 'tag_utils',
 
 Packg::register( { NAME        => 'alexina-tools',
 		   TYPE        => $autotools,
-		   #FTP TODO : release
 		   SVN         => "$atollsvn/alexina/alexina-tools/trunk",
 		   PROJECT     => 'Alexina',
 		   DEPEND      => { lexed => 1 },
@@ -495,7 +491,6 @@ Packg::register( { NAME        => 'alexina-tools',
 Packg::register( { NAME        => 'lefff',
 		   DESC        => 'A French Morphological and Syntactic Lexicon',
 		   TYPE        => $autotools,		   
-		   #FTP TODO : release
 		   SVN         => "$atollsvn/alexina/lefff/trunk",
 		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools"],
 		   PROJECT     => 'Alexina',
@@ -1117,7 +1112,7 @@ you need to set up environment variables typing: source <prefix>/sbin/setenv.sh)
 
 To run a sentence file (one per line):
 
-      cat <file> | callparser -in - -p <port> -time -stats -d dep [options]
+      cat <file> | callparser -in - -p <port> -time -stats [options]
 
 B<callparser> has many options to visualize the parsing output (as
 HTML, XML, raw, dot, ...). To find more information regarding B<callparser> use, 
