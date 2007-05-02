@@ -206,7 +206,11 @@ Packg::register( { NAME        => 'sxpipe',
 				    'Lingua-MAF'      => 1,
 				    'Event-XML-Sync'  => 1,
 				},
-		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff"],
+		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff",
+				   "--with-syntaxlib=$LENV{LIBDIR}/syntax-core/libsx.a",
+				   "--with-syntaxincl=$LENV{INCLUDEDIR}/syntax-core",
+				   "--with-syntaxbin=$LENV{BINDIR}",
+				   "--with-syntaxsrc=$LENV{SHAREDIR}/syntax-core",],
 		   CPAN        => [ 'Algorithm::Diff',
 				    'AppConfig',
 				    'CGI',
@@ -517,20 +521,20 @@ Packg::register( { NAME        => 'lefff-frmg',
 #################################################################
 
 # Packg::register( { NAME        => 'syntax',
-#                  DESC        => 'to build parsers',
-# 		   TYPE        => 'Syntax',
-# 		   FTP         => "$atollftp/TAG/syntax.tar.gz",
+# 		   DESC        => "To build parsers",
+#  		   TYPE        => $autotools,
 # 		   SVN         => "$atollsvn/syntax/trunk",
-# 		   REVISION    => 159,
 # 		   PROJECT     => 'syntax',
-# 		   INSTALLED   => ["share/aclocal/syntax.m4"],
-# 	       });
+#  	       });
 
 Packg::register( { NAME        => 'syntax-core',
 		   DESC        => "To compile tools that rely on SYNTAX",
  		   TYPE        => $autotools,
  		   FTP         => "http://atoll.inria.fr/~sagot/downloads/syntax-core-6.0b.tar.gz",
 		   PROJECT     => 'syntax',
+		   INSTALLED   => ["lib/syntax-core/libsx.a",
+				   "include/syntax-core",
+				   "share/syntax-core"],
  	       });
 
 
@@ -542,7 +546,6 @@ Packg::register( { NAME        => 'gc6.6',
 		   TYPE        => $autotools,
 		   NONLOCALDEP => 1,
 		   FTP         => "http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc6.6.tar.gz",
-		   # CONFIGURE => ["--includedir=$LENV{INCLUDEDIR}/gc"]
 		   INSTALLED   => ["lib/libgc.la",
 				   "include/gc"],
 
