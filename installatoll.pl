@@ -5,7 +5,6 @@ use File::Basename;
 use Packg;
 use Packg::Perl;
 use Packg::Autotools;
-use Packg::Binary;
 use CPAN;
 
 # read configuration file / parse command line arguments
@@ -130,7 +129,6 @@ Packg::ini($config, \%LENV);
 #define objects types (defines the way they will be compiled)
 my $autotools = 'Autotools';
 my $perl      = 'Perl';
-my $binary    = 'Binary';
 
 my $lingwb    = 'ATOLL Linguistic Workbench';
 my $mgkit     = 'Metagrammar Toolkit';
@@ -881,9 +879,6 @@ sub addnodes {
 	}
 	elsif ($pkg->{TYPE} eq $perl) {
 	    $g->add_node($pkgname, color => 'gold'); 
-	}
-	elsif ($pkg->{TYPE} eq $binary) {
-	    $g->add_node($pkgname, color => 'darkorange'); 
 	}
 
 	$pkg->{NODE} = 1;
