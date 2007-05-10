@@ -202,7 +202,10 @@ sub download
 	return $self->fetch_from_svn;
     }
     else {
-	die "There is no release for this package." if (!$self->{FTP});
+	if (!$self->{FTP}) {
+	    print "There is no release for this package.";
+	    return 0;
+	}
 	return $self->fetch_from_ftp;
     }
 }

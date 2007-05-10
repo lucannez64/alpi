@@ -59,17 +59,17 @@
 
 
     To retrieve installatoll:
-    - svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk atoll
+    - svn co svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
 
-    - cd atoll
+    - cd installatoll
 
     - ./installatoll.pl # download the packages from FTP
     or
     - ./installatoll.pl --gforge_user=mylogin # download from SVN
 
     - cd <prefix>/sbin # <prefix>/ default is <HOME>/exportbuild/
-    - source setenv.sh
-    - ./parserd_setenv start
+    - source setenv.sh # to set up the environment variables
+    - ./parserd_setenv start # to start the server of parsers
 
     It is strongly recommended to look at file installatoll.log (which is
     in same directory as installatoll script) to search for errors,
@@ -77,7 +77,7 @@
 
     To update your version of installatoll.pl:
 
-    - cd atoll
+    - cd installatoll
     - svn update
 
 

@@ -3,7 +3,7 @@
 
 *** What is INSTALLATOLL ? ***
 
-    installatoll.pl is a tentative Perl script to help users install
+    installatoll.pl is a Perl script that helps users install
     locally the ATOLL French linguistic processing chain based on
     DyALog, FRMG, lefff, lefff-frmg, sxpipe. A server of parser is
     also installed.
@@ -27,9 +27,6 @@
     Subversion repository typing:
 
     svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
-
-    where 'atoll' is the directory where the script will be
-    downloaded.
 
     If you have already made a checkout of installatoll, in order to
     check that you have the latest version, cd in its directory and type
