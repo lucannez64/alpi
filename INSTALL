@@ -48,28 +48,49 @@
     dependencies as root, please check section 'install as root'
     below.
 
-    There are two possibilities to install the linguistic processing
-    chain. installatoll.pl either retrieves the stable version
-    downloading the tar.gz releases through FTP or gets the latest
-    version dowloading the sources from our Subversion repository. 
-    The default behaviour of installatoll is to download from FTP. 
-    If you want the processing chain to be installed from the last sources,
-    then you should have a GForge account. See section <GForge
-    account> below.
+    To retrieve installatoll, please type (of course, do not type the
+    character '$'):
+
+    $ svn co svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
+    $ cd installatoll
+    
+
+    Then, there are three possibilities to install the linguistic
+    processing chain:
+
+    1. [Default behaviour] installatoll.pl retrieves the stable version
+       downloading the tar.gz releases through FTP.
+
+       $ ./installatoll.pl
+
+    2. You can retrieve the version based on the latest sources from
+       our Subversion repositories:
+
+      2.1. You are a registered developper within our GForge
+	   Projects. See section <GForge account> below for more
+	   details.
+
+	   $ ./installatoll.pl --gforge_user=mylogin
+
+      2.2. You are not a registered developper. You can retrieve the
+           sources with anonymous checkout:
+
+	   $ ./installatoll.pl --gforge_user=anonymous
+
+	   (If you retrieve the sources anonymously, you will not be
+	   able to contribute to the code and the few packages that
+	   belong to private projects will be downloaded by FTP.)
 
 
-    To retrieve installatoll:
-    - svn co svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
+    Once the installation is finished, you can set up the environment
+    variables typing:
 
-    - cd installatoll
+    $ source <prefix>/sbin/setenv.sh
 
-    - ./installatoll.pl # download the packages from FTP
-    or
-    - ./installatoll.pl --gforge_user=mylogin # download from SVN
+    Then you can start the server of parsers:
 
-    - cd <prefix>/sbin # <prefix>/ default is <HOME>/exportbuild/
-    - source setenv.sh # to set up the environment variables
-    - ./parserd_setenv start # to start the server of parsers
+    $ parserd_setenv start
+
 
     It is strongly recommended to look at file installatoll.log (which is
     in same directory as installatoll script) to search for errors,
@@ -77,15 +98,14 @@
 
     To update your version of installatoll.pl:
 
-    - cd installatoll
-    - svn update
+    $ cd installatoll
+    $ svn update
 
 
 *** options ***
 
     --config=file               (to read a specific config file [default installatoll.conf])
     --prefix=path               [default ${HOME}/exportbuild]
-    --src=path			[default ${HOME}/exportbuild/src]
     --vardir=path               [default /tmp/exportbuild]
     --port=<number>             [default 9043]
     --user=<user>               [default '']
@@ -121,13 +141,7 @@
     --prefix [default=${HOME}/exportbuild].
 
 
---src
-
-    All the sources will be under the path specified with option --src
-    [default ${HOME}/exportbuild/src].
-
-
---gforge_user
+--gforge_user|gf
 
     You can run installatoll.pl either downloading the latest stable
     release from FTP, or retrieving the latest version from the Subversion
@@ -136,10 +150,10 @@
     The stable version is retrieved by default.
 
     If you choose to get the latest version from the Subversion
-    repository, you need to change the value of option --gforge_user to
-    your GForge login. Example:
+    repository, you need to change the value of option --gforge_user
+    (or --gf) to your GForge login. Example:
 
-    - ./installatoll --gforge_user=mylogin
+    $ ./installatoll --gforge_user=mylogin
 
     If you do not have a GForge account, you can create one filling
     the following form:
@@ -152,7 +166,7 @@
     Then you need to set up ssh (this section comes from the GForge FAQ
     http://siteadmin.gforge.inria.fr/FAQ.html#Q6):
       Generate a pair of rsa public/private keys:
-    - ssh-keygen -t rsa
+    $ ssh-keygen -t rsa
       Paste your public key (/.ssh/id_rsa.pub) in the gforge website. To
     do this, you need to go to your account and then go to the Account
     maintainance tab. At the bottom of the Account maintainance tab,
@@ -172,24 +186,24 @@
     prompted to type your passphrase each time installatoll.pl
     accesses the Subversion repository:
     
-    - eval `ssh-agent`
-    - cp /etc/ssh/ssh_config .ssh/config # ForwardAgent variable is set to``yes''
-    - ssh-add
+    $ eval `ssh-agent`
+    $ cp /etc/ssh/ssh_config .ssh/config # ForwardAgent variable is set to``yes''
+    $ ssh-add
 
     The ssh-agent is started in the beginning of an X-session or a
     login session.
 
 
---package
+--package|pkg
 
-    To install a specific package: --package=pkg
+    To install a specific package: --package=pkg (or --pkg=pkg)
     Examples:
 
-    - ./installatoll --package=DyALog
-    - ./installatoll --package=DyALog --package=frmg
+    $ ./installatoll --package=DyALog
+    $ ./installatoll --pkg=DyALog --pkg=frmg
 
 
---dependencies
+--dependencies|dep
  
     This will print: 
       - the required Perl modules.
@@ -227,9 +241,9 @@
       not ask for your passphrase every time it reaches one of our
       Subversion repositories (i.e. each time a package is dowloaded):
 
-       - eval `ssh-agent`
-       - cp /etc/ssh/ssh_config .ssh/config # ForwardAgent variable is set to 'yes'
-       - ssh-add
+       $ eval `ssh-agent`
+       $ cp /etc/ssh/ssh_config .ssh/config # ForwardAgent variable is set to 'yes'
+       $ ssh-add
 
       The ssh-agent runs during a X session.
 
@@ -248,22 +262,22 @@
     - GraphViz
 
     The following command (for Mandriva) will install the rpm:
-    - urpmi <rpm_name>
+    $ urpmi <rpm_name>
 
     You can get the list of the Perl modules installed by the
     linguistic processing chain by typing:
 
-    - ./installatoll.pl --dep
+    $ ./installatoll.pl --dep
 
     To install a Perl module from CPAN, type:
 
-    - cpan
+    $ cpan
     or
-    - perl -MCPAN -e shell
+    $ perl -MCPAN -e shell
 
-    - install <module>
+    $ install <module>
 
     You can install all the modules with a single command:
 
-    - install <module1> <module2> ... <modulen>
+    $ install <module1> <module2> ... <modulen>
 

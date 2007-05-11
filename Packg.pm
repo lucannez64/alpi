@@ -96,16 +96,13 @@ sub fetch_from_ftp {
     my $localdir = basename($local,'.tar.gz');
 
     # fetch tarball unless it is already there
-    if (-e $local){
-	return 0;
-    }
-    else{
-	$self->cmd( msg => "fetching online",
-		    cmd => "wget",
-		    # last option to be able to download from gforge
-		    options => [$url, "--no-check-certificate"] 
-		    );
-    }
+    return 0 if (-e $local);
+
+    $self->cmd( msg => "fetching online",
+		cmd => "wget",
+		# last option to be able to download from gforge
+		options => [$url, "--no-check-certificate"] 
+		);
     
     # remove directory (otherwise there is a pb with rename, and if previous 
     # version was fetched from svn, .svn/ needs to be deleted anyway)
@@ -153,12 +150,22 @@ sub fetch_from_svn {
 	# TODO : do not use system() !
 	system "rm -rf $self->{NAME}\n" if (-d $self->{NAME});
 
-	if ( $self->cmd( msg => "fetching from svn",
-			 cmd => 'svn',
-			 options => [qw/co /, $rev, "svn+ssh://".$dev."@".$self->{SVN}, $self->{NAME}] ) 
-	     eq '0' ) {
-	    
-	    print STDERR "cannot fetch from svn: check gforge name or ssh key\n";
+	if ($dev ne 'anonymous') {
+
+	    if ( $self->cmd( msg => "fetching from svn+ssh",
+			     cmd => 'svn',
+			     options => [qw/co /, $rev, "svn+ssh://".$dev."@".$self->{SVN}, $self->{NAME}] ) 
+		 eq '0' ) {
+		
+		print STDERR "cannot fetch from svn: check gforge name or ssh key\n";
+	    }
+
+	}
+	else {
+	    $self->cmd( msg => "fetching from svn",
+			cmd => 'svn',
+			options => [qw/co /, $rev, "svn://".$self->{SVN}, $self->{NAME}] 
+			);
 	}
 
 	chdir $self->{NAME};
@@ -198,7 +205,9 @@ sub download
 
     chdir $config->prefix."/src/";
 
-    if ($config->gforge_user && $self->{SVN}){
+    if ($config->gforge_user && $self->{SVN} 
+	&& !(exists $self->{PRIVATE} && $config->gforge_user eq 'anonymous')
+	){
 	return $self->fetch_from_svn;
     }
     else {
