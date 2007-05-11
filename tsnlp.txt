@@ -1,0 +1,1662 @@
+# TSNLP
+A-t-elle terminé?
+A-t-il plu?
+A-t-il terminé?
+A-t-on terminé?
+A l'ami et au collègue
+A l'ami et collègue
+A l'entreprise et à l'ingénieur
+A l'entreprise ou à l'ingénieur
+A laquelle donne-t-il le livre?
+A laquelle est-ce qu'il donne le livre?
+A quel homme donne-t-il le livre?
+A quel homme est-ce qu'il donne le livre?
+A quelle femme donne-t-il le livre?
+A quelle femme est-ce qu'il donne le livre?
+A quelles femmes donne-t-il le livre?
+A quelles femmes est-ce qu'il donne le livre?
+A quels hommes donne-t-il le livre?
+A quels hommes est-ce qu'il donne le livre?
+A qui est-ce qu'il pense?
+A qui pense-t-il?
+A quoi bon?
+A quoi est-ce qu'il pense?
+A quoi pense-t-il?
+Ai-je le courage?
+Ai-je terminé?
+Aie du courage!
+Aie terminé demain!
+Arrivé-je?
+As-tu terminé?
+Au cas où il vient, la réunion aura lieu.
+Au cas où l'ingénieur vient, la réunion aura lieu.
+Aucun travail
+Auquel donne-t-il le livre?
+Auquel est-ce qu'il donne le livre?
+Aux amis et aux connaissances
+Aux amis et connaissances
+Aux arts et aux métiers
+Aux arts et métiers
+Auxquelles donne-t-il le livre?
+Auxquelles est-ce qu'il donne le livre?
+Auxquels donne-t-il le livre?
+Auxquels est-ce qu'il donne le livre?
+Avec l'entreprise et avec le restaurant
+Avec l'entreprise et le restaurant
+Avec l'entreprise ou avec le restaurant
+Avec l'entreprise ou le restaurant
+Avez-vous terminé?
+Avons-nous terminé?
+Ayez du courage!
+Ayez terminé demain!
+Ayons du courage!
+Ayons terminé demain!
+Beaucoup d'entre vous viennent.
+C'est moi.
+C'est nous.
+C'est toi.
+C'est vous.
+Ce sont eux.
+Ce sont les hommes.
+Ce travail
+Chante!
+Comment est-ce que Jean va?
+Comment va Jean?
+Convainc-t-elle?
+Convainc-t-il?
+Convainc-t-on?
+Dans et à l'entreprise
+Dans l'entreprise et dans le restaurant
+Dans l'entreprise et le restaurant
+Dans l'entreprise et à l'entreprise
+Dans l'entreprise ou dans le restaurant
+Dans l'entreprise ou le restaurant
+Dans l'entreprise ou à l'entreprise
+Dans ou à l'entreprise
+De cette proposition,le conseil en a discuté.
+De et à l'entreprise
+De l'ami et collègue
+De l'ami et du collègue
+De l'entreprise et de l'ingénieur
+De l'entreprise et à l'entreprise
+De l'entreprise ou de l'ingénieur
+De l'entreprise ou à l'entreprise
+De laquelle est-ce qu'il parle?
+De laquelle parle-t-il?
+De ou à l'entreprise
+De quel livre est-ce qu'il parle?
+De quel livre parle-t-il?
+De quelle entreprise est-ce qu'il parle?
+De quelle entreprise parle-t-il?
+De quelles entreprises est-ce qu'il parle?
+De quelles entreprises parle-t-il?
+De quels livres est-ce qu'il parle?
+De quels livres parle-t-il?
+De qui est-ce qu'il parle?
+De qui il parle?
+De qui parle-t-il?
+De quoi est-ce qu'il parle?
+De quoi parle-t-il?
+Demande-le-moi!
+Demande-leur!
+Demande-lui!
+Demande-moi!
+Demande-nous!
+Demande-toi!
+Demandes-en!
+Demandez-vous!
+Des amis et connaissances
+Des amis et des connaissances
+Des arts et des métiers
+Des arts et métiers
+Des travaux
+Desquelles est-ce qu'il parle?
+Desquelles parle-t-il?
+Desquels est-ce qu'il parle?
+Desquels parle-t-il?
+Deux kilos de sucre suffisent.
+Deux litres de lait suffisent.
+Dieu veuille me pardonner!
+Dois-je venir?
+Du vin et du lait sont nécessaires.
+Du vin et du lait
+Duquel est-ce qu'il parle?
+Duquel parle-t-il?
+Elle a marché.
+Elle aura marché.
+Elle est venue.
+Elle et eux viennent.
+Elle et eux
+Elle et lui viennent.
+Elle et lui
+Elle et moi venons.
+Elle et moi
+Elle et toi venez.
+Elle et toi
+Elle l'accepte
+Elle le suppose.
+Elle les accepte
+Elle m'accepte
+Elle marcha.
+Elle marchait.
+Elle marche.
+Elle marchera.
+Elle nous accepte.
+Elle sera venue.
+Elle t'accepte
+Elle vient.
+Elle vous accepte
+Elles auront marché.
+Elles et eux viennent.
+Elles et eux
+Elles et lui viennent.
+Elles et lui
+Elles et moi venons.
+Elles et moi
+Elles et toi venez.
+Elles et toi
+Elles l'acceptent
+Elles le supposent.
+Elles les acceptent
+Elles m'acceptent
+Elles marchaient.
+Elles marchent.
+Elles marcheront.
+Elles marchèrent.
+Elles nous acceptent.
+Elles ont marché.
+Elles seront venues.
+Elles sont venues.
+Elles t'acceptent
+Elles viennent.
+Elles vous acceptent
+En dommages et en intérêts
+En dommages et intérêts
+En lisant et en écrivant
+En lisant ou en écrivant
+En mon âme et conscience
+En mon âme et en ma conscience
+Entre l'entreprise et le restaurant
+Es-tu venu?
+Est-ce possible?
+Est-ce qu'elle vient?
+Est-ce qu'elles viennent?
+Est-ce qu'il pleut?
+Est-ce qu'il vient?
+Est-ce qu'ils viennent?
+Est-ce qu'on vient?
+Est-ce que je viens?
+Est-ce que nous venons?
+Est-ce que tu viens?
+Est-ce que vous venez?
+Est-elle venue?
+Est-il venu?
+Est-on venu?
+Eux et lui viennent.
+Eux et lui
+Eux et moi venons.
+Eux et moi
+Eux et toi venez.
+Eux et toi
+Geind-elle?
+Geind-il?
+Geind-on?
+Hésite-t-elle?
+Hésite-t-il?
+Hésite-t-on?
+Il a marché.
+Il a neigé.
+Il a paru ingénieux.
+Il a passé pour ingénieux.
+Il a passé pour un spécialiste.
+Il a travaillé hier.
+Il a écouté.
+Il a été professeur.
+Il aura marché.
+Il aura neigé.
+Il en rêve.
+Il est arrivé une femme.
+Il est devenu professeur.
+Il est resté professeur.
+Il est tombé malade.
+Il est venu.
+Il fait beau.
+Il faut accepter et signer le contrat.
+Il faut diriger l'entreprise.
+Il faut que l'ingénieur vienne.
+Il faut que l'ingénieur vienne et que l'homme parte.
+Il faut un ingénieur.
+Il faut venir et partir.
+Il l'accepte
+Il la faut.
+Il le faut.
+Il le suppose.
+Il les accepte
+Il les faut.
+Il m'accepte
+Il marcha.
+Il marchait.
+Il marche.
+Il marchera.
+Il neige.
+Il neigea.
+Il neigeait.
+Il neigera.
+Il nous accepte.
+Il pleut.
+Il pleut et il neige.
+Il pleut et l'ingénieur accepte l'invitation.
+Il pleut et l'ingénieur vient.
+Il pleut et neige.
+Il sera venu.
+Il t'accepte
+Il travailla hier.
+Il travaillait hier.
+Il travaille demain.
+Il travaille maintenant.
+Il travaillera demain.
+Il travaillera maintenant.
+Il venait.
+Il viendra.
+Il viendrait.
+Il vient.
+Il vous accepte
+Ils auront marché.
+Ils en rêvent.
+Ils l'acceptent
+Ils le supposent.
+Ils les acceptent
+Ils m'acceptent
+Ils marchaient.
+Ils marchent.
+Ils marcheront.
+Ils marchèrent.
+Ils nous acceptent.
+Ils ont marché.
+Ils ont écouté.
+Ils seront venus.
+Ils sont venus.
+Ils t'acceptent
+Ils venaient.
+Ils viendraient.
+Ils viendront.
+Ils viennent.
+Ils vous acceptent
+Indiquer les problèmes!
+J'ai marché.
+J'ai écouté.
+J'aurai marché.
+J'en rêve.
+Je l'accepte
+Je le suppose.
+Je les accepte
+Je marchai.
+Je marchais.
+Je marche.
+Je marcherai.
+Je nous accepte.
+Je serai venu.
+Je suis venu.
+Je t'accepte
+Je venais.
+Je viendrai.
+Je viens.
+Je vous accepte
+Jean, pars!
+Jean, partons!
+Jean et Marie, partez!
+Jean et Pierre viennent-ils?
+Jean vient-il?
+L'avenir de l'entreprise est évident.
+L'avenir de l'entreprise
+L'entreprise constitue un échec.
+L'entreprise convainc le conseil et l'ingénieur que le spécialiste doit venir.
+L'entreprise convainc le conseil que le spécialiste doit venir et que l'ingénieur doit partir.
+L'entreprise devient grande.
+L'entreprise devient un échec.
+L'entreprise est et reste grande.
+L'entreprise est et reste un échec.
+L'entreprise est grande.
+L'entreprise est grande et reste excellente.
+L'entreprise est grande et reste un échec.
+L'entreprise est un échec.
+L'entreprise est un échec et reste grande.
+L'entreprise est une faillite et reste un échec.
+L'entreprise interroge l'ingénieur sur sa vie.
+L'entreprise paraît grande.
+L'entreprise paraît un échec.
+L'entreprise permet et propose à l'ingénieur de venir.
+L'entreprise permet à l'ingénieur de venir et de partir.
+L'entreprise permet à l'ingénieur de venir et le conseil à l'homme de partir.
+L'entreprise permet à l'ingénieur de venir et à l'homme de partir.
+L'entreprise permet à l'ingénieur et à l'homme de venir.
+L'entreprise persuade et convainc le conseil que le spécialiste doit venir.
+L'entreprise persuade le conseil et le directeur l'ingénieur que le spécialiste doit venir.
+L'entreprise persuade le conseil que le spécialiste doit venir et le directeur l'ingénieur.
+L'entreprise regrette que l'ingénieur vienne.
+L'entreprise représente un échec.
+L'entreprise reste.
+L'entreprise reste grande.
+L'entreprise reste grande et excellente.
+L'entreprise reste un échec.
+L'entreprise reste un échec et une faillite.
+L'entreprise se demande si l'ingénieur vient.
+L'entreprise suppose que l'ingénieur vient.
+L'espoir ou le regret que la femme vienne est évident.
+L'espoir ou le regret que la femme vienne
+L'espoir que la femme vienne  est évident.
+L'espoir que la femme vienne et le regret que l'homme parte sont évidentes.
+L'espoir que la femme vienne et le regret que l'homme parte
+L'espoir que la femme vienne ou que l'homme parte est évident.
+L'espoir que la femme vienne ou que l'homme parte
+L'espoir que la femme vienne
+L'homme et l'ingénieur sont intelligents.
+L'homme et la femme sont intelligents.
+L'homme et la femme viennent.
+L'homme et la femme
+L'homme parle dans l'entreprise et dans le restaurant.
+L'homme parle dans l'entreprise et le restaurant.
+L'homme parle dans l'entreprise ou dans le restaurant.
+L'homme parle dans l'entreprise ou le restaurant.
+L'homme parle de et à l'entreprise.
+L'homme parle de l'ami et collègue.
+L'homme parle de l'ami et du collègue.
+L'homme parle de l'entreprise et de l'ingénieur.
+L'homme parle de l'entreprise et à l'entreprise.
+L'homme parle de l'entreprise ou de l'ingénieur.
+L'homme parle de l'entreprise ou à l'entreprise.
+L'homme parle de ou à l'entreprise.
+L'homme parle des amis et connaissances.
+L'homme parle des amis et des connaissances.
+L'homme parle des arts et des métiers.
+L'homme parle des arts et métiers.
+L'homme parle en lisant et en écrivant
+L'homme parle en lisant ou en écrivant.
+L'homme pense aux amis et aux connaissances.
+L'homme pense aux amis et connaissances.
+L'homme pense aux arts et aux métiers.
+L'homme pense aux arts et métiers.
+L'homme pense à l'ami et au collègue.
+L'homme pense à l'ami et collègue.
+L'homme pense à l'entreprise et à l'ingénieur.
+L'homme pense à l'entreprise ou à l'ingénieur.
+L'homme travaille avec l'entreprise et avec le restaurant.
+L'homme travaille avec l'entreprise et le restaurant.
+L'homme travaille avec l'entreprise ou avec le restaurant.
+L'homme travaille avec l'entreprise ou le restaurant.
+L'homme travaille dans et avec l'entreprise.
+L'homme travaille dans l'entreprise et avec l'entreprise.
+L'homme travaille dans l'entreprise ou avec l'entreprise.
+L'homme travaille dans ou avec l'entreprise.
+L'homme travaille entre l'entreprise et le restaurant.
+L'homme travaille sans l'entreprise et le restaurant.
+L'homme travaille sans l'entreprise et sans le restaurant.
+L'homme travaille sans l'entreprise ou le restaurant.
+L'homme travaille sans l'entreprise ou sans le restaurant.
+L'homme vient-il?
+L'homme vient et la femme vient.
+L'ingénieur  vient et accepte l'invitation.
+L'ingénieur a accepté le vin.
+L'ingénieur a prononcé un discours.
+L'ingénieur aborde et interroge l'homme.
+L'ingénieur accepte ce travail.
+L'ingénieur accepte certaines personnes.
+L'ingénieur accepte ces deux hommes.
+L'ingénieur accepte ces travaux.
+L'ingénieur accepte chaque personne.
+L'ingénieur accepte chaque travail.
+L'ingénieur accepte des travaux.
+L'ingénieur accepte différentes entreprises.
+L'ingénieur accepte diverses entreprises.
+L'ingénieur accepte l'invitation.
+L'ingénieur accepte l'invitation et il pleut.
+L'ingénieur accepte l'invitation et l'entreprise le contrat.
+L'ingénieur accepte l'invitation et l'ingénieur signe le contrat.
+L'ingénieur accepte l'invitation et l'ingénieur vient.
+L'ingénieur accepte l'invitation et le contrat.
+L'ingénieur accepte l'invitation et signe le contrat.
+L'ingénieur accepte l'invitation et vient.
+L'ingénieur accepte la meilleure question.
+L'ingénieur accepte la question la plus habituelle.
+L'ingénieur accepte le bon travail.
+L'ingénieur accepte le meilleur travail.
+L'ingénieur accepte le pire travail.
+L'ingénieur accepte le travail.
+L'ingénieur accepte le travail habituel.
+L'ingénieur accepte le travail habituel et intelligent.
+L'ingénieur accepte le travail le plus habituel.
+L'ingénieur accepte les bons travaux.
+L'ingénieur accepte les deux hommes.
+L'ingénieur accepte les meilleures questions.
+L'ingénieur accepte les meilleurs travaux.
+L'ingénieur accepte les pires travaux.
+L'ingénieur accepte les quelques entreprises.
+L'ingénieur accepte les travaux.
+L'ingénieur accepte les travaux habituels.
+L'ingénieur accepte les travaux habituels et intelligents.
+L'ingénieur accepte les travaux les plus habituels.
+L'ingénieur accepte leur décision.
+L'ingénieur accepte leur travail.
+L'ingénieur accepte leurs décisions.
+L'ingénieur accepte leurs travaux.
+L'ingénieur accepte ma décision.
+L'ingénieur accepte maintes entreprises.
+L'ingénieur accepte mes décisions.
+L'ingénieur accepte mes idées.
+L'ingénieur accepte mes quelques entreprises.
+L'ingénieur accepte mes travaux.
+L'ingénieur accepte mon idée.
+L'ingénieur accepte mon travail.
+L'ingénieur accepte nos décisions.
+L'ingénieur accepte nos travaux.
+L'ingénieur accepte notre décision.
+L'ingénieur accepte notre travail.
+L'ingénieur accepte plusieurs personnes.
+L'ingénieur accepte quelques entreprises.
+L'ingénieur accepte quelques hommes.
+L'ingénieur accepte sa décision.
+L'ingénieur accepte ses décisions.
+L'ingénieur accepte ses idées.
+L'ingénieur accepte ses travaux.
+L'ingénieur accepte son idée.
+L'ingénieur accepte son travail.
+L'ingénieur accepte ta décision.
+L'ingénieur accepte tes décisions.
+L'ingénieur accepte tes idées.
+L'ingénieur accepte tes travaux.
+L'ingénieur accepte ton idée.
+L'ingénieur accepte ton travail.
+L'ingénieur accepte tous les hommes.
+L'ingénieur accepte tous leurs travaux.
+L'ingénieur accepte tous nos travaux.
+L'ingénieur accepte tous tes travaux.
+L'ingénieur accepte tous vos travaux.
+L'ingénieur accepte tout homme.
+L'ingénieur accepte tout leur travail.
+L'ingénieur accepte tout notre travail.
+L'ingénieur accepte tout ton travail.
+L'ingénieur accepte tout votre travail.
+L'ingénieur accepte toute cette entreprise.
+L'ingénieur accepte toute la question.
+L'ingénieur accepte toute mon entreprise.
+L'ingénieur accepte toute question.
+L'ingénieur accepte toute son entreprise.
+L'ingénieur accepte toutes ces entreprises.
+L'ingénieur accepte toutes mes entreprises.
+L'ingénieur accepte toutes ses entreprises.
+L'ingénieur accepte un travail.
+L'ingénieur accepte vos décisions.
+L'ingénieur accepte vos travaux.
+L'ingénieur accepte votre décision.
+L'ingénieur accepte votre travail.
+L'ingénieur achète assez de vin.
+L'ingénieur achète assez de vins.
+L'ingénieur achète beaucoup de vin.
+L'ingénieur achète beaucoup de vins.
+L'ingénieur achète de l'huile.
+L'ingénieur achète de la farine.
+L'ingénieur achète deux kilos de farine.
+L'ingénieur achète deux kilos de farines.
+L'ingénieur achète deux litres de vin.
+L'ingénieur achète deux litres de vins.
+L'ingénieur achète deux litres des vins.
+L'ingénieur achète du vin.
+L'ingénieur achète le plus beau livre.
+L'ingénieur achète les plus beaux livres.
+L'ingénieur achète tant de vin.
+L'ingénieur achète tous les vins.
+L'ingénieur achète tout le vin.
+L'ingénieur achète trop de vin.
+L'ingénieur achète trop de vins.
+L'ingénieur achète un bouquet de fleurs.
+L'ingénieur achète un litre de vin.
+L'ingénieur achète un litre de vins.
+L'ingénieur achète un peu de vin.
+L'ingénieur achète une quantité de livres.
+L'ingénieur aime les littératures française et italienne.
+L'ingénieur aime les littératures françaises et italiennes.
+L'ingénieur commence par diriger l'entreprise.
+L'ingénieur commence à diriger l'entreprise.
+L'ingénieur compare le vin avec l'eau.
+L'ingénieur compare le vin à l'eau.
+L'ingénieur discute le problème avec l'entreprise.
+L'ingénieur doit accepter et signer le contrat.
+L'ingénieur doit accepter et veut signer le contrat.
+L'ingénieur doit diriger l'entreprise.
+L'ingénieur décide de diriger l'entreprise.
+L'ingénieur décide de travailler et commence à partir.
+L'ingénieur décide de venir et de partir.
+L'ingénieur décide de venir et décide de partir.
+L'ingénieur en commence.
+L'ingénieur en décide.
+L'ingénieur en présente à l'entreprise.
+L'ingénieur est parti.
+L'ingénieur est venu.
+L'ingénieur et elle viennent.
+L'ingénieur et elles viennent.
+L'ingénieur et eux viennent.
+L'ingénieur et lui viennent.
+L'ingénieur et moi venons.
+L'ingénieur et nous venons.
+L'ingénieur et toi venez.
+L'ingénieur et vous venez.
+L'ingénieur interroge l'homme et la femme sur l'entreprise .
+L'ingénieur interroge l'homme sur l'entreprise et sur l'avenir.
+L'ingénieur interroge la femme et interroge l'homme sur l'entreprise.
+L'ingénieur interroge la femme sur l'entreprise et interroge l'homme sur l'avenir.
+L'ingénieur interroge la femme sur l'entreprise et le spécialiste l'homme sur l'avenir.
+L'ingénieur l'en dissocie.
+L'ingénieur l'en remercie.
+L'ingénieur la commence.
+L'ingénieur la leur apprend.
+L'ingénieur la leur présente.
+L'ingénieur la lui apprend.
+L'ingénieur la lui présente.
+L'ingénieur la présente à l'entreprise.
+L'ingénieur le commence.
+L'ingénieur le décide.
+L'ingénieur le leur apprend.
+L'ingénieur le leur présente.
+L'ingénieur le lui apprend.
+L'ingénieur le lui présente.
+L'ingénieur le présente à l'entreprise.
+L'ingénieur le sait.
+L'ingénieur les commence.
+L'ingénieur les en remercie.
+L'ingénieur les leur apprend.
+L'ingénieur les leur présente.
+L'ingénieur les présente à l'entreprise.
+L'ingénieur leur présente la femme.
+L'ingénieur lui présente la femme.
+L'ingénieur m'en remercie.
+L'ingénieur me l'apprend.
+L'ingénieur me la présente.
+L'ingénieur me le présente.
+L'ingénieur me les apprend.
+L'ingénieur me les présente.
+L'ingénieur me présente la femme.
+L'ingénieur me présente à l'entreprise.
+L'ingénieur montre et offre le livre.
+L'ingénieur n'accepte aucun travail.
+L'ingénieur n'accepte nulle personne.
+L'ingénieur nous en remercie.
+L'ingénieur nous l'apprend.
+L'ingénieur nous la présente.
+L'ingénieur nous le présente.
+L'ingénieur nous les apprend.
+L'ingénieur nous les présente.
+L'ingénieur nous présente  la femme.
+L'ingénieur nous présente à l'entreprise.
+L'ingénieur obtient l'accord de l'entreprise et du conseil pour venir.
+L'ingénieur obtient l'accord de l'entreprise pour venir et partir.
+L'ingénieur obtient l'accord de l'entreprise pour venir et pour partir.
+L'ingénieur obtient l'accord du conseil et l'homme la permission de l'entreprise pour venir.
+L'ingénieur obtient l'accord du conseil et la permission de l'entreprise pour venir.
+L'ingénieur obtient l'accord du conseil pour partir et l'homme la permission de l'entreprise pour venir.
+L'ingénieur obtient l'accord du conseil pour partir et la permission de l'entreprise pour venir.
+L'ingénieur obtient l'accord et l'homme la permission de l'entreprise pour venir.
+L'ingénieur obtient l'accord et la permission de l'entreprise pour venir.
+L'ingénieur offre le bouquet et montre le livre à la femme.
+L'ingénieur offre le bouquet à la femme et l'entreprise le livre à l'homme.
+L'ingénieur offre le bouquet à la femme et montre le livre à l'homme.
+L'ingénieur offre le livre et le bouquet à la femme .
+L'ingénieur offre le livre à la femme.
+L'ingénieur offre le livre à la femme et à l'homme.
+L'ingénieur passe pour ingénieux et adroit.
+L'ingénieur passe pour ingénieux et pour adroit.
+L'ingénieur passe pour ingénieux et pour un spécialiste.
+L'ingénieur passe pour un spécialiste et pour ingénieux.
+L'ingénieur passe pour un spécialiste et pour un connaisseur.
+L'ingénieur passe pour un spécialiste et un connaisseur.
+L'ingénieur pense  et  l'ingénieur écrit à la femme.
+L'ingénieur pense  et  écrit à la femme.
+L'ingénieur pense  à l'entreprise et  l'homme à l'invitation.
+L'ingénieur pense  à l'entreprise et  écrit à la femme.
+L'ingénieur pense diriger l'entreprise.
+L'ingénieur pense à l'entreprise.
+L'ingénieur peut diriger l'entreprise.
+L'ingénieur pose la bonne question.
+L'ingénieur pose la pire question.
+L'ingénieur pose la plupart des questions.
+L'ingénieur pose la question.
+L'ingénieur pose la question habituelle.
+L'ingénieur pose la question habituelle et intelligente.
+L'ingénieur pose la question qui est intelligente.
+L'ingénieur pose la question qui provoque.
+L'ingénieur pose les bonnes questions.
+L'ingénieur pose les pires questions.
+L'ingénieur pose les questions habituelles.
+L'ingénieur pose les questions habituelles et intelligentes.
+L'ingénieur pose les questions les plus habituelles.
+L'ingénieur pose les questions qui provoquent.
+L'ingénieur pose les questions qui sont intelligentes.
+L'ingénieur pose toutes les questions.
+L'ingénieur préfère le vin à l'eau.
+L'ingénieur présente sa femme à l'entreprise.
+L'ingénieur regrette que l'ingénieur vienne et espère que l'homme parte.
+L'ingénieur regrette que l'ingénieur vienne et que l'homme parte.
+L'ingénieur remercie et congédie l'homme.
+L'ingénieur remercie l'entreprise du soutien.
+L'ingénieur remercie l'entreprise par le soutien.
+L'ingénieur remercie l'entreprise pour le soutien.
+L'ingénieur remercie l'homme de l'aide et de la collaboration.
+L'ingénieur remercie l'homme et la femme de l'aide .
+L'ingénieur remercie la femme de l'aide et l'entreprise l'homme de la collaboration.
+L'ingénieur remercie la femme de l'aide et remercie l'homme de la collaboration.
+L'ingénieur remercie la femme et remercie l'homme de l'aide.
+L'ingénieur reçoit et accepte l'invitation.
+L'ingénieur reçoit et l'ingénieur accepte l'invitation.
+L'ingénieur rêve  de l'entreprise et  l'homme de l'invitation.
+L'ingénieur rêve  de l'entreprise et  parle de l'invitation.
+L'ingénieur rêve  et  l'ingénieur parle de l'invitation.
+L'ingénieur rêve  et  parle de l'invitation.
+L'ingénieur rêve de l'entreprise.
+L'ingénieur rêve de l'entreprise et l'homme parle de l'invitation .
+L'ingénieur rêve de l'entreprise et l'homme pense à l'invitation.
+L'ingénieur sait diriger l'entreprise.
+L'ingénieur se présente à l'entreprise.
+L'ingénieur sépare ce problème de sa vie.
+L'ingénieur t'en remercie.
+L'ingénieur te l'apprend.
+L'ingénieur te la présente.
+L'ingénieur te le présente.
+L'ingénieur te les apprend.
+L'ingénieur te les présente.
+L'ingénieur te présente la femme.
+L'ingénieur te présente à l'entreprise.
+L'ingénieur venait.
+L'ingénieur veut diriger l'entreprise.
+L'ingénieur viendra.
+L'ingénieur vient.
+L'ingénieur vient et accepte.
+L'ingénieur vient et l'ingénieur accepte l'invitation .
+L'ingénieur voit assez de personnes.
+L'ingénieur voit beaucoup de personnes.
+L'ingénieur voit deux cérémonies civile et religieuse.
+L'ingénieur voit deux cérémonies civiles et religieuses.
+L'ingénieur voit deux minorités juive et protestante.
+L'ingénieur voit deux minorités juives et protestantes.
+L'ingénieur voit la grande et belle maison.
+L'ingénieur voit la plupart.
+L'ingénieur voit la plus belle femme.
+L'ingénieur voit le grand et beau bâtiment.
+L'ingénieur voit les grandes et belles maisons.
+L'ingénieur voit les grands et beaux bâtiments.
+L'ingénieur voit les plus belles femmes.
+L'ingénieur voit tant de personnes.
+L'ingénieur voit trop de personnes.
+L'ingénieur voit un grand nombre de personnes.
+L'ingénieur voit une foule de personnes.
+L'ingénieur vous en remercie.
+L'ingénieur vous l'apprend.
+L'ingénieur vous la présente.
+L'ingénieur vous le présente.
+L'ingénieur vous les apprend.
+L'ingénieur vous les présente.
+L'ingénieur vous présente la femme.
+L'ingénieur vous présente à l'entreprise.
+L'invitation de l'homme et l'accès de l'ingénieur à la négociation sont évidents.
+L'invitation de l'homme et l'accès de l'ingénieur à la négociation
+L'invitation de l'ingénieur et de l'entreprise à la consultation est chaleureuse.
+L'invitation de l'ingénieur et de l'entreprise à la consultation
+L'invitation de l'ingénieur à la consultation et l'accès à la négociation sont évidents.
+L'invitation de l'ingénieur à la consultation et l'accès à la négociation
+L'invitation de l'ingénieur à la négociation est évidente.
+L'invitation de l'ingénieur à la négociation et l'accès de l'ingénieur à la consultation sont évidentes.
+L'invitation de l'ingénieur à la négociation et l'accès de l'ingénieur à la consultation
+L'invitation de l'ingénieur à la négociation et à la consultation est chaleureuse.
+L'invitation de l'ingénieur à la négociation et à la consultation
+L'invitation de l'ingénieur à la négociation
+L'invitation et l'accès de l'ingénieur à la négociation sont évidents.
+L'invitation et l'accès de l'ingénieur à la négociation
+L'invitation à la consultation et l'accès de l'ingénieur à la négociation sont évidents.
+L'invitation à la consultation et l'accès de l'ingénieur à la négociation
+La cause de la crainte et la détermination de la rupture sont évidentes.
+La cause de la crainte et la détermination de la rupture
+La cause de la rupture est évidente.
+La cause de la rupture et de la crainte est évidente.
+La cause de la rupture et de la crainte
+La cause de la rupture et la détermination de combattre sont évidentes.
+La cause de la rupture et la détermination de combattre
+La cause de la rupture
+La cause et la détermination de la rupture sont évidentes.
+La cause et la détermination de la rupture
+La chaleur qu'il a fait était insupportable.
+La crainte de combattre est évidente.
+La crainte de combattre
+La crainte de venir et de combattre est évident.
+La crainte de venir et de combattre
+La crainte de venir et la détermination de combattre sont évidentes.
+La crainte de venir et la détermination de combattre
+La crainte et la détermination de venir sont évidentes.
+La crainte et la détermination de venir
+La décision de combattre et l'obligation de l'ingénieur de venir sont évidentes.
+La décision de combattre et l'obligation de l'ingénieur de venir
+La décision de l'homme et l'obligation de l'ingénieur de venir sont évidentes.
+La décision de l'homme et l'obligation de l'ingénieur de venir
+La décision de l'ingénieur de combattre et l'obligation de venir sont évidentes.
+La décision de l'ingénieur de combattre et l'obligation de venir
+La décision de l'ingénieur de venir est évidente.
+La décision de l'ingénieur de venir et de combattre est évidente.
+La décision de l'ingénieur de venir et de combattre
+La décision de l'ingénieur de venir et l'obligation de l'ingénieur de combattre sont évidentes.
+La décision de l'ingénieur de venir et l'obligation de l'ingénieur de combattre
+La décision de l'ingénieur de venir
+La décision de l'ingénieur et de l'entreprise de combattre est évidente.
+La décision de l'ingénieur et de l'entreprise de combattre
+La décision et l'obligation de l'ingénieur de venir sont évidentes.
+La décision et l'obligation de l'ingénieur de venir
+La femme est partie.
+La femme est venue.
+La femme vient-elle?
+La fille et la femme sont intelligentes.
+La grande et belle entreprise est nécessaire.
+La grande et belle entreprise
+La grande et la belle entreprise sont nécessaires.
+La grande et la belle entreprise
+La plupart d'entre nous viennent.
+La plupart d'entre nous vient.
+La plupart d'entre vous viennent.
+La plupart d'entre vous vient.
+La plupart des ordinateurs fonctionne.
+La plupart des ordinateurs fonctionnent.
+La plus grande entreprise et la plus belle est nécessaire.
+La plus grande entreprise et la plus belle
+La plus grande et la plus belle entreprise est nécessaire.
+La plus grande et la plus belle entreprise
+La plus grande et plus belle entreprise est nécessaire.
+La plus grande et plus belle entreprise
+La proposition que le conseil n'avait pas crue sensée est acceptée.
+La question et la décision qui sont intelligentes sont nécessaires.
+La question et la décision qui sont intelligentes
+La question et le travail que l'ingénieur aime sont nécessaires.
+La question et le travail que l'ingénieur aime
+La question que l'ingénieur et le travail que l'homme aime sont nécessaires.
+La question que l'ingénieur pose et que l'homme aime sont nécessaires.
+La question que l'ingénieur pose et que l'homme aime
+La question qui est et la décision qui doit être intelligentes sont nécessaires.
+La question qui provoque et la question qui est intelligente sont nécessaires.
+La question qui provoque et la question qui est intelligente
+La question qui provoque et qui est intelligente est nécessaire.
+La question qui provoque et qui est intelligente
+La réunion aura lieu au cas où l'ingénieur vient.
+La réunion aura lieu si l'ingénieur vient.
+Laisser agir!
+Laisser reposer!
+Laquelle vient?
+Le ciel l'entende!
+Le conseil dit à l'entreprise et l'ingénieur à l'homme que le spécialiste doit partir.
+Le conseil dit à l'entreprise et à l'ingénieur que le spécialiste doit partir.
+Le conseil dit à l'entreprise que l'ingénieur doit venir et que le spécialiste doit partir.
+Le conseil dit à l'entreprise que le spécialiste doit venir et l'ingénieur partir.
+Le conseil dit à l'entreprise que le spécialiste doit venir et l'ingénieur à l'homme que le spécialiste doit partir.
+Le conseil les a fait venir.
+Le conseil pense et dit à l'entreprise que le spécialiste doit partir.
+Le conseil permet à l'ingénieur et le conseil permet à l'homme de partir.
+Le conseil requiert de l'entreprise et de l'ingénieur que le spécialiste parte.
+Le conseil requiert de l'entreprise et l'ingénieur de l'homme que le spécialiste parte.
+Le conseil requiert de l'entreprise que l'ingénieur vienne et que le spécialiste parte.
+Le diable m'emporte!
+Le dis-je correctement?
+Le discours que l'ingénieur a prononcé est excellent.
+Le professeur apparaît comme ingénieux.
+Le professeur apparaît comme un spécialiste.
+Le professeur apparaît ingénieux.
+Le professeur l'est.
+Le professeur le devient.
+Le professeur le reste.
+Le professeur passe pour ingénieux.
+Le professeur passe pour un spécialiste.
+Le travail et l'ingénieur habituels sont nécessaires.
+Le travail et l'ingénieur habituels
+Le travail et l'ingénieur les plus habituels sont nécessaires.
+Le travail et l'ingénieur les plus habituels
+Le travail habituel et intelligent est nécessaire.
+Le travail habituel et intelligent
+Le travail le plus habituel et intelligent sont nécessaires.
+Le travail le plus habituel et intelligent
+Le travail le plus habituel et le plus intelligent est nécessaire.
+Le travail le plus habituel et le plus intelligent
+Le travail
+Lequel vient?
+Les changements que le conseil a voulu entreprendre sont nécessaires.
+Les deux jours qu'a duré la réunion étaient beaux.
+Les discours qu'il a voulu prononcer étaient ennuyeux.
+Les femmes sont venues.
+Les femmes viennent-elles?
+Les hommes viennent-ils?
+Les ingénieurs que le conseil a entendus parler sont intelligents.
+Les ingénieurs se sont aperçus de leur échec.
+Les ingénieurs se sont rencontrés.
+Les ingénieurs sont venus.
+Les ingénieurs venaient.
+Les ingénieurs viendront.
+Les ingénieurs viennent.
+Les participes se divisent en participes présents et en participes passés.
+Les participes se divisent en participes présents et participes passés.
+Lesquelles viennent?
+Lesquels viennent?
+Lui et moi venons.
+Lui et moi
+Lui et toi venez.
+Lui et toi
+Mange!
+Marie vient-elle?
+Mon travail et leur travail avancent.
+Mon travail et leur travail
+Mon travail et son travail avancent.
+Mon travail et son travail
+Mon travail et ton travail avancent.
+Mon travail et ton travail
+Mon travail et votre travail avancent.
+Mon travail et votre travail
+Mon travail
+N'aie pas terminé demain!
+N'ayez pas terminé demain!
+N'ayons pas terminé demain!
+N'en demande pas!
+N'y va pas!
+Ne la présente pas!
+Ne le présente pas!
+Ne les présente pas!
+Ne leur demande pas!
+Ne lui demande pas!
+Ne me demande pas!
+Ne me présente pas!
+Ne nous demande pas!
+Ne nous présente pas!
+Ne pars pas!
+Ne partez pas!
+Ne partons pas!
+Ne pas entrer!
+Ne pas la demander!
+Ne pas la présenter!
+Ne pas le demander!
+Ne pas le présenter!
+Ne pas les demander!
+Ne pas les présenter!
+Ne pas me demander!
+Ne pas me présenter!
+Ne pas nous demander!
+Ne pas nous présenter!
+Ne pas remuer!
+Ne pas te demander!
+Ne pas te présenter!
+Ne pas toucher!
+Ne pas vous demander!
+Ne pas vous présenter!
+Ne pas y demander!
+Ne sois pas parti demain!
+Ne soyez pas partis demain!
+Ne soyons pas partis demain!
+Ne te demande pas!
+Ne te présente pas!
+Ne vous demandez pas!
+Ne vous présentez pas!
+Neige-t-il?
+Nous aurons marché.
+Nous avons marché.
+Nous avons écouté.
+Nous en rêvons.
+Nous et lui venons.
+Nous l'acceptons
+Nous le supposons.
+Nous les acceptons
+Nous m'acceptons
+Nous marcherons.
+Nous marchions.
+Nous marchons.
+Nous marchâmes.
+Nous serons venus.
+Nous sommes venus.
+Nous t'acceptons
+Nous venions.
+Nous venons.
+Nous viendrions.
+Nous viendrons.
+Nous vous acceptons
+Ont-ils terminé?
+Ouvré-je?
+Où est-ce que Jean va?
+Où va Jean?
+Pars!
+Partez!
+Partons!
+Pleut-il?
+Plusieurs travaux ou quelques travaux avancent.
+Plusieurs travaux ou quelques travaux
+Pour laquelle est-ce qu'il s'intéresse?
+Pour laquelle s'intéresse-t-il?
+Pour lequel est-ce qu'il s'intéresse?
+Pour lequel s'intéresse-t-il?
+Pour lesquelles est-ce qu'il s'intéresse?
+Pour lesquelles s'intéresse-t-il?
+Pour lesquels est-ce qu'il s'intéresse?
+Pour lesquels s'intéresse-t-il?
+Pour quel homme est-ce qu'il s'intéresse?
+Pour quel homme s'intéresse-t-il?
+Pour quelle femme est-ce qu'il s'intéresse?
+Pour quelle femme s'intéresse-t-il?
+Pour quelles femmes est-ce qu'il s'intéresse?
+Pour quelles femmes s'intéresse-t-il?
+Pour quels hommes est-ce qu'il s'intéresse?
+Pour quels hommes s'intéresse-t-il?
+Pourquoi Jean et Pierre viennent-ils?
+Pourquoi Jean vient-il?
+Pourquoi Marie et Pierrette viennent-elles?
+Pourquoi Marie vient-elle?
+Pourquoi vient-elle?
+Pourquoi vient-il?
+Prendre le vin!
+Présente-la!
+Présente-le!
+Présente-les!
+Présente-moi!
+Présente-nous!
+Présente-toi!
+Présentez-vous!
+Puis-je venir?
+Qu'elle parte!
+Qu'elle sorte!
+Qu'elles partent!
+Qu'elles sortent!
+Qu'est-ce que Jean boit?
+Qu'est-ce que Jean demande?
+Qu'est-ce qui se passe?
+Qu'il parte!
+Qu'il sorte!
+Qu'ils partent!
+Qu'ils sortent!
+Quand est-ce que Jean vient?
+Quand est-ce que tu viens?
+Quand viens-tu?
+Quand vient Jean?
+Que devient cet homme?
+Que faire?
+Que fait cet homme?
+Que l'ingénieur vienne, la réunion aura lieu.
+Quel est cet homme?
+Quel homme vient?
+Quel travail l'ingénieur doit-il faire?
+Quel travail
+Quelle est cette femme?
+Quelle femme vient?
+Quelles femmes viennent?
+Quelles sont ces femmes?
+Quels hommes viennent?
+Quels sont ces hommes?
+Quels travaux l'ingénieur doit-il faire?
+Qui dort?
+Qui est-ce que Jean appelle?
+Qui est-ce qui appelle?
+Qui est-ce qui vient?
+Qui rencontrer?
+Qui vient?
+Quoi de neuf?
+Quoi faire?
+S'il vient, la réunion aura lieu.
+Sache que ce n'est pas possible!
+Sachez que ce n'est pas possible!
+Sachons que ce n'est pas possible!
+Sais-je le dire?
+Sans l'entreprise et le restaurant
+Sans l'entreprise et sans le restaurant
+Sans l'entreprise ou le restaurant
+Sans l'entreprise ou sans le restaurant
+Si l'ingénieur est venu, la réunion aura lieu.
+Si l'ingénieur venait, la réunion aurait lieu.
+Si l'ingénieur venait et qu'il était prêt, la réunion aurait lieu.
+Si l'ingénieur vient, la  réunion aura lieu.
+Si l'ingénieur vient, la réunion aura lieu.
+Si l'ingénieur vient et qu'il est prêt, la réunion aura lieu.
+Si l'ingénieur était venu, la réunion aurait eu lieu.
+Si l'ingénieur était venu, la réunion aurait lieu.
+Sois gentil!
+Sois parti demain!
+Sommes-nous venus?
+Sont-elles terminé?
+Sont-elles venues?
+Sont-ils venus?
+Sors!
+Sortez!
+Sortons!
+Soyez gentils!
+Soyez partis demain!
+Soyons gentils!
+Soyons partis demain!
+Suis-je irresponsable?
+Suis-je venu?
+Toi et lui venez.
+Toi et moi venons.
+Toi et moi
+Tout son travail et toute mon entreprise sont nécessaires.
+Tout son travail et toute mon entreprise
+Trop de personnes ou assez sont arrivées.
+Trop de personnes ou assez
+Trop ou beaucoup de personnes sont arrivées.
+Trop ou beaucoup de personnes
+Trouvé-je aussi?
+Tu as marché.
+Tu as écouté.
+Tu auras marché.
+Tu en rêves.
+Tu es venu.
+Tu l'acceptes
+Tu le supposes.
+Tu les acceptes
+Tu m'acceptes
+Tu marchais.
+Tu marchas.
+Tu marcheras.
+Tu marches.
+Tu nous acceptes.
+Tu seras venu.
+Tu venais.
+Tu viendrais.
+Tu viendras.
+Tu viens.
+Tu vous acceptes
+Un bon travail et une grande entreprise sont nécessaires.
+Un bon travail et une grande entreprise
+Un certain travail ou chaque travail avance.
+Un certain travail ou chaque travail
+Un des ingénieurs travaille.
+Un litre de vin ou deux litres de lait est nécessaire.
+Un litre de vin ou deux litres de lait
+Un litre ou deux litres de vin sont nécessaires.
+Un litre ou deux litres de vin
+Un ou deux litres de vin sont nécessaires.
+Un ou deux litres de vin
+Un peu de lait et beaucoup de vin sont nécessaires.
+Un peu de lait et beaucoup de vin
+Un peu de vin ou beaucoup est nécessaire.
+Un peu de vin ou beaucoup
+Un peu ou beaucoup de vin est nécessaire.
+Un peu ou beaucoup de vin
+Un travail habituel et une question intelligente sont nécessaires.
+Un travail habituel et une question intelligente
+Un travail
+Une foule ou un nombre de personnes sont nécessaires.
+Une foule ou un nombre de personnes
+Une quantité de livres et un grand nombre de personnes sont nécessaires.
+Une quantité de livres et un grand nombre de personnes
+Va!
+Va-t 'en!
+Va y mettre ordre!
+Vais-je venir?
+Vas-y!
+Venez-vous?
+Venons-nous?
+Veuillez accepter l'invitation!
+Veuillez entrer!
+Veuillez vous asseoir!
+Veux-je le dire?
+Viendra-t-elle?
+Viendra-t-il?
+Viendra-t-on?
+Viennent-elles?
+Viennent-ils?
+Viens-tu?
+Vient-elle?
+Vient-il?
+Vient-on?
+Vive le professeur!
+Vous aurez marché.
+Vous avez marché.
+Vous avez écouté.
+Vous en rêvez.
+Vous et eux venez.
+Vous et eux viennent.
+Vous et eux
+Vous et lui venez.
+Vous et lui viennent.
+Vous et lui
+Vous et moi venons.
+Vous et moi
+Vous et toi venez.
+Vous et toi
+Vous l'acceptez
+Vous le supposez.
+Vous les acceptez
+Vous m'acceptez
+Vous marcherez.
+Vous marchez.
+Vous marchiez.
+Vous marchâtes.
+Vous nous acceptez
+Vous serez venus.
+Vous t'acceptez
+Vous venez.
+Vous veniez.
+Vous viendrez.
+Vous viendriez.
+Vous êtes venus.
+Y a-t-il du vin?
+affectueux avec l'ingénieur
+attentif à la question
+capable de venir
+difficile de comprendre
+difficile pour l'entreprise de comprendre
+difficile pour l'ingénieur
+difficile à comprendre
+heureux que l'ingénieur vienne
+jaloux de l'ingénieur
+Êtes-vous venus?
+A laquelle il donne le livre?
+A midi, avant la réunion, l'ingénieur a obtenu l'accord de l'entreprise pour venir.
+A midi, avant la réunion, l'ingénieur obtient l'accord de l'entreprise pour venir.
+A midi, il a beaucoup plu.
+A midi, il a plu.
+A midi, il a plu beaucoup.
+A midi, il pleut.
+A midi, il pleut beaucoup.
+A midi, l'ingénieur a accepté le vin.
+A midi, l'ingénieur a montré le plan au conseil.
+A midi, l'ingénieur a montré volontiers le plan au conseil.
+A midi, l'ingénieur a parlé au directeur.
+A midi, l'ingénieur a parlé souvent au directeur.
+A midi, l'ingénieur a souvent parlé au directeur.
+A midi, l'ingénieur a volontiers montré le plan au conseil.
+A midi, l'ingénieur accepte le vin.
+A midi, l'ingénieur accepte toujours le vin.
+A midi, l'ingénieur est souvent venu.
+A midi, l'ingénieur est venu.
+A midi, l'ingénieur est venu souvent.
+A midi, l'ingénieur montre le plan au conseil.
+A midi, l'ingénieur montre volontiers le plan au conseil.
+A midi, l'ingénieur obtient l'accord de l'entreprise pour venir.
+A midi, l'ingénieur parle au directeur.
+A midi, l'ingénieur parle souvent au directeur.
+A midi, l'ingénieur vient.
+A midi, l'ingénieur vient souvent.
+A quel homme il donne le livre?
+A quelle femme il donne le livre?
+A quelles femmes il donne le livre?
+A quels hommes il donne le livre?
+A qui il pense?
+A quoi il pense?
+Aujourd'hui, l'ingénieur a parlé souvent au directeur.
+Aujourd'hui, l'ingénieur a souvent parlé au directeur.
+Aujourd'hui, l'ingénieur parle souvent au directeur.
+Auquel il donne le livre?
+Auxquelles il donne le livre?
+Auxquels il donne le livre?
+Avant la réunion, l'ingénieur a obtenu rapidement l'accord de l'entreprise pour venir.
+Avant la réunion, l'ingénieur a rapidement obtenu l'accord de l'entreprise pour venir.
+Avant la réunion, l'ingénieur obtient rapidement l'accord de l'entreprise pour venir.
+C'est eux.
+Ce problème est séparé de sa vie.
+Ce problème est séparé de sa vie par l'ingénieur.
+Ce soir, avant la réunion, l'ingénieur a obtenu l'accord de l'entreprise pour venir.
+Ce soir, l'ingénieur a montré volontiers le plan au conseil.
+Ce soir, l'ingénieur a volontiers montré le plan au conseil.
+Ce soir, l'ingénieur accepte sûrement le vin.
+Ce soir, l'ingénieur est venu volontiers.
+Ce soir, l'ingénieur est volontiers venu.
+Ce soir, l'ingénieur montre volontiers le plan au conseil.
+Ce soir, l'ingénieur vient volontiers.
+Ce soir avant la réunion, l'ingénieur obtient l'accord de l'entreprise pour venir.
+Cela a été supposé.
+Certainement, l'ingénieur vient.
+Cette entreprise est connue .
+Cette entreprise est regrettée.
+Cette information est connue .
+Cette information est connue par l'ordinateur.
+Comment Jean va?
+De laquelle il parle?
+De quel livre il parle?
+De quelle entreprise il parle?
+De quelles entreprises il parle?
+De quels livres il parle?
+De quoi il parle?
+Demain, l'ingénieur accepte le vin volontiers.
+Demain, l'ingénieur montrera le plan rapidement au conseil.
+Demain, l'ingénieur montrera rapidement le plan au conseil.
+Demain, l'ingénieur viendra rarement.
+Demain, l'ingénieur viendra volontiers.
+Demain, l'ingénieur vient.
+Desquelles il parle?
+Desquels il parle?
+Duquel il parle?
+Elle a été présentée à l'entreprise.
+Elle en a été dissociée.
+Elle en a été remerciée.
+Elle en est dissociée.
+Elle en est remerciée par l'ingénieur.
+Elle est acceptée.
+Elle est présentée à l'entreprise par l'ingénieur.
+Elles en ont été remerciées.
+Elles en sont remerciées par l'ingénieur.
+Elles ont été présentées à l'entreprise.
+Elles sont acceptées.
+Elles sont présentées à l'entreprise par l'ingénieur.
+Fréquemment, il a beaucoup plu.
+Fréquemment, il a plu.
+Fréquemment, il a plu beaucoup.
+Fréquemment, il pleut.
+Fréquemment, il pleut beaucoup.
+Hier, l'ingénieur a accepté le vin volontiers.
+Hier, l'ingénieur a accepté volontiers le vin.
+Hier, l'ingénieur a montré le plan au conseil rapidement.
+Hier, l'ingénieur a montré le plan rapidement au conseil.
+Hier, l'ingénieur a montré rapidement le plan au conseil.
+Hier, l'ingénieur a rapidement montré le plan au conseil.
+Hier, l'ingénieur a volontiers accepté le vin.
+Hier, l'ingénieur est venu.
+Hier, l'ingénieur est venu rarement.
+Hier, l'ingénieur est venu volontiers.
+Hier, l'ingénieur est volontiers venu.
+Il a fait beau.
+Il a fallu diriger l'entreprise.
+Il a fallu que l'ingénieur vienne.
+Il a fallu un ingénieur.
+Il a fréquemment beaucoup plu.
+Il a fréquemment plu.
+Il a offert le livre à la femme.
+Il a pensé à l'entreprise.
+Il a plu fréquemment.
+Il a plu le soir.
+Il a plu à midi.
+Il a rêvé de l'entreprise.
+Il a très fréquemment plu.
+Il a été accepté.
+Il a été commencé.
+Il a été décidé que l'ingénieur viendrait.
+Il a été présenté à l'entreprise.
+Il a été rêvé de l'entreprise.
+Il avoue n'avoir fait entrer personne.
+Il avoue n'avoir jamais fait démarrer le moteur.
+Il avoue n'avoir pas fait démarrer le moteur.
+Il avoue n'avoir rien fait démarrer.
+Il avoue ne jamais avoir fait démarrer le moteur.
+Il avoue ne jamais l'avoir fait démarrer.
+Il avoue ne l'avoir jamais fait démarrer.
+Il avoue ne l'avoir pas fait démarrer.
+Il avoue ne pas avoir fait démarrer le moteur.
+Il avoue ne pas l'avoir fait démarrer.
+Il avoue ne rien avoir fait démarrer.
+Il en a été dissocié.
+Il en a été remercié.
+Il en est remercié.
+Il en est remercié par l'ingénieur.
+Il est accepté.
+Il est accepté par elle.
+Il est accepté par elles.
+Il est accepté par eux.
+Il est accepté par lui.
+Il est accepté par nous.
+Il est accepté par toi.
+Il est accepté par vous.
+Il est arrivé à une femme.
+Il est demandé à l'entreprise si l'ingénieur doit venir.
+Il est dit à l'entreprise que l'ingénieur doit venir.
+Il est décidé.
+Il est présenté à l'entreprise par l'ingénieur.
+Il n'a jamais été vu.
+Il n'a pas été vu.
+Il n'ose pas venir.
+Il n'ose venir.
+Il ne cesse de venir.
+Il ne cesse pas de venir.
+Il ne fait entrer personne.
+Il ne fait jamais démarrer le moteur.
+Il ne fait pas démarrer le moteur.
+Il ne fait rien démarrer.
+Il ne le fait jamais démarrer.
+Il ne le fait pas démarrer.
+Il ne le lui donne jamais.
+Il ne le lui donne pas.
+Il ne le voit jamais.
+Il ne le voit pas.
+Il ne lui donne rien.
+Il ne peut pas venir.
+Il ne peut venir.
+Il ne veut jamais le voir.
+Il ne veut jamais voir l'ingénieur.
+Il ne veut pas le voir.
+Il ne veut pas voir l'ingénieur.
+Il ne veut rien voir.
+Il ne veut voir personne.
+Il ne voit jamais l'ingénieur.
+Il ne voit jamais personne.
+Il ne voit jamais rien.
+Il ne voit marcher personne.
+Il ne voit pas l'ingénieur.
+Il ne voit personne.
+Il ne voit personne marcher.
+Il ne voit rien.
+Il pleut beaucoup fréquemment.
+Il pleut beaucoup le soir.
+Il pleut beaucoup à midi.
+Il pleut fréquemment.
+Il pleut le soir.
+Il pleut très fréquemment.
+Il pleut à midi.
+Il veut ne jamais le voir.
+Il veut ne jamais voir l'ingénieur.
+Il veut ne pas le voir.
+Il veut ne pas voir l'ingénieur.
+Il veut ne rien voir.
+Il veut ne voir personne.
+Il voit jamais l'ingénieur.
+Il voit jamais personne.
+Il voit jamais rien.
+Il voit pas l'ingénieur.
+Il voit personne.
+Il voit rien.
+Ils en ont été remerciés.
+Ils en sont remerciés par l'ingénieur.
+Ils ont été présentés à l'entreprise.
+Ils sont acceptés.
+Ils sont présentés à l'entreprise par l'ingénieur.
+J'ai été présenté à l'entreprise.
+J'en ai été remercié.
+J'en suis remercié par l'ingénieur.
+Je suis accepté.
+Je suis présenté à l'entreprise par l'ingénieur.
+L'entreprise a été remerciée du soutien.
+L'entreprise a été remerciée pour le soutien.
+L'entreprise accepte l'ingénieur.
+L'entreprise avertira l'ingénieur si le conseil accepte ou non.
+L'entreprise est remercié du soutien.
+L'entreprise est remercié pour le soutien.
+L'entreprise est remerciée du soutien par l'ingénieur.
+L'entreprise est remerciée pour le soutien par l'ingénieur.
+L'entreprise regrette que l'ingénieur parte.
+L'ingénieur, certainement, a parlé au directeur.
+L'ingénieur, le soir, a obtenu l'accord de l'entreprise pour venir.
+L'ingénieur, le soir, a parlé au directeur.
+L'ingénieur, le soir, obtient l'accord de l'entreprise pour venir.
+L'ingénieur, le soir, parle au directeur.
+L'ingénieur, rapidement, a obtenu l'accord de l'entreprise pour venir.
+L'ingénieur, rapidement, obtient l'accord de l'entreprise pour venir.
+L'ingénieur, rarement, parle au directeur.
+L'ingénieur, très certainement, accepte le vin.
+L'ingénieur, à midi, a obtenu l'accord de l'entreprise pour venir.
+L'ingénieur, à midi, a parlé au directeur.
+L'ingénieur, à midi, obtient l'accord de l'entreprise pour venir.
+L'ingénieur a, le soir, accepté le vin.
+L'ingénieur a, le soir, montré le plan au conseil.
+L'ingénieur a, le soir, obtenu l'accord de l'entreprise pour venir.
+L'ingénieur a, à midi, accepté le vin.
+L'ingénieur a, à midi, montré le plan au conseil.
+L'ingénieur a, à midi, obtenu l'accord de l'entreprise pour venir.
+L'ingénieur a, à midi, parlé au directeur.
+L'ingénieur a accepté, à midi, le vin.
+L'ingénieur a accepté certainement le vin.
+L'ingénieur a accepté le vin le soir.
+L'ingénieur a accepté le vin rarement.
+L'ingénieur a accepté le vin très certainement.
+L'ingénieur a accepté le vin volontiers.
+L'ingénieur a accepté le vin à midi.
+L'ingénieur a accepté rarement le vin.
+L'ingénieur a accepté très certainement le vin.
+L'ingénieur a accepté volontiers le vin.
+L'ingénieur a accepté volontiers le vin hier.
+L'ingénieur a certainement accepté le vin.
+L'ingénieur a certainement parlé au directeur.
+L'ingénieur a montré, le soir, le plan au conseil.
+L'ingénieur a montré, à midi, le plan au conseil.
+L'ingénieur a montré le plan, le soir, au conseil.
+L'ingénieur a montré le plan, à midi, au conseil.
+L'ingénieur a montré le plan au conseil le soir.
+L'ingénieur a montré le plan au conseil rapidement.
+L'ingénieur a montré le plan au conseil rapidement hier.
+L'ingénieur a montré le plan au conseil très rapidement.
+L'ingénieur a montré le plan au conseil à midi.
+L'ingénieur a montré le plan rapidement au conseil.
+L'ingénieur a montré le plan rapidement au conseil hier.
+L'ingénieur a montré le plan très rapidement au conseil.
+L'ingénieur a montré rapidement le plan au conseil.
+L'ingénieur a montré rapidement le plan au conseil hier.
+L'ingénieur a montré rapidement le plan hier au conseil.
+L'ingénieur a montré très rapidement le plan au conseil.
+L'ingénieur a montré volontiers le plan au conseil ce soir.
+L'ingénieur a montré volontiers le plan au conseil à midi.
+L'ingénieur a obtenu, le soir, l'accord de l'entreprise pour venir.
+L'ingénieur a obtenu, à midi, l'accord de l'entreprise pour venir.
+L'ingénieur a obtenu ce soir avant la réunion l'accord de l'entreprise pour venir.
+L'ingénieur a obtenu l'accord, le soir, de l'entreprise pour venir.
+L'ingénieur a obtenu l'accord, rapidement, de l'entreprise pour venir.
+L'ingénieur a obtenu l'accord, à midi, de l'entreprise pour venir.
+L'ingénieur a obtenu l'accord de l'entreprise, rapidement, pour venir.
+L'ingénieur a obtenu l'accord de l'entreprise ce soir avant la réunion pour venir.
+L'ingénieur a obtenu l'accord de l'entreprise le soir pour venir.
+L'ingénieur a obtenu l'accord de l'entreprise à midi, avant la réunion, pour venir.
+L'ingénieur a obtenu l'accord de l'entreprise à midi pour venir.
+L'ingénieur a obtenu rapidement avant la réunion l'accord de l'entreprise pour venir.
+L'ingénieur a obtenu rapidement l'accord de l'entreprise pour venir.
+L'ingénieur a parlé, à midi, au directeur.
+L'ingénieur a parlé au directeur le soir.
+L'ingénieur a parlé au directeur rarement.
+L'ingénieur a parlé au directeur souvent aujourd'hui.
+L'ingénieur a parlé au directeur à midi.
+L'ingénieur a parlé certainement au directeur.
+L'ingénieur a parlé rarement au directeur.
+L'ingénieur a parlé souvent, le soir, au directeur.
+L'ingénieur a parlé souvent, à midi, au directeur.
+L'ingénieur a parlé souvent au directeur aujourd'hui.
+L'ingénieur a parlé souvent au directeur le soir.
+L'ingénieur a parlé souvent au directeur à midi.
+L'ingénieur a parlé très certainement au directeur.
+L'ingénieur a rapidement montré le plan au conseil.
+L'ingénieur a rapidement montré le plan au conseil hier.
+L'ingénieur a rapidement obtenu, avant la réunion, l'accord de l'entreprise pour venir.
+L'ingénieur a rapidement obtenu l'accord de l'entreprise pour venir.
+L'ingénieur a rarement accepté le vin.
+L'ingénieur a rarement parlé au directeur.
+L'ingénieur a souvent parlé au directeur aujourd'hui.
+L'ingénieur a souvent parlé au directeur le soir.
+L'ingénieur a souvent parlé au directeur à midi.
+L'ingénieur a très certainement accepté le vin.
+L'ingénieur a très certainement parlé au directeur.
+L'ingénieur a très rapidement montré le plan au conseil.
+L'ingénieur a volontiers accepté le vin.
+L'ingénieur a volontiers accepté le vin hier.
+L'ingénieur a volontiers montré le plan au conseil ce soir.
+L'ingénieur a volontiers montré le plan au conseil à midi.
+L'ingénieur a été averti si le conseil accepte ou non.
+L'ingénieur a été interrogé sur sa vie.
+L'ingénieur a, le soir, parlé au directeur.
+L'ingénieur accepte, à midi, le vin.
+L'ingénieur accepte certainement le vin.
+L'ingénieur accepte le vin certainement.
+L'ingénieur accepte le vin le soir.
+L'ingénieur accepte le vin rarement.
+L'ingénieur accepte le vin volontiers.
+L'ingénieur accepte le vin à midi.
+L'ingénieur accepte rarement le vin.
+L'ingénieur accepte sûrement le vin ce soir.
+L'ingénieur accepte toujours le vin à midi.
+L'ingénieur accepte très certainement le vin.
+L'ingénieur accepte volontiers le vin.
+L'ingénieur accepte volontiers le vin demain.
+L'ingénieur connaît cette entreprise.
+L'ingénieur est, hier, venu volontiers.
+L'ingénieur est accepté par l'entreprise.
+L'ingénieur est averti si le conseil accepte ou non.
+L'ingénieur est certainement venu.
+L'ingénieur est interrogé sur sa vie.
+L'ingénieur est interrogé sur sa vie par l'entreprise.
+L'ingénieur est rarement venu.
+L'ingénieur est souvent venu à midi.
+L'ingénieur est très certainement venu.
+L'ingénieur est venu certainement.
+L'ingénieur est venu hier.
+L'ingénieur est venu hier rarement.
+L'ingénieur est venu le soir.
+L'ingénieur est venu rarement.
+L'ingénieur est venu rarement hier.
+L'ingénieur est venu souvent à midi.
+L'ingénieur est venu très certainement.
+L'ingénieur est venu volontiers ce soir.
+L'ingénieur est venu volontiers hier.
+L'ingénieur est venu à midi.
+L'ingénieur est volontiers venu ce soir.
+L'ingénieur est volontiers venu hier.
+L'ingénieur montre, le soir, le plan au conseil.
+L'ingénieur montre, à midi, le plan au conseil.
+L'ingénieur montre le plan au conseil le soir.
+L'ingénieur montre le plan au conseil rapidement.
+L'ingénieur montre le plan au conseil très rapidement.
+L'ingénieur montre le plan au conseil à midi.
+L'ingénieur montre le plan rapidement au conseil.
+L'ingénieur montre le plan très rapidement au conseil.
+L'ingénieur montre rapidement le plan au conseil.
+L'ingénieur montre très rapidement le plan au conseil.
+L'ingénieur montre volontiers le plan au conseil ce soir.
+L'ingénieur montre volontiers le plan au conseil à midi.
+L'ingénieur montrera rapidement le plan au conseil demain.
+L'ingénieur montrera rapidement le plan demain au conseil.
+L'ingénieur obtient, le soir, l'accord de l'entreprise pour venir.
+L'ingénieur obtient, à midi, l'accord de l'entreprise pour venir.
+L'ingénieur obtient ce soir avant la réunion l'accord de l'entreprise pour venir.
+L'ingénieur obtient l'accord, le soir, de l'entreprise pour venir.
+L'ingénieur obtient l'accord, rapidement, de l'entreprise pour venir.
+L'ingénieur obtient l'accord, à midi, de l'entreprise pour venir.
+L'ingénieur obtient l'accord de l'entreprise, rapidement, pour venir.
+L'ingénieur obtient l'accord de l'entreprise le soir pour venir.
+L'ingénieur obtient l'accord de l'entreprise à midi, avant la réunion, pour venir.
+L'ingénieur obtient l'accord de l'entreprise à midi pour venir.
+L'ingénieur obtient rapidement avant la réunion l'accord de l'entreprise pour venir.
+L'ingénieur obtient rapidement l'accord de l'entreprise pour venir.
+L'ingénieur parle  de  et  pense à l'invitation
+L'ingénieur parle, le soir, au directeur.
+L'ingénieur parle, à midi, au directeur.
+L'ingénieur parle au directeur le soir.
+L'ingénieur parle au directeur rarement.
+L'ingénieur parle au directeur souvent aujourd'hui.
+L'ingénieur parle au directeur souvent le soir.
+L'ingénieur parle au directeur très certainement.
+L'ingénieur parle au directeur à midi.
+L'ingénieur parle le français couramment.
+L'ingénieur parle rarement au directeur.
+L'ingénieur parle souvent, à midi, au directeur.
+L'ingénieur parle souvent au directeur.
+L'ingénieur parle souvent au directeur aujourd'hui.
+L'ingénieur parle souvent au directeur le soir.
+L'ingénieur parle souvent au directeur à midi.
+L'ingénieur parle très certainement au directeur.
+L'ingénieur pose une question.
+L'ingénieur regrette cette entreprise.
+L'ingénieur sait la nouvelle.
+L'ingénieur sera averti par l'entreprise si le conseil accepte ou non.
+L'ingénieur viendra demain rarement.
+L'ingénieur viendra demain volontiers.
+L'ingénieur viendra rarement demain.
+L'ingénieur viendra volontiers demain.
+L'ingénieur vient certainement.
+L'ingénieur vient demain.
+L'ingénieur vient le soir.
+L'ingénieur vient rarement.
+L'ingénieur vient souvent à midi.
+L'ingénieur vient très certainement.
+L'ingénieur vient volontiers ce soir.
+L'ingénieur vient à midi.
+L'invitation est acceptée.
+L'invitation est acceptée par l'ingénieur.
+L'ordinateur connaît cette information.
+La nouvelle est sue.
+La nouvelle est sue par l'ingénieur.
+La question est posée.
+Le français est couramment parlé par l'ingénieur.
+Le livre a été offert à la femme.
+Le livre est offert à la femme.
+Le livre est offert à la femme par l'ingénieur.
+Le problème a été discuté avec l'entreprise.
+Le problème est discuté avec l'entreprise.
+Le problème est discuté avec l'entreprise par l'ingénieur.
+Le soir, il a beaucoup plu.
+Le soir, il a plu.
+Le soir, il a plu beaucoup.
+Le soir, il pleut.
+Le soir, il pleut beaucoup.
+Le soir, l'ingénieur a accepté le vin.
+Le soir, l'ingénieur a montré le plan au conseil.
+Le soir, l'ingénieur a obtenu l'accord de l'entreprise pour venir.
+Le soir, l'ingénieur a parlé au directeur.
+Le soir, l'ingénieur a parlé souvent au directeur.
+Le soir, l'ingénieur a souvent parlé au directeur.
+Le soir, l'ingénieur accepte le vin.
+Le soir, l'ingénieur est venu.
+Le soir, l'ingénieur montre le plan au conseil.
+Le soir, l'ingénieur obtient l'accord de l'entreprise pour venir.
+Le soir, l'ingénieur parle au directeur.
+Le soir, l'ingénieur parle souvent au directeur.
+Le soir, l'ingénieur vient.
+Le soir il a plu.
+Le soir il pleut.
+Le vin est comparé avec l'eau.
+Le vin est comparé avec l'eau par l'ingénieur.
+Le vin est comparé à l'eau.
+Le vin est comparé à l'eau par l'ingénieur.
+Le vin est préféré à l'eau.
+Le vin est préféré à l'eau par l'ingénieur.
+Ne moi demande pas!
+Ne toi demande pas!
+Nous avons été présentés à l'entreprise.
+Nous en avons été remerciés.
+Nous en sommes remerciés par l'ingénieur.
+Nous sommes acceptés.
+Nous sommes présentés à l'entreprise par l'ingénieur.
+On a demandé si l'ingénieur vient.
+On demande à l'entreprise si l'ingénieur doit venir.
+On dit à l'entreprise que l'ingénieur doit venir.
+On l'a commencé.
+On l'a supposé.
+Où Jean va?
+Partez pas!
+Partons pas!
+Pas entrer!
+Pas remuer!
+Pas toucher!
+Pour laquelle il s'intéresse?
+Pour lequel il s'intéresse?
+Pour lesquelles il s'intéresse?
+Pour lesquels il s'intéresse?
+Pour quel homme il s'intéresse?
+Pour quelle femme il s'intéresse?
+Pour quelles femmes il s'intéresse?
+Pour quels hommes il s'intéresse?
+Pourquoi Jean vient?
+Pourquoi Marie vient?
+Quand Jean vient?
+Que l'ingénieur parte est regretté.
+Que l'ingénieur parte est regretté par l'entreprise.
+Que rencontrer?
+Rapidement, avant la réunion, l'ingénieur a obtenu l'accord de l'entreprise pour venir.
+Rapidement, avant la réunion, l'ingénieur obtient l'accord de l'entreprise pour venir.
+Rapidement, l'ingénieur a montré le plan au conseil.
+Rapidement, l'ingénieur a obtenu l'accord de l'entreprise pour venir.
+Rapidement, l'ingénieur montre le plan au conseil.
+Rapidement, l'ingénieur obtient l'accord de l'entreprise pour venir.
+Rarement, l'ingénieur a accepté le vin.
+Rarement, l'ingénieur accepte le vin.
+Rarement, l'ingénieur est venu.
+Rarement, l'ingénieur vient.
+Sa femme a été présentée à l'entreprise.
+Sa femme est présentée à l'entreprise.
+Sa femme est présentée à l'entreprise par l'ingénieur.
+Si l'ingénieur vient et s'il est prêt, la réunion aura lieu.
+Souvent, l'ingénieur est venu à midi.
+Souvent, l'ingénieur parle au directeur.
+Souvent, l'ingénieur vient à midi.
+Très certainement, l'ingénieur parle au directeur.
+Très fréquemment, il a plu.
+Très fréquemment, il pleut.
+Très rapidement, l'ingénieur a montré le plan au conseil.
+Très rapidement, l'ingénieur montre le plan au conseil.
+Tu as été accepté.
+Tu as été présenté à l'entreprise.
+Tu en as été remercié.
+Tu en est remercié par l'ingénieur.
+Tu es accepté.
+Tu es présenté à l'entreprise par l'ingénieur.
+Une question est posée.
+Une question est posée par l'ingénieur.
+Volontiers, l'ingénieur viendra demain.
+Vous avez été présentés à l'entreprise.
+Vous en avez été remerciés.
+Vous en êtes remerciés par l'ingénieur.
+Vous êtes acceptés.
+Vous êtes présentés à l'entreprise par l'ingénieur.

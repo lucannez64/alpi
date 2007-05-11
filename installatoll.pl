@@ -1117,6 +1117,10 @@ To run a sentence file (one per line):
 
       cat <file> | callparser -in - -p <port> -time -stats [options]
 
+You can try:
+
+      cat sentences.txt | callparser -in - -p 9043 -time -stats
+
 B<callparser> has many options to visualize the parsing output (as
 HTML, XML, raw, dot, ...). To find more information regarding B<callparser> use, 
 please type:

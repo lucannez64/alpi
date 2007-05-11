@@ -16,6 +16,12 @@
     at a command prompt.
 
 
+*** Contents ***
+
+    sentences.txt	approx. 400 sentences to test the linguistic processing chain
+    tsnlp.txt		approx. 1660 sentences for test
+
+
 *** Installation ***
 
     See the INSTALL file for the installation procedure.
