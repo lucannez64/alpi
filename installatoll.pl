@@ -33,6 +33,20 @@ my $config = AppConfig->new(
                            );
 
 my $conffile = 'installatoll.conf';
+my @SAVEDARGS=@ARGV;
+
+if (@ARGV && $ARGV[0] =~ m/^--config/) {
+    shift @ARGV;
+    $conffile = shift @ARGV;
+    print STDERR "USING config file $conffile\n";
+}
+
+if (-r $conffile) {
+    $config->file("$conffile")
+	|| die "can't open or process configuration file $conffile";
+}
+
+$config->args();
 
 ## check a few options
 # test if 64b
@@ -50,22 +64,6 @@ if ($config->vardir eq '') {
     chomp $user;
     $config->set('vardir', "/tmp/$user/exportbuild");
 }
-
-
-my @SAVEDARGS=@ARGV;
-
-if (@ARGV && $ARGV[0] =~ m/^--config/) {
-    shift @ARGV;
-    $conffile = shift @ARGV;
-    print STDERR "USING config file $conffile\n";
-}
-
-if (-r $conffile) {
-    $config->file("$conffile")
-	|| die "can't open or process configuration file $conffile";
-}
-
-$config->args();
 
 my $prefix      = $config->prefix;
 my $src         = "$prefix/src";
@@ -487,7 +485,6 @@ Packg::register( { NAME        => 'alexina-tools',
 		   SVN         => "$atollsvn/alexina/alexina-tools/trunk",
 		   PRIVATE     => 1,
 		   PROJECT     => 'Alexina',
-		   DEPEND      => { lexed => 1 },
 	           });
 
 Packg::register( { NAME        => 'lefff',
@@ -499,7 +496,7 @@ Packg::register( { NAME        => 'lefff',
 		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools"],
 		   PROJECT     => 'Alexina',
 		   DEPEND      => { 'alexina-tools' => 1,
-				    lexed => 1 ,
+				    lexed           => 1,
 				    },
 	           });
 
@@ -1113,7 +1110,7 @@ you need to set up environment variables typing: source <prefix>/sbin/setenv.sh)
 
       echo "il mange une pomme" | callparser -in - -p <port> -time -stats -d dep [options]
 
-To run a sentence file (one per line):
+To run a sentence file (one sentence per line):
 
       cat <file> | callparser -in - -p <port> -time -stats [options]
 
@@ -1142,17 +1139,23 @@ to setup environment variables:
 
 note: the content of F<setenv.sh> may also be directly included in your F<.bash_profile>
 
-Then, something like the following line should work !
+Then, something like the following line should work ! (Of course, do
+not type '\', this is a single command line)
+
       echo "il mange une pomme" | easy.pl |\
       tig_parser ${ATOLL_PREFIX}/share/frmg/small_header.tag - -forest
 
 To get a graphical view of the forest, try something like
+
       echo "il mange une pomme" | easy.pl |\
       tig_parser ${ATOLL_PREFIX}/share/frmg/small_header.tag - -forest |\
       forest_convert.pl -f lp -t dep | dot -Tgif | display
 
 B<forest_convert.pl> (package B<forest_utils>) has many conversion
-options, most of them similar to the ones used by B<callparser>.
+options, most of them similar to the ones used by B<callparser>. For
+information regarding forest_convert.pl, please type:
+
+      perldoc forest_convert.pl
 
 =head1 A LINGUISTIC TOOLKIT TO DESIGN GRAMMARS
 
