@@ -30,6 +30,7 @@ my $config = AppConfig->new(
 			    "makedist!"         => {DEFAULT => 0},
 			    "rev|r!"            => {DEFAULT => 0},
 			    "info|i!"           => {DEFAULT => 0},
+			    "log=s"             => {DEFAULT => 'installatoll.log'},
                            );
 
 my $conffile = 'installatoll.conf';
@@ -68,6 +69,7 @@ if ($config->vardir eq '') {
 my $prefix      = $config->prefix;
 my $src         = "$prefix/src";
 my $vardir      = $config->vardir;
+my $log         = $config->log;
 my $perlversion = sprintf("%vd",$^V);
 my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie";
 my $atollsvn    = "scm.gforge.inria.fr/svn";
@@ -82,7 +84,7 @@ print STDERR "prefix=$prefix\n";
 
 
 # open log file
-open(LOG,">installatoll.log") or die "can't open log: $!";
+open(LOG,">$log") or die "can't open log: $!";
 my $date = `date`;
 my $info = `uname -a`;
 chomp $date;
@@ -1052,6 +1054,8 @@ where the options are
 =item --project                      (to print Gforge project name of each package)
 
 =item --info                         (information about packages installed by installatoll)
+
+=item --log=<log file>               [default installatoll.log]
   	 
 =back
 
@@ -1060,6 +1064,9 @@ where the options are
 B<installatoll.pl> is a tentative Perl script to help users to install
 locally the ATOLL French linguistic processing chain based on DyALog,
 FRMG, lefff, lefff-frmg, sxpipe. A server of parser is also installed.
+
+A demo of the linguistic processing chain is available on this page: 
+L<http://atoll.inria.fr/parserdemo>
 
 B<installatoll.pl> either installs the whole processing chain or only
 the packages specified by the user. It first installs the required
