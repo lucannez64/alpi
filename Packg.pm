@@ -69,7 +69,7 @@ sub cmd
     if (!$ok) {
 	return 0 if ($cmd eq 'pkg-config' || $cmd eq 'dyalog-config'); # don't exit on this error
 	warn "\n$self->{NAME} not installed\n",
-	     "Check installatoll.log for details\n";
+	     "Check $config->log for details\n";
 	exit;
     }
 
