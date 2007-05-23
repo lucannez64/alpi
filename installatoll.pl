@@ -793,12 +793,11 @@ sub update_cpan_modules {
 	# configure CPAN to install packages locally
 
 	CPAN::Shell->o("conf", ("make_arg", 
-				"-I$prefix | tee -a $prefix/cpan.log") );
+				"-I$prefix") );
 	CPAN::Shell->o("conf", ("make_install_arg", 
-				"-I$prefix | tee -a $prefix/cpan.log") );
+				"-I$prefix") );
 	CPAN::Shell->o("conf", ("makepl_arg", 
-				"install_base=$prefix
-PREFIX=$prefix
+				"PREFIX=$prefix
 LIB=$prefix/lib
 INSTALLPRIVLIB=$prefix/lib
 INSTALLARCHLIB=$prefix/lib/arch
@@ -806,11 +805,11 @@ INSTALLSITEARCH=$prefix/lib/arch
 INSTALLSITELIB=$prefix/lib
 INSTALLSCRIPT=$prefix/bin 
 INSTALLBIN=$prefix/bin
-INSTALLSITEBIN=$prefix/bin 
-INSTALLMAN1DIR=$prefix/man/man1 
-INSTALLSITEMAN1DIR=$prefix/man/man1 
-INSTALLMAN3DIR=$prefix/man/man3 
-INSTALLSITEMAN3DIR=$prefix/man/man3 | tee -a $prefix/cpan.log"));
+INSTALLSITEBIN=$prefix/bin
+INSTALLMAN1DIR=$prefix/man/man1
+INSTALLSITEMAN1DIR=$prefix/man/man1
+INSTALLMAN3DIR=$prefix/man/man3
+INSTALLSITEMAN3DIR=$prefix/man/man3"));
 	  
 # pb: modules installed under lib/perl5/
 # not under lib/perl5/site_perl/<perlversion>/
