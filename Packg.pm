@@ -173,7 +173,7 @@ sub fetch_from_svn {
 			    options => ["."]
 			    );
 	push (@version, "$self->{NAME}\t$v");
-	
+	chdir $self->{NAME}."/syntax-core/" if ($self->{NAME} eq 'syntax-core');
     }
 
     elsif (-d "$self->{NAME}/.svn/"){ 
@@ -190,6 +190,7 @@ sub fetch_from_svn {
 			    );
 	push (@version, "$self->{NAME}\t$v");
 
+	chdir $self->{NAME}."/syntax-core/" if ($self->{NAME} eq 'syntax-core');
 	return 0 if ($n == 1);
     }
     return 1;
@@ -385,7 +386,7 @@ sub update
 	# different according to pkg type (Autotools, Perl...)
 	$self->create_make(); 
 	
-	if (-f "Makefile" && $self->{TYPE} ne 'Syntax') {
+	if (-f "Makefile") {
 	    $self->cmd( msg => "make", cmd => 'make');
 	    $self->cmd( msg => "install", cmd => 'make', options => ['install']);
 	}
