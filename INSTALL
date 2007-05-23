@@ -252,17 +252,13 @@
 
     You can choose to install some dependencies as root before running
     installatoll.pl, so that these will not be installed locally. These
-    packages are (Mandriva rpm in parentheses):
+    packages are:
 
-    - Boehm's Garbage Collector (libgc1-devel)
-    - sqlite3 (libsqlite3_0-devel, sqlite3-tools)
-    - sqlite3 (sqlite3-tools)
-    - libxml2 (libxml2-devel)
-    - libxslt (libxslt1-devel, libxslt-proc)
-    - GraphViz
-
-    The following command (for Mandriva) will install the rpm:
-    $ urpmi <rpm_name>
+    - Boehm's Garbage Collector	http://www.hpl.hp.com/personal/Hans_Boehm/gc/
+    - sqlite3			http://www.sqlite.org
+    - libxml2			http://xmlsoft.org/
+    - libxslt			http://xmlsoft.org/XSLT/
+    - GraphViz			http://www.graphviz.org/
 
     You can get the list of the Perl modules installed by the
     linguistic processing chain by typing:

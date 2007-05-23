@@ -68,8 +68,9 @@ sub cmd
 
     if (!$ok) {
 	return 0 if ($cmd eq 'pkg-config' || $cmd eq 'dyalog-config'); # don't exit on this error
+	my $log = $config->log;
 	warn "\n$self->{NAME} not installed\n",
-	     "Check $config->log for details\n";
+	     "Check $log for details\n";
 	exit;
     }
 
@@ -173,7 +174,7 @@ sub fetch_from_svn {
 			    options => ["."]
 			    );
 	push (@version, "$self->{NAME}\t$v");
-	chdir $self->{NAME}."/syntax-core/" if ($self->{NAME} eq 'syntax-core');
+	chdir $self->{NAME} if ($self->{NAME} eq 'syntax-core');
     }
 
     elsif (-d "$self->{NAME}/.svn/"){ 
@@ -190,7 +191,7 @@ sub fetch_from_svn {
 			    );
 	push (@version, "$self->{NAME}\t$v");
 
-	chdir $self->{NAME}."/syntax-core/" if ($self->{NAME} eq 'syntax-core');
+	chdir $self->{NAME} if ($self->{NAME} eq 'syntax-core');
 	return 0 if ($n == 1);
     }
     return 1;
