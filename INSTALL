@@ -17,6 +17,8 @@
     - xsltproc      [ For biotim ] is part of Mandriva rpm libxslt-proc
     - bison
     - flex
+    - GraphViz 1.12 (optional)
+	            For displaying a graph of dependencies
     - dillo (optional) 
                     For displaying HTML streams produced by callparser
     - uDraw (formerly daVinci) (optional) :
