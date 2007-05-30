@@ -10,6 +10,7 @@
     - automake 1.9
     - libtool 1.5
     - pkg-config 0.15.0
+    - g++
 
     - makeinfo      [ for DyALog ] is part of Mandriva rpm texinfo
     - perlcc        [ For Lefff ] is part of Mandriva rpm perl-devel
