@@ -60,7 +60,7 @@ sub configure
 sub create_make {
     my $self = shift;
 
-    $self->autoreconf();
+    $self->autoreconf() if ($Packg::config->gforge_user && $self->{SVN});
     
     # change .pl files date (DyALog being bootstrapped)
     if ($self->{NAME} eq 'DyALog' && $Packg::config->gforge_user ne '') {
