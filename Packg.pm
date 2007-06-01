@@ -97,7 +97,7 @@ sub fetch_from_ftp {
     my $localdir = basename($local,'.tar.gz');
 
     # fetch tarball unless it is already there
-    return 0 if (-e $local);
+    return 0 if (-e $local && !$config->force);
 
     $self->cmd( msg => "fetching online",
 		cmd => "wget",
