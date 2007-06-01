@@ -11,9 +11,9 @@ sub autoreconf
 {
     my $self = shift;
 
-    # DyALog has incompatibility with autoconf 2.60
+    # DyALog has incompatibility with autoconf >=2.60
     # _AC_SRCPATHS replaced by _AC_SRCDIRS in configure.ac
-    if($self->{NAME} eq 'DyALog' && $Packg::package_list{autoconf}->version eq '2.60') {
+    if($self->{NAME} eq 'DyALog' && $Packg::package_list{autoconf}->version >= 2.60) {
 	my $dir = fileparse($Packg::config->prefix."/src/DyAlog/");
 	my $old = $dir."configure.ac";
 	my $new = $dir."configure.ac.new";
