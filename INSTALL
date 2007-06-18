@@ -54,6 +54,13 @@
     dependencies as root, please check section 'install as root'
     below.
 
+    If you have downloaded the tar.gz version of Installatoll, please
+    type:
+
+    $ tar xzvf installatoll.tar.gz
+    $ cd installatoll
+
+
     There are three possibilities to install the linguistic
     processing chain:
 
