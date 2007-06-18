@@ -4,14 +4,8 @@
 
     - connection to Internet :) (because the script retrieves the
       packages through FTP or Subversion)
-
-    - Subversion    (if you choose to retrieve the sources from our SVN repository)
-    - autoconf 2.59 (command 'autoreconf' should work)
-    - automake 1.9
-    - libtool 1.5
     - pkg-config 0.15.0
     - g++
-
     - makeinfo      [ for DyALog ] is part of Mandriva rpm texinfo
     - perlcc        [ For Lefff ] is part of Mandriva rpm perl-devel
     - recode        [ For Lefff ]
@@ -27,6 +21,15 @@
                     For viewing Meta-Grammars hierarchies (with
 		    mgviewer in package mgtools)
     - telnet        to connect to the server of parsers
+
+
+    If you choose to retrieve the sources from our SVN repository, you
+    will need the following tools:
+    - Subversion    
+    - autoconf 2.59 (command 'autoreconf' should work)
+    - automake 1.9
+    - libtool 1.5
+
 
     Perl modules:
     - AppConfig
@@ -51,20 +54,16 @@
     dependencies as root, please check section 'install as root'
     below.
 
-    To retrieve installatoll, please type (of course, do not type the
-    character '$'):
-
-    $ svn co svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
-    $ cd installatoll
-    
-
-    Then, there are three possibilities to install the linguistic
+    There are three possibilities to install the linguistic
     processing chain:
 
     1. [Default behaviour] installatoll.pl retrieves the stable version
        downloading the tar.gz releases through FTP.
 
-       $ ./installatoll.pl
+       $ ./installatoll.pl [options]
+
+       [Options are listed in the next section of this file. Please
+       check that section in order to know the most common options.]
 
     2. You can retrieve the version based on the latest sources from
        our Subversion repositories:
@@ -73,16 +72,19 @@
 	   Projects. See section <GForge account> below for more
 	   details.
 
-	   $ ./installatoll.pl --gforge_user=mylogin
+	   $ ./installatoll.pl --gforge_user=mylogin [options]
 
       2.2. You are not a registered developper. You can retrieve the
            sources with anonymous checkout:
 
-	   $ ./installatoll.pl --gforge_user=anonymous
+	   $ ./installatoll.pl --gforge_user=anonymous [options]
 
 	   (If you retrieve the sources anonymously, you will not be
 	   able to contribute to the code and the few packages that
 	   belong to private projects will be downloaded by FTP.)
+
+       [Options are listed in the next section of this file. Please
+       check that section in order to know the most common options.]
 
 
     Once the installation is finished, you can set up the environment
@@ -99,9 +101,10 @@
     in same directory as installatoll script) to search for errors,
     because installatoll.pl does not explicitly mention them !
 
-    To update your version of installatoll.pl:
 
-    $ cd installatoll
+    If you have retrieved Installatoll from our Subversion repository,
+    you can update your version of the script by typing:
+
     $ svn update
 
 
@@ -121,6 +124,11 @@
     --version                   (to print versions of Atoll packages)
     --skip_cpan			(to skip installation of CPAN modules)
     --project			(to print Gforge project name of each package)
+
+    The most important options you need to provide are --user and
+    --group under which the server of parsers will run:
+
+    $ ./installatoll.pl --user=toto --group=mygroup
 
 
 --config

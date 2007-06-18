@@ -29,7 +29,13 @@
 
 *** Latest version ***
 
-    The latest version of this script can be retrieved from the Atoll
+    - Installatoll can be accessed by anonymous FTP:
+    host:       ftp.inria.fr (192.93.2.54)
+    directory:  INRIA/Projects/Atoll/Eric.Clergerie
+
+    or through the following WEB page <URL: https://gforge.inria.fr/frs/?group_id=481>
+
+    - The latest version of this script can also be retrieved from the Atoll
     Subversion repository typing:
 
     svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
