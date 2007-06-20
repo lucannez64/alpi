@@ -5,7 +5,6 @@ use File::Basename;
 
 
 our %package_list;
-our @version;
 our $config;
 our %LENV;
 
@@ -83,8 +82,6 @@ sub cmd
 
 sub fetch_from_ftp {
     my $self = shift;
-
-    push (@version, "$self->{FTP}\n");
 
     my $url;
     if ($self->{FTP}){
@@ -173,7 +170,8 @@ sub fetch_from_svn {
 	my $v = $self->cmd( cmd => 'svnversion',
 			    options => ["."]
 			    );
-	push (@version, "$self->{NAME}\t$v");
+	chomp $v;
+	$self->{V} = $v;
 	chdir $self->{NAME} if ($self->{NAME} eq 'syntax-core');
     }
 
@@ -189,7 +187,8 @@ sub fetch_from_svn {
 	my $v = $self->cmd( cmd => 'svnversion',
 			    options => ["."]
 			    );
-	push (@version, "$self->{NAME}\t$v");
+	chomp $v;
+	$self->{V} = $v;
 
 	chdir $self->{NAME} if ($self->{NAME} eq 'syntax-core');
 	return 0 if ($n == 1 && !$config->force);
@@ -223,6 +222,7 @@ sub download
 
 ############################################
 # Purpose    : Update parserd.conf
+# Comment    : update parserd.conf without overwriting info
 
 sub update_conf 
 {
@@ -230,12 +230,22 @@ sub update_conf
     my $self = shift;
 
     my $conffile = "$LENV{ETC}/parserd.conf";
-    open(CONF,">>$conffile") || die "can't postprocess $conffile: $!";
-    my $port  = $config->port;
-    my $user  = $config->user;
-    my $group = $config->group;
-    print CONF <<EOF;
+    open(CONF,"<$conffile") or die "can't postprocess $conffile: $!";
 
+    my $content;
+    while(<CONF>) {
+	$content .= "$_" unless (/^\#\# Local options/ || /^port/ || /^user/ || 
+				 /^group/ || /^log_file/ || /pid_file/ || /^path/);
+    }
+    close(CONF);
+
+    open(CONF,">$conffile") or die "can't postprocess $conffile: $!";
+    my $port    = $config->port;
+    my $user    = $config->user;
+    my $group   = $config->group;
+
+    print CONF <<EOF;
+$content
 ## Local options
 port = $port
 user = $user
