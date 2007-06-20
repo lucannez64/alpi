@@ -192,7 +192,7 @@ sub fetch_from_svn {
 	push (@version, "$self->{NAME}\t$v");
 
 	chdir $self->{NAME} if ($self->{NAME} eq 'syntax-core');
-	return 0 if ($n == 1);
+	return 0 if ($n == 1 && !$config->force);
     }
     return 1;
 }
