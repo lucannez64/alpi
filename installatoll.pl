@@ -729,6 +729,9 @@ sub check_atoll_dep {
     }
 }
 
+############################################
+# Purpose    : Run installation
+
 if ($config->run) {
     check_atoll_dep() if ($config->gforge_user);
     emit_setenv_script();
@@ -811,9 +814,6 @@ INSTALLSITEMAN1DIR=$prefix/man/man1
 INSTALLMAN3DIR=$prefix/man/man3
 INSTALLSITEMAN3DIR=$prefix/man/man3"));
 	  
-# pb: modules installed under lib/perl5/
-# not under lib/perl5/site_perl/<perlversion>/
-
 	# don't ask if there are module prerequisites
 	CPAN::Shell->o("conf", ("prerequisites_policy", "follow")); 
 	CPAN::Shell->install(@modules);
@@ -915,8 +915,7 @@ sub initenv {
 	     ACLOCAL         => "$prefix/share/aclocal",
 	     ETC             => "$prefix/etc",
 	     VAR             => "$vardir/var",
-	     PERL5LIB        => "$prefix/lib/perl5:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/share/automake-1.9",
-	     PERLDIRV        => "$prefix/lib/perl5/site_perl/$perlversion",
+	     PERL5LIB        => "$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.9",
 	     CGIDIR          => "$prefix/var/www/cgi-bin",
 	     MODPERLDIR      => "$prefix/var/www/perl",
 	     INITDIR         => "$prefix/etc/init.d",
@@ -940,6 +939,7 @@ sub initenv {
 
     #note: $prefix empty at compile time, cannot use it here
     use lib "$ENV{HOME}/exportbuild/lib/perl5/site_perl"; # to be able to check modules versions
+    use lib "$ENV{HOME}/exportbuild/lib/perl/$perlversion/auto";
     use lib "$ENV{HOME}/exportbuild/lib/perl5"; # to check modules locally installed with cpan
     use lib "$ENV{PERL5LIB}"; # to check installed modules
 
@@ -979,7 +979,7 @@ export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
 export PATH="\$ATOLL_PREFIX/bin/:\$ATOLL_PREFIX/share/frmg/:\$ATOLL_PREFIX/share/biomg/:\$ATOLL_PREFIX/sbin/:\$PATH"
 export LDFLAGS="-L\${ATOLL_PREFIX}/lib"
-export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl/:\${ATOLL_PREFIX}/lib/perl5:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\${ATOLL_PREFIX}/share/automake-1.9/:\$PERL5LIB"
+export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl/:\${ATOLL_PREFIX}/lib/perl5:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\${ATOLL_PREFIX}/lib/perl/$version/auto:\${ATOLL_PREFIX}/share/automake-1.9/:\$PERL5LIB"
 export PKG_CONFIG_PATH="\${ATOLL_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
 
 EOF
@@ -1003,7 +1003,7 @@ export ATOLL_PREFIX="$LENV{PREFIX}"
 export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
 export PATH="\$ATOLL_PREFIX/bin/:\$ATOLL_PREFIX/sbin/:\$PATH"
-export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl/:\${ATOLL_PREFIX}/lib/perl5:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\$PERL5LIB"
+export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl/:\${ATOLL_PREFIX}/lib/perl5:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\${ATOLL_PREFIX}/lib/perl/$version/auto:\$PERL5LIB"
 
 exec \$ATOLL_PREFIX/sbin/parserd_service \$*
 EOF
