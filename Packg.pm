@@ -67,6 +67,9 @@ sub cmd
 
     if (!$ok) {
 	return 0 if ($cmd eq 'pkg-config' || $cmd eq 'dyalog-config'); # don't exit on this error
+	my $error = $config->prefix."/src/error_".$self->{NAME};
+	open FILE, ">>$error" or die "$!, stopped"; #keep trace of error for later install
+	close FILE;
 	my $log = $config->log;
 	die "$cmd @$options: $! \nCheck $log for details \n$self->{NAME} not installed, stopped";
     }
@@ -76,7 +79,7 @@ sub cmd
 
 ############################################
 # Purpose    : fetch tar.gz from ftp
-# Returns    : 1 if tar.gz not already present
+# Returns    : 1 if new revision was retrieved
 
 sub fetch_from_ftp {
     my $self = shift;
@@ -86,7 +89,7 @@ sub fetch_from_ftp {
 	$url = $self->{FTP};
     }
     else {
-	die "cannot fetch from FTP: no FTP address provided in main file\n";
+	die "$!\ncannot fetch from FTP: no FTP address provided in main file, stopped";
     }
     my $local = basename($url);
     my $localdir = basename($local,'.tar.gz');
@@ -228,7 +231,7 @@ sub update_conf
     my $self = shift;
 
     my $conffile = "$LENV{ETC}/parserd.conf";
-    open(CONF,"<$conffile") or die "can't postprocess $conffile: $!";
+    open(CONF,"<$conffile") or die "can't postprocess $conffile: $!, stopped";
 
     my $content;
     while(<CONF>) {
@@ -237,7 +240,7 @@ sub update_conf
     }
     close(CONF);
 
-    open(CONF,">$conffile") or die "can't postprocess $conffile: $!";
+    open(CONF,">$conffile") or die "can't postprocess $conffile: $!, stopped";
     my $port    = $config->port;
     my $user    = $config->user;
     my $group   = $config->group;
@@ -389,8 +392,10 @@ sub update
     $self->update_depend(); # update dependencies first
 
     Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
+    # eventual error flag from previous install
+    my $error = $config->prefix."/src/error_".$self->{NAME};
 
-    if ( $self->download() ) {
+    if ($self->download() || -e $error) {
 
 	# different according to pkg type (Autotools, Perl...)
 	$self->create_make(); 
@@ -404,7 +409,8 @@ sub update
     }
 
     chdir "$config->prefix/";
-    $self->{UPDATED} = 1;   
+    $self->{UPDATED} = 1;
+    unlink $error;
     verbose "done";
 }
 
