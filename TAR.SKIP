@@ -1,0 +1,8 @@
+.svn
+*.log
+TAR.SKIP
+*.conf
+*.old
+*~
+errors
+.signatures*
