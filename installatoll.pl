@@ -19,7 +19,7 @@ my $config = AppConfig->new(
 			    "linux32!"          => {DEFAULT => 0},
 			    "port|p=s"          => {DEFAULT => 9043},
 			    "user|u=s"          => {DEFAULT => ''},
-			    "group|g=s"         => {DEFAULT => 'atoll'},
+			    "group|g=s"         => {DEFAULT => ''},
 			    "gforge_user|gf=s"  => {DEFAULT => ''},
 			    "makedist=s@ "      => {DEFAULT => []},
 			    "force|f!"          => {DEFAULT => 0},
@@ -65,6 +65,11 @@ if ($config->vardir eq '') {
     chomp $user;
     $config->set('vardir', "/tmp/$user/exportbuild");
 }
+if (!$config->group eq '') {
+    die "Please specify option --group.\n";
+    
+}
+
 
 my $prefix      = $config->prefix;
 my $src         = "$prefix/src";
