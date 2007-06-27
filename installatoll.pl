@@ -936,6 +936,7 @@ sub initenv {
     $ENV{sx}              = $LENV{sx};
     $ENV{sxV}             = $LENV{sxV};
     $ENV{ACLOCAL}         = "aclocal -I $LENV{ACLOCAL}"; # because option -I is not passed through autoreconf
+    $ENV{FTP_PASSIVE}     = 1; # for cpan
 
     #note: $prefix empty at compile time, cannot use it here
     use lib "$ENV{HOME}/exportbuild/lib/perl5/site_perl"; # to be able to check modules versions
