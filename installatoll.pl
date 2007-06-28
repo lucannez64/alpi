@@ -65,7 +65,7 @@ if ($config->vardir eq '') {
     chomp $user;
     $config->set('vardir', "/tmp/$user/exportbuild");
 }
-if (!$config->group eq '') {
+if ($config->group eq '') {
     die "Please specify option --group.\n";
     
 }
