@@ -29,14 +29,14 @@
 
 *** Latest version ***
 
-    - Installatoll can be accessed by anonymous FTP:
-    host:       ftp.inria.fr (192.93.2.54)
-    directory:  INRIA/Projects/Atoll/Eric.Clergerie/TAG
+    - The latest release can be retrieved from the following WEB page: 
+      https://gforge.inria.fr/frs/?group_id=481
 
-    or through the following WEB page <URL: https://gforge.inria.fr/frs/?group_id=481>
+    - A snapshot is created every day and available on this page:
+      http://atoll.inria.fr/~cabrera/download/installatoll/
 
     - The latest version of this script can also be retrieved from the Atoll
-    Subversion repository typing:
+      Subversion repository typing:
 
     svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
 

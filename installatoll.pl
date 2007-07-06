@@ -7,6 +7,8 @@ use Packg::Perl;
 use Packg::Autotools;
 use CPAN;
 
+our $VERSION = '0.0.2';
+
 # read configuration file / parse command line arguments
 my $config = AppConfig->new(
                             "verbose!"          => {DEFAULT => 1},
@@ -536,7 +538,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 Packg::register( { NAME        => 'syntax-core',
 		   DESC        => "To compile tools that rely on SYNTAX",
  		   TYPE        => $autotools,
- 		   FTP         => "https://gforge.inria.fr/frs/download.php/2066/syntax-core-6.0b.tar.gz",
+		   FTP         => "https://gforge.inria.fr/frs/download.php/2337/syntax-core-6.0b2.tar.gz",
 		   SVN         => "$atollsvn/syntax/trunk",
 		   PROJECT     => 'syntax',
 		   INSTALLED   => ["lib/syntax-core/libsx.a",
@@ -1106,6 +1108,10 @@ pages:
 
 =back
 
+=head1 INSTALLING THE FRENCH PROCESSING CHAIN
+
+See the INSTALL file for the installation procedure.
+
 =head1 USING THE FRENCH PROCESSING CHAIN
 
 =head2 USING THE PARSERS THROUGH THE SERVER OF PARSERS
@@ -1220,10 +1226,13 @@ To see which Perl dependencies are installed by B<installatoll.pl>, please type:
 
 =over 4
 
-=item * Check installatoll FAQ if you encounter any problem installing or using the linguistic processing chain : 
-L<http://atoll.inria.fr/installatoll_faq.en.html>
+=item * Home page [inspired from this documentation] L<http://atoll.inria.fr/installatoll.en.html>
 
-=item * Inria GForge project page L<http://lingwb.gforge.inria.fr>
+=item * FAQ L<http://atoll.inria.fr/installatoll_faq.en.html>
+
+=item * Demo L<http://atoll.inria.fr/parserdemo>
+
+=item * Inria GForge project page: ATOLL Linguistic workbench L<http://lingwb.gforge.inria.fr>
 
 =item * ATOLL Home page L<http://atoll.inria.fr>
 
