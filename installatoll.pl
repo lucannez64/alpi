@@ -321,7 +321,7 @@ Packg::register( { NAME        => 'forest_utils',
 				    'Data::Dumper',
 				    'Parse::RecDescent',
 				    ],
-		   VERSION     => ["0.08", "Forest"],
+		   VERSION     => ["0.09", "Forest"],
 	       });
 
 Packg::register( { NAME        => 'parserd',
