@@ -400,7 +400,7 @@ Packg::register( { NAME        => 'mgtools',
 Packg::register( { NAME        => 'frmg',
 		   DESC        => 'A French Meta Grammar',
 		   TYPE        => $autotools,
-		   FTP         => "http://atoll.inria.fr/~cabrera/download/frmg-1.0.2.tar.gz", # not real 1.0.2, future version
+		   FTP         => "http://atoll.inria.fr/~cabrera/download/frmg-1.0.3.tar.gz",
 		   SVN         => "$atollsvn/mgkit/frmg/trunk",
 		   PROJECT     => $mgkit,
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
