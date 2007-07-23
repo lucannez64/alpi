@@ -937,7 +937,7 @@ sub initenv {
     $ENV{LD_LIBRARY_PATH} = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
     $ENV{LDFLAGS}         = "-L$LENV{LIBDIR}";
     $ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
-    $ENV{PATH}            = "$LENV{sx}/bin:$LENV{BINDIR}:$ENV{PATH}";
+    $ENV{PATH}            = "$LENV{sx}/bin:$LENV{BINDIR}:$ENV{PATH}:/usr/local/bin";
     $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR}";
     $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};
     $ENV{sx}              = $LENV{sx};
