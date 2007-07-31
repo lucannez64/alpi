@@ -387,7 +387,7 @@ sub postprocess
 sub update 
 {
     my $self = shift;
-    return if ($self->{UPDATED} || ($self->{NONLOCALDEP} && $self->uptodate));
+    return if ($self->{UPDATED} || $self->{NONLOCALDEP});
 
     $self->update_depend(); # update dependencies first
 
@@ -396,17 +396,15 @@ sub update
     my $error = $config->prefix."/src/error_".$self->{NAME};
 
     if ($self->download() || -e $error) {
-
 	# different according to pkg type (Autotools, Perl...)
 	$self->create_make(); 
-	
-	if (-f "Makefile") {
-	    $self->cmd( msg => "make", cmd => 'make');
-	    $self->cmd( msg => "install", cmd => 'make', options => ['install']);
-	}
-	$self->postprocess if ($self->{POSTPROCESS});
-
     }
+	
+    if (-f "Makefile") {
+	$self->cmd( msg => "make", cmd => 'make');
+	$self->cmd( msg => "install", cmd => 'make', options => ['install']);
+    }
+    $self->postprocess if ($self->{POSTPROCESS});
 
     chdir "$config->prefix/";
     $self->{UPDATED} = 1;
