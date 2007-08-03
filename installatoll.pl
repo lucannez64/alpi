@@ -60,16 +60,18 @@ if (!$config->linux32) {
     }
 }
 if ($config->user eq '') {
-    $config->set('user', `echo \$USER` );
+    my $user = `echo \$USER`;
+    chomp $user;
+    $config->set('user', $user);
 }
 if ($config->vardir eq '') {
     my $user = $config->user;
-    chomp $user;
     $config->set('vardir', "/tmp/$user/exportbuild");
 }
 if ($config->group eq '') {
-    die "Please specify option --group.\n";
-    
+    my $group = `groups`;
+    chomp $group;
+    $config->set('group', $group);
 }
 
 
