@@ -34,7 +34,8 @@ sub create_make {
 			    "INSTALLSITEBIN=$Packg::LENV{BINDIR}",
 			    "INSTALLSITESCRIPT=$Packg::LENV{BINDIR}",
 			    "INSTALLSITEMAN1DIR=$Packg::LENV{MANDIR}/man1",
-			    "INSTALLSITEMAN3DIR=$Packg::LENV{MANDIR}/man3"
+			    "INSTALLSITEMAN3DIR=$Packg::LENV{MANDIR}/man3",
+			    "INSTALLSITELIB=$Packg::LENV{LIBDIR}",
 			    ]
 		); 
 }
