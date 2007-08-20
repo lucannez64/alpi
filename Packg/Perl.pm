@@ -30,14 +30,14 @@ sub create_make {
     $self->cmd( msg => "configure (with Perl)",
 		cmd => "perl",
 		options => ['Makefile.PL',
-			    "LIB=$Packg::LENV{PREFIX}/lib",
+			    #"LIB=$Packg::LENV{PREFIX}/lib",
 			    "PREFIX=$Packg::LENV{PREFIX}", 
 			    "INSTALLSITEBIN=$Packg::LENV{BINDIR}",
 			    "INSTALLSITESCRIPT=$Packg::LENV{BINDIR}",
 			    "INSTALLSITEMAN1DIR=$Packg::LENV{MANDIR}/man1",
 			    "INSTALLSITEMAN3DIR=$Packg::LENV{MANDIR}/man3",
-			    "INSTALLSITELIB=$Packg::LENV{LIBDIR}",
-			    "INSTALLPRIVLIB=$Packg::LENV{LIBDIR}",
+			    #"INSTALLSITELIB=$Packg::LENV{LIBDIR}",
+			    #"INSTALLPRIVLIB=$Packg::LENV{LIBDIR}",
 			    ]
 		); 
 }
