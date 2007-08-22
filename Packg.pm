@@ -387,7 +387,7 @@ sub postprocess
 sub update 
 {
     my $self = shift;
-    return if ($self->{UPDATED} || $self->{NONLOCALDEP});
+    return if ($self->{UPDATED} || ($self->{NONLOCALDEP} && $self->uptodate));
 
     $self->update_depend(); # update dependencies first
 
