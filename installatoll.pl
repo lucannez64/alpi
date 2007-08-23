@@ -64,20 +64,15 @@ if ($config->user eq '') {
     chomp $user;
     $config->set('user', $user);
 }
-if ($config->vardir eq '') {
-    my $user = $config->user;
-    $config->set('vardir', "/tmp/$user/exportbuild");
-}
 if ($config->group eq '') {
     my $group = `groups`;
     chomp $group;
     $config->set('group', $group);
 }
 
-
 my $prefix      = $config->prefix;
 my $src         = "$prefix/src";
-my $vardir      = $config->vardir;
+my $vardir      = $config->vardir || $prefix;
 my $log         = $config->log;
 my $perlversion = sprintf("%vd",$^V);
 my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie";
