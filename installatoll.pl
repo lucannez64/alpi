@@ -924,7 +924,7 @@ sub initenv {
 	     ACLOCAL         => "$prefix/share/aclocal",
 	     ETC             => "$prefix/etc",
 	     VAR             => "$vardir/var",
-	     PERL5LIB        => "$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.9:$prefix/share/perl/$perlversion:$prefix/lib/perl/$perlversion:$prefix/lib/perl/5.8:$prefix/lib/share/perl/$perlversion",
+	     PERL5LIB        => "$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.9:$prefix/share/perl/$perlversion:$prefix/lib/perl/$perlversion:$prefix/lib/perl/5.8:$prefix/lib/share/perl/$perlversion:$prefix/share/perl/5.8",
 	     CGIDIR          => "$prefix/var/www/cgi-bin",
 	     MODPERLDIR      => "$prefix/var/www/perl",
 	     INITDIR         => "$prefix/etc/init.d",
@@ -989,7 +989,7 @@ export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
 export PATH="\$ATOLL_PREFIX/bin/:\$ATOLL_PREFIX/share/frmg/:\$ATOLL_PREFIX/share/biomg/:\$ATOLL_PREFIX/sbin/:\$PATH"
 export LDFLAGS="-L\${ATOLL_PREFIX}/lib"
-export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl/:\${ATOLL_PREFIX}/lib/perl5:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\${ATOLL_PREFIX}/lib/perl/$version/auto:\${ATOLL_PREFIX}/share/automake-1.9/:\$PERL5LIB"
+export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl:\${ATOLL_PREFIX}/lib/perl5:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\${ATOLL_PREFIX}/lib/perl/$version/auto:\${ATOLL_PREFIX}/share/automake-1.9:\${ATOLL_PREFIX}/share/perl/$version:\${ATOLL_PREFIX}/lib/perl/$version:\${ATOLL_PREFIX}/lib/perl:\${ATOLL_PREFIX}/lib/perl/5.8:\${ATOLL_PREFIX}/share/perl/5.8:\$PERL5LIB"
 export PKG_CONFIG_PATH="\${ATOLL_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
 
 EOF
@@ -1013,7 +1013,7 @@ export ATOLL_PREFIX="$LENV{PREFIX}"
 export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
 export PATH="\$ATOLL_PREFIX/bin/:\$ATOLL_PREFIX/sbin/:\$PATH"
-export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl/:\${ATOLL_PREFIX}/lib/perl5:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\${ATOLL_PREFIX}/lib/perl/$version/auto:\$PERL5LIB"
+export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl:\${ATOLL_PREFIX}/lib/perl5:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\${ATOLL_PREFIX}/lib/perl/$version/auto:\${ATOLL_PREFIX}/share/automake-1.9:\${ATOLL_PREFIX}/share/perl/$version:\${ATOLL_PREFIX}/lib/perl/$version:\${ATOLL_PREFIX}/lib/perl:\${ATOLL_PREFIX}/lib/perl/5.8:\${ATOLL_PREFIX}/share/perl/5.8:\$PERL5LIB"
 
 exec \$ATOLL_PREFIX/sbin/parserd_service \$*
 EOF
