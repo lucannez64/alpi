@@ -924,7 +924,7 @@ sub initenv {
 	     ACLOCAL         => "$prefix/share/aclocal",
 	     ETC             => "$prefix/etc",
 	     VAR             => "$vardir/var",
-	     PERL5LIB        => "$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.9:$prefix/share/perl/$perlversion:$prefix/lib/perl/$perlversion",
+	     PERL5LIB        => "$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.9:$prefix/share/perl/$perlversion:$prefix/lib/perl/$perlversion:$prefix/lib/perl/5.8:$prefix/lib/share/perl/$perlversion",
 	     CGIDIR          => "$prefix/var/www/cgi-bin",
 	     MODPERLDIR      => "$prefix/var/www/perl",
 	     INITDIR         => "$prefix/etc/init.d",
