@@ -577,7 +577,7 @@ Packg::register( { NAME        => 'libxml2',
 		   INSTALLED   => ["lib/libxml2.la", 
 				   "include/libxml2/libxml/",
 				   "bin/xml2-config",
-				   "share/aclocal/libxml.m4"],
+				   ],
 		   #VERSION     => ["2.6.23", "xml2-config", "--version"],
 	       });
 
