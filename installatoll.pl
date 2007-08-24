@@ -774,7 +774,7 @@ sub update {
 	}
     }
 
-    build_graph(@packages) if $graphviz;
+    #build_graph(@packages) if $graphviz;
 }
 
 ############################################
@@ -785,18 +785,23 @@ sub update_cpan_modules {
     my @packages = @_;
     my @modules;
 
+	print "----------------\nUpdating CPAN modules\n----------------\n";
+	open(STDOUT,">cpan.log") or die "Cant open file $log";
+
     foreach my $mod_name (cpan_dep(@packages)) {
 	push (@modules, CPAN::Shell->expand("Module",$mod_name));
     }
 
     # build the graph of dependencies
     # pb: GraphViz.pm can only be installed if GraphViz is installed
-    my $gv = $Packg::package_list{graphviz};
-    if ($gv->uptodate()) {
-	push(@modules, "GraphViz"); 
-	$graphviz = 1;
-    }
+#     my $gv = $Packg::package_list{graphviz};
+#     if ($gv->uptodate()) {
+# 	push(@modules, "GraphViz"); 
+# 	$graphviz = 1;
+#     }
     if (@modules >= 1) {
+
+
 	# configure CPAN to install packages locally
 
 	CPAN::Shell->o("conf", ("make_arg", 
@@ -819,10 +824,10 @@ INSTALLMAN3DIR=$prefix/man/man3
 INSTALLSITEMAN3DIR=$prefix/man/man3"));
 	  
 	# don't ask if there are module prerequisites
-	CPAN::Shell->o("conf", ("prerequisites_policy", "follow")); 
+	CPAN::Shell->o("conf", ("prerequisites_policy", "follow"));
 	CPAN::Shell->install(@modules);
+	close (STDOUT);
     }
-    print "\n----------------------------------\n\n";
 }
 
 ############################################
