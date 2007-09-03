@@ -49,6 +49,7 @@ sub configure
 
     my @options = ("--prefix=$Packg::LENV{PREFIX}");
     push(@options,@{$self->{CONFIGURE}}) if (exists $self->{CONFIGURE});
+    push(@options,'--enable-rawscripts') if ($self->{NAME} eq 'lefff' && $Packg::config->linux32);
     $self->cmd( msg => "configure @options", 
 		cmd => "./configure",
 		options => [ @options ]);
