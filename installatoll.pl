@@ -786,10 +786,12 @@ sub update_cpan_modules {
     my @packages = @_;
     my @modules;
 
-	print "----------------\nUpdating CPAN modules\n----------------\n";
-	open(STDOUT,">cpan.log") or die "Cant open file $log";
+    my @mods = cpan_dep(@packages);
+    return if (!@mods);
 
-    foreach my $mod_name (cpan_dep(@packages)) {
+    print "----------------\nUpdating CPAN modules\n----------------\n";
+    open(STDOUT,">cpan.log") or die "Cant open file $log";
+    foreach my $mod_name (@mods) {
 	push (@modules, CPAN::Shell->expand("Module",$mod_name));
     }
 
