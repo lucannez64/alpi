@@ -1,4 +1,4 @@
-#!/usr/bin/perl -w
+#!/usr/bin/perl
 use strict;
 use AppConfig qw/:argcount :expand/;
 use File::Basename;

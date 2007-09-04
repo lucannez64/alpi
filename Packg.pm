@@ -233,11 +233,23 @@ sub update_conf
     my $conffile = "$LENV{ETC}/parserd.conf";
     open(CONF,"<$conffile") or die "can't postprocess $conffile: $!, stopped";
 
-    my $content;
+    my $info;
+    my $parsers;
     while(<CONF>) {
-	$content .= "$_" unless (/^\#\# Local options/ || /^port/ || /^user/ || 
-				 /^group/ || /^log_file/ || /pid_file/ || /^path/);
+	#$content .= "$_" unless (/^\#\# Local options/ || /^port/ || /^user/ || 
+		#		 /^group/ || /^log_file/ || /pid_file/ || /^path/);
+
+	unless (/^\#\# Local options/ || /^port/ || /^user/ || 
+		/^group/ || /^log_file/ || /pid_file/ || /^path/) {
+	    if (/^\# /) {
+		$info .= "$_";
+	    }
+	    else{
+		$parsers .= "$_";
+	    }
+	}
     }
+
     close(CONF);
 
     open(CONF,">$conffile") or die "can't postprocess $conffile: $!, stopped";
@@ -246,7 +258,8 @@ sub update_conf
     my $group   = $config->group;
 
     print CONF <<EOF;
-$content
+$info
+
 ## Local options
 port = $port
 user = $user
@@ -257,6 +270,7 @@ path  = $LENV{BINDIR}
 path  = /usr/local/bin
 path  = /usr/ucb
 
+$parsers
 EOF
 }
 
