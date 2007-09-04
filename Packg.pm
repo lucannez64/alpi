@@ -387,6 +387,11 @@ sub postprocess
 sub update 
 {
     my $self = shift;
+
+    foreach my $pkg (@{$config->skip_package}) {
+	return if ($self->{NAME} eq $pkg);
+    }
+
     return if ($self->{UPDATED} || ($self->{NONLOCALDEP} && $self->uptodate));
 
     $self->update_depend(); # update dependencies first

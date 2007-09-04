@@ -15,7 +15,8 @@ my $config = AppConfig->new(
 			    "prefix=f"          => {DEFAULT => "$ENV{HOME}/exportbuild"},
 			    "aclocal=f"         => {DEFAULT => "aclocal-1.9"},
 			    "archive=f"         => {DEFAULT => "frmgchain"},
-			    "package|pkg=s@ "   => {DEFAULT => []}, 
+			    "package|pkg=s@ "   => {DEFAULT => []},
+			    "skip_package|skip_pkg=s@ "   => {DEFAULT => ['biomg']},
 			    "vardir=f"          => {DEFAULT => ''},
 			    "run!"              => {DEFAULT => 1},
 			    "linux32!"          => {DEFAULT => 0},
@@ -1049,7 +1050,9 @@ where the options are
   	 
 =item --gforge_user|gf=<gforge_user> (to download sources from the svn repository on Gforge) 	 
   	 
-=item --package|pkg=<package>        (to download a specific package) 	 
+=item --package|pkg=<package>        (to download a specific package)
+
+=item --skip_package|skip_pkg=<package>        [default 'biomg']
   	 
 =item --linux32                      (to force 32bit emulation mode on 64bit machines) 	 
   	 
