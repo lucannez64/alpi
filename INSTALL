@@ -6,21 +6,22 @@
       packages through FTP or Subversion)
     - pkg-config 0.15.0
     - g++
-    - makeinfo      [ for DyALog ] is part of Mandriva rpm texinfo
-    - perlcc        [ For Lefff ] is part of Mandriva rpm perl-devel
-    - recode        [ For Lefff ]
-    - xsltproc      [ For biotim ] is part of Mandriva rpm libxslt-proc
+    - makeinfo         [ for DyALog ] is part of Mandriva rpm texinfo
+    - perlcc	       [ For Lefff ] is part of Mandriva rpm perl-devel
+    - recode	       [ For callparser ]
+    - xsltproc	       [ For biotim ] is part of Mandriva rpm libxslt-proc
     - bison
     - flex
-    - GraphViz 1.12 (optional)
-	            For displaying a graph of dependencies
-    - dillo (optional) 
-                    For displaying HTML streams produced by callparser
-    - uDraw (formerly daVinci) (optional) :
+    - telnet	       to connect to the server of parsers
+
+    Optional tools:
+    - GraphViz 1.12    To generate graph of dependencies
+    - ImageMagick      For displaying a graph of dependencies
+    - dillo            For displaying HTML streams produced by callparser
+    - uDraw (formerly daVinci):
       http://www.informatik.uni-bremen.de/uDrawGraph/en/uDrawGraph/uDrawGraph.html
-                    For viewing Meta-Grammars hierarchies (with
-		    mgviewer in package mgtools)
-    - telnet        to connect to the server of parsers
+                       For viewing Meta-Grammars hierarchies (with
+		       mgviewer in package mgtools)
 
 
     If you choose to retrieve the sources from our SVN repository, you
@@ -45,6 +46,9 @@
     installatoll.pl, you will be prompted to edit the configuration
     file. Since installatoll is run locally, not as root, you should
     not set up CPAN as root.
+    Note: If local launch of CPAN module is impossible, try installing
+    modules as root. See section "Install as root" at the end of this
+    file...
 
 
 *** How to install ***
@@ -117,25 +121,30 @@
 
 *** options ***
 
-    --config=file               (to read a specific config file [default installatoll.conf])
-    --prefix=path               [default ${HOME}/exportbuild]
-    --vardir=path               [default /tmp/exportbuild]
-    --port=<number>             [default 9043]
-    --user=<user>               [default '']
-    --group=<group>             [default atoll]
-    --gforge_user=<gforge_user> (to download sources from the svn repository on Gforge)
-    --package=<package>         (to download a specific package)
-    --linux32                   (to force 32bit emulation mode on 64bit machines)
-    --force                     (to force installation)
-    --dependencies              (to list the dependencies needed to run this script)
-    --version                   (to print versions of Atoll packages)
-    --skip_cpan			(to skip installation of CPAN modules)
-    --project			(to print Gforge project name of each package)
+    --config=file		      (to read a specific config file)
+				      [default installatoll.conf]
+    --prefix=path		      [default ${HOME}/exportbuild]
+    --vardir=path		      [default /tmp/exportbuild]
+    --port|p=<number>		      [default 9043]
+    --user|u=<user>
+    --group|g=<group>
+    --gforge_user|gf=<gforge_user>    (to download sources from the svn repository on Gforge)
+    --package|pkg=<package>           (to download a specific package)
+    --skip_package|skip_pkg=<package> (to skip installation of a specific package)
+				      [default 'biomg']
+    --linux32			      (to force 32bit emulation mode on 64bit machines)
+    --force|f			      (to force installation)
+    --dependencies|dep		      (to list the dependencies needed to run this script)
+    --version|v			      (to print versions of Atoll packages)
+    --skip_cpan			      (to skip installation of CPAN modules)
+    --project			      (to print Gforge project name of each package)
+    --info			      (information about packages installed by installatoll)
+    --log=<log file>		      [default installatoll.log]
 
-    The most important options you need to provide are --user and
-    --group under which the server of parsers will run:
 
-    $ ./installatoll.pl --user=toto --group=mygroup
+    The script will try to guess the values of --user and --group
+    (under which the server of parsers will run), so you probably
+    don't need to specify them.
 
 
 --config

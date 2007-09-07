@@ -97,17 +97,17 @@ sub fetch_from_ftp {
     # fetch tarball unless it is already there
     return 0 if (-e $local && !$config->force);
 
+    # remove directory (otherwise there is a pb with rename, and if previous 
+    # version was fetched from svn, .svn/ needs to be deleted anyway)
+    die "Please remove previous version of $self->{NAME}."
+	if (-d "$self->{NAME}");
+    
+
     $self->cmd( msg => "fetching online",
 		cmd => "wget",
 		# last option to be able to download from gforge
 		options => [$url, "--no-check-certificate"] 
-		);
-    
-    # remove directory (otherwise there is a pb with rename, and if previous 
-    # version was fetched from svn, .svn/ needs to be deleted anyway)
-    if (-d $self->{NAME}) {
-	system "rm -rf $self->{NAME}\n"; # TODO do not use system
-    }
+		);   
 
     $self->cmd( msg => "untar",
 		cmd => "tar",
@@ -116,8 +116,7 @@ sub fetch_from_ftp {
     
     # just keep the package name (without the version number)
     if ($localdir ne $self->{NAME}) {
-	rename($localdir, $self->{NAME})
-	    or warn "can't rename\n";
+	rename($localdir, $self->{NAME}) or die "can't rename\n";
     }
     chdir $self->{NAME};
     return 1;
@@ -146,8 +145,8 @@ sub fetch_from_svn {
 	# remove directory if previous version was fetched from ftp
 	# (if pkg directory exists and there is no .svn/ directory in it,
         # then it means the previous version was fetched from ftp)
-	# TODO : do not use system() !
-	system "rm -rf $self->{NAME}\n" if (-d $self->{NAME});
+	die "Please remove previous version of $self->{NAME} (not a working copy)."
+	    if (-d $self->{NAME});
 
 	if ($dev ne 'anonymous') {
 

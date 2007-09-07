@@ -1177,6 +1177,13 @@ To get a graphical view of the forest, try something like
       tig_parser ${ATOLL_PREFIX}/share/frmg/small_header.tag - -forest |\
       forest_convert.pl -f lp -t dep | dot -Tgif | display
 
+The graph displayed will contain such information as:
+
+      mange - manger:v:117 (2)
+
+where "manger" is the lemma, "v" the grammatical category (verb), 
+"117" the tree number and (2), the number of derivations from this node.
+
 B<forest_convert.pl> (package B<forest_utils>) has many conversion
 options, most of them similar to the ones used by B<callparser>. For
 information regarding forest_convert.pl, please type:
