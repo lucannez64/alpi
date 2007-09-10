@@ -657,7 +657,7 @@ if ($config->makedist) {
 
 # print dependencies
 if ($config->dependencies) {
-    print join("\n", cpan_dep(@packages)), "\n\n";
+    print join(" ", cpan_dep(@packages)), "\n\n";
     print_nonlocaldep(@packages);
     exit;
 }
