@@ -15,7 +15,6 @@
     - telnet	       to connect to the server of parsers
 
     Optional tools:
-    - GraphViz 1.12    To generate graph of dependencies
     - ImageMagick      For displaying a graph of dependencies
     - dillo            For displaying HTML streams produced by callparser
     - uDraw (formerly daVinci):

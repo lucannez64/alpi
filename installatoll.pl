@@ -76,7 +76,6 @@ my $log         = $config->log;
 my $perlversion = sprintf("%vd",$^V);
 my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie";
 my $atollsvn    = "scm.gforge.inria.fr/svn";
-my $graphviz    = 0;
 my %LENV;
 my $setenv_script;
 my $parserd_setenv_script;
@@ -771,7 +770,6 @@ sub update {
 	}
     }
 
-    #build_graph(@packages) if $graphviz;
 }
 
 
@@ -799,58 +797,6 @@ sub cpan_dep {
     return grep {!$new_list{$_}++} sort @mod_list;
 }
 
-############################################
-# Purpose    : Build graph of dependencies of packages installed 
-#              by this script
-# Parameters : List of packages
-
-sub build_graph {
-
-    my @packages = @_;
-
-    require GraphViz;
-
-    my $g = GraphViz->new(node => { shape    => 'box', 
-				    color    => 'lightblue', 
-				    style    => 'setlinewidth(2)',
-				    height   => '0.4',
-				    width    => '0.5',
-				    fontname => 'Courier',
-				    fontsize => '11.0'
-				},
-			  height => 8,
-			  width  => 14
-			  );
-    addnodes($g, @packages);
-    $g->as_gif("$src/atoll.gif");
-    $g->as_text("$src/atoll.dot");
-}
-
-# add nodes to the graph
-sub addnodes {
-    my ($g, @packages) = @_;
-
-    foreach my $pkgname (@packages) {
-
-	my $pkg = $Packg::package_list{$pkgname};
-	next if ($pkg->{NODE} || $pkg->{ATOLLDEP});
-
-	if ($pkg->{NONLOCALDEP}) {
-	    $g->add_node($pkgname, color => 'darkseagreen3'); 
-	}
-	elsif ($pkg->{TYPE} eq $perl) {
-	    $g->add_node($pkgname, color => 'gold'); 
-	}
-
-	$pkg->{NODE} = 1;
-
-	my @dep = keys %{$pkg->{DEPEND}};
-	addnodes($g, @dep);
-	foreach my $dep (@dep) {
-	    $g->add_edge($dep => $pkgname, color => 'deepskyblue3');
-	}
-    }
-}
 
 ############################################
 # Purpose    : Initialize environment variables
