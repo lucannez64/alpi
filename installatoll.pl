@@ -5,7 +5,6 @@ use File::Basename;
 use Packg;
 use Packg::Perl;
 use Packg::Autotools;
-use CPAN;
 
 our $VERSION = '0.0.2';
 
@@ -28,7 +27,6 @@ my $config = AppConfig->new(
 			    "force|f!"          => {DEFAULT => 0},
 			    "dependencies|dep!" => {DEFAULT => 0},
 			    "version|v!"        => {DEFAULT => 0},
-			    "skip_cpan!"        => {DEFAULT => 0},
 			    "project!"          => {DEFAULT => 0},
 			    "makedist!"         => {DEFAULT => 0},
 			    "rev|r!"            => {DEFAULT => 0},
@@ -591,7 +589,7 @@ Packg::register( { NAME        => 'libxslt',
 	       });
 
 Packg::register( { NAME        => 'graphviz',
-		   DESC        => '',
+		   DESC        => 'Graph Visualization',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
 		   FTP         => 'http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-2.8.tar.gz',
@@ -762,8 +760,6 @@ close(LOG);
 
 sub update {
 
-    update_cpan_modules(@packages) unless ($config->skip_cpan); 
-
     foreach my $package (@packages) {
 	if(!exists $Packg::package_list{$package}) {
 	    verbose "\nPackage '$package' does not exist...\n";
@@ -778,60 +774,6 @@ sub update {
     #build_graph(@packages) if $graphviz;
 }
 
-############################################
-# Purpose    : Update cpan modules
-# Comments   : Connects to the CPAN and install modules through CPAN Shell
-
-sub update_cpan_modules {
-    my @packages = @_;
-    my @modules;
-
-    my @mods = cpan_dep(@packages);
-    return if (!@mods);
-
-    print "----------------\nUpdating CPAN modules\n----------------\n";
-    open(STDOUT,">cpan.log") or die "Cant open file $log";
-    foreach my $mod_name (@mods) {
-	push (@modules, CPAN::Shell->expand("Module",$mod_name));
-    }
-
-    # build the graph of dependencies
-    # pb: GraphViz.pm can only be installed if GraphViz is installed
-#     my $gv = $Packg::package_list{graphviz};
-#     if ($gv->uptodate()) {
-# 	push(@modules, "GraphViz"); 
-# 	$graphviz = 1;
-#     }
-    if (@modules >= 1) {
-
-
-	# configure CPAN to install packages locally
-
-	CPAN::Shell->o("conf", ("make_arg", 
-				"-I$prefix") );
-	CPAN::Shell->o("conf", ("make_install_arg", 
-				"-I$prefix") );
-	CPAN::Shell->o("conf", ("makepl_arg", 
-				"PREFIX=$prefix
-LIB=$prefix/lib
-INSTALLPRIVLIB=$prefix/lib
-INSTALLARCHLIB=$prefix/lib/arch
-INSTALLSITEARCH=$prefix/lib/arch
-INSTALLSITELIB=$prefix/lib
-INSTALLSCRIPT=$prefix/bin 
-INSTALLBIN=$prefix/bin
-INSTALLSITEBIN=$prefix/bin
-INSTALLMAN1DIR=$prefix/man/man1
-INSTALLSITEMAN1DIR=$prefix/man/man1
-INSTALLMAN3DIR=$prefix/man/man3
-INSTALLSITEMAN3DIR=$prefix/man/man3"));
-	  
-	# don't ask if there are module prerequisites
-	CPAN::Shell->o("conf", ("prerequisites_policy", "follow"));
-	CPAN::Shell->install(@modules);
-	close (STDOUT);
-    }
-}
 
 ############################################
 # Purpose    : Get list of CPAN dependencies
@@ -1064,8 +1006,6 @@ where the options are
   	 
 =item --version|v                    (to print versions of Atoll packages) 
 
-=item --skip_cpan		           (to skip installation of CPAN modules)
-
 =item --project                      (to print Gforge project name of each package)
 
 =item --info                         (information about packages installed by installatoll)
@@ -1084,16 +1024,8 @@ A demo of the linguistic processing chain is available on this page:
 L<http://atoll.inria.fr/parserdemo>
 
 B<installatoll.pl> either installs the whole processing chain or only
-the packages specified by the user. It first installs the required
-Perl modules, retrieving them from the CPAN archive (Comprehensive
-Perl Archive Network). Then, for each package, it installs its
-dependencies and then the package. The packages are retrieved by FTP
+the packages specified by the user. The packages are retrieved by FTP
 (default) or SVN.
-
-Once the linguistic processing chain is installed, you can view a
-graph that shows the different tools installed and their
-dependencies. This gif file should be under the source directory
-[default: <home>/exportbuild/src/]
 
 The B<documentation> for each package installed by B<installatoll.pl>
 should be under the directory where the sources of the packages

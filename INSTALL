@@ -35,20 +35,74 @@
     Perl modules:
     - AppConfig
     - IPC::Run
-    - CPAN (Perl Archive browse and download)
+    - Algorithm::Diff
+    - AppConfig
+    - CGI
+    - Class::Generate
+    - Clone
+    - DBI
+    - Data::Compare
+    - Data::Dumper
+    - Data::Grove
+    - DateTime
+    - Encode
+    - Event
+    - ExtUtils::configPL
+    - File::Basename
+    - File::Temp
+    - FindBin
+    - Getopt::Long
+    - Getopt::Mixed
+    - IO::All
+    - IO::Handle
+    - IO::Pipe
+    - IO::Pty
+    - IO::Select
+    - IO::Socket
+    - IPC::Open2
+    - IPC::Open3
+    - IPC::Run
+    - List::Compare
+    - List::MoreUtils
+    - List::Util
+    - Net::Server
+    - Net::Telnet
+    - Parse::RecDescent
+    - Parse::Yapp
+    - Regexp::Assemble
+    - Term::Report
+    - Test::Cmd
+    - Tie::IxHash
+    - Time::HiRes
+    - XML::Generator
+    - XML::LibXML
+    - XML::Parser
+    - XML::Twig
+    - XSLoader
 
-    You need to have CPAN module installed for the script to install
-    Perl modules. You can check by typing "cpan" at a command
-    prompt. If you run cpan for the first time, type "perl -MCPAN -e
-    shell" and you will have to answer some questions to set your
-    preferences in a configuration script. Then you need to save your
-    configuration typing "o conf commit", otherwise, any time you run
-    installatoll.pl, you will be prompted to edit the configuration
-    file. Since installatoll is run locally, not as root, you should
-    not set up CPAN as root.
-    Note: If local launch of CPAN module is impossible, try installing
-    modules as root. See section "Install as root" at the end of this
-    file...
+    To install these Perl modules, you have two solutions.
+
+    1) Install corresponding packages according to your distribution.
+       Perl rpm in Mandriva look like this:
+       perl-Some-Module if the module name is Some::Module
+       e.g perl-Algorithm-Diff for Algorithm::Diff
+
+       So you will type: urpmi perl-Some-Module
+
+    2) You can use perl module CPAN. You can check if you have it by
+       typing "cpan" at a command prompt. If you run cpan for the
+       first time, type "perl -MCPAN -e shell" and you will have to
+       answer some questions to set your preferences in a
+       configuration script. Then you need to save your configuration
+       typing "o conf commit" (otherwise, any time you run
+       installatoll.pl, you will be prompted to edit the configuration
+       file).
+       Once you have a command prompt, you just need to type:
+       install AppConfig
+       install IPC::Run
+       ...
+       Note that you can install several modules at the same time:
+       install AppConfig IPC::Run ...
 
 
 *** How to install ***
@@ -136,7 +190,6 @@
     --force|f			      (to force installation)
     --dependencies|dep		      (to list the dependencies needed to run this script)
     --version|v			      (to print versions of Atoll packages)
-    --skip_cpan			      (to skip installation of CPAN modules)
     --project			      (to print Gforge project name of each package)
     --info			      (information about packages installed by installatoll)
     --log=<log file>		      [default installatoll.log]
@@ -286,21 +339,3 @@
     - libxml2			http://xmlsoft.org/
     - libxslt			http://xmlsoft.org/XSLT/
     - GraphViz			http://www.graphviz.org/
-
-    You can get the list of the Perl modules installed by the
-    linguistic processing chain by typing:
-
-    $ ./installatoll.pl --dep
-
-    To install a Perl module from CPAN, type:
-
-    $ cpan
-    or
-    $ perl -MCPAN -e shell
-
-    $ install <module>
-
-    You can install all the modules with a single command:
-
-    $ install <module1> <module2> ... <modulen>
-
