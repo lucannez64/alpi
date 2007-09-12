@@ -32,8 +32,6 @@
 
 
     Perl modules:
-    - AppConfig
-    - IPC::Run
     - Algorithm::Diff
     - AppConfig
     - CGI
@@ -184,7 +182,6 @@
     --gforge_user|gf=<gforge_user>    (to download sources from the svn repository on Gforge)
     --package|pkg=<package>           (to download a specific package)
     --skip_package|skip_pkg=<package> (to skip installation of a specific package)
-				      [default 'biomg']
     --linux32			      (to force 32bit emulation mode on 64bit machines)
     --force|f			      (to force installation)
     --dependencies|dep		      (to list the dependencies needed to run this script)
