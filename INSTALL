@@ -3,7 +3,7 @@
 *** What you need ***
 
     - connection to Internet :) (because the script retrieves the
-      packages through FTP or Subversion)
+				packages through FTP or Subversion)
     - pkg-config 0.15.0
     - g++
     - makeinfo         [ for DyALog ] is part of Mandriva rpm texinfo
@@ -26,9 +26,9 @@
     If you choose to retrieve the sources from our SVN repository, you
     will need the following tools:
     - Subversion    
-    - autoconf 2.59 (command 'autoreconf' should work)
+    - autoconf > 2.59
     - automake 1.9
-    - libtool 1.5
+    - libtool > 1.5
 
 
     Perl modules:
@@ -80,26 +80,25 @@
     To install these Perl modules, you have two solutions.
 
     1) Install corresponding packages according to your distribution.
+
        Perl rpm in Mandriva look like this:
        perl-Some-Module if the module name is Some::Module
        e.g perl-Algorithm-Diff for Algorithm::Diff
 
        So you will type: urpmi perl-Some-Module
 
-    2) You can use perl module CPAN. You can check if you have it by
-       typing "cpan" at a command prompt. If you run cpan for the
-       first time, type "perl -MCPAN -e shell" and you will have to
-       answer some questions to set your preferences in a
-       configuration script. Then you need to save your configuration
-       typing "o conf commit" (otherwise, any time you run
-       installatoll.pl, you will be prompted to edit the configuration
-       file).
-       Once you have a command prompt, you just need to type:
-       install AppConfig
-       install IPC::Run
-       ...
-       Note that you can install several modules at the same time:
-       install AppConfig IPC::Run ...
+    2) You can use perl module CPAN. 
+
+       Type "cpan" at a command prompt. Then you just need to type:
+       install Bundle::Atoll
+
+       Bundle::Atoll is a bundle of all modules needed to install and
+       run ATOLL Linguistic Processing chain.
+
+       !! If you run cpan for the first time, type "perl -MCPAN -e shell"
+       and you will have to answer some questions to set your
+       preferences in a configuration script. Then you need to save
+       your configuration typing "o conf commit".
 
 
 *** How to install ***
@@ -216,6 +215,11 @@
     Everything is installed under the path specified with option
     --prefix [default=${HOME}/exportbuild].
 
+--user and --group
+
+    The server of parsers will run under user and group. When the
+    values are not provided by the user, the script retrieves user
+    name under which it runs, and the first group the user belongs to.
 
 --gforge_user|gf
 
@@ -277,6 +281,27 @@
 
     $ ./installatoll --package=DyALog
     $ ./installatoll --pkg=DyALog --pkg=frmg
+
+
+--skip_package|skip_pkg
+
+    You can specify which packages you don't want to be installed.
+
+    $ ./installatoll --skip_pkg=biomg
+
+
+--linux32
+
+    You need that option to force 32bit emulation mode on 64bit
+    machines. Type 'uname -m' to check if you have a 64b machine.
+
+
+--force|f
+
+    force causes the script to start from 'autoreconf' instead of
+    'make' when the sources are retrieved from the Subversion
+    repository. When the sources are retrieved by FTP, the tarball
+    is downloaded and decompressed again.
 
 
 --dependencies|dep

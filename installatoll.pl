@@ -971,7 +971,7 @@ L<http://atoll.inria.fr/parserdemo>
 
 B<installatoll.pl> either installs the whole processing chain or only
 the packages specified by the user. The packages are retrieved by FTP
-(default) or SVN.
+(default) or from the Subversion repository.
 
 The B<documentation> for each package installed by B<installatoll.pl>
 should be under the directory where the sources of the packages
@@ -1132,9 +1132,9 @@ where you can access the following informations
 
 =over 4
 
-=item + Catalog (A catalog of ATOLL software)
+=item + Software
 
-=item + Demo (including a demo of the server of parsers and a grammar browser)
+=item + Demos
 
 =item + Publications
 
