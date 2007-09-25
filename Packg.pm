@@ -172,7 +172,7 @@ sub fetch_from_svn {
 			    );
 	chomp $v;
 	$self->{V} = $v;
-	chdir $self->{NAME} if ($self->{NAME} eq 'syntax-core');
+	chdir 'syntax-core' if ($self->{NAME} eq 'syntax');
     }
 
     elsif (-d "$self->{NAME}/.svn/"){ 

@@ -195,7 +195,7 @@ Packg::register( { NAME        => 'sxpipe-fr',
 		   FTP         => 'https://gforge.inria.fr/frs/download.php/2071/sxpipe-1.2.tar.gz',
 		   SVN         => "$atollsvn/lingwb/sxpipe/trunk",
 		   PROJECT     => $lingwb,
-		   DEPEND      => { 'syntax-core'     => 1,
+		   DEPEND      => { 'syntax'          => 1,
 				    'sxpipe-data'     => 1,
 				    'Dict-Lexed'      => 1,
 				    'Lingua-Features' => 1,
@@ -530,7 +530,9 @@ Packg::register( { NAME        => 'lefff-frmg',
 # 		   PROJECT     => 'syntax',
 #  	       });
 
-Packg::register( { NAME        => 'syntax-core',
+# get syntax
+# compile and install syntax-core
+Packg::register( { NAME        => 'syntax',
 		   DESC        => "To compile tools that rely on SYNTAX",
  		   TYPE        => $autotools,
 		   FTP         => "https://gforge.inria.fr/frs/download.php/2337/syntax-core-6.0b2.tar.gz",
