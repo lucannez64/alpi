@@ -64,9 +64,7 @@ if ($config->user eq '') {
     $config->set('user', $user);
 }
 if ($config->group eq '') {
-    my $group = `groups`;
-    chomp $group;
-    $config->set('group', $group);
+    $config->set('group', (`groups` =~ m/^(\w+)/));
 }
 
 my $prefix      = $config->prefix;
