@@ -983,13 +983,13 @@ pages:
 
 =over 4
 
-=item DyALog                      : http://atoll.inria.fr/dyalog.en.html
+=item DyALog                      : L<http://atoll.inria.fr/dyalog.en.html>
 
-=item ATOLL Linguistic Workbench  : http://lingwb.gforge.inria.fr 
+=item ATOLL Linguistic Workbench  : L<http://lingwb.gforge.inria.fr>
 
-=item Metagrammar Toolkit         : http://mgkit.gforge.inria.fr
+=item Metagrammar Toolkit         : L<http://mgkit.gforge.inria.fr>
 
-=item Lefff                       : www.lefff.net
+=item Lefff                       : L<http://www.lefff.net>
 
 =back
 
@@ -1002,6 +1002,7 @@ See the INSTALL file for the installation procedure.
 =head2 USING THE PARSERS THROUGH THE SERVER OF PARSERS
 
 The server of parser may be started and stopped by the following commands
+
      <prefix>/sbin/parserd_setenv start
      <prefix>/sbin/parserd_setenv stop
 
@@ -1029,9 +1030,11 @@ please type:
       perldoc callparser
 
 * The server may also be directly accessed with telnet:
+
       telnet localhost 9043
 
 Then press the return key twice an try:
+
       frmgtel il mange une pommme
 
 =head2 USING THE PARSERS DIRECTLY
@@ -1104,13 +1107,31 @@ To see which Perl dependencies are installed by B<installatoll.pl>, please type:
 
 ./installatoll --dep
 
+=head1 LATEST VERSION
+
+The latest release can be retrieved from the following WEB page: 
+L<https://gforge.inria.fr/frs/?group_id=481>
+
+A snapshot is created every day: 
+L<http://atoll.inria.fr/~cabrera/download/installatoll/installatoll-snapshot-last.tar.gz>
+
+The latest version of this script can also be retrieved from the 
+Subversion repository typing:
+
+    svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
+
+If you have already made a checkout of installatoll, in order to
+check that you have the latest version, cd in its directory and type
+
+    svn update
+
 =head1 AUTHORS
 
 =over 4
 
-=item Eric de la Clergerie, Eric.De_La_Clergerie@inria.fr
+=item Eric de la Clergerie, <Eric.De_La_Clergerie@inria.fr>
 
-=item Isabelle Cabrera, Isabelle.Cabrera@inria.fr
+=item Isabelle Cabrera, <Isabelle.Cabrera@inria.fr>
 
 =back
 
@@ -1118,27 +1139,13 @@ To see which Perl dependencies are installed by B<installatoll.pl>, please type:
 
 =over 4
 
-=item * Home page [inspired from this documentation] L<http://atoll.inria.fr/installatoll.en.html>
+=item FAQ : L<http://atoll.inria.fr/installatoll_faq.en.html>
 
-=item * FAQ L<http://atoll.inria.fr/installatoll_faq.en.html>
+=item Demo : L<http://atoll.inria.fr/parserdemo>
 
-=item * Demo L<http://atoll.inria.fr/parserdemo>
+=item Inria GForge project page : ATOLL Linguistic workbench L<http://lingwb.gforge.inria.fr>
 
-=item * Inria GForge project page: ATOLL Linguistic workbench L<http://lingwb.gforge.inria.fr>
-
-=item * ATOLL Home page L<http://atoll.inria.fr>
-
-where you can access the following informations
-
-=over 4
-
-=item + Software
-
-=item + Demos
-
-=item + Publications
-
-=back
+=item ATOLL Home page : L<http://atoll.inria.fr>
 
 =back
 
