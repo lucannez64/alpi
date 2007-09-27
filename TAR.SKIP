@@ -3,6 +3,11 @@
 TAR.SKIP
 *.conf
 *.old
+*.bak
 *~
 errors
 .signatures*
+iapod.xml
+pod2html.pl
+pod2xml.pl
+pod2xml.xsl

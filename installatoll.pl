@@ -1003,8 +1003,8 @@ See the INSTALL file for the installation procedure.
 
 The server of parser may be started and stopped by the following commands
 
-     <prefix>/sbin/parserd_setenv start
-     <prefix>/sbin/parserd_setenv stop
+    <prefix>/sbin/parserd_setenv start
+    <prefix>/sbin/parserd_setenv stop
 
 The server runs on port specified by the option B<--port> [default 9043] under
 identity specified by B<--user> and B<--group>
@@ -1013,54 +1013,55 @@ identity specified by B<--user> and B<--group>
 through the command B<callparser> (to use command callparser,
 you need to set up environment variables typing: source <prefix>/sbin/setenv.sh):
 
-      echo "il mange une pomme" | callparser -in - -p <port> -time -stats -d dep [options]
+    echo "il mange une pomme" | \
+    callparser -in - -p <port> -time -stats -d dep [options]
 
 To run a sentence file (one sentence per line):
 
-      cat <file> | callparser -in - -p <port> -time -stats [options]
+    cat <file> | callparser -in - -p <port> -time -stats [options]
 
 You can try:
 
-      cat sentences.txt | callparser -in - -p 9043 -time -stats
+    cat sentences.txt | callparser -in - -p 9043 -time -stats
 
 B<callparser> has many options to visualize the parsing output (as
 HTML, XML, raw, dot, ...). To find more information regarding B<callparser> use, 
 please type:
 
-      perldoc callparser
-
+    perldoc callparser
+    
 * The server may also be directly accessed with telnet:
 
-      telnet localhost 9043
+    telnet localhost 9043
 
 Then press the return key twice an try:
 
-      frmgtel il mange une pommme
+    frmgtel il mange une pommme
 
 =head2 USING THE PARSERS DIRECTLY
 
 Of course, the parsers may be directly used. To do that, you first need
 to setup environment variables:
 
-      source <prefix>/sbin/setenv.sh
+    source <prefix>/sbin/setenv.sh
 
 note: the content of F<setenv.sh> may also be directly included in your F<.bash_profile>
 
 Then, something like the following line should work ! (Of course, do
 not type '\', this is a single command line)
 
-      echo "il mange une pomme" | easy.pl |\
-      tig_parser ${ATOLL_PREFIX}/share/frmg/small_header.tag - -forest
-
+    echo "il mange une pomme" | easy.pl |\
+    tig_parser ${ATOLL_PREFIX}/share/frmg/small_header.tag - -forest
+    
 To get a graphical view of the forest, try something like
 
-      echo "il mange une pomme" | easy.pl |\
-      tig_parser ${ATOLL_PREFIX}/share/frmg/small_header.tag - -forest |\
-      forest_convert.pl -f lp -t dep | dot -Tgif | display
-
+    echo "il mange une pomme" | easy.pl |\
+    tig_parser ${ATOLL_PREFIX}/share/frmg/small_header.tag - -forest |\
+    forest_convert.pl -f lp -t dep | dot -Tgif | display
+    
 The graph displayed will contain such information as:
 
-      mange - manger:v:117 (2)
+    mange - manger:v:117 (2)
 
 where "manger" is the lemma, "v" the grammatical category (verb), 
 "117" the tree number and (2), the number of derivations from this node.
@@ -1069,7 +1070,7 @@ B<forest_convert.pl> (package B<forest_utils>) has many conversion
 options, most of them similar to the ones used by B<callparser>. For
 information regarding forest_convert.pl, please type:
 
-      perldoc forest_convert.pl
+    perldoc forest_convert.pl
 
 =head1 A LINGUISTIC TOOLKIT TO DESIGN GRAMMARS
 
@@ -1101,11 +1102,11 @@ with B<dyacc> (package B<DyALog>).
 
 To see which packages are installed by B<installatoll.pl>, please type:
 
-./installatoll --info
+    ./installatoll --info
 
 To see which Perl dependencies are installed by B<installatoll.pl>, please type:
 
-./installatoll --dep
+    ./installatoll --dep
 
 =head1 LATEST VERSION
 
@@ -1118,7 +1119,7 @@ L<http://atoll.inria.fr/~cabrera/download/installatoll/installatoll-snapshot-las
 The latest version of this script can also be retrieved from the 
 Subversion repository typing:
 
-    svn checkout svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
+    svn co svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
 
 If you have already made a checkout of installatoll, in order to
 check that you have the latest version, cd in its directory and type
