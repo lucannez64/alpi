@@ -10,7 +10,7 @@
     - perlcc	       [ For Lefff ] is part of Mandriva rpm perl-devel
     - recode	       [ For callparser ]
     - xsltproc	       [ For biotim ] is part of Mandriva rpm libxslt-proc
-    - bison
+    - bison > 2.3
     - flex
     - telnet	       to connect to the server of parsers
 

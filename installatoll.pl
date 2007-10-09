@@ -55,13 +55,17 @@ $config->args();
 if (!$config->linux32) {
     my $bit = `uname -m`;
     if ($bit =~ m/64/) {
-	die "Please set option linux32 to 1.\n";
+	die "Please activate option linux32.\n";
     }
 }
 if ($config->user eq '') {
     my $user = `echo \$USER`;
     chomp $user;
     $config->set('user', $user);
+}
+elsif ($config->user eq 'root'){
+    print "This script should be run locally, not as root...";
+    exit;
 }
 if ($config->group eq '') {
     $config->set('group', (`groups` =~ m/^(\w+)/));
@@ -963,11 +967,11 @@ where the options are
 =head1 DESCRIPTION
 
 B<installatoll.pl> is a tentative Perl script to help users to install
-locally the ATOLL French linguistic processing chain based on DyALog,
+locally ATOLL French linguistic processing chain based on DyALog,
 FRMG, lefff, lefff-frmg, sxpipe. A server of parser is also installed.
 
 A demo of the linguistic processing chain is available on this page: 
-L<http://atoll.inria.fr/parserdemo>
+L<http://alpage.inria.fr/parserdemo>
 
 B<installatoll.pl> either installs the whole processing chain or only
 the packages specified by the user. The packages are retrieved by FTP
@@ -976,14 +980,14 @@ the packages specified by the user. The packages are retrieved by FTP
 The B<documentation> for each package installed by B<installatoll.pl>
 should be under the directory where the sources of the packages
 were downloaded. The default location is
-<home>/exportbuild/src/<package>.
+I<${HOME}/exportbuild/src/{PACKAGE}>.
 
 You can also find various papers and some documentation on these
 pages:
 
 =over 4
 
-=item DyALog                      : L<http://atoll.inria.fr/dyalog.en.html>
+=item DyALog                      : L<http://alpage.inria.fr/dyalog.en.html>
 
 =item ATOLL Linguistic Workbench  : L<http://lingwb.gforge.inria.fr>
 
@@ -1003,18 +1007,26 @@ See the INSTALL file for the installation procedure.
 
 The server of parser may be started and stopped by the following commands
 
-    <prefix>/sbin/parserd_setenv start
-    <prefix>/sbin/parserd_setenv stop
+    ${PREFIX}/sbin/parserd_setenv start
+    ${PREFIX}/sbin/parserd_setenv stop
 
 The server runs on port specified by the option B<--port> [default 9043] under
-identity specified by B<--user> and B<--group>
+identity specified by B<--user> and B<--group>.
 
-* The server of parser can be indirectly accessed 
-through the command B<callparser> (to use command callparser,
-you need to set up environment variables typing: source <prefix>/sbin/setenv.sh):
+=head3 * callparser
+
+The server of parser can be indirectly accessed 
+through the command B<callparser>.
+
+To use command callparser,
+you need to set up environment variables typing: 
+
+    source ${PREFIX}/sbin/setenv.sh
+
+To display dependencies:
 
     echo "il mange une pomme" | \
-    callparser -in - -p <port> -time -stats -d dep [options]
+    callparser -in - -p <port> -time -stats -d dep
 
 To run a sentence file (one sentence per line):
 
@@ -1030,7 +1042,9 @@ please type:
 
     perldoc callparser
     
-* The server may also be directly accessed with telnet:
+=head3 * telnet
+
+The server may also be directly accessed with B<telnet>:
 
     telnet localhost 9043
 
@@ -1038,12 +1052,19 @@ Then press the return key twice an try:
 
     frmgtel il mange une pommme
 
+To set a forest format and then print it:
+
+    set forest dependency
+    last forest
+
+Please type help to list commands and options.
+
 =head2 USING THE PARSERS DIRECTLY
 
 Of course, the parsers may be directly used. To do that, you first need
 to setup environment variables:
 
-    source <prefix>/sbin/setenv.sh
+    source ${PREFIX}/sbin/setenv.sh
 
 note: the content of F<setenv.sh> may also be directly included in your F<.bash_profile>
 
@@ -1051,12 +1072,12 @@ Then, something like the following line should work ! (Of course, do
 not type '\', this is a single command line)
 
     echo "il mange une pomme" | easy.pl |\
-    tig_parser ${ATOLL_PREFIX}/share/frmg/small_header.tag - -forest
+    tig_parser ${PREFIX}/share/frmg/small_header.tag - -forest
     
 To get a graphical view of the forest, try something like
 
     echo "il mange une pomme" | easy.pl |\
-    tig_parser ${ATOLL_PREFIX}/share/frmg/small_header.tag - -forest |\
+    tig_parser ${PREFIX}/share/frmg/small_header.tag - -forest |\
     forest_convert.pl -f lp -t dep | dot -Tgif | display
     
 The graph displayed will contain such information as:
@@ -1076,7 +1097,7 @@ information regarding forest_convert.pl, please type:
 
 B<installatoll.pl> installs a linguistic development toolkit to build and
 compile your own grammars. The best starting point is to look at the
-package B<frmg> (under <prefix>/src/).
+package B<frmg> (under I<${PREFIX}/src/>).
 
 A meta-grammar (MG) in format SMG [file extension I<.smg>] may be
 edited under Emacs with a syntactic mode provided by B<mg.el> (in
@@ -1113,8 +1134,9 @@ To see which Perl dependencies are installed by B<installatoll.pl>, please type:
 The latest release can be retrieved from the following WEB page: 
 L<https://gforge.inria.fr/frs/?group_id=481>
 
-A snapshot is created every day: 
-L<http://atoll.inria.fr/~cabrera/download/installatoll/installatoll-snapshot-last.tar.gz>
+A snapshot is created every day:
+
+L<http://alpage.inria.fr/~cabrera/download/installatoll/installatoll-snapshot-last.tar.gz>
 
 The latest version of this script can also be retrieved from the 
 Subversion repository typing:
@@ -1140,13 +1162,13 @@ check that you have the latest version, cd in its directory and type
 
 =over 4
 
-=item FAQ : L<http://atoll.inria.fr/installatoll_faq.en.html>
+=item FAQ : L<http://alpage.inria.fr/installatoll_faq.en.html>
 
-=item Demo : L<http://atoll.inria.fr/parserdemo>
+=item Demo : L<http://alpage.inria.fr/parserdemo>
 
 =item Inria GForge project page : ATOLL Linguistic workbench L<http://lingwb.gforge.inria.fr>
 
-=item ATOLL Home page : L<http://atoll.inria.fr>
+=item Alpage Home page : L<http://alpage.inria.fr>
 
 =back
 

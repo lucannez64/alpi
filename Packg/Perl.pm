@@ -14,7 +14,6 @@ sub version {
     my $mod = @{$self->{VERSION}}[1];
 
     return 0 unless (-e $Packg::LENV{PERLDIRV}."/$mod.pm"); # tmp
-    #`perl -M$mod -e {}`;
     
     require "$mod.pm";
     return "$mod"->VERSION;
