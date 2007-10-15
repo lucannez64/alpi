@@ -208,11 +208,11 @@ Packg::register( { NAME        => 'sxpipe-fr',
 				    'lefff'           => 1,
 				},
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff",
-				   "--with-syntaxlib=$LENV{LIBDIR}/syntax-core/libsx.a",
-				   "--with-syntaxlibdir=$LENV{LIBDIR}/syntax-core",
-				   "--with-syntaxincl=$LENV{INCLUDEDIR}/syntax-core",
+				   "--with-syntaxlib=$LENV{LIBDIR}/syntax/libsx.a",
+				   "--with-syntaxlibdir=$LENV{LIBDIR}/syntax",
+				   "--with-syntaxincl=$LENV{INCLUDEDIR}/syntax",
 				   "--with-syntaxbin=$LENV{BINDIR}",
-				   "--with-syntaxsrc=$LENV{SHAREDIR}/syntax-core",],
+				   "--with-syntaxsrc=$LENV{SHAREDIR}/syntax",],
 		   CPAN        => [ 'Algorithm::Diff',
 				    'AppConfig',
 				    'CGI',
@@ -533,16 +533,16 @@ Packg::register( { NAME        => 'lefff-frmg',
 #  	       });
 
 # get syntax
-# compile and install syntax-core
+# compile and install syntax
 Packg::register( { NAME        => 'syntax',
 		   DESC        => "To compile tools that rely on SYNTAX",
  		   TYPE        => $autotools,
 		   FTP         => "https://gforge.inria.fr/frs/download.php/2337/syntax-core-6.0b2.tar.gz",
 		   SVN         => "$atollsvn/syntax/trunk",
 		   PROJECT     => 'syntax',
-		   INSTALLED   => ["lib/syntax-core/libsx.a",
-				   "include/syntax-core",
-				   "share/syntax-core"],
+		   INSTALLED   => ["lib/syntax/libsx.a",
+				   "include/syntax",
+				   "share/syntax"],
  	       });
 
 
