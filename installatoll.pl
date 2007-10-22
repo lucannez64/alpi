@@ -32,9 +32,36 @@ my $config = AppConfig->new(
 			    "rev|r!"            => {DEFAULT => 0},
 			    "info|i!"           => {DEFAULT => 0},
 			    "log=s"             => {DEFAULT => 'installatoll.log'},
+			    ## which revision or version
+			    ""
                            );
 
+my $v = AppConfig->new(
+		       "DyALog=s"               => {DEFAULT => ''},
+		       "dyalog-sqlite=s"        => {DEFAULT => ''},
+		       "dyalog-xml=s"           => {DEFAULT => ''},
+		       "lexed=s"                => {DEFAULT => ''},
+		       "sxpipe-fr=s"            => {DEFAULT => ''},
+		       "sxpipe-data=s"          => {DEFAULT => ''},
+		       "Lingua-Matcher=s"       => {DEFAULT => ''},
+		       "Lingua-Features=s"      => {DEFAULT => ''},
+		       "Lingua-MAF=s"           => {DEFAULT => ''},
+		       "Lingua-TagSet=s"        => {DEFAULT => ''},
+		       "forest_utils=s"         => {DEFAULT => ''},
+		       "parserd=s"              => {DEFAULT => ''},
+		       "Dict-Lexed=s"           => {DEFAULT => ''},
+		       "mgcomp=s"               => {DEFAULT => ''},
+		       "mgtools=s"              => {DEFAULT => ''},
+		       "frmg=s"                 => {DEFAULT => ''},
+		       "biomg=s"                => {DEFAULT => ''},
+		       "alexina-tools=s"        => {DEFAULT => ''},
+		       "lefff=s"                => {DEFAULT => ''},
+		       "lefff-frmg=s"           => {DEFAULT => ''},
+		       "syntax=s"               => {DEFAULT => ''},
+		       );
+
 my $conffile = 'installatoll.conf';
+my $vconf = 'version.conf';
 my @SAVEDARGS=@ARGV;
 
 if (@ARGV && $ARGV[0] =~ m/^--config/) {
@@ -43,12 +70,24 @@ if (@ARGV && $ARGV[0] =~ m/^--config/) {
     print STDERR "USING config file $conffile\n";
 }
 
+if (@ARGV && $ARGV[0] =~ m/^--vconf/) {
+    shift @ARGV;
+    $vconf = shift @ARGV;
+    print STDERR "USING config file $vconf\n";
+}
+
 if (-r $conffile) {
     $config->file("$conffile")
 	|| die "can't open or process configuration file $conffile";
 }
 
+if (-r $vconf) {
+    $v->file("$vconf")
+	|| die "can't open or process configuration file $vconf";
+}
+
 $config->args();
+$v->args();
 
 ## check a few options
 # test if 64b
@@ -820,8 +859,8 @@ sub initenv {
 	     ETC             => "$prefix/etc",
 	     VAR             => "$vardir/var",
 	     PERL5LIB        => "$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.9:$prefix/share/perl/$perlversion:$prefix/lib/perl/$perlversion:$prefix/lib/perl/5.8:$prefix/lib/share/perl/$perlversion:$prefix/share/perl/5.8:/usr/lib/perl5/vendor_perl/5.8.8",
-	     CGIDIR          => "$prefix/var/www/cgi-bin",
-	     MODPERLDIR      => "$prefix/var/www/perl",
+	     CGIDIR          => "$vardir/var/www/cgi-bin",
+	     MODPERLDIR      => "$vardir/var/www/perl",
 	     INITDIR         => "$prefix/etc/init.d",
 	     PKG_CONFIG_PATH => "$prefix/lib/pkgconfig",
 	     sx              => "$src/syntax/linux-i386",
