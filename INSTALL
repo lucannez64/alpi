@@ -190,7 +190,8 @@
     --group|g=<group>
     --gforge_user|gf=<gforge_user>    (to download sources from the svn repository on Gforge)
     --package|pkg=<package>           (to download a specific package)
-    --skip_package|skip_pkg=<package> (to skip installation of a specific package)
+    --skip_pkg=<package>	      (to skip installation of a specific package)
+    --skipdep			      (to skip installation of all dependencies)
     --linux32			      (to force 32bit emulation mode on 64bit machines)
     --force|f			      (to force installation)
     --dependencies|dep		      (to list the dependencies needed to run this script)
@@ -293,7 +294,7 @@
     $ ./installatoll --pkg=DyALog --pkg=frmg
 
 
---skip_package|skip_pkg
+--skip_pkg
 
     You can specify which packages you don't want to be installed.
 
