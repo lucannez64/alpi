@@ -399,7 +399,7 @@ sub update
 {
     my $self = shift;
 
-    foreach my $pkg (@{$config->skip_package}) {
+    foreach my $pkg (@{$config->skip_pkg}) {
 	return if ($self->{NAME} eq $pkg);
     }
 
