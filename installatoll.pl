@@ -403,7 +403,7 @@ Packg::register( { NAME        => 'Dict-Lexed',
 Packg::register( { NAME        => 'Event-XML-Sync',
 		   DESC        => 'A Perl module to synchronize XML streams',
 		   TYPE        => $perl,
-		   FTP         => "$atollftp/TAG/Event-XML-Sync-1.0.tar.gz",
+		   FTP         => "http://atoll.inria.fr/~cabrera/download/Event-XML-Sync-1.0.tar.gz",
 		   #SVN         => "$atollsvn/lingwb/Event-XML-Sync/trunk",
 		   PROJECT     => $lingwb,
 		   });
