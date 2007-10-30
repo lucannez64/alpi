@@ -243,7 +243,6 @@ Packg::register( { NAME        => 'sxpipe-fr',
 				    'Lingua-Features' => 1,
 				    'Lingua-TagSet'   => 1,
 				    'Lingua-MAF'      => 1,
-				    'Event-XML-Sync'  => 1,
 				    'alexina-tools'   => 1,
 				    'lefff'           => 1,
 				},
@@ -400,13 +399,6 @@ Packg::register( { NAME        => 'Dict-Lexed',
 		   PROJECT     => $lingwb,
 		   });
 
-Packg::register( { NAME        => 'Event-XML-Sync',
-		   DESC        => 'A Perl module to synchronize XML streams',
-		   TYPE        => $perl,
-		   FTP         => "http://atoll.inria.fr/~cabrera/download/Event-XML-Sync-1.0.tar.gz",
-		   #SVN         => "$atollsvn/lingwb/Event-XML-Sync/trunk",
-		   PROJECT     => $lingwb,
-		   });
 
 # project Metagrammar Toolkit
 #################################################################
