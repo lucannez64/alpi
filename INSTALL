@@ -100,7 +100,7 @@
        cpan -i Bundle::Atoll
 
        Bundle::Atoll is a bundle of all modules needed to install and
-       run ATOLL Linguistic Processing chain.
+       run Alpage Linguistic Processing chain.
 
        !! If you run cpan for the first time (command 'cpan' doesn't
        work), type "perl -MCPAN -e shell" and you will have to answer
@@ -195,7 +195,7 @@
     --linux32			      (to force 32bit emulation mode on 64bit machines)
     --force|f			      (to force installation)
     --dependencies|dep		      (to list the dependencies needed to run this script)
-    --version|v			      (to print versions of Atoll packages)
+    --version|v			      (to print versions of Alpage packages)
     --project			      (to print Gforge project name of each package)
     --info			      (information about packages installed by installatoll)
     --log=<log file>		      [default installatoll.log]
@@ -326,7 +326,7 @@
 
     If you want the processing chain to be installed from the last sources,
     then you should have a GForge account and ask the author of the script
-    to grant you an access to some of the ATOLL repositories that are
+    to grant you an access to some of the Alpage repositories that are
     private.
 
     - Create a GForge account:

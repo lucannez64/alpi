@@ -952,7 +952,7 @@ EOF
 
 =head1 NAME
 
-installatoll.pl -- Local install of ATOLL French linguistic processing chain
+installatoll.pl -- Local install of ALPAGE (formerly ATOLL) French linguistic processing chain
 
 =head1 SYNOPSIS 	 
   	 
@@ -972,7 +972,7 @@ where the options are
   	 
 =item --user|u=<user>
 
-=item --group|g=<group>              [default atoll] 	 
+=item --group|g=<group>
   	 
 =item --gforge_user|gf=<gforge_user> (to download sources from the svn repository on Gforge) 	 
   	 
@@ -988,7 +988,7 @@ where the options are
   	 
 =item --dependencies|dep             (to list the dependencies needed to run this script) 	 
   	 
-=item --version|v                    (to print versions of Atoll packages) 
+=item --version|v                    (to print versions of Alpage packages) 
 
 =item --project                      (to print Gforge project name of each package)
 
@@ -1001,7 +1001,7 @@ where the options are
 =head1 DESCRIPTION
 
 B<installatoll.pl> is a tentative Perl script to help users to install
-locally ATOLL French linguistic processing chain based on DyALog,
+locally ALPAGE (formerly ATOLL) French linguistic processing chain based on DyALog,
 FRMG, lefff, lefff-frmg, sxpipe. A server of parser is also installed.
 
 A demo of the linguistic processing chain is available on this page: 
@@ -1027,7 +1027,7 @@ pages:
 
 =item Metagrammar Toolkit         : L<http://mgkit.gforge.inria.fr>
 
-=item Lefff                       : L<http://www.lefff.net>
+=item Lefff                       : L<http://www.labri.fr/perso/clement/lefff/>
 
 =back
 
@@ -1158,10 +1158,6 @@ with B<dyacc> (package B<DyALog>).
 To see which packages are installed by B<installatoll.pl>, please type:
 
     ./installatoll --info
-
-To see which Perl dependencies are installed by B<installatoll.pl>, please type:
-
-    ./installatoll --dep
 
 =head1 LATEST VERSION
 
