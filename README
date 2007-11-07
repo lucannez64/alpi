@@ -18,8 +18,9 @@
 
 *** Contents ***
 
-    sentences.txt	approx. 400 sentences to test the linguistic processing chain
+    eurotra.txt		approx. 400 sentences to test the linguistic processing chain
     tsnlp.txt		approx. 1660 sentences for test
+    test.txt		new set of sentences for test
 
 
 *** Installation ***
