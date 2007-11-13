@@ -77,6 +77,13 @@
     - XML::Twig
     - XSLoader
 
+    To check whether a module is installed, you can type (replacing
+    'Module' by module name):
+
+    perl -MModule -e {}
+
+    If nothing happens, it means the module is installed.
+
     To install these Perl modules, you have two solutions.
 
     1) Install corresponding packages according to your distribution.
