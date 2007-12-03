@@ -72,7 +72,7 @@ if (@ARGV && $ARGV[0] =~ m/^--config/) {
     print STDERR "USING config file $conffile\n";
 }
 
-if (@ARGV && $ARGV[0] =~ m/^--vconf/) {
+if (@ARGV && $ARGV[0] =~ m/^--revconfig/) {
     shift @ARGV;
     $revconffile = shift @ARGV;
     print STDERR "USING config file $revconffile\n";
@@ -959,6 +959,8 @@ where the options are
   	 
 =item --config=F<file>                  (to read a specific config file [default F<installatoll.conf>]) 	 
 
+=item --revconfig=F<file>               (to download specific svn revisions [default F<rev.conf>])
+
 =item --prefix=F<path>                  [default F</home/toto/exportbuild>] 	 
   	 
 =item --vardir=F<path>                  [default F</tmp/toto/exportbuild>] 	 
@@ -995,9 +997,9 @@ where the options are
 
 =head1 DESCRIPTION
 
-B<installatoll.pl> is a tentative Perl script to help users to install
+B<installatoll.pl> is a Perl script to help users to install
 locally ALPAGE (formerly ATOLL) French linguistic processing chain based on DyALog,
-FRMG, lefff, lefff-frmg, sxpipe. A server of parser is also installed.
+FRMG, Lefff, lefff-frmg, sxpipe. A server of parser is also installed.
 
 A demo of the linguistic processing chain is available on this page: 
 L<http://alpage.inria.fr/parserdemo>
@@ -1005,6 +1007,8 @@ L<http://alpage.inria.fr/parserdemo>
 B<installatoll.pl> either installs the whole processing chain or only
 the packages specified by the user. The packages are retrieved by FTP
 (default) or from the Subversion repository.
+
+Please check INSTALL file for information about installation.
 
 The B<documentation> for each package installed by B<installatoll.pl>
 should be under the directory where the sources of the packages

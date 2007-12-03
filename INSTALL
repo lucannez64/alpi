@@ -161,6 +161,10 @@
 	   able to contribute to the code and the few packages that
 	   belong to private projects will be downloaded by FTP.)
 
+       You can retrieve specific revisions of the packages using a
+       configuration file: check section about option --revconfig
+       below.
+
        [Options are listed in the next section of this file. Please
        check that section in order to know the most common options.]
 
@@ -190,6 +194,8 @@
 
     --config=file		      (to read a specific config file)
 				      [default installatoll.conf]
+    --config=file		      (to download specific svn revisions)
+				      [default rev.conf]
     --prefix=path		      [default ${HOME}/exportbuild]
     --vardir=path		      [default /tmp/exportbuild]
     --port|p=<number>		      [default 9043]
@@ -226,6 +232,22 @@
 
     Then you only need to type ./installatoll.pl to run the script. If
     you want to add an option, place it in this configuration file.
+
+--revconfig
+
+    You can use a configuration file to download specific revisions of
+    some packages. This file can contain something like:
+
+    DyALog=950 lefff=900
+
+    This is interesting if you are a developper and work on one or
+    several tools which are part of (or related to) the Processing
+    Chain: if the latest revision of a tool isn't compatible, then you
+    can try an older revision.  Or if you simply want to keep a
+    working Processing Chain, you can keep a file that contains a
+    certain version that you know is working well for you.
+
+    The default file name is rev.conf.
 
 
 --prefix
