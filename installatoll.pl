@@ -37,32 +37,33 @@ my $config = AppConfig->new(
 			    ""
                            );
 
-my $v = AppConfig->new(
-		       "DyALog=s"               => {DEFAULT => ''},
-		       "dyalog-sqlite=s"        => {DEFAULT => ''},
-		       "dyalog-xml=s"           => {DEFAULT => ''},
-		       "lexed=s"                => {DEFAULT => ''},
-		       "sxpipe-fr=s"            => {DEFAULT => ''},
-		       "sxpipe-data=s"          => {DEFAULT => ''},
-		       "Lingua-Matcher=s"       => {DEFAULT => ''},
-		       "Lingua-Features=s"      => {DEFAULT => ''},
-		       "Lingua-MAF=s"           => {DEFAULT => ''},
-		       "Lingua-TagSet=s"        => {DEFAULT => ''},
-		       "forest_utils=s"         => {DEFAULT => ''},
-		       "parserd=s"              => {DEFAULT => ''},
-		       "Dict-Lexed=s"           => {DEFAULT => ''},
-		       "mgcomp=s"               => {DEFAULT => ''},
-		       "mgtools=s"              => {DEFAULT => ''},
-		       "frmg=s"                 => {DEFAULT => ''},
-		       "biomg=s"                => {DEFAULT => ''},
-		       "alexina-tools=s"        => {DEFAULT => ''},
-		       "lefff=s"                => {DEFAULT => ''},
-		       "lefff-frmg=s"           => {DEFAULT => ''},
-		       "syntax=s"               => {DEFAULT => ''},
+my $revconfig = AppConfig->new(
+			       "DyALog=s"               => {DEFAULT => ''},
+			       "dyalog-sqlite=s"        => {DEFAULT => ''},
+			       "dyalog-xml=s"           => {DEFAULT => ''},
+			       "lexed=s"                => {DEFAULT => ''},
+			       "sxpipe-fr=s"            => {DEFAULT => ''},
+			       "sxpipe-data=s"          => {DEFAULT => ''},
+			       "Lingua-Matcher=s"       => {DEFAULT => ''},
+			       "Lingua-Features=s"      => {DEFAULT => ''},
+			       "Lingua-MAF=s"           => {DEFAULT => ''},
+			       "Lingua-TagSet=s"        => {DEFAULT => ''},
+			       "forest_utils=s"         => {DEFAULT => ''},
+			       "parserd=s"              => {DEFAULT => ''},
+			       "Dict-Lexed=s"           => {DEFAULT => ''},
+			       "mgcomp=s"               => {DEFAULT => ''},
+			       "mgtools=s"              => {DEFAULT => ''},
+			       "frmg=s"                 => {DEFAULT => ''},
+			       "biomg=s"                => {DEFAULT => ''},
+			       "alexina-tools=s"        => {DEFAULT => ''},
+			       "lefff=s"                => {DEFAULT => ''},
+			       "lefff-frmg=s"           => {DEFAULT => ''},
+			       "syntax=s"               => {DEFAULT => ''},
+			       "tag_utils=s"               => {DEFAULT => ''},
 		       );
 
 my $conffile = 'installatoll.conf';
-my $vconf = 'version.conf';
+my $revconffile = 'rev.conf';
 my @SAVEDARGS=@ARGV;
 
 if (@ARGV && $ARGV[0] =~ m/^--config/) {
@@ -73,8 +74,8 @@ if (@ARGV && $ARGV[0] =~ m/^--config/) {
 
 if (@ARGV && $ARGV[0] =~ m/^--vconf/) {
     shift @ARGV;
-    $vconf = shift @ARGV;
-    print STDERR "USING config file $vconf\n";
+    $revconffile = shift @ARGV;
+    print STDERR "USING config file $revconffile\n";
 }
 
 if (-r $conffile) {
@@ -82,13 +83,13 @@ if (-r $conffile) {
 	|| die "can't open or process configuration file $conffile";
 }
 
-if (-r $vconf) {
-    $v->file("$vconf")
-	|| die "can't open or process configuration file $vconf";
+if (-r $revconffile) {
+    $revconfig->file("$revconffile")
+	|| die "can't open or process configuration file $revconffile";
 }
 
 $config->args();
-$v->args();
+$revconfig->args();
 
 ## check a few options
 # test if 64b
@@ -168,7 +169,7 @@ mkdir $src;
 
 
 #initialize global variables in module Packg
-Packg::ini($config, \%LENV);
+Packg::ini($config, $revconfig, \%LENV);
 
 #define objects types (defines the way they will be compiled)
 my $autotools = 'Autotools';
@@ -238,12 +239,12 @@ Packg::register( { NAME        => 'sxpipe-fr',
 		   SVN         => "$atollsvn/lingwb/sxpipe/trunk",
 		   PROJECT     => $lingwb,
 		   DEPEND      => { 'syntax'          => 1,
-				    'sxpipe-data'     => 1,
-				    'Dict-Lexed'      => 1,
-				    'Lingua-Features' => 1,
-				    'Lingua-TagSet'   => 1,
-				    'Lingua-MAF'      => 1,
-				    'alexina-tools'   => 1,
+				    #'sxpipe-data'     => 1,
+				    #'Dict-Lexed'      => 1,
+				    #'Lingua-Features' => 1,
+				    #'Lingua-TagSet'   => 1,
+				    #'Lingua-MAF'      => 1,
+				    #'alexina-tools'   => 1,
 				    'lefff'           => 1,
 				},
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff",
@@ -281,68 +282,80 @@ Packg::register( { NAME        => 'sxpipe-fr',
 		   VERSION     => ["1.0.0", "pkg-config", "--modversion sxpipe"],
 	       });
 
-Packg::register( { NAME        => 'sxpipe-data',
-		   DESC        => '',
-		   TYPE        => $autotools,
-		   FTP         => "$atollftp/TAG/sxpipe-data-1.0.1.tar.gz",
-		   SVN         => "$atollsvn/lingwb/sxpipe-data/trunk",
-		   PROJECT     => $lingwb,
-		   INSTALLED   => ["share/sxpipe-data/bibliographic_references.txt",
-				   "share/sxpipe-data/biotimabr",
-				   "share/sxpipe-data/scientific_names.txt"],
-	       });
+### COMMENTED PACKAGES RELATED TO BIOTIM !
 
-Packg::register( { NAME        => 'Lingua-Matcher',
-		   DESC        => 'Data-based named entity matcher',
-		   TYPE        => $perl,
-		   FTP         => "$atollftp/TAG/Lingua-Matcher-0.1.tar.gz",
-		   SVN         => "$atollsvn/lingwb/Lingua-Matcher/trunk",
-		   PROJECT     => $lingwb,
-		   CPAN        => ['Regexp::Assemble'],
-		   INSTALLED   => ["lib/perl5/site_perl/$perlversion/Lingua/Matcher.pm"],
-		   #VERSION     => ["0.1", "Lingua::Matcher"],
-	       });
 
-Packg::register( { NAME        => 'Lingua-Features',
-		   DESC        => 'Natural languages features',
-		   TYPE        => $perl,
-		   FTP         => "$atollftp/TAG/Lingua-Features-0.3.1.tar.gz",
-		   SVN         => "$atollsvn/lingwb/Lingua-Features/trunk",
-		   PROJECT     => $lingwb,
-		   CPAN        => ['XML::Generator',
-				   'Tie::IxHash',
-				   'List::Compare'],
-	       });
+# Packg::register( { NAME        => 'sxpipe-data',
+# 		   DESC        => '',
+# 		   TYPE        => $autotools,
+# 		   FTP         => "$atollftp/TAG/sxpipe-data-1.0.1.tar.gz",
+# 		   SVN         => "$atollsvn/lingwb/sxpipe-data/trunk",
+# 		   PROJECT     => $lingwb,
+# 		   INSTALLED   => ["share/sxpipe-data/bibliographic_references.txt",
+# 				   "share/sxpipe-data/biotimabr",
+# 				   "share/sxpipe-data/scientific_names.txt"],
+# 	       });
 
-Packg::register( { NAME        => 'Lingua-TagSet',
-		   DESC        => 'Natural language tagset conversion',
-		   TYPE        => $perl,
-		   FTP         => "$atollftp/TAG/Lingua-TagSet-0.3.2.tar.gz",
-		   SVN         => "$atollsvn/lingwb/Lingua-TagSet/trunk",
-		   PROJECT     => $lingwb,
-		   DEPEND      => { 'Lingua-Features' => 1 },
-		   CPAN        => ['List::Compare',
-				   'XML::Generator',
-				   ],
-	       });
+# Packg::register( { NAME        => 'Lingua-Matcher',
+# 		   DESC        => 'Data-based named entity matcher',
+# 		   TYPE        => $perl,
+# 		   FTP         => "$atollftp/TAG/Lingua-Matcher-0.1.tar.gz",
+# 		   SVN         => "$atollsvn/lingwb/Lingua-Matcher/trunk",
+# 		   PROJECT     => $lingwb,
+# 		   CPAN        => ['Regexp::Assemble'],
+# 		   INSTALLED   => ["lib/perl5/site_perl/$perlversion/Lingua/Matcher.pm"],
+# 		   #VERSION     => ["0.1", "Lingua::Matcher"],
+# 	       });
 
-Packg::register( { NAME        => 'Lingua-MAF',
-		   DESC        => 'Natural language MAF-format documents writer',
-		   TYPE        => $perl,
-		   FTP         => "$atollftp/TAG/Lingua-MAF-0.1.1.tar.gz",
-		   SVN         => "$atollsvn/lingwb/Lingua-MAF/trunk",
-		   PROJECT     => $lingwb,
-		   DEPEND      => { 'Lingua-Features' => 1 },
-		   CPAN        => ['DateTime',
-				   'Encode',
-				   'List::Compare',
-				   'List::Util',
-				   'XML::Generator',
-				   'XML::Parser',
-				   'XML::Twig',
-				   'XSLoader',
-				   ],
-	       });
+# Packg::register( { NAME        => 'Lingua-Features',
+# 		   DESC        => 'Natural languages features',
+# 		   TYPE        => $perl,
+# 		   FTP         => "$atollftp/TAG/Lingua-Features-0.3.1.tar.gz",
+# 		   SVN         => "$atollsvn/lingwb/Lingua-Features/trunk",
+# 		   PROJECT     => $lingwb,
+# 		   CPAN        => ['XML::Generator',
+# 				   'Tie::IxHash',
+# 				   'List::Compare'],
+# 	       });
+
+# Packg::register( { NAME        => 'Lingua-TagSet',
+# 		   DESC        => 'Natural language tagset conversion',
+# 		   TYPE        => $perl,
+# 		   FTP         => "$atollftp/TAG/Lingua-TagSet-0.3.2.tar.gz",
+# 		   SVN         => "$atollsvn/lingwb/Lingua-TagSet/trunk",
+# 		   PROJECT     => $lingwb,
+# 		   DEPEND      => { 'Lingua-Features' => 1 },
+# 		   CPAN        => ['List::Compare',
+# 				   'XML::Generator',
+# 				   ],
+# 	       });
+
+# Packg::register( { NAME        => 'Lingua-MAF',
+# 		   DESC        => 'Natural language MAF-format documents writer',
+# 		   TYPE        => $perl,
+# 		   FTP         => "$atollftp/TAG/Lingua-MAF-0.1.1.tar.gz",
+# 		   SVN         => "$atollsvn/lingwb/Lingua-MAF/trunk",
+# 		   PROJECT     => $lingwb,
+# 		   DEPEND      => { 'Lingua-Features' => 1 },
+# 		   CPAN        => ['DateTime',
+# 				   'Encode',
+# 				   'List::Compare',
+# 				   'List::Util',
+# 				   'XML::Generator',
+# 				   'XML::Parser',
+# 				   'XML::Twig',
+# 				   'XSLoader',
+# 				   ],
+# 	       });
+
+# Packg::register( { NAME        => 'Dict-Lexed',
+# 		   DESC        => 'Lexed wrapper',
+# 		   TYPE        => $perl,
+# 		   FTP         => "$atollftp/TAG/Dict-Lexed-0.2.2.tar.gz",
+# 		   SVN         => "$atollsvn/lingwb/Dict-Lexed/trunk",
+# 		   PROJECT     => $lingwb,
+# 		   });
+
 
 Packg::register( { NAME        => 'forest_utils',
 		   DESC        => 'Perl conversion scripts for Shared Derivation Forests',
@@ -390,14 +403,6 @@ Packg::register( { NAME        => 'parserd',
 				   "--localstatedir=$LENV{VAR}"],
 		   VERSION     => ["2.1.5", "pkg-config", "--modversion parserd"], 
 	       });
-
-Packg::register( { NAME        => 'Dict-Lexed',
-		   DESC        => 'Lexed wrapper',
-		   TYPE        => $perl,
-		   FTP         => "$atollftp/TAG/Dict-Lexed-0.2.2.tar.gz",
-		   SVN         => "$atollsvn/lingwb/Dict-Lexed/trunk",
-		   PROJECT     => $lingwb,
-		   });
 
 
 # project Metagrammar Toolkit
@@ -461,41 +466,41 @@ Packg::register( { NAME        => 'frmg',
 		   VERSION     => ["1.0.2", "pkg-config", "--modversion frmg"],
 	       });
 
-Packg::register( { NAME        => 'biomg',
-		   DESC        => 'A French Meta Grammar for botanical descriptions',
-		   TYPE        => $autotools,
-                   FTP         => "http://atoll.inria.fr/~cabrera/download/biomg-0.0.1.tar.gz", # not 0.0.1, future version
-		   SVN         => "$atollsvn/mgkit/biomg/trunk",
-		   PROJECT     => $mgkit,
-		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
-				   "--sysconfdir=$LENV{ETC}"],
-		   DEPEND      => { DyALog            => 1,
-				    'dyalog-xml'      => 1,
-				    'dyalog-sqlite'   => 1,
-				    mgcomp            => 1,
-				    mgtools           => 1,
-				    'lefff-frmg'      => 1,
-				    'tag_utils'       => 1,
-				    'parserd'         => 1,
-				    'forest_utils'    => 1,
-				    'libxslt'         => 1,
-				    'Lingua-Matcher'  => 1,
-				    'Lingua-Features' => 1,
-				},
-		   CPAN        => [ 'AppConfig',
-				    'Clone',
-				    'Data::Compare',
-				    'Data::Dumper',
-				    'Encode',
-				    'Event',
-				    'IO::Handle',
-				    'IO::Pty',
-				    'IPC::Open2',
-				    'XML::Twig',
-				    'XSLoader',
-				    ],
-		   VERSION     => ["0.0.1", "pkg-config", "--modversion biomg"], 
-	       });
+# Packg::register( { NAME        => 'biomg',
+# 		   DESC        => 'A French Meta Grammar for botanical descriptions',
+# 		   TYPE        => $autotools,
+#                    FTP         => "http://atoll.inria.fr/~cabrera/download/biomg-0.0.1.tar.gz", # not 0.0.1, future version
+# 		   SVN         => "$atollsvn/mgkit/biomg/trunk",
+# 		   PROJECT     => $mgkit,
+# 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
+# 				   "--sysconfdir=$LENV{ETC}"],
+# 		   DEPEND      => { DyALog            => 1,
+# 				    'dyalog-xml'      => 1,
+# 				    'dyalog-sqlite'   => 1,
+# 				    mgcomp            => 1,
+# 				    mgtools           => 1,
+# 				    'lefff-frmg'      => 1,
+# 				    'tag_utils'       => 1,
+# 				    'parserd'         => 1,
+# 				    'forest_utils'    => 1,
+# 				    'libxslt'         => 1,
+# 				    'Lingua-Matcher'  => 1,
+# 				    'Lingua-Features' => 1,
+# 				},
+# 		   CPAN        => [ 'AppConfig',
+# 				    'Clone',
+# 				    'Data::Compare',
+# 				    'Data::Dumper',
+# 				    'Encode',
+# 				    'Event',
+# 				    'IO::Handle',
+# 				    'IO::Pty',
+# 				    'IPC::Open2',
+# 				    'XML::Twig',
+# 				    'XSLoader',
+# 				    ],
+# 		   VERSION     => ["0.0.1", "pkg-config", "--modversion biomg"], 
+# 	       });
 
 Packg::register( { NAME        => 'tag_utils',
 		   DESC        => 'Perl conversion scripts for Tree Adjoining Grammars',
@@ -556,16 +561,6 @@ Packg::register( { NAME        => 'lefff-frmg',
 # SYNTAX
 #################################################################
 
-# Packg::register( { NAME        => 'syntax',
-# 		   DESC        => "To build parsers",
-#  		   TYPE        => $autotools,
-#                  FTP         => 'https://gforge.inria.fr/frs/download.php/1997/syntax-6.0b.tar.gz',
-# 		   SVN         => "$atollsvn/syntax/trunk",
-# 		   PROJECT     => 'syntax',
-#  	       });
-
-# get syntax
-# compile and install syntax
 Packg::register( { NAME        => 'syntax',
 		   DESC        => "To compile tools that rely on SYNTAX",
  		   TYPE        => $autotools,
@@ -763,7 +758,7 @@ sub check_atoll_dep {
 
     if ($Packg::package_list{autoconf}->version < 2.60) {
 	my $lexed = $Packg::package_list{lexed};
-	$lexed->{REVISION} = '1076';
+	$lexed->{REVISION} = '1076' unless $lexed->{REVISION};
     }
 }
 

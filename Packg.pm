@@ -6,12 +6,18 @@ use File::Basename;
 
 our %package_list;
 our $config;
+our $revconfig;
 our %LENV;
 
 
+# TODO changer verbose
+sub verbose {
+    main::verbose (@_);
+}
+
 sub ini
 {
-    $config = shift;
+    ($config, $revconfig) = @_;
     %LENV   = %{$_[0]};
 }
 
@@ -22,12 +28,14 @@ sub new
 {
     my ($class, $fields) = @_;
     my $self = bless $fields, $class;
-    return $self;
-}
 
-# TODO changer verbose
-sub verbose {
-    main::verbose (@_);
+    # store revision number if present in rev.conf
+    if (!$self->{NONLOCALDEP}){
+	my $name = $self->{NAME};
+	$self->{REVISION} = $revconfig->$name if ($revconfig->$name);
+    }
+
+    return $self;
 }
 
 ############################################

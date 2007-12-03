@@ -46,8 +46,8 @@ sub autoreconf
 sub configure
 {
     my $self = shift;
-
-    my @options = ("--prefix=$Packg::LENV{PREFIX}");
+    my $prefix = $Packg::config->prefix;
+    my @options = ("--prefix=$prefix");
     push(@options,@{$self->{CONFIGURE}}) if (exists $self->{CONFIGURE});
     push(@options,'--enable-rawscripts') if ($self->{NAME} eq 'lefff' && $Packg::config->linux32);
     $self->cmd( msg => "configure @options", 
@@ -60,7 +60,6 @@ sub configure
 
 sub create_make {
     my $self = shift;
-
     $self->autoreconf() if ($Packg::config->gforge_user && $self->{SVN});
     
     # change .pl files date (DyALog being bootstrapped)
