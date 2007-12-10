@@ -252,7 +252,9 @@ Packg::register( { NAME        => 'sxpipe-fr',
 				   "--with-syntaxlibdir=$LENV{LIBDIR}/syntax",
 				   "--with-syntaxincl=$LENV{INCLUDEDIR}/syntax",
 				   "--with-syntaxbin=$LENV{BINDIR}",
-				   "--with-syntaxsrc=$LENV{SHAREDIR}/syntax",],
+				   "--with-syntaxsrc=$LENV{SHAREDIR}/syntax",
+				   "--with-alexinadir=$LENV{SHAREDIR}/alexina",
+				   ],
 		   CPAN        => [ 'Algorithm::Diff',
 				    'AppConfig',
 				    'CGI',
@@ -998,8 +1000,21 @@ where the options are
 =head1 DESCRIPTION
 
 B<installatoll.pl> is a Perl script to help users to install
-locally ALPAGE (formerly ATOLL) French linguistic processing chain based on DyALog,
-FRMG, Lefff, lefff-frmg, sxpipe. A server of parser is also installed.
+locally ALPAGE (formerly ATOLL) French linguistic processing chain based on:
+
+=over 4
+
+=item DyALog, a parser compiler and logic programming enviromnent
+
+=item FRMG, a French Meta Grammar
+
+=item Lefff, a French Morphological and Syntactic Lexicon
+
+=item SxPipe, a pre-parsing chain for French including segmentation, spelling corrections, lexicon lookup, named entities detections, ...
+
+=back
+
+A server of parser is also installed.
 
 A demo of the linguistic processing chain is available on this page: 
 L<http://alpage.inria.fr/parserdemo>
@@ -1007,8 +1022,6 @@ L<http://alpage.inria.fr/parserdemo>
 B<installatoll.pl> either installs the whole processing chain or only
 the packages specified by the user. The packages are retrieved by FTP
 (default) or from the Subversion repository.
-
-Please check INSTALL file for information about installation.
 
 The B<documentation> for each package installed by B<installatoll.pl>
 should be under the directory where the sources of the packages
@@ -1026,7 +1039,7 @@ pages:
 
 =item Metagrammar Toolkit         : L<http://mgkit.gforge.inria.fr>
 
-=item Lefff                       : L<http://www.labri.fr/perso/clement/lefff/>
+=item Lefff                       : L<http://alexina.gforge.inria.fr>
 
 =back
 
@@ -1125,6 +1138,36 @@ options, most of them similar to the ones used by B<callparser>. For
 information regarding forest_convert.pl, please type:
 
     perldoc forest_convert.pl
+
+=head2 WHEN A SENTENCE IS NOT SUCCESSFULLY PARSED...
+
+There are many reasons why a sentence cannot be parserd. It can be a
+problem with the grammar (FRMG), with the lexicon (Lefff), and so
+on... If you notice any problem, please notify us. The more feedback we
+have, the more we can improve the processing chain. Still there are
+some commands you can try to trace or temporarily solve the problem.
+
+Check the output of easy.pl:
+
+    echo "Je teste une phrase" | easy.pl
+
+If you get something like "lex => '_uw'" in the output, it means that
+there is an unknown word. Or maybe a word is tagged with the wrong
+category, for instance "adj" instead of "np". This means that the word
+is not in the lexicon. You can fix this by editing F<missing.lex>
+which you can find under ${PREFIX}/share/frmg/.
+
+To directly check an entry in the lexicon, type:
+
+    echo "Luc" | lexed -d ${PREFIX}/lib/lefff-frmg -p dico.xlfg consult
+
+You will get somehting like:
+
+    np      [pred='Luc_____1<Suj:(sn)>',cat=np,@loc,@ms]    Luc_____1
+
+You can find information about lexed usage typing:
+
+    lexed -usage
 
 =head1 A LINGUISTIC TOOLKIT TO DESIGN GRAMMARS
 
