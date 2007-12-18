@@ -6,3 +6,8 @@ Il s'agit de raconter une histoire.
 Il s'agit de lui.
 Il semble que la neige tombe.
 Il semble neiger.
+
+## Inversion du sujet
+
+Rares sont les amis fidèles.
+Demain viendra quelqu'un.
