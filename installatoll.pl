@@ -178,7 +178,7 @@ my $perl      = 'Perl';
 my $lingwb    = 'ATOLL Linguistic Workbench';
 my $mgkit     = 'Metagrammar Toolkit';
 
-# create and register ATOLL packages:
+# create and register ALPAGE packages:
 
 # project DyALog
 #################################################################
@@ -436,7 +436,7 @@ Packg::register( { NAME        => 'mgtools',
 Packg::register( { NAME        => 'frmg',
 		   DESC        => 'A French Meta Grammar',
 		   TYPE        => $autotools,
-		   FTP         => "http://atoll.inria.fr/~cabrera/download/frmg-1.0.3.tar.gz",
+		   FTP         => "http://alpage.inria.fr/~cabrera/download/frmg-1.0.3.tar.gz",
 		   SVN         => "$atollsvn/mgkit/frmg/trunk",
 		   PROJECT     => $mgkit,
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
@@ -633,28 +633,28 @@ Packg::register( { NAME        => 'graphviz',
 #################################################################
 
 Packg::register( { NAME        => 'pkg-config',
-		   ATOLLDEP    => 1,
+		   ALPAGEDEP    => 1,
  		   NONLOCALDEP => 1,
 		   TYPE        => '',
  		   VERSION     => ["0.15", "pkg-config", "--version"],
  	       });
 
 Packg::register( { NAME        => 'autoconf',
-		   ATOLLDEP    => 1,
+		   ALPAGEDEP    => 1,
  		   NONLOCALDEP => 1,
 		   TYPE        => '',
  		   VERSION     => ["2.59", "autoconf", "--version"],
  	       });
 
 Packg::register( { NAME        => 'libtool',
-		   ATOLLDEP    => 1,
+		   ALPAGEDEP    => 1,
  		   NONLOCALDEP => 1,
 		   TYPE        => '',
  		   VERSION     => ["1.5", "libtool", "--version"],
  	       });
 
 Packg::register( { NAME        => 'automake',
-		   ATOLLDEP    => 1,
+		   ALPAGEDEP    => 1,
  		   NONLOCALDEP => 1,
 		   TYPE        => '',
  		   VERSION     => ["1.9", "automake", "--version"],
@@ -698,7 +698,7 @@ sub print_nonlocaldep {
 	my $pkg = $Packg::package_list{$package};
 	
 	next if ($pkg->{DEPCHECK});
-	next if ($pkg->{ATOLLDEP} && !$config->gforge_user);
+	next if ($pkg->{ALPAGEDEP} && !$config->gforge_user);
 
 	print_nonlocaldep( keys %{$pkg->{DEPEND}} ) if $pkg->{DEPEND};
 
@@ -749,7 +749,7 @@ sub check_atoll_dep {
     my @packages = values (%Packg::package_list);
     my $message = '';
     foreach my $pkg (@packages) {
-	if ($pkg->{ATOLLDEP}) {
+	if ($pkg->{ALPAGEDEP}) {
 	    $message .= "$pkg->{NAME} @{$pkg->{VERSION}}[0]\n" if (!$pkg->uptodate) ;
 	}
     }
@@ -889,10 +889,10 @@ sub emit_setenv_script {
   ## Some of the following paths should not be necessary thanks to libtool
   ## but we just add them in case of !
   my $libpath = join(':',
-		       qw{$ATOLL_PREFIX/lib/
-			  $ATOLL_PREFIX/lib/DyALog/
-			  $ATOLL_PREFIX/lib/DyALog/dyalog-xml
-			  $ATOLL_PREFIX/lib/DyALog/dyalog-sqlite
+		       qw{$ALPAGE_PREFIX/lib/
+			  $ALPAGE_PREFIX/lib/DyALog/
+			  $ALPAGE_PREFIX/lib/DyALog/dyalog-xml
+			  $ALPAGE_PREFIX/lib/DyALog/dyalog-sqlite
 			}
 		      );
   my $version = sprintf("%vd",$^V);
@@ -905,16 +905,16 @@ sub emit_setenv_script {
 ## Source this file or add it to your .bash_profile
 
 ## Edit following variable
-export ATOLL_PREFIX="$LENV{PREFIX}"
+export ALPAGE_PREFIX="$LENV{PREFIX}"
 
 ## Following variables should be ok
 #export LC_ALL=fr_FR
 export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
-export PATH="\$ATOLL_PREFIX/bin/:\$ATOLL_PREFIX/share/frmg/:\$ATOLL_PREFIX/share/biomg/:\$ATOLL_PREFIX/sbin/:\$PATH"
-export LDFLAGS="-L\${ATOLL_PREFIX}/lib"
-export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl:\${ATOLL_PREFIX}/lib/perl5:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\${ATOLL_PREFIX}/lib/perl/$version/auto:\${ATOLL_PREFIX}/share/automake-1.9:\${ATOLL_PREFIX}/share/perl/$version:\${ATOLL_PREFIX}/lib/perl/$version:\${ATOLL_PREFIX}/lib/perl:\${ATOLL_PREFIX}/lib/perl/5.8:\${ATOLL_PREFIX}/share/perl/5.8:\$PERL5LIB:/usr/lib/perl5/vendor_perl/5.8.8"
-export PKG_CONFIG_PATH="\${ATOLL_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
+export PATH="\$ALPAGE_PREFIX/bin/:\$ALPAGE_PREFIX/share/frmg/:\$ALPAGE_PREFIX/share/biomg/:\$ALPAGE_PREFIX/sbin/:\$PATH"
+export LDFLAGS="-L\${ALPAGE_PREFIX}/lib"
+export PERL5LIB="\${ALPAGE_PREFIX}/lib/perl5/site_perl:\${ALPAGE_PREFIX}/lib/perl5:\${ALPAGE_PREFIX}/lib/perl5/site_perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version/auto:\${ALPAGE_PREFIX}/share/automake-1.9:\${ALPAGE_PREFIX}/share/perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version:\${ALPAGE_PREFIX}/lib/perl:\${ALPAGE_PREFIX}/lib/perl/5.8:\${ALPAGE_PREFIX}/share/perl/5.8:\$PERL5LIB:/usr/lib/perl5/vendor_perl/5.8.8"
+export PKG_CONFIG_PATH="\${ALPAGE_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
 
 EOF
   close(SCRIPT);
@@ -930,16 +930,16 @@ EOF
 ## Source this file or add it to your .bash_profile
 
 ## Edit following variable
-export ATOLL_PREFIX="$LENV{PREFIX}"
+export ALPAGE_PREFIX="$LENV{PREFIX}"
 
 ## Following variables should be ok
 #export LC_ALL=fr_FR
 export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
-export PATH="\$ATOLL_PREFIX/bin/:\$ATOLL_PREFIX/sbin/:\$PATH"
-export PERL5LIB="\${ATOLL_PREFIX}/lib/perl5/site_perl:\${ATOLL_PREFIX}/lib/perl5:\${ATOLL_PREFIX}/lib/perl5/site_perl/$version:\${ATOLL_PREFIX}/lib/perl/$version/auto:\${ATOLL_PREFIX}/share/automake-1.9:\${ATOLL_PREFIX}/share/perl/$version:\${ATOLL_PREFIX}/lib/perl/$version:\${ATOLL_PREFIX}/lib/perl:\${ATOLL_PREFIX}/lib/perl/5.8:\${ATOLL_PREFIX}/share/perl/5.8:\$PERL5LIB:/usr/lib/perl5/vendor_perl/5.8.8"
+export PATH="\$ALPAGE_PREFIX/bin/:\$ALPAGE_PREFIX/sbin/:\$PATH"
+export PERL5LIB="\${ALPAGE_PREFIX}/lib/perl5/site_perl:\${ALPAGE_PREFIX}/lib/perl5:\${ALPAGE_PREFIX}/lib/perl5/site_perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version/auto:\${ALPAGE_PREFIX}/share/automake-1.9:\${ALPAGE_PREFIX}/share/perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version:\${ALPAGE_PREFIX}/lib/perl:\${ALPAGE_PREFIX}/lib/perl/5.8:\${ALPAGE_PREFIX}/share/perl/5.8:\$PERL5LIB:/usr/lib/perl5/vendor_perl/5.8.8"
 
-exec \$ATOLL_PREFIX/sbin/parserd_service \$*
+exec \$ALPAGE_PREFIX/sbin/parserd_service \$*
 EOF
   close(SCRIPT);
 
