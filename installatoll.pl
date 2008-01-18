@@ -1139,6 +1139,16 @@ information regarding forest_convert.pl, please type:
 
     perldoc forest_convert.pl
 
+=head2 USING THE PARSERS THROUGH A WEB INTERFACE
+
+You can either use our online demo here: 
+L<http://alpage.inria.fr/parserdemo>
+
+or you can run that interface on your machine. This requires the
+installation of an apache server. Please follow the instructions
+provided in B<parserd> package to install the interface. F<README> and
+F<INSTALL> files of parserd should be under I<${PREFIX}/src/parserd/>.
+
 =head2 WHEN A SENTENCE IS NOT SUCCESSFULLY PARSED...
 
 There are many reasons why a sentence cannot be parserd. It can be a
@@ -1155,7 +1165,7 @@ If you get something like "lex => '_uw'" in the output, it means that
 there is an unknown word. Or maybe a word is tagged with the wrong
 category, for instance "adj" instead of "np". This means that the word
 is not in the lexicon. You can fix this by editing F<missing.lex>
-which you can find under ${PREFIX}/share/frmg/.
+which you can find under I<${PREFIX}/share/frmg/>.
 
 To directly check an entry in the lexicon, type:
 
