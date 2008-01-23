@@ -32,41 +32,29 @@
 
 
     Perl modules:
-    - Algorithm::Diff
     - AppConfig
     - CGI
-    - Class::Generate
     - Clone
     - DBI
     - Data::Compare
     - Data::Dumper
     - Data::Grove
-    - DateTime
     - Encode
     - Event
     - ExtUtils::configPL
-    - File::Basename
     - File::Temp
-    - FindBin
-    - Getopt::Long
     - Getopt::Mixed
     - IO::All
     - IO::Handle
-    - IO::Pipe
     - IO::Pty
-    - IO::Select
-    - IO::Socket
     - IPC::Open2
     - IPC::Open3
     - IPC::Run
     - List::Compare
-    - List::MoreUtils
-    - List::Util
     - Net::Server
     - Net::Telnet
     - Parse::RecDescent
     - Parse::Yapp
-    - Regexp::Assemble
     - Term::Report
     - Test::Cmd
     - Tie::IxHash
@@ -90,7 +78,7 @@
 
        * Perl rpm in Mandriva look like this:
        perl-Some-Module if the module name is Some::Module
-       e.g perl-Algorithm-Diff for Algorithm::Diff
+       e.g perl-Data-Compare for Data::Compare
 
        So you will type: urpmi perl-Some-Module
 
