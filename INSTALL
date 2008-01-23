@@ -34,7 +34,6 @@
     Perl modules:
     - AppConfig
     - CGI
-    - Clone
     - DBI
     - Data::Compare
     - Data::Dumper
@@ -45,8 +44,6 @@
     - File::Temp
     - Getopt::Mixed
     - IO::All
-    - IO::Handle
-    - IO::Pty
     - IPC::Open2
     - IPC::Open3
     - IPC::Run
@@ -56,14 +53,11 @@
     - Parse::RecDescent
     - Parse::Yapp
     - Term::Report
-    - Test::Cmd
     - Tie::IxHash
     - Time::HiRes
     - XML::Generator
     - XML::LibXML
     - XML::Parser
-    - XML::Twig
-    - XSLoader
 
     To check whether a module is installed, you can type (replacing
     'Module' by module name):
