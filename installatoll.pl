@@ -33,10 +33,9 @@ my $config = AppConfig->new(
 			    "rev|r!"            => {DEFAULT => 0},
 			    "info|i!"           => {DEFAULT => 0},
 			    "log=s"             => {DEFAULT => 'installatoll.log'},
-			    ## which revision or version
-			    ""
                            );
 
+## which revision or version
 my $revconfig = AppConfig->new(
 			       "DyALog=s"               => {DEFAULT => ''},
 			       "dyalog-sqlite=s"        => {DEFAULT => ''},
@@ -175,7 +174,7 @@ Packg::ini($config, $revconfig, \%LENV);
 my $autotools = 'Autotools';
 my $perl      = 'Perl';
 
-my $lingwb    = 'ATOLL Linguistic Workbench';
+my $lingwb    = 'ALPAGE Linguistic Workbench';
 my $mgkit     = 'Metagrammar Toolkit';
 
 # create and register ALPAGE packages:
@@ -184,7 +183,7 @@ my $mgkit     = 'Metagrammar Toolkit';
 #################################################################
 
 Packg::register( { NAME        => 'DyALog',
-		   DESC        => 'a parser compiler and logic programming enviromnent',
+		   DESC        => 'a parser compiler and logic programming environment',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/DyALog/DyALog-1.11.2.tar.gz",
 		   SVN         => "$atollsvn/dyalog/DyALog/trunk",
@@ -269,7 +268,7 @@ Packg::register( { NAME        => 'forest_utils',
 		   FTP         => "$atollftp/TAG/forest_utils-0.09.tar.gz",
 		   SVN         => "$atollsvn/lingwb/forest_utils/trunk",
 		   PROJECT     => $lingwb,
-		   CPAN        => [ 'Getopt::Mixed',
+		   CPAN        => [ 'AppConfig',
 				    'XML::Parser',
 				    'XML::Generator',
 				    'Data::Grove',
@@ -287,7 +286,6 @@ Packg::register( { NAME        => 'parserd',
 		   PROJECT     => $lingwb,
 		   DEPEND      => { 'forest_utils' => 1 },
 		   CPAN        => [ 'IO::Socket',
-				    'Getopt::Mixed',
 				    'AppConfig',
 				    'File::Temp',
 				    'Net::Server',
@@ -405,7 +403,7 @@ Packg::register( { NAME        => 'tag_utils',
 		   FTP         => "$atollftp/TAG/tag_utils-1.11.tar.gz",
 		   SVN         => "$atollsvn/mgkit/tag_utils/trunk",
 		   PROJECT     => $mgkit,
-		   CPAN        => [ 'Getopt::Mixed',
+		   CPAN        => [ 'AppConfig',
 				    'XML::Parser',
 				    'DBI', 
 				    'XML::Generator',
@@ -1143,7 +1141,9 @@ check that you have the latest version, cd in its directory and type
 
 =item Demo : L<http://alpage.inria.fr/parserdemo>
 
-=item Inria GForge project page : ATOLL Linguistic workbench L<http://lingwb.gforge.inria.fr>
+=item Inria GForge project page : ALPAGE Linguistic workbench L<http://lingwb.gforge.inria.fr>
+
+=item Subversion repository : L<https://gforge.inria.fr/plugins/scmsvn/viewcvs.php/installatoll/?root=lingwb>
 
 =item Alpage Home page : L<http://alpage.inria.fr>
 

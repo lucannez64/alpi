@@ -17,7 +17,7 @@
     Optional tools:
     - ImageMagick      For displaying a graph of dependencies
     - dillo            For displaying HTML streams produced by callparser
-    - uDraw (formerly daVinci):
+    - uDraw (formerly known as daVinci):
       http://www.informatik.uni-bremen.de/uDrawGraph/en/uDrawGraph/uDrawGraph.html
                        For viewing Meta-Grammars hierarchies (with
 		       mgviewer in package mgtools)
@@ -42,8 +42,8 @@
     - Event
     - ExtUtils::configPL
     - File::Temp
-    - Getopt::Mixed
     - IO::All
+    - IO::Socket
     - IPC::Open2
     - IPC::Open3
     - IPC::Run
@@ -262,7 +262,7 @@
     https://gforge.inria.fr/account/register.php. 
     Then you should contact the author of this script to get access to
     the sources (some are public, other private). You will be
-    registered as a 'referenced user' in our GForge projects Atoll
+    registered as a 'referenced user' in our GForge projects Alpage
     Linguistic Workbench, DyALog, Metagrammar Toolkit and Alexina.
 
     Then you need to set up ssh (this section comes from the GForge FAQ
@@ -348,7 +348,7 @@
     - Then you should be registered in our different projects, which
       are:
         Alexina (private)
-        ATOLL Linguistic Workbench
+        ALPAGE Linguistic Workbench
         DyALog
         MetaGrammar Toolkit
       
@@ -378,7 +378,10 @@
     packages are:
 
     - Boehm's Garbage Collector	http://www.hpl.hp.com/personal/Hans_Boehm/gc/
+				Mandriva rpm: libgc1-devel
     - sqlite3			http://www.sqlite.org
     - libxml2			http://xmlsoft.org/
+				Mandriva rpm: libxml2-devel
     - libxslt			http://xmlsoft.org/XSLT/
+				Mandriva rpm: libxslt1-devel
     - GraphViz			http://www.graphviz.org/
