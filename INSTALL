@@ -40,7 +40,6 @@
     - Data::Grove
     - Encode
     - Event
-    - ExtUtils::configPL
     - File::Temp
     - IO::All
     - IO::Socket
