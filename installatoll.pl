@@ -128,7 +128,7 @@ print STDERR "prefix=$prefix\n";
 
 
 # open log file
-open(LOG,">$log") or die "can't open log: $!";
+open(LOG,">$log") or die "can't open $log: $!";
 my $date = `date`;
 my $info = `uname -a`;
 chomp $date;
@@ -391,7 +391,6 @@ Packg::register( { NAME        => 'frmg',
 # 				    'IO::Pty',
 # 				    'IPC::Open2',
 # 				    'XML::Twig',
-# 				    'XSLoader',
 # 				    ],
 # 		   VERSION     => ["0.0.1", "pkg-config", "--modversion biomg"], 
 # 	       });
