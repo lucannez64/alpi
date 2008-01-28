@@ -82,12 +82,10 @@
        apt-get install libsome-module-perl
 
 
-    2) You can use perl module CPAN. Then you just need to type:
+    2) You can use perl module CPAN. Then you need to type (on a
+       signle line):
 
-       cpan -i Bundle::Atoll
-
-       Bundle::Atoll is a bundle of all modules needed to install and
-       run Alpage Linguistic Processing chain.
+       cpan -i AppConfig CGI DBI Data::Compare Data::Dumper Data::Grove Event File::Temp IO::All IO::Socket IPC::Open2 IPC::Open3 IPC::Run List::Compare Net::Server Net::Telnet Parse::RecDescent Parse::Yapp Term::Report Tie::IxHash Time::HiRes XML::Generator XML::LibXML XML::Parser
 
        !! If you run cpan for the first time (command 'cpan' doesn't
        work), type "perl -MCPAN -e shell" and you will have to answer
@@ -95,7 +93,7 @@
        script. Then you need to save your configuration typing "o conf
        commit" and you can try:
 
-       install Bundle::Atoll
+       install AppConfig CGI DBI Data::Compare Data::Dumper Data::Grove Event File::Temp IO::All IO::Socket IPC::Open2 IPC::Open3 IPC::Run List::Compare Net::Server Net::Telnet Parse::RecDescent Parse::Yapp Term::Report Tie::IxHash Time::HiRes XML::Generator XML::LibXML XML::Parser
 
 
 *** How to install ***
