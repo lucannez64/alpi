@@ -218,7 +218,7 @@ Packg::register( { NAME        => 'dyalog-sqlite',
 	       });
 
 
-# project ATOLL Linguistic Workbench
+# project ALPAGE Linguistic Workbench
 #################################################################
 
 Packg::register( { NAME        => 'lexed',
@@ -603,7 +603,7 @@ sub print_nonlocaldep {
 
 }
 
-# print versions of atoll packages
+# print versions of ALPAGE packages
 if ($config->version) {
 
     foreach my $package (@packages) {
@@ -613,7 +613,7 @@ if ($config->version) {
 	}
 	else {
 	    my $pkg = $Packg::package_list{$package};
-	    next if ($pkg->{NONLOCALDEP}); # only print versions of atoll pkg
+	    next if ($pkg->{NONLOCALDEP}); # only print versions of ALPAGE pkg
 	    if (exists $pkg->{VERSION}) {
 		my $version = $pkg->version();
 		verbose $pkg->{NAME}, " $version" if ($version) ;
@@ -634,9 +634,9 @@ if ($config->project) {
 }
 
 ############################################
-# Purpose    : Check ATOLL dependencies of this script
+# Purpose    : Check ALPAGE dependencies of this script
 
-sub check_atoll_dep {
+sub check_alpage_dep {
     my @packages = values (%Packg::package_list);
     my $message = '';
     foreach my $pkg (@packages) {
@@ -659,7 +659,7 @@ sub check_atoll_dep {
 # Purpose    : Run installation
 
 if ($config->run) {
-    check_atoll_dep() if ($config->gforge_user);
+    check_alpage_dep() if ($config->gforge_user);
     emit_setenv_script();
     update();
 
@@ -670,7 +670,7 @@ if ($config->run) {
 	close(FILE);
     }
 
-    verbose "\nThe ATOLL linguistic processing chain is installed under $prefix.\n";
+    verbose "\nThe ALPAGE linguistic processing chain is installed under $prefix.\n";
     verbose("\n**** Please source $setenv_script before using packages");
     verbose("**** Please run $parserd_setenv_script to start/stop parserd server");
     verbose("**** Type 'svn update' to update this local installation.");
@@ -926,7 +926,7 @@ pages:
 
 =item DyALog                      : L<http://alpage.inria.fr/dyalog.en.html>
 
-=item ATOLL Linguistic Workbench  : L<http://lingwb.gforge.inria.fr>
+=item ALPAGE Linguistic Workbench  : L<http://lingwb.gforge.inria.fr>
 
 =item Metagrammar Toolkit         : L<http://mgkit.gforge.inria.fr>
 
@@ -1134,6 +1134,8 @@ check that you have the latest version, cd in its directory and type
 =head1 SEE ALSO
 
 =over 4
+
+=item INSTALL file: L<https://gforge.inria.fr/plugins/scmsvn/viewcvs.php/installatoll/trunk/INSTALL?root=lingwb&view=markup>
 
 =item FAQ : L<http://alpage.inria.fr/installatoll_faq.en.html>
 
