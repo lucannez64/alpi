@@ -33,12 +33,11 @@
 
     Perl modules:
     - AppConfig
-    - CGI
+    - CGI		# optional - only useful if you run the CGI script
     - DBI
     - Data::Compare
     - Data::Dumper
     - Data::Grove
-    - Encode
     - Event
     - File::Temp
     - IO::All
