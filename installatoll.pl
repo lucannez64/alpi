@@ -237,7 +237,6 @@ Packg::register( { NAME        => 'sxpipe-fr',
 		   SVN         => "$atollsvn/lingwb/sxpipe/trunk",
 		   PROJECT     => $lingwb,
 		   DEPEND      => { 'syntax'          => 1,
-				    'Lingua-Features' => 1,
 				    'lefff'           => 1,
 				},
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff",
@@ -382,15 +381,10 @@ Packg::register( { NAME        => 'frmg',
 # 				    'Lingua-Features' => 1,
 # 				},
 # 		   CPAN        => [ 'AppConfig',
-# 				    'Clone',
 # 				    'Data::Compare',
 # 				    'Data::Dumper',
 # 				    'Encode',
-# 				    'Event',
-# 				    'IO::Handle',
-# 				    'IO::Pty',
 # 				    'IPC::Open2',
-# 				    'XML::Twig',
 # 				    ],
 # 		   VERSION     => ["0.0.1", "pkg-config", "--modversion biomg"], 
 # 	       });
@@ -671,9 +665,8 @@ if ($config->run) {
     }
 
     verbose "\nThe ALPAGE linguistic processing chain is installed under $prefix.\n";
-    verbose("\n**** Please source $setenv_script before using packages");
-    verbose("**** Please run $parserd_setenv_script to start/stop parserd server");
-    verbose("**** Type 'svn update' to update this local installation.");
+    verbose("\n**** Please type 'source $setenv_script' before using the packages");
+    verbose("**** To run the server of parsers, type '$parserd_setenv_script start'.");
 }
 close(LOG);
 
@@ -890,8 +883,9 @@ where the options are
 
 =head1 DESCRIPTION
 
-B<installatoll.pl> is a Perl script to help users to install
-locally ALPAGE (formerly ATOLL) French linguistic processing chain based on:
+B<installatoll.pl> is a Perl script to help users install locally
+ALPAGE software. It can also be used to install a full linguistic
+processing chain for French based on:
 
 =over 4
 
@@ -936,7 +930,13 @@ pages:
 
 =head1 INSTALLING THE FRENCH PROCESSING CHAIN
 
-See the INSTALL file for the installation procedure.
+=over 4
+
+=item See the INSTALL file for the installation procedure. INSTALL is provided with B<installatoll.pl> release. It can also be accessed any time at L<https://gforge.inria.fr/plugins/scmsvn/viewcvs.php/installatoll/trunk/INSTALL?root=lingwb&view=markup>.
+
+=item Don't forget to check the FAQ : L<http://alpage.inria.fr/installatoll_faq.en.html>.
+
+=back
 
 =head1 USING THE FRENCH PROCESSING CHAIN
 
