@@ -1,4 +1,4 @@
-2008-??? 0.0.3
+2008-??? 0.2
 
 	* new option --test to perform tests on each alpage package
 	* Less Perl dependencies
@@ -8,6 +8,12 @@
 	* Option skipdep to skip installation of dependencies
 	* Install Syntax instead of syntax-core
 
+2008-02-07 0.1
+
+	* Replaced dead link of sqlite release
+	* Get sxpipe 1.2.1
+	* Removed some useless Perl dependencies
+	* Removed some ATOLL packages
 
 2007-09-26 0.0.2
 

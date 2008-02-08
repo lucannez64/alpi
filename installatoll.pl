@@ -6,7 +6,7 @@ use Packg;
 use Packg::Perl;
 use Packg::Autotools;
 
-our $VERSION = '0.0.2';
+our $VERSION = '0.2';
 
 # read configuration file / parse command line arguments
 my $config = AppConfig->new(
