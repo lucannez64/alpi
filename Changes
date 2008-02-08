@@ -1,6 +1,17 @@
+2008-??? 0.0.3
+
+	* new option --test to perform tests on each alpage package
+	* Less Perl dependencies
+	* Removed useless packages
+	* Renamed atoll to alpage
+	* New sentences to test
+	* Option skipdep to skip installation of dependencies
+	* Install Syntax instead of syntax-core
+
+
 2007-09-26 0.0.2
 
-	* If option group not specified, apply first group retrived
+	* If option group not specified, apply first group retrieved
           from command 'groups'
 	* Centralized doc in installatoll.pl pod. Web page is now
           generated from this pod.

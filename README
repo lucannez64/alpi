@@ -4,7 +4,8 @@
 *** What is INSTALLATOLL ? ***
 
     installatoll.pl is a Perl script that helps users install
-    locally the ATOLL French linguistic processing chain based on
+    locally ALPAGE software. It can also be used to install a full
+    linguistic processing chain for French based on
     DyALog, FRMG, lefff, lefff-frmg, sxpipe. A server of parser is
     also installed.
 
@@ -14,6 +15,8 @@
     perldoc installatoll.pl
 
     at a command prompt.
+
+    Installatoll web page: <http://alpage.inria.fr/installatoll.en.html>
 
 
 *** Contents ***

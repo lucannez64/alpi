@@ -426,6 +426,8 @@ sub update
 	
     if (-f "Makefile") {
 	$self->cmd( msg => "make", cmd => 'make');
+	## test alpage packages
+	$self->test() if ($config->test && !$self->{NONLOCALDEP});
 	$self->cmd( msg => "install", cmd => 'make', options => ['install']);
     }
     $self->postprocess if ($self->{POSTPROCESS});

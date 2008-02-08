@@ -37,4 +37,15 @@ sub create_make {
 			    ]
 		); 
 }
+
+sub test {
+    my $self = shift;
+    $self->cmd( msg     => "make manifest", 
+		cmd     => "make",
+		options => [ "manifest" ]);
+    $self->cmd( msg     => "make test", 
+		cmd     => "make",
+		options => [ "test" ]);
+}
+
 1;

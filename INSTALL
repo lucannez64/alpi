@@ -16,6 +16,7 @@
 
     Optional tools:
     - ImageMagick      For displaying a graph of dependencies
+		       (for option -dep of callparser to work)
     - dillo            For displaying HTML streams produced by callparser
     - uDraw (formerly known as daVinci):
       http://www.informatik.uni-bremen.de/uDrawGraph/en/uDrawGraph/uDrawGraph.html
@@ -190,6 +191,7 @@
     --project			      (to print Gforge project name of each package)
     --info			      (information about packages installed by installatoll)
     --log=<log file>		      [default installatoll.log]
+    --test			      run packages tests [default no]
 
 
     The script will try to guess the values of --user and --group
@@ -327,6 +329,14 @@
     This will print: 
       - the required Perl modules.
       - missing non local dependencies (such as libxml2, libxslt, etc.)
+
+
+--test
+
+    With this option installatoll.pl will run tests before installing
+    any package ('make check' for packages using autotools, 'make
+    test' for Perl packages). This is recommended if you are a
+    developper.
 
     
 *** GForge account ***

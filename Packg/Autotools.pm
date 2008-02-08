@@ -71,4 +71,12 @@ sub create_make {
     
     $self->configure();
 }
+
+sub test {
+    my $self = shift;
+    $self->cmd( msg     => "make check", 
+		cmd     => "make",
+		options => [ "check" ]);
+}
+
 1;

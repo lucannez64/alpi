@@ -33,6 +33,7 @@ my $config = AppConfig->new(
 			    "rev|r!"            => {DEFAULT => 0},
 			    "info|i!"           => {DEFAULT => 0},
 			    "log=s"             => {DEFAULT => 'installatoll.log'},
+			    "test!"             => {DEFAULT => 0},
                            );
 
 ## which revision or version
@@ -878,6 +879,8 @@ where the options are
 =item --info                         (information about packages installed by installatoll)
 
 =item --log=<log file>               [default installatoll.log]
+
+=item --test                         run packages tests [default no]
   	 
 =back
 
@@ -1102,7 +1105,7 @@ To see which packages are installed by B<installatoll.pl>, please type:
 
     ./installatoll --info
 
-=head1 LATEST VERSION
+=head1 DOWNLOAD INSTALLATOLL
 
 The latest release can be retrieved from the following WEB page: 
 L<https://gforge.inria.fr/frs/?group_id=481>
