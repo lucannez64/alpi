@@ -41,7 +41,7 @@ sub autoreconf
 # 		options => ["-i"]);
 
     $self->cmd( msg => 'aclocal', 
-		cmd => 'aclocal', );
+		cmd => "$ENV{ACLOCAL}", );
 
     $self->cmd( msg => 'autoconf', 
 		cmd => 'autoconf', );
