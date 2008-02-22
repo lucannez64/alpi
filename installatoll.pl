@@ -757,9 +757,9 @@ sub initenv {
     $ENV{FTP_PASSIVE}     = 1; # for cpan
 
     #note: $prefix empty at compile time, cannot use it here
-    use lib "$ENV{HOME}/exportbuild/lib/perl5/site_perl"; # to be able to check modules versions
-    use lib "$ENV{HOME}/exportbuild/lib/perl/$perlversion/auto";
-    use lib "$ENV{HOME}/exportbuild/lib/perl5"; # to check modules locally installed with cpan
+    use lib "$LENV{LIBDIR}/perl5/site_perl"; # to be able to check modules versions
+    use lib "$LENV{LIBDIR}/perl/$perlversion/auto";
+    use lib "$LENV{LIBDIR}/perl5"; # to check modules locally installed with cpan
     use lib "$ENV{PERL5LIB}"; # to check installed modules
 
 }
