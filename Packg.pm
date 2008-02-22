@@ -79,7 +79,7 @@ sub cmd
 	open FILE, ">>$error" or die "$!, stopped"; #keep trace of error for later install
 	close FILE;
 	my $log = $config->log;
-	die "$cmd @$options: $! \nCheck $log for details \n$self->{NAME} not installed, stopped";
+	die "$self->{NAME} not installed, check $log for details, stopped";
     }
 
     return $out;
