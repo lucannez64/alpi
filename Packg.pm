@@ -419,11 +419,11 @@ sub update
     # eventual error flag from previous install
     my $error = $config->prefix."/src/error_".$self->{NAME};
 
-    if ($self->download() || -e $error) {
+    if ($self->download() || -e $error || !-f "Makefile") {
 	# different according to pkg type (Autotools, Perl...)
 	$self->create_make(); 
     }
-	
+
     if (-f "Makefile") {
 	$self->cmd( msg => "make", cmd => 'make');
 	## test alpage packages
