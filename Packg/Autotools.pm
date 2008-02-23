@@ -36,23 +36,10 @@ sub autoreconf
     # export automake env variable
     $ENV{AUTOMAKE} = "automake-dyalog" if (exists $self->{DEPEND}->{DyALog});
 
-#     $self->cmd( msg => 'autoreconf', 
-# 		cmd => 'autoreconf', 
-# 		options => ["-i"]);
+     $self->cmd( msg => 'autoreconf', 
+ 		cmd => 'autoreconf', 
+ 		options => ["-i"]);
 
-    $self->cmd( msg => 'aclocal', 
-		cmd => "$ENV{ACLOCAL}", );
-
-    $self->cmd( msg => 'autoconf', 
-		cmd => 'autoconf', );
-
-    $self->cmd( msg => 'libtoolize', 
-		cmd => 'libtoolize', );
-
-    $self->cmd( msg => 'automake', 
-		cmd => 'automake', 
-		options => ["-af"]);
-    
     delete $ENV{AUTOMAKE};
 }
 
