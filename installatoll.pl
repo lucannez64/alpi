@@ -660,9 +660,9 @@ if ($config->run) {
 	close(FILE);
     }
 
-    verbose "\nThe ALPAGE linguistic processing chain is installed under $prefix.\n";
     verbose("\n**** Please type 'source $setenv_script' before using the packages");
-    verbose("**** To run the server of parsers, type '$parserd_setenv_script start'.");
+    verbose("**** To run the server of parsers, type '$parserd_setenv_script start'.")
+	if (grep { $_ eq 'parserd' } @packages);
 }
 close(LOG);
 

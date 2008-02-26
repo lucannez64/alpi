@@ -424,7 +424,6 @@ sub update
 
     if ($self->download() || -e $error || !-f "Makefile") {
 	# different according to pkg type (Autotools, Perl...)
-	system ("pwd");
 	$self->create_make(); 
     }
 
