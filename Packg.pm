@@ -103,7 +103,10 @@ sub fetch_from_ftp {
     my $localdir = basename($local,'.tar.gz');
 
     # fetch tarball unless it is already there
-    return 0 if (-e $local && !$config->force);
+    if (-e $local && !$config->force) {
+	chdir $self->{NAME};
+	return 0;
+    }
 
     # remove directory (otherwise there is a pb with rename, and if previous 
     # version was fetched from svn, .svn/ needs to be deleted anyway)
@@ -421,6 +424,7 @@ sub update
 
     if ($self->download() || -e $error || !-f "Makefile") {
 	# different according to pkg type (Autotools, Perl...)
+	system ("pwd");
 	$self->create_make(); 
     }
 
