@@ -384,11 +384,11 @@
     packages are:
 
     - Boehm's Garbage Collector	http://www.hpl.hp.com/personal/Hans_Boehm/gc/
-				Mandriva rpm: libgc1-devel or lib64gc1-devel
+				Mandriva rpm: libgc1-devel
     - sqlite3			http://www.sqlite.org
-      				Mandriva rpm: libsqlite3-devel or lib64sqlite3-devel
+      				Mandriva rpm: libsqlite3-devel
     - libxml2			http://xmlsoft.org/
-				Mandriva rpm: libxml2-devel or lib64xml2-devel
+				Mandriva rpm: libxml2-devel
     - libxslt			http://xmlsoft.org/XSLT/
-				Mandriva rpm: libxslt1-devel or lib64xslt-devel
+				Mandriva rpm: libxslt1
     - GraphViz			http://www.graphviz.org/

@@ -469,7 +469,8 @@ Packg::register( { NAME        => 'gc6.6',
 		   TYPE        => $autotools,
 		   NONLOCALDEP => 1,
 		   FTP         => "http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc6.6.tar.gz",
-		   INSTALLED   => ["include/gc/gc.h"],
+		   INSTALLED   => ["include/gc/gc.h",
+				   "lib/libgc.la",],
 
 	       });
 
@@ -479,7 +480,8 @@ Packg::register( { NAME        => 'sqlite',
 		   TYPE        => $autotools,
 		   FTP         => 'http://alpage.inria.fr/~cabrera/download/sqlite-3.3.10.tar.gz',
 		   CONFIGURE   => ['--disable-tcl'],
- 		   INSTALLED   => ["include/sqlite3.h"],
+ 		   INSTALLED   => ["include/sqlite3.h",
+				   "lib/libgc.la",],
 		   #VERSION     => ["3.3.4", "sqlite3", "-version"], 
 	       });
 
@@ -488,7 +490,8 @@ Packg::register( { NAME        => 'libxml2',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
 		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxml2-2.6.26.tar.gz'  ,
-		   INSTALLED   => ["include/libxml2/libxml/xmlversion.h"],
+		   INSTALLED   => ["include/libxml2/libxml/xmlversion.h",
+				   "lib/libxml2.la",],
 		   #VERSION     => ["2.6.23", "xml2-config", "--version"],
 	       });
 
