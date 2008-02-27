@@ -416,7 +416,7 @@ sub update
 
     return if ($self->{UPDATED} || ($self->{NONLOCALDEP} && $self->uptodate));
 
-    $self->update_depend() unless ($config->skipdep); # update dependencies first
+    $self->update_depend() unless ($config->skip_dep); # update dependencies first
 
     Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
     # eventual error flag from previous install

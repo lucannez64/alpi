@@ -16,14 +16,14 @@ my $config = AppConfig->new(
 			    "archive=f"         => {DEFAULT => "frmgchain"},
 			    "package|pkg=s@ "   => {DEFAULT => []},
 			    "skip_pkg=s@ "      => {DEFAULT => ['']},
-			    "skipdep!"          => {DEFAULT => 0},
+			    "skipdep|skip_dep!"          => {DEFAULT => 0},
 			    "vardir=f"          => {DEFAULT => ''},
 			    "run!"              => {DEFAULT => 1},
 			    "linux32!"          => {DEFAULT => 0},
 			    "port|p=s"          => {DEFAULT => 9043},
 			    "user|u=s"          => {DEFAULT => ''},
 			    "group|g=s"         => {DEFAULT => ''},
-			    "gforge_user|gf=s"  => {DEFAULT => ''},
+			    "gforge_user|gf|svn=s"  => {DEFAULT => ''},
 			    "makedist=s@ "      => {DEFAULT => []},
 			    "force|f!"          => {DEFAULT => 0},
 			    "dependencies|dep!" => {DEFAULT => 0},
@@ -42,7 +42,7 @@ my $revconfig = AppConfig->new(
 			       "dyalog-sqlite=s"        => {DEFAULT => ''},
 			       "dyalog-xml=s"           => {DEFAULT => ''},
 			       "lexed=s"                => {DEFAULT => ''},
-			       "sxpipe-fr=s"            => {DEFAULT => ''},
+			       "sxpipe=s"            => {DEFAULT => ''},
 			       "sxpipe-data=s"          => {DEFAULT => ''},
 			       "Lingua-Matcher=s"       => {DEFAULT => ''},
 			       "Lingua-Features=s"      => {DEFAULT => ''},
@@ -96,7 +96,7 @@ $revconfig->args();
 if (!$config->linux32) {
     my $bit = `uname -m`;
     if ($bit =~ m/64/) {
-	die "Please activate option linux32.\n";
+       die "Please activate option linux32.\n";
     }
 }
 if ($config->user eq '') {
@@ -231,7 +231,7 @@ Packg::register( { NAME        => 'lexed',
 		   VERSION     => ["4.7", "lexed-config", "--version"],
 	       });
 
-Packg::register( { NAME        => 'sxpipe-fr',
+Packg::register( { NAME        => 'sxpipe',
 		   DESC        => 'a pre-parsing chain for French including segmentation, spelling corrections, lexicon lookup, named entities detections, ... (use lingpipe, sxspell, text2dag)',
 		   TYPE        => $autotools,
 		   FTP         => 'https://gforge.inria.fr/frs/download.php/2338/sxpipe-1.2.1.tar.gz',
@@ -550,6 +550,23 @@ Packg::register( { NAME        => 'automake',
 my @packages = @{$config->package};
 @packages = sort keys(%Packg::package_list) unless (@packages);
 
+# if machine is 64b and DyALog is installed, activate 32b emulation
+# TODO
+# if (!$config->linux32) {
+#     my $bit = `uname -m`;
+#     if ($bit =~ m/64/) {
+# 	foreach my $pkg (@packages) {
+# 	    if ($pkg eq "DyALog") {
+# 		$config->linux32(1);
+# 		return;
+# 	    }
+# 	    else {
+# 		foreach
+# 	    }
+# 	}
+#     }
+# }
+
 if ($config->info) {
     foreach my $package (@packages) {
 	my $pkg = $Packg::package_list{$package};
@@ -663,8 +680,10 @@ if ($config->run) {
 	close(FILE);
     }
 
-    verbose("\n**** Please type 'source $setenv_script' before using the packages");
-    verbose("**** To run the server of parsers, type '$parserd_setenv_script start'.")
+    #verbose("\n**** Please type 'source $setenv_script' before using the packages");
+    system("source $setenv_script");
+    system("$parserd_setenv_script restart")
+    #verbose("**** To run the server of parsers, type '$parserd_setenv_script start'.")
 	if (grep { $_ eq 'parserd' } @packages);
 }
 close(LOG);
@@ -862,7 +881,7 @@ where the options are
 
 =item --skip_pkg=<package>
 
-=item --skipdep=<package>            (to skip installation of all dependencies)
+=item --skip_dep=<package>            (to skip installation of all dependencies)
   	 
 =item --linux32                      (to force 32bit emulation mode on 64bit machines) 	 
   	 

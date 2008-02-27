@@ -26,9 +26,9 @@
     If you choose to retrieve the sources from our SVN repository, you
     will need the following tools:
     - Subversion    
-    - autoconf > 2.59
-    - automake 1.9
-    - libtool > 1.5
+    - autoconf >= 2.60
+    - automake >= 1.10
+    - libtool >= 1.5
     - makeinfo         [ for DyALog ] is part of Mandriva rpm texinfo
 
 
