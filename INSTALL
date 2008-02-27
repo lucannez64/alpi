@@ -1,4 +1,4 @@
-	INSTALLATOLL 0.2 installation
+	ALPI 0.2 installation
 
 *** What you need ***
 
@@ -104,20 +104,20 @@
     dependencies as root, please check section 'install as root'
     below.
 
-    If you have downloaded the tar.gz version of Installatoll, please
+    If you have downloaded the tar.gz version of Alpi, please
     type:
 
-    $ tar xzvf installatoll.tar.gz
-    $ cd installatoll
+    $ tar xzvf alpi.tar.gz
+    $ cd alpi
 
 
     There are three possibilities to install the linguistic
     processing chain:
 
-    1. [Default behaviour] installatoll.pl retrieves the stable version
+    1. [Default behaviour] alpi.pl retrieves the stable version
        downloading the tar.gz releases through FTP.
 
-       $ ./installatoll.pl [options]
+       $ ./alpi.pl [options]
 
        [Options are listed in the next section of this file. Please
        check that section in order to know the most common options.]
@@ -129,12 +129,12 @@
 	   Projects. See section <GForge account> below for more
 	   details.
 
-	   $ ./installatoll.pl --gforge_user=mylogin [options]
+	   $ ./alpi.pl --gforge_user=mylogin [options]
 
       2.2. You are not a registered developper. You can retrieve the
            sources with anonymous checkout:
 
-	   $ ./installatoll.pl --gforge_user=anonymous [options]
+	   $ ./alpi.pl --gforge_user=anonymous [options]
 
 	   (If you retrieve the sources anonymously, you will not be
 	   able to contribute to the code and the few packages that
@@ -158,12 +158,12 @@
     $ parserd_setenv start
 
 
-    It is strongly recommended to look at file installatoll.log (which is
-    in same directory as installatoll script) to search for errors,
-    because installatoll.pl does not explicitly mention them !
+    It is strongly recommended to look at file alpi.log (which is
+    in same directory as alpi script) to search for errors,
+    because alpi.pl does not explicitly mention them !
 
 
-    If you have retrieved Installatoll from our Subversion repository,
+    If you have retrieved Alpi from our Subversion repository,
     you can update your version of the script by typing:
 
     $ svn update
@@ -172,7 +172,7 @@
 *** options ***
 
     --config=file		      (to read a specific config file)
-				      [default installatoll.conf]
+				      [default alpi.conf]
     --config=file		      (to download specific svn revisions)
 				      [default rev.conf]
     --prefix=path		      [default ${HOME}/exportbuild]
@@ -189,8 +189,8 @@
     --dependencies|dep		      (to list the dependencies needed to run this script)
     --version|v			      (to print versions of Alpage packages)
     --project			      (to print Gforge project name of each package)
-    --info			      (information about packages installed by installatoll)
-    --log=<log file>		      [default installatoll.log]
+    --info			      (information about packages installed by alpi)
+    --log=<log file>		      [default alpi.log]
     --test			      run packages tests [default no]
 
 
@@ -201,8 +201,8 @@
 
 --config
 
-    You can write a small configuration script called installatoll.conf and
-    placed in the same directory as installatoll.pl. This script could
+    You can write a small configuration script called alpi.conf and
+    placed in the same directory as alpi.pl. This script could
     look like this:
 
     gforge_user= mylogin
@@ -210,7 +210,7 @@
     force
     prefix= /home/toto/somedir
 
-    Then you only need to type ./installatoll.pl to run the script. If
+    Then you only need to type ./alpi.pl to run the script. If
     you want to add an option, place it in this configuration file.
 
 --revconfig
@@ -243,7 +243,7 @@
 
 --gforge_user|gf
 
-    You can run installatoll.pl either downloading the latest stable
+    You can run alpi.pl either downloading the latest stable
     release from FTP, or retrieving the latest version from the Subversion
     repository on Inria Gforge.
 
@@ -253,7 +253,7 @@
     repository, you need to change the value of option --gforge_user
     (or --gf) to your GForge login. Example:
 
-    $ ./installatoll --gforge_user=mylogin
+    $ ./alpi --gforge_user=mylogin
 
     If you do not have a GForge account, you can create one filling
     the following form:
@@ -283,7 +283,7 @@
     administrators.
 
     Finally you should set up a ssh agent, so that you will not be
-    prompted to type your passphrase each time installatoll.pl
+    prompted to type your passphrase each time alpi.pl
     accesses the Subversion repository:
     
     $ eval `ssh-agent`
@@ -299,15 +299,15 @@
     To install a specific package: --package=pkg (or --pkg=pkg)
     Examples:
 
-    $ ./installatoll --package=DyALog
-    $ ./installatoll --pkg=DyALog --pkg=frmg
+    $ ./alpi --package=DyALog
+    $ ./alpi --pkg=DyALog --pkg=frmg
 
 
 --skip_pkg
 
     You can specify which packages you don't want to be installed.
 
-    $ ./installatoll --skip_pkg=biomg
+    $ ./alpi --skip_pkg=biomg
 
 
 --linux32
@@ -333,7 +333,7 @@
 
 --test
 
-    With this option installatoll.pl will run tests before installing
+    With this option alpi.pl will run tests before installing
     any package ('make check' for packages using autotools, 'make
     test' for Perl packages). This is recommended if you are a
     developper.
@@ -358,7 +358,7 @@
         DyALog
         MetaGrammar Toolkit
       
-      For this purpose please send an email to the author of installatoll
+      For this purpose please send an email to the author of alpi
       with your Gforge login.
 
     - As the connection to the Subversion repository is made through
@@ -366,7 +366,7 @@
 
       http://siteadmin.gforge.inria.fr/FAQ.html#Q6
 
-    - Finally you should create a ssh-agent so that installatoll will
+    - Finally you should create a ssh-agent so that alpi will
       not ask for your passphrase every time it reaches one of our
       Subversion repositories (i.e. each time a package is dowloaded):
 
@@ -380,7 +380,7 @@
 *** Install as root ***
 
     You can choose to install some dependencies as root before running
-    installatoll.pl, so that these will not be installed locally. These
+    alpi.pl, so that these will not be installed locally. These
     packages are:
 
     - Boehm's Garbage Collector	http://www.hpl.hp.com/personal/Hans_Boehm/gc/

@@ -32,7 +32,7 @@ my $config = AppConfig->new(
 			    "makedist!"         => {DEFAULT => 0},
 			    "rev|r!"            => {DEFAULT => 0},
 			    "info|i!"           => {DEFAULT => 0},
-			    "log=s"             => {DEFAULT => 'installatoll.log'},
+			    "log=s"             => {DEFAULT => 'alpi.log'},
 			    "test!"             => {DEFAULT => 0},
                            );
 
@@ -62,7 +62,7 @@ my $revconfig = AppConfig->new(
 			       "tag_utils=s"               => {DEFAULT => ''},
 		       );
 
-my $conffile = 'installatoll.conf';
+my $conffile = 'alpi.conf';
 my $revconffile = 'rev.conf';
 my @SAVEDARGS=@ARGV;
 
@@ -513,7 +513,7 @@ Packg::register( { NAME        => 'graphviz',
 		   #VERSION     => ['2.8', 'dot', '-V'],
 	       });
 
-# INSTALLATOLL dependencies (if script is run by developper)
+# ALPI dependencies (if script is run by developper)
 #################################################################
 
 Packg::register( { NAME        => 'pkg-config',
@@ -851,17 +851,17 @@ EOF
 
 =head1 NAME
 
-installatoll.pl -- Local install of ALPAGE (formerly ATOLL) French linguistic processing chain
+alpi.pl -- Local install of ALPAGE (formerly ATOLL) French linguistic processing chain
 
 =head1 SYNOPSIS 	 
   	 
-./installatoll.pl [options] 	 
+./alpi.pl [options] 	 
   	 
 where the options are 	 
  	 
 =over 4 	 
   	 
-=item --config=F<file>                  (to read a specific config file [default F<installatoll.conf>]) 	 
+=item --config=F<file>                  (to read a specific config file [default F<alpi.conf>]) 	 
 
 =item --revconfig=F<file>               (to download specific svn revisions [default F<rev.conf>])
 
@@ -893,9 +893,9 @@ where the options are
 
 =item --project                      (to print Gforge project name of each package)
 
-=item --info                         (information about packages installed by installatoll)
+=item --info                         (information about packages installed by alpi)
 
-=item --log=<log file>               [default installatoll.log]
+=item --log=<log file>               [default alpi.log]
 
 =item --test                         run packages tests [default no]
   	 
@@ -903,7 +903,7 @@ where the options are
 
 =head1 DESCRIPTION
 
-B<installatoll.pl> is a Perl script to help users install locally
+B<alpi.pl> is a Perl script to help users install locally
 ALPAGE software. It can also be used to install a full linguistic
 processing chain for French based on:
 
@@ -924,11 +924,11 @@ A server of parser is also installed.
 A demo of the linguistic processing chain is available on this page: 
 L<http://alpage.inria.fr/parserdemo>
 
-B<installatoll.pl> either installs the whole processing chain or only
+B<alpi.pl> either installs the whole processing chain or only
 the packages specified by the user. The packages are retrieved by FTP
 (default) or from the Subversion repository.
 
-The B<documentation> for each package installed by B<installatoll.pl>
+The B<documentation> for each package installed by B<alpi.pl>
 should be under the directory where the sources of the packages
 were downloaded. The default location is
 I<${HOME}/exportbuild/src/{PACKAGE}>.
@@ -952,9 +952,9 @@ pages:
 
 =over 4
 
-=item See the INSTALL file for the installation procedure. INSTALL is provided with B<installatoll.pl> release. It can also be accessed any time at L<https://gforge.inria.fr/plugins/scmsvn/viewcvs.php/installatoll/trunk/INSTALL?root=lingwb&view=markup>.
+=item See the INSTALL file for the installation procedure. INSTALL is provided with B<alpi.pl> release. It can also be accessed any time at L<https://gforge.inria.fr/plugins/scmsvn/viewcvs.php/alpi/trunk/INSTALL?root=lingwb&view=markup>.
 
-=item Don't forget to check the FAQ : L<http://alpage.inria.fr/installatoll_faq.en.html>.
+=item Don't forget to check the FAQ : L<http://alpage.inria.fr/alpi_faq.en.html>.
 
 =back
 
@@ -1092,7 +1092,7 @@ You can find information about lexed usage typing:
 
 =head1 A LINGUISTIC TOOLKIT TO DESIGN GRAMMARS
 
-B<installatoll.pl> installs a linguistic development toolkit to build and
+B<alpi.pl> installs a linguistic development toolkit to build and
 compile your own grammars. The best starting point is to look at the
 package B<frmg> (under I<${PREFIX}/src/>).
 
@@ -1118,25 +1118,25 @@ with B<dyacc> (package B<DyALog>).
 
 =head1 PACKAGES
 
-To see which packages are installed by B<installatoll.pl>, please type:
+To see which packages are installed by B<alpi.pl>, please type:
 
-    ./installatoll --info
+    ./alpi --info
 
-=head1 DOWNLOAD INSTALLATOLL
+=head1 DOWNLOAD ALPI
 
 The latest release can be retrieved from the following WEB page: 
 L<https://gforge.inria.fr/frs/?group_id=481>
 
 A snapshot is created every day:
 
-L<http://alpage.inria.fr/~cabrera/download/installatoll/installatoll-snapshot-last.tar.gz>
+L<http://alpage.inria.fr/~cabrera/download/alpi/alpi-snapshot-last.tar.gz>
 
 The latest version of this script can also be retrieved from the 
 Subversion repository typing:
 
-    svn co svn://scm.gforge.inria.fr/svn/lingwb/installatoll/trunk installatoll
+    svn co svn://scm.gforge.inria.fr/svn/lingwb/alpi/trunk alpi
 
-If you have already made a checkout of installatoll, in order to
+If you have already made a checkout of alpi, in order to
 check that you have the latest version, cd in its directory and type
 
     svn update
@@ -1155,15 +1155,15 @@ check that you have the latest version, cd in its directory and type
 
 =over 4
 
-=item INSTALL file: L<https://gforge.inria.fr/plugins/scmsvn/viewcvs.php/installatoll/trunk/INSTALL?root=lingwb&view=markup>
+=item INSTALL file: L<https://gforge.inria.fr/plugins/scmsvn/viewcvs.php/alpi/trunk/INSTALL?root=lingwb&view=markup>
 
-=item FAQ : L<http://alpage.inria.fr/installatoll_faq.en.html>
+=item FAQ : L<http://alpage.inria.fr/alpi_faq.en.html>
 
 =item Demo : L<http://alpage.inria.fr/parserdemo>
 
 =item Inria GForge project page : ALPAGE Linguistic workbench L<http://lingwb.gforge.inria.fr>
 
-=item Subversion repository : L<https://gforge.inria.fr/plugins/scmsvn/viewcvs.php/installatoll/?root=lingwb>
+=item Subversion repository : L<https://gforge.inria.fr/plugins/scmsvn/viewcvs.php/alpi/?root=lingwb>
 
 =item Alpage Home page : L<http://alpage.inria.fr>
 
