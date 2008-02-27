@@ -6,7 +6,7 @@ use Packg;
 use Packg::Perl;
 use Packg::Autotools;
 
-our $VERSION = '0.2';
+our $VERSION = '0.1';
 
 # read configuration file / parse command line arguments
 my $config = AppConfig->new(
@@ -257,9 +257,9 @@ Packg::register( { NAME        => 'Lingua-Features',
 		   FTP         => "$atollftp/TAG/Lingua-Features-0.3.1.tar.gz",
 		   SVN         => "$atollsvn/lingwb/Lingua-Features/trunk",
 		   PROJECT     => $lingwb,
-		   CPAN        => ['XML::Generator',
-				   'Tie::IxHash',
-				   'List::Compare'],
+		   DEPEND      => {'XML-Generator' => 1,
+				   'Tie-IxHash' => 1,
+				   'List-Compare' => 1, },
 	       });
 
 Packg::register( { NAME        => 'forest_utils',
@@ -268,13 +268,12 @@ Packg::register( { NAME        => 'forest_utils',
 		   FTP         => "$atollftp/TAG/forest_utils-0.09.tar.gz",
 		   SVN         => "$atollsvn/lingwb/forest_utils/trunk",
 		   PROJECT     => $lingwb,
-		   CPAN        => [ 'AppConfig',
-				    'XML::Parser',
-				    'XML::Generator',
-				    'Data::Grove',
-				    'Data::Dumper',
-				    'Parse::RecDescent',
-				    ],
+		   DEPEND      => { 'XML-Parser' => 1,
+				    'XML-Generator' => 1,
+				    'Data-Grove' => 1,
+				    'Data-Dumper' => 1,
+				    'Parse-RecDescent' => 1,
+				    },
 		   VERSION     => ["0.09", "Forest"],
 	       });
 
@@ -284,20 +283,19 @@ Packg::register( { NAME        => 'parserd',
 		   FTP         => "$atollftp/TAG/parserd-2.1.5.tar.gz",
 		   SVN         => "$atollsvn/lingwb/parserd/trunk",
 		   PROJECT     => $lingwb,
-		   DEPEND      => { 'forest_utils' => 1 },
-		   CPAN        => [ 'IO::Socket',
-				    'AppConfig',
-				    'File::Temp',
-				    'Net::Server',
-				    'Net::Telnet',
-				    'CGI',
-				    'IO::All',
-				    'IPC::Run',
-				    'IPC::Open2',
-				    'IPC::Open3',
-				    'Term::Report',
-				    'Time::HiRes',
-				    ],
+		   DEPEND      => {'forest_utils' => 1 ,
+				   'IO-Socket' => 1,
+				    'File-Temp' => 1,
+				    'Net-Server' => 1,
+				    'Net-Telnet' => 1,
+				    'CGI' => 1,
+				    'IO-All' => 1,
+				    'IPC-Run' => 1,
+				    'IPC-Open2' => 1,
+				    'IPC-Open3' => 1,
+				    'Term-Report' => 1,
+				    'Time-HiRes' => 1,
+				    },
 		   POSTPROCESS => { update_conf    => 1 },
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
 				   "--with-cgidir=$LENV{CGIDIR}",
@@ -326,10 +324,9 @@ Packg::register( { NAME        => 'mgtools',
 		   FTP         => "$atollftp/TAG/mgtools-2.2.0.tar.gz",
 		   SVN         => "$atollsvn/mgkit/mgtools/trunk",
 		   PROJECT     => $mgkit,
-		   DEPEND      => { libxml2 => 1 },
-		   CPAN        => [ 'XML::LibXML',
-				    'AppConfig',
-				    'Event'],
+		   DEPEND      => { libxml2 => 1 ,
+				    'XML-LibXML' => 1,
+				    'Event' => 1 },
 		   VERSION     => ["2.2.0", "pkg-config", "--modversion mgtools"],
 	       });
 
@@ -351,12 +348,10 @@ Packg::register( { NAME        => 'frmg',
 				    'parserd'         => 1,
 				    'libxslt'         => 1,
 				    'Lingua-Features' => 1,
- 				},
-		   CPAN        => [ 'AppConfig',
-				    'Data::Compare',
-				    'IPC::Open2',
-				    'Parse::RecDescent',
-				   ],
+				    'Data-Compare' => 1,
+				    'IPC-Open2' => 1,
+				    'Parse-RecDescent' => 1,
+				   },
 		   VERSION     => ["1.0.2", "pkg-config", "--modversion frmg"],
 	       });
 
@@ -381,11 +376,11 @@ Packg::register( { NAME        => 'frmg',
 # 				    'Lingua-Matcher'  => 1,
 # 				    'Lingua-Features' => 1,
 # 				},
-# 		   CPAN        => [ 'AppConfig',
-# 				    'Data::Compare',
-# 				    'Data::Dumper',
+# 		   CPAN        => [ 
+# 				    'Data-Compare',
+# 				    'Data-Dumper',
 # 				    'Encode',
-# 				    'IPC::Open2',
+# 				    'IPC-Open2',
 # 				    ],
 # 		   VERSION     => ["0.0.1", "pkg-config", "--modversion biomg"], 
 # 	       });
@@ -396,13 +391,13 @@ Packg::register( { NAME        => 'tag_utils',
 		   FTP         => "$atollftp/TAG/tag_utils-1.11.tar.gz",
 		   SVN         => "$atollsvn/mgkit/tag_utils/trunk",
 		   PROJECT     => $mgkit,
-		   CPAN        => [ 'AppConfig',
-				    'XML::Parser',
-				    'DBI', 
-				    'XML::Generator',
-				    'Parse::Yapp',
-				    'Data::Grove',
-				    ],
+		   DEPEND        => { 
+				    'XML-Parser'  => 1,
+				    'DBI'  => 1, 
+				    'XML-Generator'  => 1,
+				    'Parse-Yapp'  => 1,
+				    'Data-Grove'  => 1,
+				    },
 		   VERSION     => ['1.11', 'TAG'],
 		   });
 
@@ -511,6 +506,126 @@ Packg::register( { NAME        => 'graphviz',
 		   FTP         => 'http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-2.8.tar.gz',
 		   INSTALLED   => ["bin/dot"],
 		   #VERSION     => ['2.8', 'dot', '-V'],
+	       });
+
+# PERL dependencies
+#################################################################
+
+Packg::register( { NAME        => 'Data-Compare',
+		   DESC        => 'compare perl data structures',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCANTRELL/Data-Compare-1.18.tar.gz',
+	       });
+
+Packg::register( { NAME        => 'DBI',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TI/TIMB/DBI-1.602.tar.gz',
+	       });
+
+Packg::register( { NAME        => 'Data-Dumper',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/I/IL/ILYAM/Data-Dumper-2.121.tar.gz',
+	       });
+Packg::register( { NAME        => 'Data-Grove',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/K/KM/KMACLEOD/libxml-perl-0.08.tar.gz',
+	       });
+Packg::register( { NAME        => 'Event',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPRIT/Event-1.10.tar.gz',
+	       });
+Packg::register( { NAME        => 'File-Temp',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TJ/TJENNESS/File-Temp-0.20.tar.gz',
+	       });
+Packg::register( { NAME        => 'IO-All',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/I/IN/INGY/IO-All-0.38.tar.gz',
+	       });
+Packg::register( { NAME        => 'IO-Socket',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/G/GB/GBARR/IO-1.2301.tar.gz',
+	       });
+# Packg::register( { NAME        => 'IPC-Open2',
+# 		   DESC        => '',
+# 		   TYPE        => $perl,
+# 		   FTP         => '',
+# 	       });
+
+# Packg::register( { NAME        => 'IPC-Open3',
+# 		   DESC        => '',
+# 		   TYPE        => $perl,
+# 		   FTP         => '',
+# 	       });
+
+Packg::register( { NAME        => 'IPC-Run',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/R/RS/RSOD/IPC-Run-0.80.tar.gz',
+	       });
+
+Packg::register( { NAME        => 'List-Compare',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JK/JKEENAN/List-Compare-0.34.tar.gz',
+	       });
+
+Packg::register( { NAME        => 'Net-Server',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/R/RH/RHANDOM/Net-Server-0.97.tar.gz',
+	       });
+Packg::register( { NAME        => 'Net-Telnet',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JR/JROGERS/Net-Telnet-3.03.tar.gz',
+	       });
+Packg::register( { NAME        => 'Parse-RecDescent',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCONWAY/Parse-RecDescent-v1.95.1.tar.gz',
+	       });
+Packg::register( { NAME        => 'Parse-Yapp',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/F/FD/FDESAR/Parse-Yapp-1.05.tar.gz',
+	       });
+Packg::register( { NAME        => 'Term-Report',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/S/SH/SHAYH/Term-Report-1.18.tar.gz',
+	       });
+Packg::register( { NAME        => 'Tie-IxHash',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/G/GS/GSAR/Tie-IxHash-1.21.tar.gz',
+	       });
+Packg::register( { NAME        => 'Time-HiRes',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JH/JHI/Time-HiRes-1.9712.tar.gz',
+	       });
+Packg::register( { NAME        => 'XML-Generator',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/B/BH/BHOLZMAN/XML-Generator-1.01.tar.gz',
+	       });
+Packg::register( { NAME        => 'XML-LibXML',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PA/PAJAS/XML-LibXML-1.66.tar.gz',
+	       });
+Packg::register( { NAME        => 'XML-Parser',
+		   DESC        => '',
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/M/MS/MSERGEANT/XML-Parser-2.36.tar.gz',
 	       });
 
 # ALPI dependencies (if script is run by developper)
@@ -851,7 +966,7 @@ EOF
 
 =head1 NAME
 
-alpi.pl -- Local install of ALPAGE (formerly ATOLL) French linguistic processing chain
+alpi.pl -- Alpage Installer, install Alpage software (script formerly known as installatoll)
 
 =head1 SYNOPSIS 	 
   	 
@@ -988,10 +1103,6 @@ To display dependencies:
 To run a sentence file (one sentence per line):
 
     cat <file> | callparser -in - -p <port> -time -stats [options]
-
-You can try:
-
-    cat sentences.txt | callparser -in - -p 9043 -time -stats
 
 B<callparser> has many options to visualize the parsing output (as
 HTML, XML, raw, dot, ...). To find more information regarding B<callparser> use, 

@@ -1,7 +1,8 @@
 		ALPI
 
 
-*** What is ALPI ? ***
+What is ALPI ?
+==============
 
     alpi.pl is a Perl script that helps users install
     locally ALPAGE software. It can also be used to install a full
@@ -19,19 +20,8 @@
     Alpi web page: <http://alpage.inria.fr/alpi.en.html>
 
 
-*** Contents ***
-
-    eurotra.txt		approx. 400 sentences to test the linguistic processing chain
-    tsnlp.txt		approx. 1660 sentences for test
-    test.txt		new set of sentences for test
-
-
-*** Installation ***
-
-    See the INSTALL file for the installation procedure.
-
-
-*** Authors ***
+Authors
+=======
 
     Eric de la Clergerie <Eric.De_La_Clergerie@inria.fr>
     Isabelle Cabrera     <Isabelle.Cabrera@inria.fr>
