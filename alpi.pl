@@ -1905,7 +1905,7 @@ L<https://gforge.inria.fr/frs/?group_id=481>
 The latest version of this script can also be retrieved from the 
 Subversion repository typing:
 
-    svn co svn://scm.gforge.inria.fr/svn/lingwb/alpi/alpi.pl
+    svn co svn://scm.gforge.inria.fr/svn/lingwb/alpi/trunk alpi
 
 If you have already made a checkout of B<alpi>, in order to
 check that you have the latest version, cd in its directory and type
@@ -1928,7 +1928,7 @@ check that you have the latest version, cd in its directory and type
 
 =item B<alpi> home page : L<http://alpage.inria.fr/alpi.en.html>
 
-=item FAQ : L<http://alpage.inria.fr/alpi_faq.en.html>
+=item FAQ : L<http://alpage.inria.fr/alpifaq.en.html>
 
 =item B<alpi> mailing list: L<https://gforge.inria.fr/mail/?group_id=481>
 
