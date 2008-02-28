@@ -12,7 +12,7 @@ my $config = AppConfig->new(
 			    "aclocal=f"         => {DEFAULT => "aclocal-1.9"},
 			    "archive=f"         => {DEFAULT => "frmgchain"},
 			    "package|pkg=s@ "   => {DEFAULT => []},
-			    "skip_pkg=s@ "      => {DEFAULT => ['']},
+			    "skip_pkg=s@ "      => {DEFAULT => []},
 			    "skipdep|skip_dep!" => {DEFAULT => 0},
 			    "vardir=f"          => {DEFAULT => ''},
 			    "run!"              => {DEFAULT => 1},
@@ -171,6 +171,16 @@ my $perl      = 'Perl';
 my $lingwb    = 'ALPAGE Linguistic Workbench';
 my $mgkit     = 'Metagrammar Toolkit';
 
+
+Packg::register( { NAME        => 'pkg-config',
+		   DESC        => 'For querying installed libraries',
+ 		   NONLOCALDEP => 1,
+		   TYPE        => $autotools,
+		   FTP         => 'http://pkgconfig.freedesktop.org/releases/pkg-config-0.20.tar.gz',
+		   INSTALLED   => ['bin/pkg-config'],
+ 		   VERSION     => ["0.15", "pkg-config", "--version"],
+ 	       });
+
 # create and register ALPAGE packages:
 
 # project DyALog
@@ -184,7 +194,8 @@ Packg::register( { NAME        => 'DyALog',
 		   CONFIGURE   => ["--includedir=/usr/lib"],
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { 'gc6.6'      => 1,
-				    'pkg-config' => 1 ,},
+				    'pkg-config' => 1,
+		   },
 		   VERSION     => ["1.11.3", "dyalog-config", "--version"],
 	       });
 
@@ -196,6 +207,7 @@ Packg::register( { NAME        => 'dyalog-xml',
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { DyALog  => 1,
 				    libxml2 => 1,
+				    'pkg-config' => 1,
 				    },
 		   VERSION     => ["1.0.3", "dyalog-config", "--pkg=dyalog-xml --version"],
 	       });
@@ -208,6 +220,7 @@ Packg::register( { NAME        => 'dyalog-sqlite',
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { DyALog   => 1,
 				    'sqlite' => 1,
+				    'pkg-config' => 1,
 				},
 		   VERSION     => ["1.0.0", "dyalog-config", "--pkg=dyalog-sqlite --version"],
 	       });
@@ -233,6 +246,7 @@ Packg::register( { NAME        => 'sxpipe',
 		   PROJECT     => $lingwb,
 		   DEPEND      => { 'syntax'          => 1,
 				    'lefff'           => 1,
+				    'pkg-config' => 1,
 				},
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff",
 				   "--with-syntaxlib=$LENV{LIBDIR}/syntax/libsx.a",
@@ -283,10 +297,10 @@ Packg::register( { NAME        => 'parserd',
 				    'File-Temp' => 1,
 				    'Net-Server' => 1,
 				    'Net-Telnet' => 1,
-				    'CGI' => 1,
 				    'IO-All' => 1,
 				    'Term-Report' => 1,
 				    'Time-HiRes' => 1,
+				   'pkg-config' => 1,
 				    },
 		   POSTPROCESS => { update_conf    => 1 },
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
@@ -306,7 +320,8 @@ Packg::register( { NAME        => 'mgcomp',
 		   FTP         => "$atollftp/TAG/mgcomp-1.4.2.tar.gz",
 		   SVN         => "$atollsvn/mgkit/mgcomp/trunk",
 		   PROJECT     => $mgkit,
-		   DEPEND      => { DyALog => 1 },
+		   DEPEND      => { DyALog => 1,
+				    'pkg-config' => 1,},
 		   VERSION     => ["1.4.2", "pkg-config", "--modversion mgcomp"],
 	       });
 
@@ -318,7 +333,8 @@ Packg::register( { NAME        => 'mgtools',
 		   PROJECT     => $mgkit,
 		   DEPEND      => { libxml2 => 1 ,
 				    'XML-LibXML' => 1,
-				    'Event' => 1 },
+				    'Event' => 1,
+				    'pkg-config' => 1,},
 		   VERSION     => ["2.2.0", "pkg-config", "--modversion mgtools"],
 	       });
 
@@ -342,6 +358,7 @@ Packg::register( { NAME        => 'frmg',
 				    'Lingua-Features' => 1,
 				    'Data-Compare' => 1,
 				    'Parse-RecDescent' => 1,
+				    'pkg-config' => 1,
 				   },
 		   VERSION     => ["1.0.2", "pkg-config", "--modversion frmg"],
 	       });
@@ -426,6 +443,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 		   PROJECT     => 'Alexina',
 		   DEPEND      => { lexed => 1,
 				    lefff => 1,
+				    'pkg-config' => 1,
 				    },
 		   VERSION     => ["0.2", "pkg-config", "--modversion lefff-frmg"],
 	           });
@@ -498,16 +516,6 @@ Packg::register( { NAME        => 'graphviz',
 		   #VERSION     => ['2.8', 'dot', '-V'],
 	       });
 
-Packg::register( { NAME        => 'pkg-config',
-		   DESC        => 'For querying installed libraries',
- 		   NONLOCALDEP => 1,
-		   TYPE        => $autotools,
-		   FTP         => 'http://pkgconfig.freedesktop.org/releases/pkg-config-0.20.tar.gz',
-		   INSTALLED   => ['bin/pkg-config'],
- 		   VERSION     => ["0.15", "pkg-config", "--version"],
- 	       });
-
-
 
 # PERL dependencies
 #################################################################
@@ -533,7 +541,7 @@ Packg::register( { NAME        => 'Data-Dumper',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/I/IL/ILYAM/Data-Dumper-2.121.tar.gz',
-		   VERSION     => ["1.59", "Data::Dumper"],
+		   VERSION     => ["2.121", "Data::Dumper"],
 	       });
 Packg::register( { NAME        => 'Data-Grove',
 		   DESC        => '',
@@ -1239,6 +1247,7 @@ sub update_depend
   my $self = shift;
 
   foreach my $dep ( sort keys %{$self->{DEPEND}} ) {
+      die "Package '$dep' is not listed in this script" unless ($package_list{$dep});
       $package_list{$dep}->update();
   }
 }
@@ -1361,7 +1370,7 @@ sub update
     my $self = shift;
 
     foreach my $pkg (@{$config->skip_pkg}) {
-	return if ($self->{NAME} eq $pkg);
+	return if ($pkg && $self->{NAME} eq $pkg);
     }
 
     return if ($self->{UPDATED} || ($self->{NONLOCALDEP} && $self->uptodate));
