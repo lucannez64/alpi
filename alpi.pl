@@ -254,6 +254,7 @@ Packg::register( { NAME        => 'Lingua-Features',
 		   DEPEND      => {'XML-Generator' => 1,
 				   'Tie-IxHash' => 1,
 				   'List-Compare' => 1, },
+		   VERSION     => ["0.03", "Lingua::Features"],
 	       });
 
 Packg::register( { NAME        => 'forest_utils',
@@ -521,6 +522,7 @@ Packg::register( { NAME        => 'Data-Compare',
 		   NONLOCALDEP => 1,
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCANTRELL/Data-Compare-1.18.tar.gz',
+		   VERSION     => ["0.17", "Data::Compare"],
 	       });
 
 Packg::register( { NAME        => 'DBI',
@@ -528,6 +530,7 @@ Packg::register( { NAME        => 'DBI',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TI/TIMB/DBI-1.602.tar.gz',
+		   VERSION     => ["1.59", "DBI"],
 	       });
 
 Packg::register( { NAME        => 'Data-Dumper',
@@ -535,36 +538,42 @@ Packg::register( { NAME        => 'Data-Dumper',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/I/IL/ILYAM/Data-Dumper-2.121.tar.gz',
+		   VERSION     => ["1.59", "Data::Dumper"],
 	       });
 Packg::register( { NAME        => 'Data-Grove',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/K/KM/KMACLEOD/libxml-perl-0.08.tar.gz',
+		   VERSION     => ["0.08", "Data::Grove"],
 	       });
 Packg::register( { NAME        => 'Event',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPRIT/Event-1.10.tar.gz',
+		   VERSION     => ["1.08", "Event"],
 	       });
 Packg::register( { NAME        => 'File-Temp',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TJ/TJENNESS/File-Temp-0.20.tar.gz',
+		   VERSION     => ["0.20", "File::Temp"],
 	       });
 Packg::register( { NAME        => 'IO-All',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/I/IN/INGY/IO-All-0.38.tar.gz',
+		   VERSION     => ["0.38", "IO::All"],
 	       });
 Packg::register( { NAME        => 'IO-Socket',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/G/GB/GBARR/IO-1.2301.tar.gz',
+		   VERSION     => ["0.38", "IO::Socket"],
 	       });
 
 Packg::register( { NAME        => 'IPC-Run',
@@ -572,6 +581,7 @@ Packg::register( { NAME        => 'IPC-Run',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/R/RS/RSOD/IPC-Run-0.80.tar.gz',
+		   VERSION     => ["0.38", "IPC::Run"],
 	       });
 
 Packg::register( { NAME        => 'List-Compare',
@@ -579,6 +589,7 @@ Packg::register( { NAME        => 'List-Compare',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JK/JKEENAN/List-Compare-0.34.tar.gz',
+		   VERSION     => ["0.38", "List::Compare"],
 	       });
 
 Packg::register( { NAME        => 'Net-Server',
@@ -586,60 +597,70 @@ Packg::register( { NAME        => 'Net-Server',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/R/RH/RHANDOM/Net-Server-0.97.tar.gz',
+		   VERSION     => ["0.38", "Net::Server"],
 	       });
 Packg::register( { NAME        => 'Net-Telnet',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JR/JROGERS/Net-Telnet-3.03.tar.gz',
+		   VERSION     => ["0.38", "Net::Telnet"],
 	       });
 Packg::register( { NAME        => 'Parse-RecDescent',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCONWAY/Parse-RecDescent-v1.95.1.tar.gz',
+		   VERSION     => ["0.38", "Parse::RecDescent"],
 	       });
 Packg::register( { NAME        => 'Parse-Yapp',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/F/FD/FDESAR/Parse-Yapp-1.05.tar.gz',
+		   VERSION     => ["0.38", "Parse::Yapp"],
 	       });
 Packg::register( { NAME        => 'Term-Report',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/S/SH/SHAYH/Term-Report-1.18.tar.gz',
+		   VERSION     => ["0.38", "Term::Report"],
 	       });
 Packg::register( { NAME        => 'Tie-IxHash',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/G/GS/GSAR/Tie-IxHash-1.21.tar.gz',
+		   VERSION     => ["0.38", "Tie::IxHash"],
 	       });
 Packg::register( { NAME        => 'Time-HiRes',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JH/JHI/Time-HiRes-1.9712.tar.gz',
+		   VERSION     => ["0.38", "Time::HiRes"],
 	       });
 Packg::register( { NAME        => 'XML-Generator',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/B/BH/BHOLZMAN/XML-Generator-1.01.tar.gz',
+		   VERSION     => ["0.38", "XML::Generator"],
 	       });
 Packg::register( { NAME        => 'XML-LibXML',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PA/PAJAS/XML-LibXML-1.66.tar.gz',
+		   VERSION     => ["0.38", "XML::LibXML"],
 	       });
 Packg::register( { NAME        => 'XML-Parser',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/M/MS/MSERGEANT/XML-Parser-2.36.tar.gz',
+		   VERSION     => ["0.38", "XML::Parser"],
 	       });
 
 # ALPI dependencies (if script is run by developper)
@@ -1501,15 +1522,13 @@ use base qw/Packg/;
 
 sub version {
     my $self = shift;
-
-    Packg::verbose "return module version";
-
     my $mod = @{$self->{VERSION}}[1];
 
-    return 0 unless (-e $LENV{PERLDIRV}."/$mod.pm"); # tmp
-    
-    require "$mod.pm";
-    return "$mod"->VERSION;
+    # perl -MEvent -e 'print $Event::VERSION' 
+    my $v = `perl -M$mod -e 'print \$$mod\:\:VERSION'`;
+
+    return 0 if (!$v);
+    return $v;
 }
 
 ############################################
