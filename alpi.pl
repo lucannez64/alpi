@@ -958,7 +958,8 @@ sub new
     # store revision number if present in rev.conf
     if (!$self->{NONLOCALDEP}){
 	my $name = $self->{NAME};
-	$self->{REVISION} = $revconfig->$name if ($revconfig->$name);
+	## todo
+	#$self->{REVISION} = $revconfig->$name if ($revconfig->$name);
     }
 
     return $self;
@@ -971,6 +972,7 @@ sub new
 sub register
 {
     my($fields) = @_;
+
     my $class = 'Packg';
     $class .= '::'.${%$fields}{TYPE} if (${%$fields}{TYPE});
 
@@ -1485,6 +1487,8 @@ use base qw/Packg/;
 
 sub version {
     my $self = shift;
+
+    Packg::verbose "return module version";
 
     my $mod = @{$self->{VERSION}}[1];
 
