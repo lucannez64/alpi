@@ -2,9 +2,6 @@
 use strict;
 use AppConfig qw/:argcount :expand/;
 use File::Basename;
-use Packg;
-use Packg::Perl;
-use Packg::Autotools;
 
 our $VERSION = '0.1';
 
@@ -16,7 +13,7 @@ my $config = AppConfig->new(
 			    "archive=f"         => {DEFAULT => "frmgchain"},
 			    "package|pkg=s@ "   => {DEFAULT => []},
 			    "skip_pkg=s@ "      => {DEFAULT => ['']},
-			    "skipdep|skip_dep!"          => {DEFAULT => 0},
+			    "skipdep|skip_dep!" => {DEFAULT => 0},
 			    "vardir=f"          => {DEFAULT => ''},
 			    "run!"              => {DEFAULT => 1},
 			    "linux32!"          => {DEFAULT => 0},
@@ -42,7 +39,7 @@ my $revconfig = AppConfig->new(
 			       "dyalog-sqlite=s"        => {DEFAULT => ''},
 			       "dyalog-xml=s"           => {DEFAULT => ''},
 			       "lexed=s"                => {DEFAULT => ''},
-			       "sxpipe=s"            => {DEFAULT => ''},
+			       "sxpipe=s"               => {DEFAULT => ''},
 			       "sxpipe-data=s"          => {DEFAULT => ''},
 			       "Lingua-Matcher=s"       => {DEFAULT => ''},
 			       "Lingua-Features=s"      => {DEFAULT => ''},
@@ -99,6 +96,7 @@ if (!$config->linux32) {
        die "Please activate option linux32.\n";
     }
 }
+
 if ($config->user eq '') {
     my $user = `echo \$USER`;
     chomp $user;
@@ -166,10 +164,6 @@ foreach my $dir (qw{share share/aclocal lib bin sbin etc etc/init.d}) {
 }
 mkdir $src;
 
-
-
-#initialize global variables in module Packg
-Packg::ini($config, $revconfig, \%LENV);
 
 #define objects types (defines the way they will be compiled)
 my $autotools = 'Autotools';
@@ -703,7 +697,6 @@ if ($config->makedist) {
 
 # print dependencies
 if ($config->dependencies) {
-    print join(" ", cpan_dep(@packages)), "\n\n";
     print_nonlocaldep(@packages);
     exit;
 }
@@ -822,32 +815,6 @@ sub update {
 
 }
 
-
-############################################
-# Purpose    : Get list of CPAN dependencies
-
-sub cpan_dep {
-
-    #my @modules = qw/IO::Tty/; # which package required this dep ??
-    my @mod_list;
-
-    foreach my $package (@_) {
-
-	my $pkg = $Packg::package_list{$package};
-	next if($pkg->{CPANCHECK});
-
-	push (@mod_list, cpan_dep( keys %{$pkg->{DEPEND}} )) if ( $pkg->{DEPEND} );
-	push (@mod_list, @{$pkg->{CPAN}}) if ( $pkg->{CPAN} );
-
-	$pkg->{CPANCHECK} = 1;
-    }
-
-    # remove duplicate entries
-    my %new_list = ();
-    return grep {!$new_list{$_}++} sort @mod_list;
-}
-
-
 ############################################
 # Purpose    : Initialize environment variables
 
@@ -963,6 +930,604 @@ EOF
   chmod 0755, $parserd_setenv_script;
   #verbose("**** Please run $parserd_setenv_script to start/stop parserd server");
 }
+
+
+############################################
+############################################
+package Packg;
+use strict;
+use IPC::Run qw( run timeout ) ;
+use File::Basename;
+
+
+our %package_list;
+
+# TODO changer verbose
+sub verbose {
+    main::verbose (@_);
+}
+
+############################################
+# Purpose    : create new object package
+
+sub new
+{
+    my ($class, $fields) = @_;
+    my $self = bless $fields, $class;
+
+    # store revision number if present in rev.conf
+    if (!$self->{NONLOCALDEP}){
+	my $name = $self->{NAME};
+	$self->{REVISION} = $revconfig->$name if ($revconfig->$name);
+    }
+
+    return $self;
+}
+
+############################################
+# Purpose    : create and register package in %package_list
+# Parameters : %package
+
+sub register
+{
+    my($fields) = @_;
+    my $class = 'Packg';
+    $class .= '::'.${%$fields}{TYPE} if (${%$fields}{TYPE});
+
+    # create and register
+    $package_list{${%$fields}{NAME}} = $class->new($fields);
+}
+
+############################################
+# Purpose    : execute command, print output to log file
+# Parameters : $self, %info which contains msg (message to be printed 
+#              at execution), cmd and options
+
+sub cmd 
+{
+    my ($self, %info) = @_;
+
+    verbose "\t$info{msg}" if (defined  $info{msg});
+    my $cmd = $info{cmd};
+    my $options = $info{options} || [];
+    my @linux32 = ();
+    push(@linux32,'linux32') if ($config->linux32);
+
+    my $out = '';
+
+    # TODO passer LOG en arg
+    my $ok = run [@linux32,$cmd,@$options], '>', \$out,'2>',\*main::LOG;
+    print( main::LOG $out);
+
+    if (!$ok) {
+	return 0 if ($cmd eq 'pkg-config' || $cmd eq 'dyalog-config'); # don't exit on this error
+	my $error = $config->prefix."/src/error_".$self->{NAME};
+	open FILE, ">>$error" or die "$!, stopped"; #keep trace of error for later install
+	close FILE;
+	my $log = $config->log;
+	die "$self->{NAME} not installed, check $log for details, stopped";
+    }
+
+    return $out;
+}
+
+############################################
+# Purpose    : fetch tar.gz from ftp
+# Returns    : 1 if new revision was retrieved
+
+sub fetch_from_ftp {
+    my $self = shift;
+
+    my $url;
+    if ($self->{FTP}){
+	$url = $self->{FTP};
+    }
+    else {
+	die "$!\ncannot fetch from FTP: no FTP address provided in main file, stopped";
+    }
+    my $local = basename($url);
+    my $localdir = basename($local,'.tar.gz');
+
+    # fetch tarball unless it is already there
+    if (-e $local && !$config->force) {
+	chdir $self->{NAME};
+	return 0;
+    }
+
+    # remove directory (otherwise there is a pb with rename, and if previous 
+    # version was fetched from svn, .svn/ needs to be deleted anyway)
+    die "Please remove previous version of $self->{NAME}."
+	if (-d "$self->{NAME}");
+    
+
+    $self->cmd( msg => "fetching online",
+		cmd => "wget",
+		# last option to be able to download from gforge
+		options => [$url, "--no-check-certificate"] 
+		);   
+
+    $self->cmd( msg => "untar",
+		cmd => "tar",
+		options => ["xzvf","$local"]
+		);
+    
+    # just keep the package name (without the version number)
+    if ($localdir ne $self->{NAME}) {
+	rename($localdir, $self->{NAME}) or die "can't rename\n";
+    }
+    chdir $self->{NAME};
+    return 1;
+}
+
+############################################
+# Purpose    : checkout or update sources from Subversion repository
+# Returns    : 1 if new revision was retrieved
+
+sub fetch_from_svn {
+    my $self = shift;
+    my $dev = $config->gforge_user;
+
+    # revision: number specified by the developper or last revision (HEAD)
+    my $rev = '-r';
+    if (exists $self->{REVISION}) {
+	$rev .= "$self->{REVISION}";
+    }
+    else {
+	$rev .= 'HEAD';
+    }
+
+    # if there is no working copy, then checkout
+    if (!-d "$self->{NAME}/.svn/") {
+
+	# remove directory if previous version was fetched from ftp
+	# (if pkg directory exists and there is no .svn/ directory in it,
+        # then it means the previous version was fetched from ftp)
+	die "Please remove previous version of $self->{NAME} (not a working copy)."
+	    if (-d $self->{NAME});
+
+	if ($dev ne 'anonymous') {
+
+	    if ( $self->cmd( msg => "fetching from svn+ssh",
+			     cmd => 'svn',
+			     options => [qw/co /, $rev, "svn+ssh://".$dev."@".$self->{SVN}, $self->{NAME}] ) 
+		 eq '0' ) {
+		
+		print STDERR "cannot fetch from svn: check gforge name or ssh key\n";
+	    }
+
+	}
+	else {
+	    $self->cmd( msg => "fetching from svn",
+			cmd => 'svn',
+			options => [qw/co /, $rev, "svn://".$self->{SVN}, $self->{NAME}] 
+			);
+	}
+
+	chdir $self->{NAME};
+	my $v = $self->cmd( cmd => 'svnversion',
+			    options => ["."]
+			    );
+	chomp $v;
+	$self->{V} = $v;
+    }
+
+    elsif (-d "$self->{NAME}/.svn/"){ 
+	chdir $self->{NAME};	
+	my $out = $self->cmd( msg => "updating from svn",
+			      cmd => 'svn',
+			      options => [qw/up ./, $rev]
+			      );
+
+	my $n = () = ($out =~ m/\n/g);
+
+	my $v = $self->cmd( cmd => 'svnversion',
+			    options => ["."]
+			    );
+	chomp $v;
+	$self->{V} = $v;
+
+	return 0 if ($n == 1 && !$config->force);
+    }
+    return 1;
+}
+
+############################################
+# Purpose    : Download package sources
+# Returns    : 1 if new version was retrieved
+
+sub download
+{
+    my $self = shift;
+
+    chdir $config->prefix."/src/";
+
+    if ($config->gforge_user && $self->{SVN} 
+	&& !(exists $self->{PRIVATE} && $config->gforge_user eq 'anonymous')
+	){
+	return $self->fetch_from_svn;
+    }
+    else {
+	if (!$self->{FTP}) {
+	    print "There is no release for this package.";
+	    return 0;
+	}
+	return $self->fetch_from_ftp;
+    }
+}
+
+############################################
+# Purpose    : Update parserd.conf
+# Comment    : update parserd.conf without overwriting info
+
+sub update_conf 
+{
+    ## done in parserd
+    my $self = shift;
+
+    my $conffile = "$LENV{ETC}/parserd.conf";
+    open(CONF,"<$conffile") or die "can't postprocess $conffile: $!, stopped";
+
+    my $info;
+    my $parsers;
+    while(<CONF>) {
+	#$content .= "$_" unless (/^\#\# Local options/ || /^port/ || /^user/ || 
+		#		 /^group/ || /^log_file/ || /pid_file/ || /^path/);
+
+	unless (/^\#\# Local options/ || /^port/ || /^user/ || 
+		/^group/ || /^log_file/ || /pid_file/ || /^path/) {
+	    if (/^\# /) {
+		$info .= "$_";
+	    }
+	    else{
+		$parsers .= "$_";
+	    }
+	}
+    }
+
+    close(CONF);
+
+    open(CONF,">$conffile") or die "can't postprocess $conffile: $!, stopped";
+    my $port    = $config->port;
+    my $user    = $config->user;
+    my $group   = $config->group;
+
+    print CONF <<EOF;
+$info
+
+## Local options
+port = $port
+user = $user
+group = $group
+log_file = $LENV{VAR}/log/parserd.log
+pid_file = $LENV{VAR}/run/parserd.pid
+path  = $LENV{BINDIR}
+path  = /usr/local/bin
+path  = /usr/ucb
+
+$parsers
+EOF
+}
+
+############################################
+# Purpose    : Update dependencies of this pkg before updating it
+
+sub update_depend 
+{
+  my $self = shift;
+
+  foreach my $dep ( sort keys %{$self->{DEPEND}} ) {
+      $package_list{$dep}->update();
+  }
+}
+
+############################################
+# Purpose    : Get version number
+# Returns    : Version number
+
+sub version
+{
+    my $self = shift;
+
+    my $cmd = @{$self->{VERSION}}[1];
+    my @options = split (/ /, @{$self->{VERSION}}[2]);
+
+    return 0 if ((!-x "/usr/bin/$cmd") && (!-x $Packg::LENV{BINDIR}."/$cmd") ) ;
+    my $version = $self->cmd( cmd     => $cmd,
+			      options => [ @options ]);
+    chomp $version;
+
+    ($version) = ( $version =~ m/(\d[\.\d]*)/ ) if ($version =~ m/^\D/); # extract version number
+
+    return $version if($version);
+    return 0;
+}
+
+############################################
+# Purpose    : Check if package is up to date
+# Returns    : 1 if up to date, else 0
+
+sub uptodate
+{
+    my $self = shift;
+
+    return 0 if ($config->force && !$self->{NONLOCALDEP});
+
+    # check version
+    my $version;
+
+    if (exists $self->{VERSION}) {
+
+	$version = $self->version();
+	return 0 if (!$version);
+	my @newversion  = split /\./, ${$self->{VERSION}}[0];
+	my @instversion = split /\./, $version;
+	
+	foreach my $num (@newversion) {
+	    my $inst = shift @instversion;
+	    return 0 if ($num > $inst);
+	}
+    }
+
+    # check if a file is missing
+    if (exists $self->{INSTALLED}) {
+	my $installed = 1;
+	foreach my $file (@{$self->{INSTALLED}}) {
+	    if (!-e "/usr/$file") {
+		$installed = 0;
+		last;
+	    }
+	}
+	unless ($installed) {
+	    foreach my $file (@{$self->{INSTALLED}}) {
+		return 0 if (!-e "$LENV{PREFIX}/$file");
+	    }
+	}
+    }
+
+    my $uptodate = "$self->{NAME} is up to date";
+    $uptodate   .= " ($version)" if ($version);
+    verbose $uptodate unless $config->dependencies;
+    $self->{UPDATED} = 1;
+    return 1;
+}
+
+
+############################################
+# Purpose    : Postprocess after make install
+
+sub postprocess 
+{
+    my $self = shift;
+
+    while ( my ($process, $args) = each( %{$self->{POSTPROCESS}} ) ) {
+
+	if    ($process eq 'bininstall') {
+	    foreach my $binary (@$args) {
+		$self->cmd( msg => "install $binary",
+			    cmd => 'install',
+			    options => ["$binary","$LENV{BINDIR}/$binary"]
+			    );
+	    }
+	}
+	elsif ($process eq 'pkgshareinstall') {
+	    my $pkgsharedir = "$LENV{SHAREDIR}/$self->{NAME}";
+	    mkdir $pkgsharedir;
+
+	    foreach my $file (@$args) {
+		$self->cmd( msg => "install $file",
+			    cmd => 'install',
+			    options => ["$file","$pkgsharedir/$file"]
+			    );
+	    }
+	}
+	elsif ($process eq 'cmd') {
+	    $self->cmd(%$args);
+	}
+	elsif ($process eq 'update_conf') {
+	    $self->update_conf();
+	}
+    }
+}
+
+############################################
+# Purpose    : Install or update package
+
+sub update 
+{
+    my $self = shift;
+
+    foreach my $pkg (@{$config->skip_pkg}) {
+	return if ($self->{NAME} eq $pkg);
+    }
+
+    return if ($self->{UPDATED} || ($self->{NONLOCALDEP} && $self->uptodate));
+
+    $self->update_depend() unless ($config->skip_dep); # update dependencies first
+
+    Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
+    # eventual error flag from previous install
+    my $error = $config->prefix."/src/error_".$self->{NAME};
+
+    if ($self->download() || -e $error || !-f "Makefile") {
+	# different according to pkg type (Autotools, Perl...)
+	$self->create_make(); 
+    }
+
+    if (-f "Makefile") {
+	$self->cmd( msg => "make", cmd => 'make');
+	## test alpage packages
+	$self->test() if ($config->test && !$self->{NONLOCALDEP} && ($self->{NAME} ne "syntax"));
+	$self->cmd( msg => "install", cmd => 'make', options => ['install']);
+    }
+    $self->postprocess if ($self->{POSTPROCESS});
+
+    chdir "$config->prefix/";
+    $self->{UPDATED} = 1;
+    unlink $error;
+    verbose "done";
+}
+
+############################################
+# Purpose    : Create distribution
+
+sub makedist
+{
+    my $self = shift;
+    Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";    
+    chdir $config->prefix."/src/".$self->{NAME};
+    $self->cmd( msg => "make dist", cmd => 'make', options => ['distcheck']);
+    verbose "done";
+}
+
+1;
+
+
+#################################
+#################################
+package Packg::Autotools;
+
+use strict;
+use File::Basename;
+use base qw/Packg/;
+
+# this pkg uses autotools
+
+
+sub autoreconf
+{
+    my $self = shift;
+
+    # DyALog has incompatibility with autoconf < 2.60
+    # _AC_SRCDIRS replaced by _AC_SRCPATHS in configure.ac
+    if($self->{NAME} eq 'DyALog' && $Packg::package_list{autoconf}->version < 2.60) {
+	my $dir = fileparse($Packg::config->prefix."/src/DyAlog/");
+	my $old = $dir."configure.ac";
+	my $new = $dir."configure.ac.new";
+	open(OLD, "<", $old) or die "can't open $old: $!";
+	open(NEW, ">", $new) or die "can't open $new: $!";
+	while (<OLD>) {
+	    if (/^_AC_SRCDIRS/) {
+		print NEW "_AC_SRCPATHS([\".\"])";
+	    }
+	    else {
+		print NEW $_;
+	    }
+	}
+	close(OLD)                or die "can't close $old: $!";
+	close(NEW)                or die "can't close $new: $!";
+	rename($old, "$old.orig") or die "can't rename $old to $old.orig: $!";
+	rename($new, $old)        or die "can't rename $new to $old: $!";
+    }
+
+    # export automake env variable
+    $ENV{AUTOMAKE} = "automake-dyalog" if (exists $self->{DEPEND}->{DyALog});
+
+     $self->cmd(msg     => 'autoreconf', 
+ 		cmd     => 'autoreconf', 
+ 		options => ["-i"]);
+
+    delete $ENV{AUTOMAKE};
+}
+
+sub configure
+{
+    my $self = shift;
+    my $prefix = $Packg::config->prefix;
+    my @options = ("--prefix=$prefix");
+    push(@options,@{$self->{CONFIGURE}}) if (exists $self->{CONFIGURE});
+    push(@options,'--enable-rawscripts') if ($self->{NAME} eq 'lefff' && $Packg::config->linux32);
+    $self->cmd( msg => "configure @options", 
+		cmd => "./configure",
+		options => [ @options ]);
+}
+
+############################################
+# Purpose    : Generate Makefile
+
+sub create_make {
+    my $self = shift;
+    $self->autoreconf() if ($Packg::config->gforge_user && $self->{SVN});
+    
+    # change .pl files date (DyALog being bootstrapped)
+    if ($self->{NAME} eq 'DyALog' && $Packg::config->gforge_user ne '') {
+	my $time = time() - 120;
+	my @pl_files = glob ("Compiler/*.pl");
+	utime($time,$time,@pl_files);
+    }
+    
+    $self->configure();
+}
+
+sub test {
+    my $self = shift;
+    $self->cmd( msg     => "make check", 
+		cmd     => "make",
+		options => [ "check" ]);
+}
+
+1;
+
+
+
+#################################
+#################################
+package Packg::Perl;
+
+use strict;
+use base qw/Packg/;
+
+# this pkg is a perl pkg
+
+############################################
+# Purpose    : Get version number
+
+sub version {
+    my $self = shift;
+
+    my $mod = @{$self->{VERSION}}[1];
+
+    return 0 unless (-e $Packg::LENV{PERLDIRV}."/$mod.pm"); # tmp
+    
+    require "$mod.pm";
+    return "$mod"->VERSION;
+}
+
+############################################
+# Purpose    : Generate Makefile
+
+sub create_make {
+    my $self = shift;
+
+    # create Makefile
+    $self->cmd( msg => "configure (with Perl)",
+		cmd => "perl",
+		options => ['Makefile.PL',
+			    "PREFIX=$Packg::LENV{PREFIX}", 
+			    "INSTALLSITEBIN=$Packg::LENV{BINDIR}",
+			    "INSTALLSITESCRIPT=$Packg::LENV{BINDIR}",
+			    "INSTALLSITEMAN1DIR=$Packg::LENV{MANDIR}/man1",
+			    "INSTALLSITEMAN3DIR=$Packg::LENV{MANDIR}/man3",
+			    ]
+		); 
+}
+
+sub test {
+    my $self = shift;
+    $self->cmd( msg     => "make manifest", 
+		cmd     => "make",
+		options => [ "manifest" ]);
+    $self->cmd( msg     => "make test", 
+		cmd     => "make",
+		options => [ "test" ]);
+}
+
+1;
+
+
+
+#################################
+#################################
+
 
 =head1 NAME
 
