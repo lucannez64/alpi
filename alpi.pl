@@ -658,6 +658,15 @@ Packg::register( { NAME        => 'XML-Parser',
 		   VERSION     => ["2.34", "XML::Parser"],
 	       });
 
+## will disappear when new release of frmg !
+Packg::register( { NAME        => 'Getopt-Mixed',
+		   DESC        => '',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/~cjm/Getopt-Mixed-1.10/lib/Getopt/Mixed.pm',
+		   VERSION     => ["1.09", "Getopt::Mixed"],
+	       });
+
 # ALPI dependencies (if script is run by developper)
 #################################################################
 
