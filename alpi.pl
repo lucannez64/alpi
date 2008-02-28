@@ -1231,7 +1231,7 @@ sub version
     my $cmd = @{$self->{VERSION}}[1];
     my @options = split (/ /, @{$self->{VERSION}}[2]);
 
-    return 0 if ((!-x "/usr/bin/$cmd") && (!-x $Packg::LENV{BINDIR}."/$cmd") ) ;
+    return 0 if ((!-x "/usr/bin/$cmd") && (!-x $LENV{BINDIR}."/$cmd") ) ;
     my $version = $self->cmd( cmd     => $cmd,
 			      options => [ @options ]);
     chomp $version;
@@ -1397,10 +1397,12 @@ sub autoreconf
 {
     my $self = shift;
 
+    Packg::verbose "in autoreconf";
+
     # DyALog has incompatibility with autoconf < 2.60
     # _AC_SRCDIRS replaced by _AC_SRCPATHS in configure.ac
     if($self->{NAME} eq 'DyALog' && $Packg::package_list{autoconf}->version < 2.60) {
-	my $dir = fileparse($Packg::config->prefix."/src/DyAlog/");
+	my $dir = fileparse($config->prefix."/src/DyAlog/");
 	my $old = $dir."configure.ac";
 	my $new = $dir."configure.ac.new";
 	open(OLD, "<", $old) or die "can't open $old: $!";
@@ -1432,10 +1434,10 @@ sub autoreconf
 sub configure
 {
     my $self = shift;
-    my $prefix = $Packg::config->prefix;
+    my $prefix = $config->prefix;
     my @options = ("--prefix=$prefix");
     push(@options,@{$self->{CONFIGURE}}) if (exists $self->{CONFIGURE});
-    push(@options,'--enable-rawscripts') if ($self->{NAME} eq 'lefff' && $Packg::config->linux32);
+    push(@options,'--enable-rawscripts') if ($self->{NAME} eq 'lefff' && $config->linux32);
     $self->cmd( msg => "configure @options", 
 		cmd => "./configure",
 		options => [ @options ]);
@@ -1446,10 +1448,10 @@ sub configure
 
 sub create_make {
     my $self = shift;
-    $self->autoreconf() if ($Packg::config->gforge_user && $self->{SVN});
+    $self->autoreconf() if ($config->gforge_user && $self->{SVN});
     
     # change .pl files date (DyALog being bootstrapped)
-    if ($self->{NAME} eq 'DyALog' && $Packg::config->gforge_user ne '') {
+    if ($self->{NAME} eq 'DyALog' && $config->gforge_user ne '') {
 	my $time = time() - 120;
 	my @pl_files = glob ("Compiler/*.pl");
 	utime($time,$time,@pl_files);
@@ -1486,7 +1488,7 @@ sub version {
 
     my $mod = @{$self->{VERSION}}[1];
 
-    return 0 unless (-e $Packg::LENV{PERLDIRV}."/$mod.pm"); # tmp
+    return 0 unless (-e $LENV{PERLDIRV}."/$mod.pm"); # tmp
     
     require "$mod.pm";
     return "$mod"->VERSION;
@@ -1502,11 +1504,11 @@ sub create_make {
     $self->cmd( msg => "configure (with Perl)",
 		cmd => "perl",
 		options => ['Makefile.PL',
-			    "PREFIX=$Packg::LENV{PREFIX}", 
-			    "INSTALLSITEBIN=$Packg::LENV{BINDIR}",
-			    "INSTALLSITESCRIPT=$Packg::LENV{BINDIR}",
-			    "INSTALLSITEMAN1DIR=$Packg::LENV{MANDIR}/man1",
-			    "INSTALLSITEMAN3DIR=$Packg::LENV{MANDIR}/man3",
+			    "PREFIX=$LENV{PREFIX}", 
+			    "INSTALLSITEBIN=$LENV{BINDIR}",
+			    "INSTALLSITESCRIPT=$LENV{BINDIR}",
+			    "INSTALLSITEMAN1DIR=$LENV{MANDIR}/man1",
+			    "INSTALLSITEMAN3DIR=$LENV{MANDIR}/man3",
 			    ]
 		); 
 }
