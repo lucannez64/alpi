@@ -322,7 +322,9 @@ Packg::register( { NAME        => 'frmg',
 				    'Data-Compare' => 1,
 				    'Parse-RecDescent' => 1,
 				    'pkg-config' => 1,
+				    # delete the following deps when release > 1.0.3
 				    'Getopt-Mixed' => 1,
+				    'Clone' => 1,
 				   },
 		   VERSION     => ["1.0.2", "pkg-config", "--modversion frmg"],
 	       });
@@ -388,7 +390,7 @@ Packg::register( { NAME        => 'alexina-tools',
 Packg::register( { NAME        => 'lefff',
 		   DESC        => 'A French Morphological and Syntactic Lexicon',
 		   TYPE        => $autotools,		   		   
-		   FTP         => "https://gforge.inria.fr/frs/download.php/3782/lefff-2.5.5.tar.gz",
+		   FTP         => "$atollftp/TAG/lefff-2.5.tar.gz",
 		   SVN         => "$atollsvn/alexina/lefff/trunk",
 		   PRIVATE     => 1,
 		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools"],
@@ -423,9 +425,6 @@ Packg::register( { NAME        => 'syntax',
 		   FTP         => "https://gforge.inria.fr/frs/download.php/2337/syntax-core-6.0b2.tar.gz",
 		   SVN         => "$atollsvn/syntax/trunk",
 		   PROJECT     => 'syntax',
-		   INSTALLED   => ["lib/syntax/libsx.a",
-				   "include/syntax",
-				   "share/syntax"],
  	       });
 
 
@@ -625,13 +624,22 @@ Packg::register( { NAME        => 'XML-Parser',
 		   VERSION     => ["2.34", "XML::Parser"],
 	       });
 
-## will disappear when new release of frmg !
+
+## these will disappear when new release of frmg !
 Packg::register( { NAME        => 'Getopt-Mixed',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/C/CJ/CJM/Getopt-Mixed-1.10.tar.gz',
 		   VERSION     => ["1.09", "Getopt::Mixed"],
+	       });
+
+Packg::register( { NAME        => 'Clone',
+		   DESC        => '',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/R/RD/RDF/Clone-0.28.tar.gz',
+		   VERSION     => ["0.27", "Clone"],
 	       });
 
 # ALPI dependencies (if script is run by developper)
