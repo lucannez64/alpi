@@ -34,33 +34,7 @@ my $config = AppConfig->new(
 			    "test!"             => {DEFAULT => 0},
                            );
 
-## which revision or version
-my $revconfig = AppConfig->new(
-			       "DyALog=s"               => {DEFAULT => ''},
-			       "dyalog-sqlite=s"        => {DEFAULT => ''},
-			       "dyalog-xml=s"           => {DEFAULT => ''},
-
-			       "lexed=s"                => {DEFAULT => ''},
-			       "sxpipe=s"               => {DEFAULT => ''},
-			       "Lingua-Features=s"      => {DEFAULT => ''},
-			       "forest_utils=s"         => {DEFAULT => ''},
-			       "parserd=s"              => {DEFAULT => ''},
-
-			       "mgcomp=s"               => {DEFAULT => ''},
-			       "mgtools=s"              => {DEFAULT => ''},
-			       "frmg=s"                 => {DEFAULT => ''},
-			       "biomg=s"                => {DEFAULT => ''},
-
-			       "alexina-tools=s"        => {DEFAULT => ''},
-			       "lefff=s"                => {DEFAULT => ''},
-			       "lefff-frmg=s"           => {DEFAULT => ''},
-			       "tag_utils=s"            => {DEFAULT => ''},
-
-			       "syntax=s"               => {DEFAULT => ''},
-		       );
-
 my $conffile = 'alpi.conf';
-my $revconffile = 'rev.conf';
 my @SAVEDARGS=@ARGV;
 
 if (@ARGV && $ARGV[0] =~ m/^--config/) {
@@ -69,24 +43,12 @@ if (@ARGV && $ARGV[0] =~ m/^--config/) {
     print STDERR "USING config file $conffile\n";
 }
 
-if (@ARGV && $ARGV[0] =~ m/^--revconfig/) {
-    shift @ARGV;
-    $revconffile = shift @ARGV;
-    print STDERR "USING config file $revconffile\n";
-}
-
 if (-r $conffile) {
     $config->file("$conffile")
 	|| die "can't open or process configuration file $conffile";
 }
 
-if (-r $revconffile) {
-    $revconfig->file("$revconffile")
-	|| die "can't open or process configuration file $revconffile";
-}
-
 $config->args();
-$revconfig->args();
 
 ## check a few options
 # test if 64b
@@ -109,7 +71,6 @@ elsif ($config->user eq 'root'){
 if ($config->group eq '') {
     $config->set('group', (`groups` =~ m/^(\w+)/));
 }
-$config->set('ftp', 0) if ($config->gforge_user ne '');
 
 my $prefix      = $config->prefix;
 my $src         = "$prefix/src";
@@ -701,6 +662,21 @@ Packg::register( { NAME        => 'automake',
 #################################################################
 
 my @packages = @{$config->package};
+##todo get revision numbers
+if (@packages) {
+    foreach my $pkg (@packages) {
+	
+	if (($pkg, my $rev) = $pkg =~ m/(\S*)\-r(\d*)$/ ) {
+	    $Packg::package_list{$pkg}->{REVISION} = $rev;
+	    ## if user forgot to mention svn=anonymous
+	    $config->set('svn', 'anonymous');
+	}
+    }
+
+}
+
+$config->set('ftp', 0) if ($config->svn ne '');
+
 @packages = sort keys(%Packg::package_list) unless (@packages);
 
 # if machine is 64b and DyALog is installed, activate 32b emulation
@@ -824,13 +800,6 @@ if ($config->run) {
     check_alpage_dep() if ($config->gforge_user);
     emit_setenv_script();
     update();
-
-    if ($config->rev) {
-	chdir $src;
-	open(FILE, ">versions.log") or die "can't open file: $!";
-	printf(FILE "@Packg::version");
-	close(FILE);
-    }
 
     #verbose("\n**** Please type 'source $setenv_script' before using the packages");
     system("source $setenv_script");
@@ -1002,8 +971,6 @@ sub new
     # store revision number if present in rev.conf
     if (!$self->{NONLOCALDEP}){
 	my $name = $self->{NAME};
-	## todo
-	$self->{REVISION} = $revconfig->$name if ($revconfig->$name);
     }
 
     return $self;
@@ -1444,8 +1411,6 @@ sub autoreconf
 {
     my $self = shift;
 
-    Packg::verbose "in autoreconf";
-
     # DyALog has incompatibility with autoconf < 2.60
     # _AC_SRCDIRS replaced by _AC_SRCPATHS in configure.ac
     if($self->{NAME} eq 'DyALog' && $Packg::package_list{autoconf}->version < 2.60) {
@@ -1663,8 +1628,6 @@ because B<alpi> does not explicitly mention them !
   	 
 =item --config=F<file>                  (to read a specific config file [default F<alpi.conf>]) 	 
 
-=item --revconfig=F<file>               (to download specific svn revisions [default F<rev.conf>])
-
 =item --prefix=F<path>                  [default F</home/toto/exportbuild>] 	 
   	 
 =item --vardir=F<path>                  [default F</tmp/toto/exportbuild>] 	 
@@ -1799,6 +1762,19 @@ Examples:
 
     ./alpi --package=DyALog
     ./alpi --pkg=DyALog --pkg=frmg
+
+To install a special revision of the Subversion repository for a 
+package, type:
+
+    ./alpi --pkg=<package name>-r<revision number>
+
+For example, get revision 1144 of package lexed:
+
+    ./alpi --pkg=lexed-r1144 --svn=mylogin
+    ./alpi --pkg=lexed-r1144
+
+Note that if you have a GForge account and forget to provide it, the 
+checkout will be anonymous.
 
 =head2 --skip_pkg
 
