@@ -675,6 +675,7 @@ if (@packages) {
     foreach my $pkg (@packages) {
 	
 	if (($pkg, my $rev) = $pkg =~ m/(\S*)\-r(\d*)$/ ) {
+	    print "dans if";
 	    $Packg::package_list{$pkg}->{REVISION} = $rev;
 	    ## if user forgot to mention svn=anonymous
 	    $config->set('svn', 'anonymous');
