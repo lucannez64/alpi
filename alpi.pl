@@ -359,6 +359,7 @@ Packg::register( { NAME        => 'frmg',
 				    'Data-Compare' => 1,
 				    'Parse-RecDescent' => 1,
 				    'pkg-config' => 1,
+				    'Getopt-Mixed' => 1,
 				   },
 		   VERSION     => ["1.0.2", "pkg-config", "--modversion frmg"],
 	       });
@@ -533,7 +534,7 @@ Packg::register( { NAME        => 'DBI',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TI/TIMB/DBI-1.602.tar.gz',
-		   VERSION     => ["1.59", "DBI"],
+		   VERSION     => ["1.57", "DBI"],
 	       });
 
 Packg::register( { NAME        => 'Data-Dumper',
@@ -663,7 +664,7 @@ Packg::register( { NAME        => 'Getopt-Mixed',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/~cjm/Getopt-Mixed-1.10/lib/Getopt/Mixed.pm',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/C/CJ/CJM/Getopt-Mixed-1.10.tar.gz',
 		   VERSION     => ["1.09", "Getopt::Mixed"],
 	       });
 
