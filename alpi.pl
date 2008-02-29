@@ -21,6 +21,7 @@ my $config = AppConfig->new(
 			    "user|u=s"          => {DEFAULT => ''},
 			    "group|g=s"         => {DEFAULT => ''},
 			    "gforge_user|gf|svn=s"  => {DEFAULT => ''},
+			    "ftp!"              => {DEFAULT => 1},
 			    "makedist=s@ "      => {DEFAULT => []},
 			    "force|f!"          => {DEFAULT => 0},
 			    "dependencies|dep!" => {DEFAULT => 0},
@@ -108,6 +109,7 @@ elsif ($config->user eq 'root'){
 if ($config->group eq '') {
     $config->set('group', (`groups` =~ m/^(\w+)/));
 }
+$config->set('ftp', 0) if ($config->gforge_user ne '');
 
 my $prefix      = $config->prefix;
 my $src         = "$prefix/src";
@@ -268,7 +270,7 @@ Packg::register( { NAME        => 'Lingua-Features',
 		   DEPEND      => {'XML-Generator' => 1,
 				   'Tie-IxHash' => 1,
 				   'List-Compare' => 1, },
-		   VERSION     => ["0.03", "Lingua::Features"],
+		   VERSION     => ["0.3", "Lingua::Features"],
 	       });
 
 Packg::register( { NAME        => 'forest_utils',
@@ -419,6 +421,7 @@ Packg::register( { NAME        => 'alexina-tools',
 		   SVN         => "$atollsvn/alexina/alexina-tools/trunk",
 		   PRIVATE     => 1,
 		   PROJECT     => 'Alexina',
+		   #INSTALLED   => ["share/alexina-tools",]
 	           });
 
 Packg::register( { NAME        => 'lefff',
@@ -607,13 +610,15 @@ Packg::register( { NAME        => 'Parse-RecDescent',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCONWAY/Parse-RecDescent-v1.95.1.tar.gz',
-		   VERSION     => ["1.94", "Parse::RecDescent"],
+		   ## todo: find other way to check version
+		   #VERSION     => ["1.94", "Parse::RecDescent"],
 	       });
 Packg::register( { NAME        => 'Parse-Yapp',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/F/FD/FDESAR/Parse-Yapp-1.05.tar.gz',
+		   ## todo: find other way to check version
 		   #VERSION     => ["0.38", "Parse::Yapp"],
 	       });
 Packg::register( { NAME        => 'Term-Report',
@@ -1054,7 +1059,7 @@ sub cmd
 
 ############################################
 # Purpose    : fetch tar.gz from ftp
-# Returns    : 1 if new revision was retrieved
+# Returns    : 1 if new release was retrieved
 
 sub fetch_from_ftp {
     my $self = shift;
@@ -1292,7 +1297,7 @@ sub uptodate
 {
     my $self = shift;
 
-    return 0 if ($config->force && !$self->{NONLOCALDEP} ||
+    return 0 if ($config->force ||
 	(!exists $self->{VERSION} && !exists $self->{INSTALLED}));
 
     # check version
@@ -1383,7 +1388,7 @@ sub update
 	return if ($pkg && $self->{NAME} eq $pkg);
     }
 
-    return if ($self->{UPDATED} || ($self->{NONLOCALDEP} && $self->uptodate));
+    return if ($self->{UPDATED} || (($config->ftp || !$self->{SVN}) && $self->uptodate));
 
     $self->update_depend() unless ($config->skip_dep); # update dependencies first
 
@@ -1416,7 +1421,6 @@ sub update
 sub makedist
 {
     my $self = shift;
-    Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";    
     chdir $config->prefix."/src/".$self->{NAME};
     $self->cmd( msg => "make dist", cmd => 'make', options => ['distcheck']);
     verbose "done";
