@@ -673,7 +673,7 @@ Packg::register( { NAME        => 'automake',
 		   ALPAGEDEP   => 1,
  		   NONLOCALDEP => 1,
 		   TYPE        => '',
- 		   VERSION     => ["1.9", "automake", "--version"],
+ 		   VERSION     => ["1.10", "automake", "--version"],
  	       });
 
 
@@ -685,7 +685,6 @@ if (@packages) {
     foreach my $pkg (@packages) {
 	if ((my ($name, $rev)) = $pkg =~ m/(\S*)\-r(\d*)$/ ) {
 	    $pkg = $name;
-	    print "dans if";
 	    $Packg::package_list{$pkg}->{REVISION} = $rev;
 	    ## if user forgot to mention svn=anonymous
 	    $config->set('svn', 'anonymous');
@@ -1282,7 +1281,7 @@ sub uptodate
 {
     my $self = shift;
 
-    return 0 if ($config->force ||
+    return 0 if (($config->force && !$self->{ALPAGEDEP}) ||
 	(!exists $self->{VERSION} && !exists $self->{INSTALLED}));
 
     # check version
