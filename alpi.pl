@@ -12,15 +12,15 @@ my $config = AppConfig->new(
 			    "aclocal=f"         => {DEFAULT => "aclocal-1.9"},
 			    "archive=f"         => {DEFAULT => "frmgchain"},
 			    "package|pkg=s@ "   => {DEFAULT => []},
-			    "skip_pkg=s@ "      => {DEFAULT => []},
-			    "skipdep|skip_dep!" => {DEFAULT => 0},
+			    "skippkg=s@  "      => {DEFAULT => []},
+			    "skipdep!"          => {DEFAULT => 0},
 			    "vardir=f"          => {DEFAULT => ''},
 			    "run!"              => {DEFAULT => 1},
 			    "linux32!"          => {DEFAULT => 0},
 			    "port|p=s"          => {DEFAULT => 9043},
 			    "user|u=s"          => {DEFAULT => ''},
 			    "group|g=s"         => {DEFAULT => ''},
-			    "gforge_user|gf|svn=s"  => {DEFAULT => ''},
+			    "gf|svn=s"          => {DEFAULT => ''},
 			    "ftp!"              => {DEFAULT => 1},
 			    "makedist=s@ "      => {DEFAULT => []},
 			    "force|f!"          => {DEFAULT => 0},
@@ -744,7 +744,7 @@ sub print_nonlocaldep {
 	my $pkg = $Packg::package_list{$package};
 	
 	next if ($pkg->{DEPCHECK});
-	next if ($pkg->{ALPAGEDEP} && !$config->gforge_user);
+	next if ($pkg->{ALPAGEDEP} && !$config->svn);
 
 	print_nonlocaldep( keys %{$pkg->{DEPEND}} ) if $pkg->{DEPEND};
 
@@ -814,7 +814,7 @@ sub check_alpage_dep {
 # Purpose    : Run installation
 
 if ($config->run) {
-    check_alpage_dep() if ($config->gforge_user);
+    check_alpage_dep() if ($config->svn);
     emit_setenv_script();
     update();
 
@@ -1095,7 +1095,7 @@ sub fetch_from_ftp {
 
 sub fetch_from_svn {
     my $self = shift;
-    my $dev = $config->gforge_user;
+    my $dev = $config->svn;
 
     # revision: number specified by the developper or last revision (HEAD)
     my $rev = '-r';
@@ -1171,8 +1171,8 @@ sub download
 
     chdir $config->prefix."/src/";
 
-    if ($config->gforge_user && $self->{SVN} 
-	&& !(exists $self->{PRIVATE} && $config->gforge_user eq 'anonymous')
+    if ($config->svn && $self->{SVN} 
+	&& !(exists $self->{PRIVATE} && $config->svn eq 'anonymous')
 	){
 	return $self->fetch_from_svn;
     }
@@ -1368,13 +1368,13 @@ sub update
 {
     my $self = shift;
 
-    foreach my $pkg (@{$config->skip_pkg}) {
+    foreach my $pkg (@{$config->skippkg}) {
 	return if ($pkg && $self->{NAME} eq $pkg);
     }
 
     return if ($self->{UPDATED} || (($config->ftp || !$self->{SVN}) && $self->uptodate));
 
-    $self->update_depend() unless ($config->skip_dep); # update dependencies first
+    $self->update_depend() unless ($config->skipdep); # update dependencies first
 
     Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
     # eventual error flag from previous install
@@ -1477,10 +1477,10 @@ sub configure
 
 sub create_make {
     my $self = shift;
-    $self->autoreconf() if ($config->gforge_user && $self->{SVN});
+    $self->autoreconf() if ($config->svn && $self->{SVN});
     
     # change .pl files date (DyALog being bootstrapped)
-    if ($self->{NAME} eq 'DyALog' && $config->gforge_user ne '') {
+    if ($self->{NAME} eq 'DyALog' && $config->svn ne '') {
 	my $time = time() - 120;
 	my @pl_files = glob ("Compiler/*.pl");
 	utime($time,$time,@pl_files);
@@ -1659,9 +1659,9 @@ because B<alpi> does not explicitly mention them !
   	 
 =item --package|pkg=<package>        (to download a specific package)
 
-=item --skip_pkg=<package>           (to skip installation of specified package)
+=item --skippkg=<package>           (to skip installation of specified package)
 
-=item --skip_dep=<package>            (to skip installation of all dependencies)
+=item --skipdep=<package>            (to skip installation of all dependencies)
   	 
 =item --linux32                      (to force 32bit emulation mode on 64bit machines) 	 
   	 
@@ -1793,11 +1793,11 @@ For example, get revision 1144 of package lexed:
 Note that if you have a GForge account and forget to provide it, the 
 checkout will be anonymous.
 
-=head2 --skip_pkg
+=head2 --skippkg
 
 You can specify which packages you don't want to be installed.
 
-    ./alpi --skip_pkg=biomg
+    ./alpi --skippkg=biomg
 
 
 =head2 --linux32
