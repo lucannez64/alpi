@@ -570,6 +570,7 @@ Packg::register( { NAME        => 'Parse-RecDescent',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCONWAY/Parse-RecDescent-v1.95.1.tar.gz',
+		   DEPEND      => { 'version' => 1 },
 		   ## todo: find other way to check version
 		   #VERSION     => ["1.94", "Parse::RecDescent"],
 	       });
@@ -602,6 +603,15 @@ Packg::register( { NAME        => 'Time-HiRes',
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JH/JHI/Time-HiRes-1.9712.tar.gz',
 		   VERSION     => ["1.86", "Time::HiRes"],
 	       });
+
+Packg::register( { NAME        => 'version',
+		   DESC        => '',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPEACOCK/version-0.74.tar.gz',
+		   VERSION     => ["0.7203", "version"],
+	       });
+
 Packg::register( { NAME        => 'XML-Generator',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
