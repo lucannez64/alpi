@@ -40,6 +40,7 @@ Les difficultés ont été présentées au Japon par la Commission.
 Les grandes usines appartiennent à l'industrie.
 
 ## 2. Propositions subordonnées complétives
+## 29
 
 Le Conseil dit à la Commission que le Japon analysera les propositions.
 L'Europe espère que le marché national améliorera l'influence de la Commission.
@@ -79,22 +80,17 @@ Les mesures que l'industrie a prises n'ont malheureusement pas renversé la tenda
 Le Conseil qui présente le projet refuse le programme.
 Les Européens poursuivent des programmes qui présentent des problèmes nouveaux.
 Les éléments nouveaux n'avaient pas été comparés aux programmes que la Commission avait améliorés.
-La Commission qui a entamé d'importants travaux rencontre des difficultés à renverser cette tendance.
 L'ordinateur permet un développement technologique que l'industrie attend.
 Malheureusement, les mesures qui ont été prises par l'industrie n'ont pas renversé la tendance.
 Le Japon par lequel l'Europe sait que les mesures sont acceptées prospère.
 L'entreprise dont la Commission a acheté des ordinateurs prospère.
 Le pays où les entreprises fabriquent des ordinateurs prospère.
-Les mesures que la Commission a proposé que le Conseil prenne sont acceptées.
 L'entreprise que l'Europe veut contrôler fabrique des ordinateurs.
-Le pays dans lequel la Commission veut que les entreprises fabriquent des ordinateurs prospère.
 Le pays dont les entreprises fabriquent des ordinateurs a proposé ce projet.
 Le pays dans lequel la Commission veut organiser la réunion prospère.
-Les entreprises dans lesquelles le Japon veut que la Commission accepte que l'Europe investisse fabriquent des ordinateurs.
 L'entreprise qui fabrique des ordinateurs prospère.
 Les entreprises que l'Europe contrôle fabriquent des ordinateurs.
 Le Japon par qui les mesures sont acceptées prospère.
-Le Japon par qui l'Europe sait que les mesures sont acceptées prospère.
 Les problèmes qui ont été analysés par l'entreprise seront présentés au Conseil.
 Pierre dénonce l'ascendant que Jean semble prendre sur Marie.
 Pierre raconte l'agression qui a été commise par Jean contre Marie.
@@ -102,10 +98,9 @@ Pierre raconte l'agression contre Marie qui a été commise par Jean.
 Pierre raconte l'agression qui a été commise contre Marie.
 Pierre raconte l'agression que Jean a commise contre Marie.
 Pierre dénonce l'agression que Jean propose de commettre contre Marie.
-La Commission, qui a entamé d'importants travaux, rencontre des difficultés à renverser cette tendance.
 
 ## 4. Propositions subordonnées participiales
-## 87
+## 81
 
 La Commission ayant abandonné la proposition, le Conseil a refusé le projet.
 La Commission ayant abandonné la proposition, le projet a été refusé.
@@ -127,7 +122,7 @@ Ayant été abandonnée, la proposition améliorera la tendance.
 Ayant été abandonnée par la Commission, la proposition a été refusée.
 
 ## 5. Propositions subordonnées circonstancielles
-## 105
+## 99
 
 Bien que le Japon entame un nouveau programme technologique, de nombreux projets de recherche seront engagés.
 Bien que le problème ait été analysé, la Commission n'a pas pris les décisions nécessaires.
@@ -144,7 +139,7 @@ Bien qu'ayant connu le projet, la Commission a refusé de collaborer.
 L'entreprise maintient la décision, bien que l'objectif soit atteint.
 
 ## 6. Propositions réduites de complétives ou de subordonnées circonstancielles
-## 118
+## 112
 
 Les entreprises européennes prennent l'initiative de rencontrer le Japon.
 La Commission a engagé l'industrie à prendre des mesures.
@@ -156,7 +151,6 @@ Le Conseil a refusé à la Commission de engager une collaboration avec le Japon.
 Le Conseil prendra la décision de rencontrer les entreprises.
 La réaction de la Commission permet à l'industrie européenne d'améliorer le développement.
 L'industrie a amélioré la production électronique pour ne pas retrouver les problèmes.
-La Commission a engagé l'industrie à prendre des mesures.
 L'industrie essaie de prendre en charge le financement.
 La Commission est parvenue à prendre des mesures.
 Le programme arrive à traiter le problème.
@@ -175,7 +169,6 @@ La Commission veut prendre des mesures.
 La Commission propose à l'industrie de prendre en charge le financement.
 Qui semble vouloir produire des ordinateurs ?
 Qu'est-ce que le Japon semble vouloir produire ?
-L'entreprise que l'Europe veut contrôler fabrique des ordinateurs.
 Les nouvelles initiatives permettent aux usines de maintenir la production.
 Ce document ne permet pas de poursuivre le développement des programmes.
 Jean veut faire une estimation des dégâts.
@@ -183,22 +176,15 @@ Jean promet à Luc de garder un ascendant sur Marie.
 La Commission a adopté la proposition dans le but d'élaborer un programme.
 
 ## 7. Phrases à verbe support
-## 153
+## 145
 
 Les initiatives que les États Unis ont prises font partie d'un nouveau programme.
 L'industrie européenne prend conscience de cette situation depuis un certain temps.
-Les mesures que l'industrie a prises n'ont malheureusement pas renversé cette tendance.
 Les entreprises ont proposé l'élaboration d'un programme de coopération de grande envergure.
-Les entreprises prennent l'initiative que la Commission a proposée.
-Les entreprises européennes prennent l'initiative de rencontrer le Japon.
-Le développement des entreprises présente un intérêt économique.
-Le projet que la Commission propose présente un grand intérêt.
 Le Japon, l'Europe et de nombreux pays prennent de nouvelles initiatives industrielles.
 Le Conseil prendra une décision.
 L'entreprise n'a pas maintenu la décision bien que l'objectif ait été atteint.
-Les mesures que l'industrie a prises ont renversé cette tendance.
 Le Conseil n'a pas fait la proposition nécessaire.
-Les mesures que l'industrie a prises n'ont malheureusement pas renversé la tendance.
 La décision n'a pas été prise.
 La Commission n'a pas pris la décision de poursuivre la recherche.
 Le Conseil a pris une décision.
@@ -211,19 +197,13 @@ La Commission qui a entamé d'importants travaux rencontre des difficultés à renv
 Le Conseil prendra des mesures contre les difficultés des entreprises.
 La Commission a élaboré un programme à long terme au sujet de l'intérêt économique de cette proposition.
 Le Japon, la France et d'autres pays ont déjà pris de nouvelles initiatives dans le domaine de la recherche scientifique.
-Le Japon a renversé cette tendance parce que la Commission a pris des mesures.
 Une fois élue, la Commission élaborera un programme.
 Bien qu'ayant élaboré un nouveau programme, la Commission n'a pas été élue.
 Bien qu'ayant été formulée, la proposition n'a pas été adoptée.
-La Commission a adopté la proposition dans le but que le Conseil élabore un programme.
-La Commission a adopté la proposition dans le but d'élaborer un programme.
-La Commission a adopté la proposition dans le but d'une élaboration d'un programme.
 Le Japon a renversé la tendance après avoir pris des mesures.
-Jean a pris des initiatives au moment du départ de Marie.
 Le Japon essaie une collaboration avec le marché européen.
 L'Europe fait des progrès technologiques.
 Malheureusement, la Commission prend des mesures importantes.
-Bien que le Japon développe une nouvelle production technologique, un important retard a été pris.
 Une estimation des dégâts a été faite par Jean.
 Une estimation des dégâts a été faite.
 Jean multiplie les agressions contre Marie.
@@ -234,14 +214,13 @@ Une agression a été commise contre Marie par Jean.
 Une agression contre Marie a été commise par Jean.
 Jean a fait une estimation des dégâts.
 Jean a un ascendant sur Marie.
-Jean veut faire une estimation des dégâts.
 Jean a un ascendant déplorable sur Marie.
 Jean a un ascendant sur Marie depuis dix ans.
 Jean a un ascendant déplorable sur Marie depuis dix ans.
 L'agression que Luc raconte a été commise contre Marie.
 
 ## 8. La modalité
-## 207
+## 185
 
 Marie semble actuellement pouvoir fabriquer un ordinateur.
 Marie fabriquerait un ordinateur.
@@ -256,8 +235,6 @@ Marie peut être malade.
 Marie pourrait être malade.
 Marie semble fabriquer un ordinateur.
 Marie veut bien fabriquer un ordinateur.
-Qui semble vouloir produire des ordinateurs ?
-Qu'est-ce que le Japon semble vouloir produire ?
 Le Japon semble produire les ordinateurs.
 L'Europe sait ce que le Japon semble produire.
 La Commission sait ce que l'Europe veut que le Japon produise.
@@ -269,9 +246,8 @@ Une estimation semble avoir été faite.
 Une estimation des dégâts semble avoir été faite.
 
 ## 9. La négation
-## 231
+## 207
 
-Les mesures que l'industrie a prises n'ont malheureusement pas renversé la tendance.
 Aucune décision ne peut être prise.
 Luc ne vend pas les usines parce que Marie ne veut pas acheter un avion.
 Le Conseil ne semble pas adopter cette proposition.
@@ -284,7 +260,6 @@ Rien n'a pu être amélioré.
 La recherche n'améliore rien.
 La recherche n'a rien amélioré.
 Aucun projet n'a été adopté.
-L'industrie a amélioré la production électronique pour ne pas retrouver les problèmes.
 La nouvelle technologie a tendance à ne pas être économique.
 Luc n'a pas acheté beaucoup de avions.
 La Commission dit que le Conseil n'a pas adopté cette proposition.
@@ -296,10 +271,10 @@ La recherche ne améliore pas le projet.
 Les difficultés n'ont pas été présentées au Japon par la Commission.
 Le marché n'a malheureusement pas été analysé dans ce document.
 Malheureusement, l'industrie ne permet pas des mesures contre cette entreprise électronique.
-Ce document ne permet pas de poursuivre le développement des programmes.
 
 
 ## 10. Phrases comparatives
+## 230
 
 Jean grandit moins rapidement que Marie.
 Luc est petit comme Marie.
@@ -316,32 +291,26 @@ Jean vend des ordinateurs à la France aussi souvent que Luc achète des avions à 
 Jean grandit comme Luc.
 
 ## 11. La coordination
-## 270
+## 243
 
 Ces technologies incluent l'électronique, la bureautique, l'informatique et les télécommunications.
 L'électronique, la bureautique, l'automatisation des usines et les télécommunications font partie de ces technologies.
 L'électronique et les télécommunications améliorent la production.
-Le Japon, l'Europe et de nombreux pays prennent de nouvelles initiatives industrielles.
 Le marché industriel et technologique analyse les objectifs européens.
 De telles technologies incluent l'électronique, la bureautique, l'automatisation des usines et les télécommunications.
-Le Japon, la France et d'autres pays ont déjà pris de nouvelles initiatives dans le domaine de la recherche scientifique.
 Les grandes difficultés technologiques et économiques ont été présentées à la Commission.
 Les Européens poursuivent des programmes qui présentent des problèmes nouveaux et importants.
 
 ## 12. Les transconstructionnels
-## 279
+## 250
 
-Les mesures que l'industrie a prises n'ont malheureusement pas renversé cette tendance.
 Malheureusement, l'industrie s'attendait au développement de l'informatique.
 Heureusement, la Commission fait partie du programme européen.
 Malheureusement, des ordinateurs améliorent le marché national.
 Malheureusement les mesures qui ont été prises par l'industrie n'ont pas renversé la tendance.
-Le marché n'a malheureusement pas été analysé dans ce document.
-Malheureusement, l'industrie ne permet pas des mesures contre cette entreprise électronique.
-Malheureusement, la Commission prend des mesures importantes.
 
 ## 13. La détermination
-## 287
+## 254
 
 Les trois livres furent refusés.
 Mes trois livres furent refusés.
@@ -352,54 +321,29 @@ La Commission attend mon estimation du programme.
 La Commission contrôle mon entreprise.
 
 ## 14. La complémentation des noms
-## 294
+## 261
 
 L'Europe a pris un beau retard dans le domaine des applications industrielles des technologies de pointe.
-Les entreprises ont proposé l'élaboration d'un programme de coopération de grande envergure.
-La réaction de la Commission permet à l'industrie européenne d'améliorer le développement.
-La Commission attend une réaction au sujet du programme.
-L'Europe espère que le marché national améliorera l'influence de la commission.
 Malheureusement l'industrie s'attendait au développement de l'informatique.
-La Commission a élaboré un programme à long terme au sujet de l'intérêt économique de cette proposition.
 Le Japon, les Etats-Unis et d'autres pays ont déjà pris de nouvelles initiatives dans le domaine de la recherche scientifique.
 La France constate la division de la Commission.
-La Commission formulera le programme à condition d'une adoption de la proposition.
-La Commission a adopté la proposition dans le but d'une élaboration d'un programme.
-Jean a pris des initiatives au moment du départ de Marie.
 Le Japon entame la production de documents technologiques.
 La production des entreprises est un élément nécessaire du développement européen.
-Les grandes difficultés technologiques et économiques ont été présentées à la Commission.
-Ce document ne permet pas de poursuivre le développement des programmes.
 La collaboration de l'industrie avec la Commission est une nouvelle tendance.
-Bien que le Japon développe une nouvelle production technologique, un important retard a été pris.
 Pierre a raconté l'agression de Jean contre Marie.
 La Commission, qui a entamé d'importants travaux, rencontre des difficultés à renverser cette tendance.
 
 ## 15. La co-indexation : enchâssements non bornés
-## 314
+## 270
 
-Le Japon par lequel l'Europe sait que les mesures sont acceptées prospère.
-Les mesures que la Commission a proposé que le Conseil prenne sont acceptées.
-Le pays dans lequel la Commission veut que les entreprises fabriquent des ordinateurs prospère.
-Les entreprises dans lesquelles le Japon veut que la Commission accepte que l'Europe investisse fabriquent des ordinateurs.
-Le Japon par qui l'Europe sait que les mesures sont acceptées prospère.
-La Commission sait ce que l'Europe veut que le Japon produise.
 Qu'est-ce que l'Europe produit ?
 Qui semble produire des ordinateurs ?
-Qui semble vouloir produire des ordinateurs ?
-Qu'est-ce que le Japon semble vouloir produire ?
 L'Europe sait quels ordinateurs la Commission veut que le Japon produise.
 Par quel hasard est-ce que l'Europe sait que les mesures sont acceptées ?
 À quelles entreprises est-ce que l'Europe a proposé de produire des ordinateurs ?
 
 ## 16. Phrases interrogatives
-## 327
+## 275
 
 Qui produit des ordinateurs ?
-Qu'est-ce que l'Europe produit ?
-Qui semble produire des ordinateurs ?
-Qui semble vouloir produire des ordinateurs ?
-Qu'est-ce que le Japon semble vouloir produire ?
-L'Europe sait quels ordinateurs la Commission veut que le Japon produise.
 Par quel hasard est-ce que l'Europe sait que les mesures sont acceptées.
-À quelles entreprises est-ce que l'Europe a proposé de produire des ordinateurs ?
