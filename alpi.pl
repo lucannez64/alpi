@@ -689,7 +689,7 @@ if (@packages) {
 	    $pkg = $name;
 	    $Packg::package_list{$pkg}->{REVISION} = $rev;
 	    ## if user forgot to mention svn=anonymous
-	    $config->set('svn', 'anonymous');
+	    $config->set('svn', 'anonymous') unless $config->svn;
 	}
     }
 }
