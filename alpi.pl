@@ -17,7 +17,7 @@ my $config = AppConfig->new(
 			    "vardir=f"          => {DEFAULT => ''},
 			    "run!"              => {DEFAULT => 1},
 			    "linux32!"          => {DEFAULT => 0},
-			    "port|p=s"          => {DEFAULT => 9043},
+			    "port|p=s"          => {DEFAULT => 8999},
 			    "user|u=s"          => {DEFAULT => ''},
 			    "group|g=s"         => {DEFAULT => ''},
 			    "gf|svn=s"          => {DEFAULT => ''},
@@ -195,7 +195,7 @@ Packg::register( { NAME        => 'dyalog-sqlite',
 Packg::register( { NAME        => 'sxpipe',
 		   DESC        => 'a pre-parsing chain for French including segmentation, spelling corrections, lexicon lookup, named entities detections...',
 		   TYPE        => $autotools,
-		   FTP         => 'https://gforge.inria.fr/frs/download.php/4214/sxpipe-2.0b.tar.gz',
+		   FTP         => 'http://alpage.inria.fr/~cabrera/download/sxpipe-2.0b.tar.gz',
 		   SVN         => "$atollsvn/lingwb/sxpipe/trunk",
 		   PROJECT     => $lingwb,
 		   DEPEND      => { 'syntax'          => 1,
@@ -371,7 +371,7 @@ Packg::register( { NAME        => 'tag_utils',
 
 Packg::register( { NAME        => 'alexina-tools',
 		   TYPE        => $autotools,
-		   FTP         => "https://gforge.inria.fr/frs/download.php/4212/alexina-tools-1.2.tar.gz",
+		   FTP         => "http://alpage.inria.fr/~cabrera/download/alexina-tools-1.2.tar.gz",
 		   SVN         => "$atollsvn/alexina/alexina-tools/trunk",
 		   PRIVATE     => 1,
 		   PROJECT     => 'Alexina',
@@ -381,7 +381,7 @@ Packg::register( { NAME        => 'alexina-tools',
 Packg::register( { NAME        => 'lefff',
 		   DESC        => 'A French Morphological and Syntactic Lexicon',
 		   TYPE        => $autotools,		   		   
-		   FTP         => "https://gforge.inria.fr/frs/download.php/4213/lefff-3.0b.tar.gz",
+		   FTP         => "http://alpage.inria.fr/~cabrera/download/lefff-3.0b.tar.gz",
 		   SVN         => "$atollsvn/alexina/lefff/trunk",
 		   PRIVATE     => 1,
 		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools"],
@@ -411,7 +411,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 Packg::register( { NAME        => 'syntax',
 		   DESC        => "To compile tools that rely on SYNTAX",
  		   TYPE        => $autotools,
-		   FTP         => "https://gforge.inria.fr/frs/download.php/4211/syntax-6.0b3.tar.gz",
+		   FTP         => "http://alpage.inria.fr/~cabrera/download/syntax-6.0b3.tar.gz",
 		   SVN         => "$atollsvn/syntax/trunk",
 		   PROJECT     => 'syntax',
  	       });
@@ -1636,7 +1636,7 @@ because B<alpi> does not explicitly mention them !
   	 
 =item --vardir=F<path>                  [default F</tmp/toto/exportbuild>] 	 
   	 
-=item --port|p=<number>              [default 9043] 	 
+=item --port|p=<number>              [default 8999] 	 
   	 
 =item --user|u=<user>
 
