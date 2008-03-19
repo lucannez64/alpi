@@ -192,19 +192,10 @@ Packg::register( { NAME        => 'dyalog-sqlite',
 # project ALPAGE Linguistic Workbench
 #################################################################
 
-Packg::register( { NAME        => 'lexed',
-		   DESC        => 'A lexicon manager',
-		   TYPE        => $autotools,
-		   FTP         => "$atollftp/TAG/lexed-4.7.tar.gz",
-		   SVN         => "$atollsvn/lingwb/lexed/trunk",
-		   PROJECT     => $lingwb,
-		   VERSION     => ["4.7", "lexed-config", "--version"],
-	       });
-
 Packg::register( { NAME        => 'sxpipe',
 		   DESC        => 'a pre-parsing chain for French including segmentation, spelling corrections, lexicon lookup, named entities detections...',
 		   TYPE        => $autotools,
-		   FTP         => 'https://gforge.inria.fr/frs/download.php/2338/sxpipe-1.2.1.tar.gz',
+		   FTP         => 'https://gforge.inria.fr/frs/download.php/4214/sxpipe-2.0b.tar.gz',
 		   SVN         => "$atollsvn/lingwb/sxpipe/trunk",
 		   PROJECT     => $lingwb,
 		   DEPEND      => { 'syntax'          => 1,
@@ -380,7 +371,7 @@ Packg::register( { NAME        => 'tag_utils',
 
 Packg::register( { NAME        => 'alexina-tools',
 		   TYPE        => $autotools,
-		   FTP         => "$atollftp/TAG/alexina-tools-1.0.1.tar.gz",
+		   FTP         => "https://gforge.inria.fr/frs/download.php/4212/alexina-tools-1.2.tar.gz",
 		   SVN         => "$atollsvn/alexina/alexina-tools/trunk",
 		   PRIVATE     => 1,
 		   PROJECT     => 'Alexina',
@@ -390,13 +381,12 @@ Packg::register( { NAME        => 'alexina-tools',
 Packg::register( { NAME        => 'lefff',
 		   DESC        => 'A French Morphological and Syntactic Lexicon',
 		   TYPE        => $autotools,		   		   
-		   FTP         => "$atollftp/TAG/lefff-2.5.tar.gz",
+		   FTP         => "https://gforge.inria.fr/frs/download.php/4213/lefff-3.0b.tar.gz",
 		   SVN         => "$atollsvn/alexina/lefff/trunk",
 		   PRIVATE     => 1,
 		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools"],
 		   PROJECT     => 'Alexina',
 		   DEPEND      => { 'alexina-tools' => 1,
-				    lexed           => 1,
 				    },
 	           });
 
@@ -408,8 +398,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 		   PRIVATE     => 1,
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff"],
 		   PROJECT     => 'Alexina',
-		   DEPEND      => { lexed => 1,
-				    lefff => 1,
+		   DEPEND      => { lefff => 1,
 				    'pkg-config' => 1,
 				    },
 		   VERSION     => ["0.2", "pkg-config", "--modversion lefff-frmg"],
@@ -422,7 +411,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 Packg::register( { NAME        => 'syntax',
 		   DESC        => "To compile tools that rely on SYNTAX",
  		   TYPE        => $autotools,
-		   FTP         => "https://gforge.inria.fr/frs/download.php/2337/syntax-core-6.0b2.tar.gz",
+		   FTP         => "https://gforge.inria.fr/frs/download.php/4211/syntax-6.0b3.tar.gz",
 		   SVN         => "$atollsvn/syntax/trunk",
 		   PROJECT     => 'syntax',
  	       });
@@ -806,10 +795,6 @@ sub check_alpage_dep {
 	exit;
     }
 
-    if ($Packg::package_list{autoconf}->version < 2.60) {
-	my $lexed = $Packg::package_list{lexed};
-	$lexed->{REVISION} = '1076' unless $lexed->{REVISION};
-    }
 }
 
 ############################################
@@ -1787,10 +1772,10 @@ package, type:
 
     ./alpi --pkg=<package name>-r<revision number>
 
-For example, get revision 1144 of package lexed:
+For example, get revision 1144 of package sxpipe:
 
-    ./alpi --pkg=lexed-r1144 --svn=mylogin
-    ./alpi --pkg=lexed-r1144
+    ./alpi --pkg=sxpipe-r1144 --svn=mylogin
+    ./alpi --pkg=sxpipe-r1144
 
 Note that if you have a GForge account and forget to provide it, the 
 checkout will be anonymous.
@@ -1834,8 +1819,6 @@ developper.
 =item * dyalog-xml: A DyALog module to access LibXML
 
 =item * dyalog-sqlite: A DyALog module to access SQLITE3 databases
-
-=item * lexed: A lexicon manager
 
 =item * sxpipe: a pre-parsing chain for French
 
