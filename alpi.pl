@@ -32,6 +32,7 @@ my $config = AppConfig->new(
 			    "info|i!"           => {DEFAULT => 0},
 			    "log=s"             => {DEFAULT => 'alpi.log'},
 			    "test!"             => {DEFAULT => 0},
+    			    "date=s",
                            );
 
 my $conffile = 'alpi.conf';
@@ -683,6 +684,8 @@ if (@packages) {
     }
 }
 
+$config->set('svn', 'anonymous') if($config->date && !$config->svn);
+
 $config->set('ftp', 0) if ($config->svn ne '');
 
 @packages = sort keys(%Packg::package_list) unless (@packages);
@@ -1088,6 +1091,10 @@ sub fetch_from_svn {
     my $rev = '-r';
     if (exists $self->{REVISION}) {
 	$rev .= "$self->{REVISION}";
+    }
+    elsif ($config->date) {
+	my $date = $config->date;
+	$rev .= "{$date}";
     }
     else {
 	$rev .= 'HEAD';
@@ -1643,6 +1650,8 @@ because B<alpi> does not explicitly mention them !
 =item --group|g=<group>
   	 
 =item --svn=<gforge_login>           (to download sources from the svn repository on Gforge) 	 
+
+=item --date=<date>                  (date of Subversion repository)
   	 
 =item --package|pkg=<package>        (to download a specific package)
 
@@ -1758,6 +1767,23 @@ accesses the Subversion repository:
 
 The ssh-agent is started in the beginning of an X-session or a
 login session.
+
+=head2 --date
+
+Retrieve revisions of the sources at a specific date. This is the syntax:
+
+=over 4
+
+=item 2006-02-17 (Subversion assumes a time of 00:00)
+
+=item 20060217T1530
+
+=back
+
+    ./alpi --svn=toto --date=2006-02-17
+
+If you don't specify option svn, there will be an anonymous checkout.
+Option date is global (not package specific).
 
 =head2 --package|pkg
 
