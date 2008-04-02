@@ -479,7 +479,7 @@ Packg::register( { NAME        => 'Data-Compare',
 		   NONLOCALDEP => 1,
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCANTRELL/Data-Compare-1.18.tar.gz',
-		   VERSION     => ["0.17", "Data::Compare"],
+		   VERSION     => ["0.13", "Data::Compare"],
 	       });
 
 Packg::register( { NAME        => 'DBI',
@@ -633,7 +633,7 @@ Packg::register( { NAME        => 'Getopt-Mixed',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/C/CJ/CJM/Getopt-Mixed-1.10.tar.gz',
-		   VERSION     => ["1.09", "Getopt::Mixed"],
+		   VERSION     => ["1.08", "Getopt::Mixed"],
 	       });
 
 Packg::register( { NAME        => 'Clone',
