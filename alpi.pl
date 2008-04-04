@@ -9,7 +9,7 @@ our $VERSION = '1.0';
 my $config = AppConfig->new(
                             "verbose!"          => {DEFAULT => 1},
 			    "prefix=f"          => {DEFAULT => "$ENV{HOME}/exportbuild"},
-			    "aclocal=f"         => {DEFAULT => "aclocal-1.9"},
+			    "aclocal=f"         => {DEFAULT => "aclocal-1.10"},
 			    "archive=f"         => {DEFAULT => "frmgchain"},
 			    "package|pkg=s@ "   => {DEFAULT => []},
 			    "skippkg=s@  "      => {DEFAULT => []},
@@ -32,6 +32,7 @@ my $config = AppConfig->new(
 			    "info|i!"           => {DEFAULT => 0},
 			    "log=s"             => {DEFAULT => 'alpi.log'},
 			    "test!"             => {DEFAULT => 0},
+                            "srcdir!"           => {DEFAULT => ''},
     			    "date=s",
                            );
 
@@ -74,12 +75,12 @@ if ($config->group eq '') {
 }
 
 my $prefix      = $config->prefix;
-my $src         = "$prefix/src";
-my $vardir      = $config->vardir || $prefix;
+my $srcdir      = $config->srcdir || "$prefix/src";
+my $vardir      = $config->vardir || "$prefix/var";
 my $log         = $config->log;
 my $perlversion = sprintf("%vd",$^V);
 my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie";
-my $atollsvn    = "scm.gforge.inria.fr/svn";
+my $alpagesvn    = "scm.gforge.inria.fr/svn";
 my %LENV;
 my $setenv_script;
 my $parserd_setenv_script;
@@ -115,17 +116,17 @@ sub verbose {
 # create directories
 mkdir "$prefix";
 mkdir "$vardir";
-chdir "$vardir";
 
-foreach my $dir (qw{var var/log var/run}) {
+chdir "$vardir";
+foreach my $dir (qw{log run}) {
     mkdir $dir;
 }
-chdir "$prefix";
 
+chdir "$prefix";
 foreach my $dir (qw{share share/aclocal lib bin sbin etc etc/init.d}) {
     mkdir $dir;
 }
-mkdir $src;
+mkdir $srcdir;
 
 
 #define objects types (defines the way they will be compiled)
@@ -154,7 +155,7 @@ Packg::register( { NAME        => 'DyALog',
 		   DESC        => 'a parser compiler and logic programming environment',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/DyALog/DyALog-1.11.4.tar.gz",
-		   SVN         => "$atollsvn/dyalog/DyALog/trunk",
+		   SVN         => "$alpagesvn/dyalog/DyALog/trunk",
 		   CONFIGURE   => ["--includedir=/usr/lib"],
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { 'gc6.6'      => 1,
@@ -167,7 +168,7 @@ Packg::register( { NAME        => 'dyalog-xml',
 		   DESC        => 'A DyALog module to access LibXML',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/dyalog-xml-1.0.3.tar.gz",
-		   SVN         => "$atollsvn/dyalog/dyalog-xml/trunk",
+		   SVN         => "$alpagesvn/dyalog/dyalog-xml/trunk",
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { DyALog  => 1,
 				    libxml2 => 1,
@@ -180,7 +181,7 @@ Packg::register( { NAME        => 'dyalog-sqlite',
 		   DESC        => 'A DyALog module to access SQLITE3 databases',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/dyalog-sqlite-1.0.0.tar.gz",
-		   SVN         => "$atollsvn/dyalog/dyalog-sqlite/trunk",
+		   SVN         => "$alpagesvn/dyalog/dyalog-sqlite/trunk",
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { DyALog   => 1,
 				    'sqlite' => 1,
@@ -197,7 +198,7 @@ Packg::register( { NAME        => 'sxpipe',
 		   DESC        => 'a pre-parsing chain for French including segmentation, spelling corrections, lexicon lookup, named entities detections...',
 		   TYPE        => $autotools,
 		   FTP         => 'https://gforge.inria.fr/frs/download.php/4356/sxpipe-2.0b2.tar.gz',
-		   SVN         => "$atollsvn/lingwb/sxpipe/trunk",
+		   SVN         => "$alpagesvn/lingwb/sxpipe/trunk",
 		   PROJECT     => $lingwb,
 		   DEPEND      => { 'syntax'          => 1,
 				    'lefff'           => 1,
@@ -218,7 +219,7 @@ Packg::register( { NAME        => 'Lingua-Features',
 		   DESC        => 'Natural languages features',
 		   TYPE        => $perl,
 		   FTP         => "$atollftp/TAG/Lingua-Features-0.3.1.tar.gz",
-		   SVN         => "$atollsvn/lingwb/Lingua-Features/trunk",
+		   SVN         => "$alpagesvn/lingwb/Lingua-Features/trunk",
 		   PROJECT     => $lingwb,
 		   DEPEND      => {'XML-Generator' => 1,
 				   'Tie-IxHash' => 1,
@@ -230,7 +231,7 @@ Packg::register( { NAME        => 'forest_utils',
 		   DESC        => 'Perl conversion scripts for Shared Derivation Forests',
 		   TYPE        => $perl,
 		   FTP         => "$atollftp/TAG/forest_utils-0.09.tar.gz",
-		   SVN         => "$atollsvn/lingwb/forest_utils/trunk",
+		   SVN         => "$alpagesvn/lingwb/forest_utils/trunk",
 		   PROJECT     => $lingwb,
 		   DEPEND      => { 'XML-Parser' => 1,
 				    'XML-Generator' => 1,
@@ -245,7 +246,7 @@ Packg::register( { NAME        => 'parserd',
 		   DESC        => 'A server of parsers with clients',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/parserd-2.1.5.tar.gz",
-		   SVN         => "$atollsvn/lingwb/parserd/trunk",
+		   SVN         => "$alpagesvn/lingwb/parserd/trunk",
 		   PROJECT     => $lingwb,
 		   DEPEND      => {'forest_utils' => 1 ,
 				   'IO-Socket' => 1,
@@ -273,7 +274,7 @@ Packg::register( { NAME        => 'mgcomp',
 		   DESC        => 'A Meta-Grammar compiler written in DyALog',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/mgcomp-1.4.3.tar.gz",
-		   SVN         => "$atollsvn/mgkit/mgcomp/trunk",
+		   SVN         => "$alpagesvn/mgkit/mgcomp/trunk",
 		   PROJECT     => $mgkit,
 		   DEPEND      => { DyALog => 1,
 				    'pkg-config' => 1,},
@@ -284,7 +285,7 @@ Packg::register( { NAME        => 'mgtools',
 		   DESC        => 'An enviromnent to edit and view Meta-Grammars',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/mgtools-2.2.0.tar.gz",
-		   SVN         => "$atollsvn/mgkit/mgtools/trunk",
+		   SVN         => "$alpagesvn/mgkit/mgtools/trunk",
 		   PROJECT     => $mgkit,
 		   DEPEND      => { libxml2 => 1 ,
 				    'XML-LibXML' => 1,
@@ -297,7 +298,7 @@ Packg::register( { NAME        => 'frmg',
 		   DESC        => 'A French Meta Grammar',
 		   TYPE        => $autotools,
 		   FTP         => "$atollftp/TAG/frmg-1.1.0.tar.gz",
-		   SVN         => "$atollsvn/mgkit/frmg/trunk",
+		   SVN         => "$alpagesvn/mgkit/frmg/trunk",
 		   PROJECT     => $mgkit,
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
 				   "--sysconfdir=$LENV{ETC}"],
@@ -321,40 +322,12 @@ Packg::register( { NAME        => 'frmg',
 		   VERSION     => ["1.1.0", "pkg-config", "--modversion frmg"],
 	       });
 
-# Packg::register( { NAME        => 'biomg',
-# 		   DESC        => 'A French Meta Grammar for botanical descriptions',
-# 		   TYPE        => $autotools,
-#                    FTP         => "http://atoll.inria.fr/~cabrera/download/biomg-0.0.1.tar.gz", # not 0.0.1, future version
-# 		   SVN         => "$atollsvn/mgkit/biomg/trunk",
-# 		   PROJECT     => $mgkit,
-# 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
-# 				   "--sysconfdir=$LENV{ETC}"],
-# 		   DEPEND      => { DyALog            => 1,
-# 				    'dyalog-xml'      => 1,
-# 				    'dyalog-sqlite'   => 1,
-# 				    mgcomp            => 1,
-# 				    mgtools           => 1,
-# 				    'lefff-frmg'      => 1,
-# 				    'tag_utils'       => 1,
-# 				    'parserd'         => 1,
-# 				    'forest_utils'    => 1,
-# 				    'libxslt'         => 1,
-# 				    'Lingua-Matcher'  => 1,
-# 				    'Lingua-Features' => 1,
-# 				},
-# 		   CPAN        => [ 
-# 				    'Data-Compare',
-# 				    'Data-Dumper',
-# 				    'Encode',
-# 				    ],
-# 		   VERSION     => ["0.0.1", "pkg-config", "--modversion biomg"], 
-# 	       });
 
 Packg::register( { NAME        => 'tag_utils',
 		   DESC        => 'Perl conversion scripts for Tree Adjoining Grammars',
 		   TYPE        => $perl,
 		   FTP         => "$atollftp/TAG/tag_utils-1.11.tar.gz",
-		   SVN         => "$atollsvn/mgkit/tag_utils/trunk",
+		   SVN         => "$alpagesvn/mgkit/tag_utils/trunk",
 		   PROJECT     => $mgkit,
 		   DEPEND        => { 
 				    'XML-Parser'  => 1,
@@ -373,7 +346,7 @@ Packg::register( { NAME        => 'tag_utils',
 Packg::register( { NAME        => 'alexina-tools',
 		   TYPE        => $autotools,
 		   FTP         => "http://alpage.inria.fr/~cabrera/download/alexina-tools-1.2.tar.gz",
-		   SVN         => "$atollsvn/alexina/alexina-tools/trunk",
+		   SVN         => "$alpagesvn/alexina/alexina-tools/trunk",
 		   PRIVATE     => 1,
 		   PROJECT     => 'Alexina',
 		   #INSTALLED   => ["share/alexina-tools",]
@@ -383,7 +356,7 @@ Packg::register( { NAME        => 'lefff',
 		   DESC        => 'A French Morphological and Syntactic Lexicon',
 		   TYPE        => $autotools,		   		   
 		   FTP         => "http://alpage.inria.fr/~cabrera/download/lefff-3.0b.tar.gz",
-		   SVN         => "$atollsvn/alexina/lefff/trunk",
+		   SVN         => "$alpagesvn/alexina/lefff/trunk",
 		   PRIVATE     => 1,
 		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools"],
 		   PROJECT     => 'Alexina',
@@ -395,7 +368,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 		   DESC        => 'Adaptation of Lefff for FRMG',
 		   TYPE        =>  $autotools,
 		   FTP         => "$atollftp/TAG/lefff-frmg-0.2.tar.gz",
-		   SVN         => "$atollsvn/alexina/lefff-frmg/trunk",
+		   SVN         => "$alpagesvn/alexina/lefff-frmg/trunk",
 		   PRIVATE     => 1,
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff"],
 		   PROJECT     => 'Alexina',
@@ -413,7 +386,7 @@ Packg::register( { NAME        => 'syntax',
 		   DESC        => "To compile tools that rely on SYNTAX",
  		   TYPE        => $autotools,
 		   FTP         => "https://gforge.inria.fr/frs/download.php/4355/syntax-6.0b4.tar.gz",
-		   SVN         => "$atollsvn/syntax/trunk",
+		   SVN         => "$alpagesvn/syntax/trunk",
 		   PROJECT     => 'syntax',
  	       });
 
@@ -851,15 +824,12 @@ sub initenv {
 	     MANDIR          => "$prefix/man",
 	     ACLOCAL         => "$prefix/share/aclocal",
 	     ETC             => "$prefix/etc",
-	     VAR             => "$vardir/var",
+	     VAR             => "$vardir",
 	     PERL5LIB        => "/usr/share/automake-1.10:$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.10:$prefix/share/perl/$perlversion:$prefix/lib/perl/$perlversion:$prefix/lib/perl/5.8:$prefix/lib/share/perl/$perlversion:$prefix/share/perl/5.8:/usr/lib/perl5/vendor_perl/5.8.8",
-	     CGIDIR          => "$vardir/var/www/cgi-bin",
-	     MODPERLDIR      => "$vardir/var/www/perl",
+	     CGIDIR          => "$vardir/www/cgi-bin",
+	     MODPERLDIR      => "$vardir/www/perl",
 	     INITDIR         => "$prefix/etc/init.d",
 	     PKG_CONFIG_PATH => "$prefix/lib/pkgconfig",
-	     sx              => "$src/syntax/linux-i386",
-	     sxV             => "6.0",
-	     sxSRC           => "$src/syntax/"
 	     );
 
     #$ENV{LC_ALL}         = "fr_FR";
@@ -915,7 +885,7 @@ export ALPAGE_PREFIX="$LENV{PREFIX}"
 #export LC_ALL=fr_FR
 export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
-export PATH="\$ALPAGE_PREFIX/bin/:\$ALPAGE_PREFIX/share/frmg/:\$ALPAGE_PREFIX/share/biomg/:\$ALPAGE_PREFIX/sbin/:\$PATH"
+export PATH="\$ALPAGE_PREFIX/bin/:\$ALPAGE_PREFIX/share/frmg/:\$ALPAGE_PREFIX/sbin/:\$PATH"
 export LDFLAGS="-L\${ALPAGE_PREFIX}/lib"
 export PERL5LIB="\${ALPAGE_PREFIX}/lib/perl5/site_perl:\${ALPAGE_PREFIX}/lib/perl5:\${ALPAGE_PREFIX}/lib/perl5/site_perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version/auto:\${ALPAGE_PREFIX}/share/automake-1.10:\${ALPAGE_PREFIX}/share/perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version:\${ALPAGE_PREFIX}/lib/perl:\${ALPAGE_PREFIX}/lib/perl/5.8:\${ALPAGE_PREFIX}/share/perl/5.8:\$PERL5LIB:/usr/lib/perl5/vendor_perl/5.8.8"
 export PKG_CONFIG_PATH="\${ALPAGE_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
@@ -926,23 +896,11 @@ EOF
   chmod 0755, $setenv_script;
   #verbose("\n**** Please source $setenv_script before using packages");
 
-
   ## parserd_setenv script
   $parserd_setenv_script = $LENV{SBINDIR}."/parserd_setenv";
   open(SCRIPT,">$parserd_setenv_script") || die "can't open $parserd_setenv_script: $!";
   print SCRIPT <<EOF;
-## Source this file or add it to your .bash_profile
-
-## Edit following variable
-export ALPAGE_PREFIX="$LENV{PREFIX}"
-
-## Following variables should be ok
-#export LC_ALL=fr_FR
-export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
-export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
-export PATH="\$ALPAGE_PREFIX/bin/:\$ALPAGE_PREFIX/sbin/:\$PATH"
-export PERL5LIB="\${ALPAGE_PREFIX}/lib/perl5/site_perl:\${ALPAGE_PREFIX}/lib/perl5:\${ALPAGE_PREFIX}/lib/perl5/site_perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version/auto:\${ALPAGE_PREFIX}/share/automake-1.10:\${ALPAGE_PREFIX}/share/perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version:\${ALPAGE_PREFIX}/lib/perl:\${ALPAGE_PREFIX}/lib/perl/5.8:\${ALPAGE_PREFIX}/share/perl/5.8:\$PERL5LIB:/usr/lib/perl5/vendor_perl/5.8.8"
-
+source \$LENV{SBINDIR}/setenv.sh
 exec \$ALPAGE_PREFIX/sbin/parserd_service \$*
 EOF
   close(SCRIPT);
@@ -1021,7 +979,7 @@ sub cmd
 
     if (!$ok) {
 	return 0 if ($cmd eq 'pkg-config' || $cmd eq 'dyalog-config'); # don't exit on this error
-	my $error = $config->prefix."/src/error_".$self->{NAME};
+	my $error = "$srcdir/error_".$self->{NAME};
 	open FILE, ">>$error" or die "$!, stopped"; #keep trace of error for later install
 	close FILE;
 	my $log = $config->log;
@@ -1163,7 +1121,7 @@ sub download
 {
     my $self = shift;
 
-    chdir $config->prefix."/src/";
+    chdir $srcdir;
 
     if ($config->svn && $self->{SVN} 
 	&& !(exists $self->{PRIVATE} && $config->svn eq 'anonymous')
@@ -1372,7 +1330,7 @@ sub update
 
     Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
     # eventual error flag from previous install
-    my $error = $config->prefix."/src/error_".$self->{NAME};
+    my $error = "$srcdir/error_".$self->{NAME};
 
     if ($self->download() || -e $error || !-f "Makefile") {
 	# different according to pkg type (Autotools, Perl...)
@@ -1399,7 +1357,7 @@ sub update
 sub makedist
 {
     my $self = shift;
-    chdir $config->prefix."/src/".$self->{NAME};
+    chdir "$srcdir/".$self->{NAME};
     $self->cmd( msg => "make dist", cmd => 'make', options => ['distcheck']);
     verbose "done";
 }
@@ -1425,7 +1383,7 @@ sub autoreconf
     # DyALog has incompatibility with autoconf < 2.60
     # _AC_SRCDIRS replaced by _AC_SRCPATHS in configure.ac
     if($self->{NAME} eq 'DyALog' && $Packg::package_list{autoconf}->version < 2.60) {
-	my $dir = fileparse($config->prefix."/src/DyAlog/");
+	my $dir = fileparse("$srcdir/DyAlog/");
 	my $old = $dir."configure.ac";
 	my $new = $dir."configure.ac.new";
 	open(OLD, "<", $old) or die "can't open $old: $!";
@@ -1639,9 +1597,11 @@ because B<alpi> does not explicitly mention them !
   	 
 =item --config=F<file>                  (to read a specific config file [default F<alpi.conf>]) 	 
 
-=item --prefix=F<path>                  [default F</home/toto/exportbuild>] 	 
+=item --prefix=F<path>                  [default F</home/toto/exportbuild>]
+
+=item --src=F<path>                     [default F</home/toto/exportbuild/src>]
   	 
-=item --vardir=F<path>                  [default F</tmp/toto/exportbuild>] 	 
+=item --vardir=F<path>                  [default F</tmp/toto/exportbuild/var>] 	 
   	 
 =item --port|p=<number>              [default 8999] 	 
   	 
@@ -1697,6 +1657,10 @@ you want to add an option, place it in this configuration file.
 Everything is installed under the path specified with option
 --prefix [the default is ${HOME}/exportbuild].
 
+=head2 --src
+    
+Where you can find the packages sources. The default location is 
+${HOME}/exportbuild/src.
 
 =head2 --user and --group
 
@@ -1810,7 +1774,7 @@ checkout will be anonymous.
 
 You can specify which packages you don't want to be installed.
 
-    ./alpi --skippkg=biomg
+    ./alpi --skippkg=mgtools
 
 
 =head2 --linux32
