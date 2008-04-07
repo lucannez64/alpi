@@ -489,7 +489,7 @@ Packg::register( { NAME        => 'File-Temp',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TJ/TJENNESS/File-Temp-0.20.tar.gz',
-		   VERSION     => ["0.20", "File::Temp"],
+		   VERSION     => ["0.16", "File::Temp"],
 	       });
 Packg::register( { NAME        => 'IO-All',
 		   DESC        => '',
