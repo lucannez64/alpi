@@ -496,7 +496,7 @@ Packg::register( { NAME        => 'IO-All',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/I/IN/INGY/IO-All-0.38.tar.gz',
-		   VERSION     => ["0.38", "IO::All"],
+		   VERSION     => ["0.33", "IO::All"],
 	       });
 Packg::register( { NAME        => 'IO-Socket',
 		   DESC        => '',
