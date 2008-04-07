@@ -871,7 +871,6 @@ sub emit_setenv_script {
 		      );
   my $version = sprintf("%vd",$^V);
 
-
   ## setenv script
   $setenv_script = $LENV{SBINDIR}."/setenv.sh";
   open(SCRIPT,">$setenv_script") || die "can't open $setenv_script: $!";
@@ -900,7 +899,7 @@ EOF
   $parserd_setenv_script = $LENV{SBINDIR}."/parserd_setenv";
   open(SCRIPT,">$parserd_setenv_script") || die "can't open $parserd_setenv_script: $!";
   print SCRIPT <<EOF;
-source \$LENV{SBINDIR}/setenv.sh
+source $setenv_script
 exec \$ALPAGE_PREFIX/sbin/parserd_service \$*
 EOF
   close(SCRIPT);
