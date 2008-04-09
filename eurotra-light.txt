@@ -1,24 +1,12 @@
-## Sentences to be tested
-
-## <status>
-## <sentence>
-
-## Status in YES NO SKIP
 Il mange.
-
-## Sentences from Eurotra
-## 1. Phrases principales (à l'actif ou au passif)
-
 Le Japon a proposé un programme d'électronique à la Commission.
 L'industrie européenne refuse cette situation depuis un certain temps.
 Jean aime Maude.
-
 Jean va au Japon.
 Cette tendance a été refusée.
 Cette tendance a été refusée par Jean.
 Le développement des entreprises présente un intérêt économique.
 La collaboration économique améliore le développement.
-
 L'industrie européenne rencontrera de nouveaux problèmes.
 La décision appartiendra à la Commission.
 La Commission acquiert des usines au Japon.
@@ -38,10 +26,6 @@ Les mesures sont acceptées par le Japon.
 Le Japon refuse la collaboration.
 Les difficultés ont été présentées au Japon par la Commission.
 Les grandes usines appartiennent à l'industrie.
-
-## 2. Propositions subordonnées complétives
-## 29
-
 Le Conseil dit à la Commission que le Japon analysera les propositions.
 L'Europe espère que le marché national améliorera l'influence de la Commission.
 La Commission constate que le scepticisme grandit.
@@ -64,10 +48,6 @@ Les mesures que la Commission a proposé que le Conseil prenne sont acceptées.
 Le pays dans lequel la Commission veut que les entreprises fabriquent des ordinateurs prospère.
 Les entreprises dans lesquelles le Japon veut que la Commission accepte que l'Europe investisse fabriquent des ordinateurs. 
 Le Japon par qui l'Europe sait que les mesures sont acceptées prospère.
-
-## 3. Propositions subordonnées relatives
-## 51
-
 Les initiatives que le Japon a prises font partie d'un nouveau programme.
 Les mesures que l'industrie a prises n'ont malheureusement pas renversé cette tendance.
 Cette tendance a été renversée par les mesures que l'industrie a prises.
@@ -98,10 +78,6 @@ Pierre raconte l'agression contre Marie qui a été commise par Jean.
 Pierre raconte l'agression qui a été commise contre Marie.
 Pierre raconte l'agression que Jean a commise contre Marie.
 Pierre dénonce l'agression que Jean propose de commettre contre Marie.
-
-## 4. Propositions subordonnées participiales
-## 81
-
 La Commission ayant abandonné la proposition, le Conseil a refusé le projet.
 La Commission ayant abandonné la proposition, le projet a été refusé.
 La proposition ayant été abandonnée par la Commission, le Conseil a refusé le projet.
@@ -120,10 +96,6 @@ Ayant abandonné la proposition, la Commission a refusé le projet.
 Ayant abandonné la proposition, la Commission a été améliorée.
 Ayant été abandonnée, la proposition améliorera la tendance.
 Ayant été abandonnée par la Commission, la proposition a été refusée.
-
-## 5. Propositions subordonnées circonstancielles
-## 99
-
 Bien que le Japon entame un nouveau programme technologique, de nombreux projets de recherche seront engagés.
 Bien que le problème ait été analysé, la Commission n'a pas pris les décisions nécessaires.
 Le Japon a renversé cette tendance parce que la Commission a pris des mesures.
@@ -137,10 +109,6 @@ Jean a pris des initiatives au moment du départ de Marie.
 Bien que le Japon développe une nouvelle production technologique, un important retard a été pris.
 Bien qu'ayant connu le projet, la Commission a refusé de collaborer.
 L'entreprise maintient la décision, bien que l'objectif soit atteint.
-
-## 6. Propositions réduites de complétives ou de subordonnées circonstancielles
-## 112
-
 Les entreprises européennes prennent l'initiative de rencontrer le Japon.
 La Commission a engagé l'industrie à prendre des mesures.
 La collaboration du Japon avec l'Europe pour conserver les marchés industriels engage la recherche.
@@ -174,10 +142,6 @@ Ce document ne permet pas de poursuivre le développement des programmes.
 Jean veut faire une estimation des dégâts.
 Jean promet à Luc de garder un ascendant sur Marie.
 La Commission a adopté la proposition dans le but d'élaborer un programme.
-
-## 7. Phrases à verbe support
-## 145
-
 Les initiatives que les États Unis ont prises font partie d'un nouveau programme.
 L'industrie européenne prend conscience de cette situation depuis un certain temps.
 Les entreprises ont proposé l'élaboration d'un programme de coopération de grande envergure.
@@ -218,10 +182,6 @@ Jean a un ascendant déplorable sur Marie.
 Jean a un ascendant sur Marie depuis dix ans.
 Jean a un ascendant déplorable sur Marie depuis dix ans.
 L'agression que Luc raconte a été commise contre Marie.
-
-## 8. La modalité
-## 185
-
 Marie semble actuellement pouvoir fabriquer un ordinateur.
 Marie fabriquerait un ordinateur.
 Marie semble pouvoir fabriquer un ordinateur.
@@ -244,10 +204,6 @@ Une agression semble avoir été commise par Jean contre Marie.
 Une agression contre Marie semble avoir été commise par Jean.
 Une estimation semble avoir été faite.
 Une estimation des dégâts semble avoir été faite.
-
-## 9. La négation
-## 207
-
 Aucune décision ne peut être prise.
 Luc ne vend pas les usines parce que Marie ne veut pas acheter un avion.
 Le Conseil ne semble pas adopter cette proposition.
@@ -271,11 +227,6 @@ La recherche ne améliore pas le projet.
 Les difficultés n'ont pas été présentées au Japon par la Commission.
 Le marché n'a malheureusement pas été analysé dans ce document.
 Malheureusement, l'industrie ne permet pas des mesures contre cette entreprise électronique.
-
-
-## 10. Phrases comparatives
-## 230
-
 Jean grandit moins rapidement que Marie.
 Luc est petit comme Marie.
 La Commission propose des crédits plus souvent que le Conseil.
@@ -289,10 +240,6 @@ L'informatique évolue plus rapidement que l'industrie ne prospère.
 Luc est plus grand que Jean n'est beau.
 Jean vend des ordinateurs à la France aussi souvent que Luc achète des avions à l'Europe.
 Jean grandit comme Luc.
-
-## 11. La coordination
-## 243
-
 Ces technologies incluent l'électronique, la bureautique, l'informatique et les télécommunications.
 L'électronique, la bureautique, l'automatisation des usines et les télécommunications font partie de ces technologies.
 L'électronique et les télécommunications améliorent la production.
@@ -300,18 +247,10 @@ Le marché industriel et technologique analyse les objectifs européens.
 De telles technologies incluent l'électronique, la bureautique, l'automatisation des usines et les télécommunications.
 Les grandes difficultés technologiques et économiques ont été présentées à la Commission.
 Les Européens poursuivent des programmes qui présentent des problèmes nouveaux et importants.
-
-## 12. Les transconstructionnels
-## 250
-
 Malheureusement, l'industrie s'attendait au développement de l'informatique.
 Heureusement, la Commission fait partie du programme européen.
 Malheureusement, des ordinateurs améliorent le marché national.
 Malheureusement les mesures qui ont été prises par l'industrie n'ont pas renversé la tendance.
-
-## 13. La détermination
-## 254
-
 Les trois livres furent refusés.
 Mes trois livres furent refusés.
 Les trois premiers livres furent refusés.
@@ -319,10 +258,6 @@ Mes trois premiers livres furent refusés.
 Quelques livres furent refusés.
 La Commission attend mon estimation du programme.
 La Commission contrôle mon entreprise.
-
-## 14. La complémentation des noms
-## 261
-
 L'Europe a pris un beau retard dans le domaine des applications industrielles des technologies de pointe.
 Malheureusement l'industrie s'attendait au développement de l'informatique.
 Le Japon, les Etats-Unis et d'autres pays ont déjà pris de nouvelles initiatives dans le domaine de la recherche scientifique.
@@ -332,18 +267,10 @@ La production des entreprises est un élément nécessaire du développement europée
 La collaboration de l'industrie avec la Commission est une nouvelle tendance.
 Pierre a raconté l'agression de Jean contre Marie.
 La Commission, qui a entamé d'importants travaux, rencontre des difficultés à renverser cette tendance.
-
-## 15. La co-indexation : enchâssements non bornés
-## 270
-
 Qu'est-ce que l'Europe produit ?
 Qui semble produire des ordinateurs ?
 L'Europe sait quels ordinateurs la Commission veut que le Japon produise.
 Par quel hasard est-ce que l'Europe sait que les mesures sont acceptées ?
 À quelles entreprises est-ce que l'Europe a proposé de produire des ordinateurs ?
-
-## 16. Phrases interrogatives
-## 275
-
 Qui produit des ordinateurs ?
 Par quel hasard est-ce que l'Europe sait que les mesures sont acceptées.
