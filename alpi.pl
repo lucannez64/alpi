@@ -893,7 +893,7 @@ EOF
   close(SCRIPT);
 
   chmod 0755, $setenv_script;
-  #verbose("\n**** Please source $setenv_script before using packages");
+  verbose("\n**** Please type 'source $setenv_script' before using packages");
 
   ## parserd_setenv script
   $parserd_setenv_script = $LENV{SBINDIR}."/parserd_setenv";
