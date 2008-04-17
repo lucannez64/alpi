@@ -323,7 +323,7 @@ Packg::register( { NAME        => 'frmg',
 Packg::register( { NAME        => 'biomg',
 		   DESC        => 'A French Meta Grammar for botanical descriptions',
 		   TYPE        => $autotools,
-		   FTP         => "$atollftp/TAG/frmg-1.1.0.tar.gz",
+		   FTP         => "http://alpage.inria.fr/~cabrera/download/biomg-0.0.1.tar.gz",
 		   SVN         => "$alpagesvn/mgkit/biomg/trunk",
 		   PROJECT     => $mgkit,
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
@@ -342,7 +342,7 @@ Packg::register( { NAME        => 'biomg',
 				    'Parse-RecDescent' => 1,
 				    'pkg-config'      => 1,
 				   },
-		   VERSION     => ["1.1.0", "pkg-config", "--modversion frmg"],
+		   VERSION     => ["0.0.1", "pkg-config", "--modversion biomg"],
 	       });
 
 
