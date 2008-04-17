@@ -781,8 +781,7 @@ if ($config->run) {
     emit_setenv_script();
     update();
 
-    #verbose("\n**** Please type 'source $setenv_script' before using the packages");
-    system("source $setenv_script");
+    verbose("\n**** Please type 'source $setenv_script' before using packages");
     system("$parserd_setenv_script restart")
     #verbose("**** To run the server of parsers, type '$parserd_setenv_script start'.")
 	if (grep { $_ eq 'parserd' } @packages);
@@ -893,7 +892,7 @@ EOF
   close(SCRIPT);
 
   chmod 0755, $setenv_script;
-  verbose("\n**** Please type 'source $setenv_script' before using packages");
+  #verbose("\n**** Please type 'source $setenv_script' before using packages");
 
   ## parserd_setenv script
   $parserd_setenv_script = $LENV{SBINDIR}."/parserd_setenv";
