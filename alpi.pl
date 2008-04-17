@@ -315,9 +315,32 @@ Packg::register( { NAME        => 'frmg',
 				    'Data-Compare' => 1,
 				    'Parse-RecDescent' => 1,
 				    'pkg-config' => 1,
-				    # delete the following deps when release > 1.0.3
-				    'Getopt-Mixed' => 1,
-				    'Clone' => 1,
+				   },
+		   VERSION     => ["1.1.0", "pkg-config", "--modversion frmg"],
+	       });
+
+
+Packg::register( { NAME        => 'biomg',
+		   DESC        => 'A French Meta Grammar for botanical descriptions',
+		   TYPE        => $autotools,
+		   FTP         => "$atollftp/TAG/frmg-1.1.0.tar.gz",
+		   SVN         => "$alpagesvn/mgkit/biomg/trunk",
+		   PROJECT     => $mgkit,
+		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
+				   "--sysconfdir=$LENV{ETC}"],
+ 		   DEPEND      => { DyALog            => 1,
+				    'dyalog-xml'      => 1,
+				    'dyalog-sqlite'   => 1,
+				    mgcomp            => 1,
+				    mgtools           => 1,
+				    'lefff-frmg'      => 1,
+				    'tag_utils'       => 1,
+				    'parserd'         => 1,
+				    'libxslt'         => 1,
+				    'Lingua-Features' => 1,
+				    'Data-Compare'    => 1,
+				    'Parse-RecDescent' => 1,
+				    'pkg-config'      => 1,
 				   },
 		   VERSION     => ["1.1.0", "pkg-config", "--modversion frmg"],
 	       });
@@ -597,24 +620,6 @@ Packg::register( { NAME        => 'XML-Parser',
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/M/MS/MSERGEANT/XML-Parser-2.36.tar.gz',
 		   VERSION     => ["2.34", "XML::Parser"],
-	       });
-
-
-## these will disappear when new release of frmg !
-Packg::register( { NAME        => 'Getopt-Mixed',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/C/CJ/CJM/Getopt-Mixed-1.10.tar.gz',
-		   VERSION     => ["1.08", "Getopt::Mixed"],
-	       });
-
-Packg::register( { NAME        => 'Clone',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/R/RD/RDF/Clone-0.28.tar.gz',
-		   VERSION     => ["0.27", "Clone"],
 	       });
 
 # ALPI dependencies (if script is run by developper)
