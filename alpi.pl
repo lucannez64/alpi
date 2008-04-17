@@ -3,7 +3,7 @@ use strict;
 use AppConfig qw/:argcount :expand/;
 use File::Basename;
 
-our $VERSION = '1.0';
+our $VERSION = '1.1';
 
 # read configuration file / parse command line arguments
 my $config = AppConfig->new(
@@ -237,7 +237,7 @@ Packg::register( { NAME        => 'forest_utils',
 				    'XML-Generator' => 1,
 				    'Data-Grove' => 1,
 				    'Data-Dumper' => 1,
-				    #'Parse-RecDescent' => 1,
+				    'Parse-RecDescent' => 1,
 				    },
 		   VERSION     => ["0.09", "Forest"],
 	       });
@@ -313,7 +313,7 @@ Packg::register( { NAME        => 'frmg',
 				    'libxslt'         => 1,
 				    'Lingua-Features' => 1,
 				    'Data-Compare' => 1,
-				    #'Parse-RecDescent' => 1,
+				    'Parse-RecDescent' => 1,
 				    'pkg-config' => 1,
 				    # delete the following deps when release > 1.0.3
 				    'Getopt-Mixed' => 1,
@@ -529,15 +529,15 @@ Packg::register( { NAME        => 'Net-Telnet',
 		   VERSION     => ["3.03", "Net::Telnet"],
 	       });
 
-# Packg::register( { NAME        => 'Parse-RecDescent',
-# 		   DESC        => '',
-# 		   NONLOCALDEP => 1,		   
-# 		   TYPE        => $perl,
-# 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCONWAY/Parse-RecDescent-v1.95.1.tar.gz',
-# 		   DEPEND      => { 'version' => 1 },
-# 		   ## todo: find other way to check version
-# 		   #VERSION     => ["1.94", "Parse::RecDescent"],
-# 	       });
+Packg::register( { NAME        => 'Parse-RecDescent',
+		   DESC        => '',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCONWAY/Parse-RecDescent-v1.95.1.tar.gz',
+		   DEPEND      => { 'version' => 1 },
+		   ## todo: find other way to check version
+		   #VERSION     => ["1.94", "Parse::RecDescent"],
+	       });
 
 Packg::register( { NAME        => 'Parse-Yapp',
 		   DESC        => '',
