@@ -972,7 +972,7 @@ sub cmd
     my $cmd = $info{cmd};
     my $options = $info{options} || [];
     my @linux32 = ();
-    push(@linux32,'linux32') if ($config->linux32);
+    push(@linux32,'linux32') if ($config->linux32 && $cmd ne 'xslt-config');
 
     my $out = '';
 
