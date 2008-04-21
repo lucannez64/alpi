@@ -28,12 +28,12 @@ my $config = AppConfig->new(
 			    "version|v!"        => {DEFAULT => 0},
 			    "project!"          => {DEFAULT => 0},
 			    "makedist!"         => {DEFAULT => 0},
-			    "rev|r!"            => {DEFAULT => 0},
 			    "info|i!"           => {DEFAULT => 0},
 			    "log=s"             => {DEFAULT => 'alpi.log'},
 			    "test!"             => {DEFAULT => 0},
                             "srcdir!"           => {DEFAULT => ''},
-    			    "date=s",
+    			    "date|d=s",
+                            "biotim!"           => {DEFAULT => 0},
                            );
 
 my $conffile = 'alpi.conf';
@@ -302,19 +302,20 @@ Packg::register( { NAME        => 'frmg',
 		   PROJECT     => $mgkit,
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
 				   "--sysconfdir=$LENV{ETC}"],
- 		   DEPEND      => { DyALog            => 1,
-				    'dyalog-xml'      => 1,
-				    'dyalog-sqlite'   => 1,
-				    mgcomp            => 1,
-				    mgtools           => 1,
-				    'lefff-frmg'      => 1,
-				    'tag_utils'       => 1,
-				    'parserd'         => 1,
-				    'libxslt'         => 1,
-				    'Lingua-Features' => 1,
-				    'Data-Compare' => 1,
-				    'Parse-RecDescent' => 1,
-				    'pkg-config' => 1,
+ 		   DEPEND      => { DyALog             => 1,
+				    'dyalog-xml'       => 1,
+				    'dyalog-sqlite'    => 1,
+				    mgcomp             => 1,
+				    mgtools            => 1,
+				    'lefff-frmg'       => 1,
+				    'tag_utils'        => 1,
+				    'parserd'          => 1,
+				    'libxslt'          => 1,
+				    'Lingua-Features'  => 1,
+				    'Data-Compare'     => 1,
+				    'Parse-RecDescent' => 1, ## will disappear when 1.1.0 obsolete
+				    'Parse-Eyapp'      => 1,
+				    'pkg-config'       => 1,
 				   },
 		   VERSION     => ["1.1.0", "pkg-config", "--modversion frmg"],
 	       });
@@ -560,6 +561,16 @@ Packg::register( { NAME        => 'Parse-RecDescent',
 		   #DEPEND      => { 'version' => 1 },
 		   ## todo: find other way to check version
 		   #VERSION     => ["1.94", "Parse::RecDescent"],
+	       });
+
+Packg::register( { NAME        => 'Parse-Eyapp',
+		   DESC        => 'Extensions for Parse::Yapp',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.109.tar.gz',
+		   #DEPEND      => { 'version' => 1 },
+		   ## todo: find other way to check version
+		   VERSION     => ["1.109", "Parse::Eyapp"],
 	       });
 
 Packg::register( { NAME        => 'Parse-Yapp',
@@ -1637,6 +1648,8 @@ because B<alpi> does not explicitly mention them !
 =item --log=<log file>               [default alpi.log]
 
 =item --test                         run packages tests [default no]
+
+=item --biotim                         install biotim chain [default no]
   	 
 =back
 
@@ -1855,13 +1868,13 @@ developper.
 
 =item * perlcc: for Lefff (perlcc is part of Mandriva rpm perl-devel)
 
-=item * recode ?: for parserd (callparser)...
+=item * recode: for parserd (callparser)...
 
 =item * xsltproc: for frmg
 
-=item * bison > 2.3: for DyALog ?
+=item * yacc (bison > 2.3 or byacc): for DyALog
 
-=item * flex: for DyALog ?
+=item * flex: for DyALog
 
 =item * telnet: for parserd, if you need to use callparser
 
