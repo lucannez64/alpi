@@ -11,3 +11,16 @@ Il semble neiger.
 
 Rares sont les amis fidèles.
 Demain viendra quelqu'un.
+
+## pb phrases tronquées avec sxpipe
+
+et bonne journée bon courage pour ce mercredi 6 octobre dans une petite minute le journal de l'économie deuxième édition mais tout de suite les grands titres de l'actualité Maude Bayeu bonjour
+et bonne journée bon courage pour ce mercredi 6 octobre dans une petite minute le journal de l'économie deuxième édition
+
+## fail
+
+Bonne journée, bon courage pour ce mercredi 6 octobre.
+Bonne journée bon courage pour ce mercredi 6 octobre.
+
+## ok
+Bonne journée et bon courage pour ce mercredi 6 octobre.
