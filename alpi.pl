@@ -1359,6 +1359,7 @@ sub update
     my $error = "$srcdir/error_".$self->{NAME};
 
     # different according to pkg type (Autotools, Perl...)
+    $self->download();
     $self->create_make(); 
 
     if (-f "Makefile") {
