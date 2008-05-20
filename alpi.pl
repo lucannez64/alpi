@@ -581,8 +581,17 @@ Packg::register( { NAME        => 'Parse-Eyapp',
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.109.tar.gz',
 		   #DEPEND      => { 'version' => 1 },
+		   DEPEND      => { 'List-MoreUtils' => 1 },
 		   ## todo: find other way to check version
 		   VERSION     => ["1.109", "Parse::Eyapp"],
+	       });
+
+Packg::register( { NAME        => 'List-MoreUtils',
+		   DESC        => 'Provide the stuff missing in List::Util',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/V/VP/VPARSEVAL/List-MoreUtils-0.22.tar.gz',
+		   VERSION     => ["0.20", "List::MoreUtils"],
 	       });
 
 Packg::register( { NAME        => 'Parse-Yapp',
