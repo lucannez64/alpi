@@ -1358,10 +1358,8 @@ sub update
     # eventual error flag from previous install
     my $error = "$srcdir/error_".$self->{NAME};
 
-    if ($self->download() || -e $error || !-f "Makefile") {
-	# different according to pkg type (Autotools, Perl...)
-	$self->create_make(); 
-    }
+    # different according to pkg type (Autotools, Perl...)
+    $self->create_make(); 
 
     if (-f "Makefile") {
 	$self->cmd( msg => "make", cmd => 'make');
