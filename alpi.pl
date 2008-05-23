@@ -570,7 +570,7 @@ Packg::register( { NAME        => 'Parse-RecDescent',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCONWAY/Parse-RecDescent-v1.95.1.tar.gz',
-		   #DEPEND      => { 'version' => 1 },
+		   DEPEND      => { 'version' => 1 },
 		   ## todo: find other way to check version
 		   #VERSION     => ["1.94", "Parse::RecDescent"],
 	       });
@@ -580,7 +580,7 @@ Packg::register( { NAME        => 'Parse-Eyapp',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.109.tar.gz',
-		   #DEPEND      => { 'version' => 1 },
+		   DEPEND      => { 'version' => 1 },
 		   DEPEND      => { 'List-MoreUtils' => 1 },
 		   ## todo: find other way to check version
 		   VERSION     => ["1.109", "Parse::Eyapp"],
@@ -624,13 +624,13 @@ Packg::register( { NAME        => 'Time-HiRes',
 		   VERSION     => ["1.86", "Time::HiRes"],
 	       });
 
-# Packg::register( { NAME        => 'version',
-# 		   DESC        => '',
-# 		   NONLOCALDEP => 1,		   
-# 		   TYPE        => $perl,
-# 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPEACOCK/version-0.74.tar.gz',
-# 		   VERSION     => ["0.7203", "version"],
-# 	       });
+Packg::register( { NAME        => 'version',
+ 		   DESC        => '',
+ 		   NONLOCALDEP => 1,		   
+ 		   TYPE        => $perl,
+ 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPEACOCK/version-0.74.tar.gz',
+ 		   VERSION     => ["0.71", "version"],
+ 	       });
 
 Packg::register( { NAME        => 'XML-Generator',
 		   DESC        => '',
