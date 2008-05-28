@@ -16,6 +16,7 @@ Demain viendra quelqu'un.
 
 et bonne journée bon courage pour ce mercredi 6 octobre dans une petite minute le journal de l'économie deuxième édition mais tout de suite les grands titres de l'actualité Maude Bayeu bonjour
 et bonne journée bon courage pour ce mercredi 6 octobre dans une petite minute le journal de l'économie deuxième édition
+Les titres du journal de l'économie avec tout d'abord les pêcheurs qui ont levé hier soir le blocus des ports de la Méditerranée .
 
 ## fail
 
@@ -24,3 +25,10 @@ Bonne journée bon courage pour ce mercredi 6 octobre.
 
 ## ok
 Bonne journée et bon courage pour ce mercredi 6 octobre.
+
+## pas ok pour sxpipe
+Les titres du journal de l'économie avec tout d'abord les pêcheurs.
+
+## ok
+Les titres du journal de l'économie avec tout d'abord les prêtres.
+

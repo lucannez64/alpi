@@ -3,7 +3,7 @@ use strict;
 use AppConfig qw/:argcount :expand/;
 use File::Basename;
 
-our $VERSION = '1.1';
+our $VERSION = '1.2.1';
 
 # read configuration file / parse command line arguments
 my $config = AppConfig->new(
@@ -620,7 +620,7 @@ Packg::register( { NAME        => 'Time-HiRes',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JH/JHI/Time-HiRes-1.9712.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JH/JHI/Time-HiRes-1.9715.tar.gz',
 		   VERSION     => ["1.86", "Time::HiRes"],
 	       });
 
