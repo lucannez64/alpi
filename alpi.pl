@@ -661,7 +661,7 @@ Packg::register( { NAME        => 'autoconf',
 		   ALPAGEDEP   => 1,
  		   NONLOCALDEP => 1,
 		   TYPE        => '',
- 		   VERSION     => ["2.59", "autoconf", "--version"],
+ 		   VERSION     => ["2.60", "autoconf", "--version"],
  	       });
 
 Packg::register( { NAME        => 'libtool',
@@ -1249,7 +1249,7 @@ sub version
     my $cmd = @{$self->{VERSION}}[1];
     my @options = split (/ /, @{$self->{VERSION}}[2]);
 
-    return 0 if ((!-x "/usr/bin/$cmd") && (!-x $LENV{BINDIR}."/$cmd") ) ;
+    return 0 if ((!-x "/usr/bin/$cmd") && (!-x $LENV{BINDIR}."/$cmd") && (!-x $ENV{HOME}."/bin/$cmd") ) ;
     my $version = $self->cmd( cmd     => $cmd,
 			      options => [ @options ]);
     chomp $version;
