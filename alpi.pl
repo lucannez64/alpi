@@ -394,7 +394,8 @@ Packg::register( { NAME        => 'lefff',
 		   FTP         => "http://alpage.inria.fr/~cabrera/download/lefff-3.0b.tar.gz",
 		   SVN         => "$alpagesvn/alexina/lefff/trunk",
 		   PRIVATE     => 1,
-		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools"],
+		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
+				   "--enable-rawscripts"],
 		   PROJECT     => 'Alexina',
 		   DEPEND      => { 'alexina-tools' => 1,
 				    },
@@ -983,12 +984,13 @@ sub new
 sub register
 {
     my($fields) = @_;
-
+    my %fields = %$fields;
     my $class = 'Packg';
-    $class .= '::'.${%$fields}{TYPE} if (${%$fields}{TYPE});
+    
+    $class .= '::'.$fields{TYPE} if ($fields{TYPE});
 
     # create and register
-    $package_list{${%$fields}{NAME}} = $class->new($fields);
+    $package_list{$fields{NAME}} = $class->new($fields);
 }
 
 ############################################
