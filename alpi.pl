@@ -610,7 +610,7 @@ Packg::register( { NAME        => 'Proc-ProcessTable',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DU/DURIST/Proc-ProcessTable-0.42.tar.gz',
-		   VERSION     => ["0.42", "Proc::ProcessTable"],
+		   VERSION     => ["0.40", "Proc::ProcessTable"],
 	       });
 
 Packg::register( { NAME        => 'Term-Report',
