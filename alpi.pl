@@ -268,7 +268,6 @@ Packg::register( { NAME        => 'parserd',
 				   'Term-Report'       => 1,
 				   'Time-HiRes'        => 1,
 				   'pkg-config'        => 1,
-				   'Proc-ProcessTable' => 1,
 				    },
 		   POSTPROCESS => { update_conf    => 1 },
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
@@ -603,14 +602,6 @@ Packg::register( { NAME        => 'Parse-Yapp',
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/F/FD/FDESAR/Parse-Yapp-1.05.tar.gz',
 		   ## todo: find other way to check version
 		   #VERSION     => ["0.38", "Parse::Yapp"],
-	       });
-
-Packg::register( { NAME        => 'Proc-ProcessTable',
-		   DESC        => 'Perl extension to access the unix process table',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DU/DURIST/Proc-ProcessTable-0.42.tar.gz',
-		   VERSION     => ["0.40", "Proc::ProcessTable"],
 	       });
 
 Packg::register( { NAME        => 'Term-Report',
@@ -1476,15 +1467,16 @@ sub configure
 sub create_make {
     my $self = shift;
     $self->autoreconf() if ($config->svn && $self->{SVN});
-    
-    # change .pl files date (DyALog being bootstrapped)
-    if ($self->{NAME} eq 'DyALog' && $config->svn ne '') {
-	my $time = time() - 120;
-	my @pl_files = glob ("Compiler/*.pl");
-	utime($time,$time,@pl_files);
-    }
-    
+        
     $self->configure();
+
+    # change .ma files date when svn checkout (DyALog being bootstrapped)
+    if ($self->{NAME} eq 'DyALog' && $config->svn ne '') {
+	$self->cmd( msg     => "make postsvn", 
+		    cmd     => "make",
+		    options => [ "postsvn" ]);
+    }
+
 }
 
 sub test {
