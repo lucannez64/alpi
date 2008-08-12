@@ -1965,7 +1965,7 @@ check that you have the latest version, cd in its directory and type
 
 =item B<alpi> home page : L<http://alpage.inria.fr/alpi.en.html>
 
-=item FAQ : L<http://alpage.inria.fr/alpifaq.en.html>
+=item FAQ : L<http://alpage.inria.fr/alpchainfaq.en.html>
 
 =item B<alpi> mailing list: L<https://gforge.inria.fr/mail/?group_id=481>
 
