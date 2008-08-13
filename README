@@ -10,6 +10,10 @@ What is ALPI ?
     DyALog, FRMG, lefff, lefff-frmg, sxpipe. A server of parser is
     also installed.
 
+
+Documentation
+=============
+
     All of the documentation is currently in POD format in file
     alpi.pl. You should be able to read it by typing
 
@@ -18,6 +22,35 @@ What is ALPI ?
     at a command prompt.
 
     Alpi web page: <http://alpage.inria.fr/alpi.en.html>
+
+
+Note for alpage.inria.fr webmaster
+==================================
+
+    To update alpi documentation web page, edit ALPAGE_DIR path in
+    pod2web.sh. This is the path where you should have the sources of
+    Alpage website. Then type:
+
+    ./pod2web.sh
+
+    A file alpidoc.xml will be generated in the website sources. Then
+    compile the website.
+
+
+Content
+=======
+
+    - alpi.pl
+    
+    some files of sentences for test:
+    - eurotra.txt
+    - eurotra-light.txt
+    - tsnlp.txt
+    - test.txt
+
+    - pod2web.sh
+    - pod2xml.pl
+    - pod2xml.xsl
 
 
 Authors
