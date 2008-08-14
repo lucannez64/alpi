@@ -265,6 +265,7 @@ Packg::register( { NAME        => 'parserd',
 				   'Net-Server'        => 1,
 				   'Net-Telnet'        => 1,
 				   'IO-All'            => 1,
+				   'IO-Compress-Bzip2' => 1,
 				   'Term-Report'       => 1,
 				   'Time-HiRes'        => 1,
 				   'pkg-config'        => 1,
@@ -535,6 +536,34 @@ Packg::register( { NAME        => 'IO-All',
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/I/IN/INGY/IO-All-0.38.tar.gz',
 		   VERSION     => ["0.33", "IO::All"],
 	       });
+
+Packg::register( { NAME        => 'IO-Compress-Bzip2',
+		   DESC        => 'Write bzip2 files/buffers',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-Bzip2-2.012.tar.gz',
+		   DEPEND      => { 'Compress-Raw-Bzip2' => 1,
+				    'IO-Uncompress-Base' => 1,
+		   },
+		   VERSION     => ["2.008", "IO::Compress::Bzip2"],
+	       });
+
+Packg::register( { NAME        => 'Compress-Raw-Bzip2',
+		   DESC        => 'Low-Level Interface to bzip2 compression library',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.012.tar.gz',
+		   VERSION     => ["2.008", "Compress::Raw::Bzip2"],
+	       });
+
+Packg::register( { NAME        => 'IO-Uncompress-Base',
+		   DESC        => 'Base Class for IO::Uncompress modules',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-Base-2.012.tar.gz',
+		   VERSION     => ["2.008", "IO::Uncompress::Base"],
+	       });
+
 Packg::register( { NAME        => 'IO-Socket',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
