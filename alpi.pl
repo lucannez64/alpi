@@ -3,7 +3,7 @@ use strict;
 use AppConfig qw/:argcount :expand/;
 use File::Basename;
 
-our $VERSION = '1.2.1';
+our $VERSION = '2.0';
 
 # read configuration file / parse command line arguments
 my $config = AppConfig->new(
@@ -154,14 +154,14 @@ Packg::register( { NAME        => 'pkg-config',
 Packg::register( { NAME        => 'DyALog',
 		   DESC        => 'a parser compiler and logic programming environment',
 		   TYPE        => $autotools,
-		   FTP         => "$atollftp/DyALog/DyALog-1.11.4.tar.gz",
+		   FTP         => "$atollftp/DyALog/DyALog-1.12.0.tar.gz",
 		   SVN         => "$alpagesvn/dyalog/DyALog/trunk",
 		   CONFIGURE   => ["--includedir=/usr/lib"],
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { 'gc6.6'      => 1,
 				    'pkg-config' => 1,
 		   },
-		   VERSION     => ["1.11.3", "dyalog-config", "--version"],
+		   VERSION     => ["1.12.0", "dyalog-config", "--version"],
 	       });
 
 Packg::register( { NAME        => 'dyalog-xml',
@@ -310,7 +310,7 @@ Packg::register( { NAME        => 'mgtools',
 Packg::register( { NAME        => 'frmg',
 		   DESC        => 'A French Meta Grammar',
 		   TYPE        => $autotools,
-		   FTP         => "$atollftp/TAG/frmg-1.1.0.tar.gz",
+		   FTP         => "$atollftp/TAG/frmg-1.2.0.tar.gz",
 		   SVN         => "$alpagesvn/mgkit/frmg/trunk",
 		   PROJECT     => $mgkit,
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
@@ -326,11 +326,10 @@ Packg::register( { NAME        => 'frmg',
 				    'libxslt'          => 1,
 				    'Lingua-Features'  => 1,
 				    'Data-Compare'     => 1,
-				    'Parse-RecDescent' => 1, ## will disappear when 1.1.0 obsolete
 				    'Parse-Eyapp'      => 1,
 				    'pkg-config'       => 1,
 				   },
-		   VERSION     => ["1.1.0", "pkg-config", "--modversion frmg"],
+		   VERSION     => ["1.2.0", "pkg-config", "--modversion frmg"],
 	       });
 
 
