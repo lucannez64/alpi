@@ -1533,7 +1533,7 @@ sub version {
     my $self = shift;
     my $mod = @{$self->{VERSION}}[1];
 
-    my $v = `perl -M$mod -e 'print \$$mod\:\:VERSION'`;
+    my $v = `perl -M$mod -e 'print \$$mod\:\:VERSION' 2> /dev/null`;
 
     return 0 if (!$v);
     return $v;
