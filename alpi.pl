@@ -1052,7 +1052,7 @@ sub cmd
     print( main::LOG $out);
 
     if (!$ok) {
-	return 0 if ($cmd eq 'pkg-config' || $cmd eq 'dyalog-config' || $info{msg} eq 'checking version...'); # don't exit on this error
+	return 0 if ($cmd eq 'pkg-config' || $cmd eq 'dyalog-config'); # don't exit on this error
 	my $error = "$srcdir/error_".$self->{NAME};
 	open FILE, ">>$error" or die "$!, stopped"; #keep trace of error for later install
 	close FILE;
@@ -1542,13 +1542,7 @@ sub version {
     my $self = shift;
     my $mod = @{$self->{VERSION}}[1];
 
-    my $v = $self->cmd( msg => "checking version...",
-			cmd => "perl",
-			options => ["-M$mod",
-				    "-e",
-				    "'print \$$mod\:\:VERSION'",
-			]
-	); 
+    my $v = `perl -M$mod -e 'print \$$mod\:\:VERSION'`;
 
     return 0 if (!$v);
     return $v;
