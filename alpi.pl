@@ -265,7 +265,6 @@ Packg::register( { NAME        => 'parserd',
 				   'Net-Telnet'        => 1,
 				   'IO-All'            => 1,
 				   'IO-Compress-Bzip2' => 1,
-				   'EV'                => 1,
 				   'Term-Report'       => 1,
 				   'Time-HiRes'        => 1,
 				   'pkg-config'        => 1,
@@ -561,14 +560,6 @@ Packg::register( { NAME        => 'IO-Uncompress-Base',
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-Base-2.012.tar.gz',
 		   VERSION     => ["2.008", "IO::Uncompress::Base"],
-	       });
-
-Packg::register( { NAME        => 'EV',
-		   DESC        => 'perl interface to libev, a high performance full-featured event loop',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/M/ML/MLEHMANN/EV-3.431.tar.gz',
-		   VERSION     => ["3.431", "EV"],
 	       });
 
 Packg::register( { NAME        => 'IO-Socket',
