@@ -1104,7 +1104,7 @@ sub fetch_from_ftp {
 		);
     
     # just keep the package name (without the version number)
-    if ($localdir ne $self->{NAME}) {
+    if (-e $localdir && $localdir ne $self->{NAME}) {
 	rename($localdir, $self->{NAME}) or die "can't rename: $!, stopped";
     }
     chdir $self->{NAME};
