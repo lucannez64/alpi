@@ -211,7 +211,7 @@ Packg::register( { NAME        => 'sxpipe',
 				   "--with-syntaxsrc=$LENV{SHAREDIR}/syntax",
 				   "--with-alexinadir=$LENV{SHAREDIR}/alexina",
 				   ],
-		   VERSION     => ["2.0b2", "pkg-config", "--modversion sxpipe"],
+		   VERSION     => ["2.0b3", "pkg-config", "--modversion sxpipe"],
 	       });
 
 Packg::register( { NAME        => 'Lingua-Features',
@@ -249,7 +249,7 @@ Packg::register( { NAME        => 'forest_utils',
 				    'Data-Dumper'      => 1,
 				    'Parse-RecDescent' => 1,
 				    },
-		   VERSION     => ["0.09", "Forest"],
+		   VERSION     => ["0.1", "Forest"],
 	       });
 
 Packg::register( { NAME        => 'parserd',
@@ -274,7 +274,7 @@ Packg::register( { NAME        => 'parserd',
 				   "--with-cgidir=$LENV{CGIDIR}",
 				   "--with-initdir=$LENV{INITDIR}",
 				   "--localstatedir=$LENV{VAR}"],
-		   VERSION     => ["2.1.5", "pkg-config", "--modversion parserd"], 
+		   VERSION     => ["2.2.1", "pkg-config", "--modversion parserd"], 
 	       });
 
 
@@ -302,7 +302,7 @@ Packg::register( { NAME        => 'mgtools',
 				    'XML-LibXML' => 1,
 				    'Event'      => 1,
 				    'pkg-config' => 1,},
-		   VERSION     => ["2.2.0", "pkg-config", "--modversion mgtools"],
+		   VERSION     => ["2.2.1", "pkg-config", "--modversion mgtools"],
 	       });
 
 Packg::register( { NAME        => 'frmg',
@@ -371,7 +371,7 @@ Packg::register( { NAME        => 'tag_utils',
 				    'Parse-Yapp'     => 1,
 				    'Data-Grove'     => 1,
 				    },
-		   VERSION     => ['1.11', 'TAG'],
+		   VERSION     => ['1.12', 'TAG'],
 		   });
 
 
@@ -411,7 +411,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 		   DEPEND      => { lefff        => 1,
 				    'pkg-config' => 1,
 				    },
-		   VERSION     => ["0.2", "pkg-config", "--modversion lefff-frmg"],
+		   VERSION     => ["0.3", "pkg-config", "--modversion lefff-frmg"],
 	           });
 
 
