@@ -12,7 +12,7 @@ my $config = AppConfig->new(
 			    "aclocal=f"         => {DEFAULT => "aclocal-1.10"},
 			    "archive=f"         => {DEFAULT => "frmgchain"},
 			    "package|pkg=s@ "   => {DEFAULT => []},
-			    "skippkg=s@  "      => {DEFAULT => []},
+			    "skippkg=s@  "      => {DEFAULT => ['biomg']}, # tmp forget about biomg
 			    "skipdep!"          => {DEFAULT => 0},
 			    "vardir=f"          => {DEFAULT => ''},
 			    "run!"              => {DEFAULT => 1},
