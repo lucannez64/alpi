@@ -246,8 +246,7 @@ Packg::register( { NAME        => 'forest_utils',
 		   DEPEND      => { 'XML-Parser'       => 1,
 				    'XML-Generator'    => 1,
 				    'Data-Grove'       => 1,
-				    'Data-Dumper'      => 1,
-				    'Parse-RecDescent' => 1,
+				    'Data-Dumper'      => 1
 				    },
 		   VERSION     => ["0.1", "Forest"],
 	       });
@@ -410,7 +409,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 		   PROJECT     => 'Alexina',
 		   DEPEND      => { lefff        => 1,
 				    'pkg-config' => 1,
-				    },
+				  },
 		   VERSION     => ["0.3", "pkg-config", "--modversion lefff-frmg"],
 	           });
 
@@ -607,11 +606,11 @@ Packg::register( { NAME        => 'Parse-Eyapp',
 		   DESC        => 'Extensions for Parse::Yapp',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.109.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.112.tar.gz',
 		   DEPEND      => { 'version' => 1 },
 		   DEPEND      => { 'List-MoreUtils' => 1 },
 		   ## todo: find other way to check version
-		   VERSION     => ["1.109", "Parse::Eyapp"],
+		   VERSION     => ["1.112", "Parse::Eyapp"],
 	       });
 
 Packg::register( { NAME        => 'List-MoreUtils',
