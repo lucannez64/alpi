@@ -671,6 +671,9 @@ Packg::register( { NAME        => 'XML-LibXML',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
+		   CONFIGURE   => [
+				   'SKIP_SAX_INSTALL=1'
+				  ],
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PA/PAJAS/XML-LibXML-1.69.tar.gz',
 		   VERSION     => ["1.64", "XML::LibXML"],
 	       });
@@ -1553,6 +1556,7 @@ sub create_make {
 			    "INSTALLSITESCRIPT=$LENV{BINDIR}",
 			    "INSTALLSITEMAN1DIR=$LENV{MANDIR}/man1",
 			    "INSTALLSITEMAN3DIR=$LENV{MANDIR}/man3",
+			    @{$self->{CONFIGURE} || []}
 			    ]
 		); 
 }
