@@ -542,14 +542,14 @@ Packg::register( { NAME        => 'IO-Compress-Bzip2',
 		   DEPEND      => { 'Compress-Raw-Bzip2' => 1,
 				    'IO-Uncompress-Base' => 1,
 		   },
-		   VERSION     => ["2.008", "IO::Compress::Bzip2"],
+		   VERSION     => ["2.0015", "IO::Compress::Bzip2"],
 	       });
 
 Packg::register( { NAME        => 'Compress-Raw-Bzip2',
 		   DESC        => 'Low-Level Interface to bzip2 compression library',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.012.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.015.tar.gz',
 		   VERSION     => ["2.008", "Compress::Raw::Bzip2"],
 	       });
 
@@ -558,7 +558,7 @@ Packg::register( { NAME        => 'IO-Uncompress-Base',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-Base-2.015.tar.gz',
-		   VERSION     => ["2.008", "IO::Uncompress::Base"],
+		   VERSION     => ["2.015", "IO::Uncompress::Base"],
 	       });
 
 Packg::register( { NAME        => 'IO-Socket',
