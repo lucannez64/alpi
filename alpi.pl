@@ -486,8 +486,17 @@ Packg::register( { NAME        => 'Data-Compare',
 		   DESC        => 'compare perl data structures',
 		   NONLOCALDEP => 1,
 		   TYPE        => $perl,
+		   DEPEND      => { 'File-Find-Rule' => 1 },
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCANTRELL/Data-Compare-1.21.tar.gz',
 		   VERSION     => ["0.13", "Data::Compare"],
+	       });
+
+Packg::register( { NAME        => 'File-Find-Rule',
+		   DESC        => 'compare perl data structures',
+		   NONLOCALDEP => 1,
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/R/RC/RCLAMP/File-Find-Rule-0.30.tar.gz',
+		   VERSION     => ["0.30", "File::Find::Rule"],
 	       });
 
 Packg::register( { NAME        => 'DBI',
@@ -606,11 +615,11 @@ Packg::register( { NAME        => 'Parse-Eyapp',
 		   DESC        => 'Extensions for Parse::Yapp',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.137.tar.gz',
+		   FTP => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.146.tar.gz',
 		   DEPEND      => { 'version' => 1 },
 		   DEPEND      => { 'List-MoreUtils' => 1 },
 		   ## todo: find other way to check version
-		   VERSION     => ["1.112", "Parse::Eyapp"],
+		   VERSION     => ["1.146", "Parse::Eyapp"],
 	       });
 
 Packg::register( { NAME        => 'List-MoreUtils',
