@@ -157,7 +157,7 @@ Packg::register( { NAME        => 'DyALog',
 		   SVN         => "$alpagesvn/dyalog/DyALog/trunk",
 		   CONFIGURE   => ["--includedir=/usr/lib"],
 		   PROJECT     => 'dyalog',
-		   DEPEND      => { 'gc6.6'      => 1,
+		   DEPEND      => { 'gc-7.1'      => 1,
 				    'pkg-config' => 1,
 		   },
 		   VERSION     => ["1.12.0", "dyalog-config", "--version"],
@@ -429,13 +429,14 @@ Packg::register( { NAME        => 'syntax',
 # non local dependencies
 #################################################################
 
-Packg::register( { NAME        => 'gc6.6',
+Packg::register( { NAME        => 'gc-7.1',
 		   DESC        => "Boehm\'s Garbage Collector",
 		   TYPE        => $autotools,
 		   NONLOCALDEP => 1,
-		   FTP         => "http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc6.6.tar.gz",
+		   FTP         => "http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc-7.1.tar.gz",
 		   INSTALLED   => ["include/gc/gc.h",
 				   "lib/libgc.la",],
+		   CONFIGURE => ["--disable-threads"] ## some pb when no threads
 
 	       });
 
@@ -473,7 +474,7 @@ Packg::register( { NAME        => 'graphviz',
 		   DESC        => 'Graph Visualization',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
-		   FTP         => 'http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-2.8.tar.gz',
+		   FTP         => 'http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-2.21.1.tar.gz',
 		   INSTALLED   => ["bin/dot"],
 		   #VERSION     => ['2.8', 'dot', '-V'],
 	       });
@@ -911,10 +912,10 @@ sub initenv {
     #$ENV{LC_ALL}         = "fr_FR";
     $ENV{LD_RUN_PATH}     = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
     $ENV{LD_LIBRARY_PATH} = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
-    $ENV{LDFLAGS}         = "-L$LENV{LIBDIR}";
+    $ENV{LDFLAGS}         = "-L$LENV{LIBDIR} $ENV{LDFLAGS}";
     $ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
     $ENV{PATH}            = "$LENV{sx}/bin:$LENV{BINDIR}:$ENV{PATH}:/usr/local/bin";
-    $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR}";
+    $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR} $ENV{CPPFLAGS}";
     $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};
     $ENV{sx}              = $LENV{sx};
     $ENV{sxV}             = $LENV{sxV};
@@ -961,7 +962,7 @@ export ALPAGE_PREFIX="$LENV{PREFIX}"
 export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
 export PATH="\$ALPAGE_PREFIX/bin/:\$ALPAGE_PREFIX/share/frmg/:\$ALPAGE_PREFIX/share/biomg/:\$ALPAGE_PREFIX/sbin/:\$PATH"
-export LDFLAGS="-L\${ALPAGE_PREFIX}/lib"
+export LDFLAGS="-L\${ALPAGE_PREFIX}/lib \$LDFLAGS"
 export PERL5LIB="\${ALPAGE_PREFIX}/lib/perl5/site_perl:\${ALPAGE_PREFIX}/lib/perl5:\${ALPAGE_PREFIX}/lib/perl5/site_perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version/auto:\${ALPAGE_PREFIX}/share/automake-1.10:\${ALPAGE_PREFIX}/share/perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version:\${ALPAGE_PREFIX}/lib/perl:\${ALPAGE_PREFIX}/lib/perl/5.8:\${ALPAGE_PREFIX}/share/perl/5.8:\$PERL5LIB:/usr/lib/perl5/vendor_perl/5.8.8"
 export PKG_CONFIG_PATH="\${ALPAGE_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
 
