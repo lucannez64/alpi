@@ -552,7 +552,7 @@ Packg::register( { NAME        => 'IO-Compress-Bzip2',
 		   DEPEND      => { 'Compress-Raw-Bzip2' => "2.015",
 				    'IO-Uncompress-Base' => "2.015",
 		   },
-		   VERSION     => ["2.015", "IO::Compress::Bzip2"],
+		   VERSION     => ["2.020", "IO::Compress::Bzip2"],
 	       });
 
 Packg::register( { NAME        => 'Compress-Raw-Bzip2',
@@ -560,7 +560,7 @@ Packg::register( { NAME        => 'Compress-Raw-Bzip2',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.015.tar.gz',
-		   VERSION     => ["2.015", "Compress::Raw::Bzip2"],
+		   VERSION     => ["2.020", "Compress::Raw::Bzip2"],
 	       });
 
 Packg::register( { NAME        => 'IO-Uncompress-Base',
@@ -568,7 +568,7 @@ Packg::register( { NAME        => 'IO-Uncompress-Base',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-Base-2.015.tar.gz',
-		   VERSION     => ["2.015", "IO::Uncompress::Base"],
+		   VERSION     => ["2.020", "IO::Uncompress::Base"],
 	       });
 
 Packg::register( { NAME        => 'IO-Socket',
@@ -912,10 +912,10 @@ sub initenv {
     #$ENV{LC_ALL}         = "fr_FR";
     $ENV{LD_RUN_PATH}     = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
     $ENV{LD_LIBRARY_PATH} = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
-    $ENV{LDFLAGS}         = "-L$LENV{LIBDIR} $ENV{LDFLAGS}";
+    $ENV{LDFLAGS}         = "-L$LENV{LIBDIR}  $ENV{LDFLAGS}";
     $ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
     $ENV{PATH}            = "$LENV{sx}/bin:$LENV{BINDIR}:$ENV{PATH}:/usr/local/bin";
-    $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR} $ENV{CPPFLAGS}";
+    $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR}  $ENV{CPPFLAGS}";
     $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};
     $ENV{sx}              = $LENV{sx};
     $ENV{sxV}             = $LENV{sxV};
