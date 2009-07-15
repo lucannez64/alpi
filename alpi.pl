@@ -544,7 +544,7 @@ Packg::register( { NAME        => 'IO-All',
 		   VERSION     => ["0.33", "IO::All"],
 	       });
 
-Packg::register( { NAME        => 'IO-Compress,
+Packg::register( { NAME        => 'IO-Compress',
 		   DESC        => 'Write bzip2 files/buffers',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
