@@ -1091,8 +1091,10 @@ sub fetch_from_ftp {
 
     # remove directory (otherwise there is a pb with rename, and if previous 
     # version was fetched from svn, .svn/ needs to be deleted anyway)
-    die "Please remove previous version of $self->{NAME}."
-	if (-d "$self->{NAME}");
+    if (-d "$self->{NAME}") {
+      my $backup = "bak.$$";
+      rename($self->{NAME},"$self->{NAME}.$backup") || die "Can't rename previous version of $self->{NAME}: $!";
+    }
     
 
     $self->cmd( msg => "fetching online",
