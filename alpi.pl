@@ -263,7 +263,7 @@ Packg::register( { NAME        => 'parserd',
 				   'Net-Server'        => 1,
 				   'Net-Telnet'        => 1,
 				   'IO-All'            => 1,
-				   'IO-Compress-Bzip2' => 1,
+				   'IO-Compress' => 1,
 				   'Term-Report'       => 1,
 				   'Time-HiRes'        => 1,
 				   'pkg-config'        => 1,
@@ -544,16 +544,28 @@ Packg::register( { NAME        => 'IO-All',
 		   VERSION     => ["0.33", "IO::All"],
 	       });
 
-Packg::register( { NAME        => 'IO-Compress-Bzip2',
+Packg::register( { NAME        => 'IO-Compress,
 		   DESC        => 'Write bzip2 files/buffers',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-Bzip2-2.020.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-2.020.tar.gz',
 		   DEPEND      => { 'Compress-Raw-Bzip2' => "2.020",
-				    'IO-Uncompress-Base' => "2.020",
 		   },
-		   VERSION     => ["2.020", "IO::Compress::Bzip2"],
+		   VERSION     => ["2.020", "IO::Compress"],
 	       });
+
+
+# now part of IO::Compress since 2.020
+# Packg::register( { NAME        => 'IO-Compress-Bzip2',
+# 		   DESC        => 'Write bzip2 files/buffers',
+# 		   NONLOCALDEP => 1,		   
+# 		   TYPE        => $perl,
+# 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-Bzip2-2.020.tar.gz',
+# 		   DEPEND      => { 'Compress-Raw-Bzip2' => "2.020",
+# ##				    'IO-Uncompress-Base' => "2.020",
+# 		   },
+# 		   VERSION     => ["2.020", "IO::Compress::Bzip2"],
+# 	       });
 
 Packg::register( { NAME        => 'Compress-Raw-Bzip2',
 		   DESC        => 'Low-Level Interface to bzip2 compression library',
@@ -563,13 +575,14 @@ Packg::register( { NAME        => 'Compress-Raw-Bzip2',
 		   VERSION     => ["2.020", "Compress::Raw::Bzip2"],
 	       });
 
-Packg::register( { NAME        => 'IO-Uncompress-Base',
-		   DESC        => 'Base Class for IO::Uncompress modules',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-Base-2.020.tar.gz',
-		   VERSION     => ["2.020", "IO::Uncompress::Base"],
-	       });
+# now part of IO::Compress since 2.020
+# Packg::register( { NAME        => 'IO-Uncompress-Base',
+# 		   DESC        => 'Base Class for IO::Uncompress modules',
+# 		   NONLOCALDEP => 1,		   
+# 		   TYPE        => $perl,
+# 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-Base-2.020.tar.gz',
+# 		   VERSION     => ["2.020", "IO::Uncompress::Base"],
+# 	       });
 
 Packg::register( { NAME        => 'IO-Socket',
 		   DESC        => '',
