@@ -1206,7 +1206,7 @@ sub fetch_from_ftp {
       foreach my $x (@candidates) {
 	if (-d $x) {
 	  $localdir = $x;
-	  verbose "Using localdir=$x for package '$self->{NAME}'"
+	  verbose "Using localdir=$x for package '$self->{NAME}'";
 	  last;
 	}
       }
