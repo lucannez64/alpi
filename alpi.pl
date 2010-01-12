@@ -945,6 +945,12 @@ sub update {
 
 sub initenv {
 
+  my @all_aclocals = ();
+  foreach my $path (@{$config->searchdirs}) {
+    my $d = "$path/share/aclocal";
+    push(@all_aclocals,$d) if (-d $d);
+  }
+
     %LENV = (
 	     PREFIX          => "$prefix",
 	     BINDIR          => "$prefix/bin",
@@ -954,9 +960,7 @@ sub initenv {
 	     INCLUDEDIR      => "$prefix/include",
 	     SHAREDIR        => "$prefix/share",
 	     MANDIR          => "$prefix/man",
-	     ACLOCAL         => ["$prefix/share/aclocal",
-				 map {"$_/share/aclocal"} 
-				 @{$config->searchdirs}],
+	     ACLOCAL         => ["$prefix/share/aclocal",@all_aclocals],
 	     ETC             => "$prefix/etc",
 	     VAR             => "$vardir",
 	     PERL5LIB        => "/usr/share/automake-1.10:$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.10:$prefix/share/perl/$perlversion:$prefix/lib/perl/$perlversion:$prefix/lib/perl/5.8:$prefix/lib/share/perl/$perlversion:$prefix/share/perl/5.8:/usr/lib/perl5/vendor_perl/5.8.8",
@@ -980,6 +984,7 @@ sub initenv {
     $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};
     # because option -I is not passed through autoreconf
     $ENV{ACLOCAL}         = "aclocal ".join(" ",map {"-I $_"} @{$LENV{ACLOCAL}}); 
+    print "ACLOCAL $ENV{ACLOCAL}\n";
     $ENV{FTP_PASSIVE}     = 1; # for cpan
 
     #note: $prefix empty at compile time, cannot use it here
@@ -1194,6 +1199,19 @@ sub fetch_from_ftp {
 		options => ["xzvf","$local"]
 		);
     
+    if (!-e $localdir) {
+      ## a problem with the tar or the package was un-tarred under
+      ## some strange name (eg. sqlite)
+      my @candidates = glob("$self->{NAME}*");
+      foreach my $x (@candidates) {
+	if (-d $x) {
+	  $localdir = $x;
+	  verbose "Using localdir=$x for package '$self->{NAME}'"
+	  last;
+	}
+      }
+    }
+
     # just keep the package name (without the version number)
     if (-e $localdir && $localdir ne $self->{NAME}) {
 	rename($localdir, $self->{NAME}) or die "can't rename: $!, stopped";
