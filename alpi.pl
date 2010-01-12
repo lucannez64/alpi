@@ -1200,6 +1200,7 @@ sub fetch_from_ftp {
 		);
     
     if (!-e $localdir) {
+      verbose "Default localdir=$localdir not found for package '$self->{NAME}'";
       ## a problem with the tar or the package was un-tarred under
       ## some strange name (eg. sqlite)
       my @candidates = glob("$self->{NAME}*");
