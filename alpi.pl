@@ -11,8 +11,8 @@ my $config = AppConfig->new(
 			    "prefix=f"          => {DEFAULT => "$ENV{HOME}/exportbuild"},
 			    "aclocal=f"         => {DEFAULT => "aclocal-1.10"},
 			    "archive=f"         => {DEFAULT => "frmgchain"},
-			    "package|pkg=s@ "   => {DEFAULT => []},
-			    "skippkg=s@  "      => {DEFAULT => ['biomg']}, # tmp forget about biomg
+			    "package|pkg=s@"    => {DEFAULT => []},
+			    "skippkg=s@"        => {DEFAULT => ['biomg']}, # tmp forget about biomg
 			    "skipdep!"          => {DEFAULT => 0},
 			    "vardir=f"          => {DEFAULT => ''},
 			    "run!"              => {DEFAULT => 1},
@@ -33,6 +33,7 @@ my $config = AppConfig->new(
                             "srcdir!"           => {DEFAULT => ''},
     			    "date|d=s",
                             "biotim!"           => {DEFAULT => 0},
+			    "searchdirs=f@"     => {DEFAULT => ['/usr/local','/usr']}
                            );
 
 my $conffile = 'alpi.conf';
@@ -53,12 +54,12 @@ $config->args();
 
 ## check a few options
 # test if 64b
-if (!$config->linux32) {
-    my $bit = `uname -m`;
-    if ($bit =~ m/64/) {
-       die "Please activate option linux32.\n";
-    }
-}
+##if (!$config->linux32) {
+##    my $bit = `uname -m`;
+##    if ($bit =~ m/64/) {
+##       die "Please activate option linux32.\n";
+##    }
+##}
 
 if ($config->user eq '') {
     my $user = `echo \$USER`;
@@ -110,23 +111,6 @@ sub verbose {
   print STDERR @_, "\n";
   print LOG @_,"\n";
 }
-
-
-# create directories
-mkdir "$prefix";
-mkdir "$vardir";
-
-chdir "$vardir";
-foreach my $dir (qw{log run}) {
-    mkdir $dir;
-}
-
-chdir "$prefix";
-foreach my $dir (qw{share share/aclocal lib bin sbin etc etc/init.d}) {
-    mkdir $dir;
-}
-mkdir $srcdir;
-
 
 #define objects types (defines the way they will be compiled)
 my $autotools = 'Autotools';
@@ -444,8 +428,9 @@ Packg::register( { NAME        => 'sqlite',
 		   DESC        => 'C library that implements an SQL database engine',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
-		   FTP         => 'http://alpage.inria.fr/~cabrera/download/sqlite-3.3.10.tar.gz',
-		   CONFIGURE   => ['--disable-tcl'],
+##		   FTP         => 'http://alpage.inria.fr/~cabrera/download/sqlite-3.3.10.tar.gz',
+		 FTP => 'http://www.sqlite.org/sqlite-amalgamation-3.6.22.tar.gz',
+##		   CONFIGURE   => ['--disable-tcl'],
  		   INSTALLED   => ["include/sqlite3.h",
 				   "lib/libgc.la",],
 		   #VERSION     => ["3.3.4", "sqlite3", "-version"], 
@@ -474,7 +459,20 @@ Packg::register( { NAME        => 'graphviz',
 		   DESC        => 'Graph Visualization',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
-		   FTP         => 'http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-2.21.1.tar.gz',
+##		   FTP         => 'http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-2.21.1.tar.gz',
+		 FTP => 'http://www.graphviz.org/pub/graphviz/stable/SOURCES/graphviz-2.26.0.tar.gz',
+		   CONFIGURE => ['--disable-swig',
+				 '--disable-sharp',
+				 '--disable-guile',
+				 '--disable-io',
+				 '--disable-java',
+				 '--disable-lua',
+				 '--disable-ocaml',
+				 '--disable-php',
+				 '--disable-python',
+				 '--disable-ruby',
+				 '--disable-tcl'
+				],
 		   INSTALLED   => ["bin/dot"],
 		   #VERSION     => ['2.8', 'dot', '-V'],
 	       });
@@ -526,7 +524,7 @@ Packg::register( { NAME        => 'Event',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPRIT/Event-1.11.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPRIT/Event-1.13.tar.gz',
 		   VERSION     => ["1.08", "Event"],
 	       });
 Packg::register( { NAME        => 'File-Temp',
@@ -629,7 +627,7 @@ Packg::register( { NAME        => 'Parse-Eyapp',
 		   DESC        => 'Extensions for Parse::Yapp',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.147.tar.gz',
+		   FTP => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.154.tar.gz',
 		   DEPEND      => { 'version' => 1 },
 		   DEPEND      => { 'List-MoreUtils' => 1 },
 		   ## todo: find other way to check version
@@ -718,12 +716,21 @@ Packg::register( { NAME        => 'autoconf',
  		   VERSION     => ["2.60", "autoconf", "--version"],
  	       });
 
+sub which_libtool {
+  if ($^O =~ /darwin/) {
+##    print "On Darwin archi\n";
+    return ["1.5", "glibtool", "--version"];
+  } else {
+    return ["1.5", "libtool", "--version"];
+  }
+}
+
 Packg::register( { NAME        => 'libtool',
 		   ALPAGEDEP   => 1,
  		   NONLOCALDEP => 1,
 		   TYPE        => '',
- 		   VERSION     => ["1.5", "libtool", "--version"],
- 	       });
+ 		   VERSION     => which_libtool(),
+		 });
 
 Packg::register( { NAME        => 'automake',
 		   ALPAGEDEP   => 1,
@@ -734,6 +741,7 @@ Packg::register( { NAME        => 'automake',
 
 
 #################################################################
+## We start
 
 my @packages = @{$config->package};
 ##todo get revision numbers
@@ -747,12 +755,46 @@ if (@packages) {
 	}
     }
 }
+@packages = sort keys(%Packg::package_list) unless (@packages);
+
+if (@ARGV) {
+  my $cmd = $ARGV[0];
+  if ($cmd eq "check_path") {
+    check_path();
+  }
+  exit;
+}
+
+
+sub check_path {
+  ## for all non local Perl modules, check if the FTP path works
+  foreach my $package (@packages) {
+    my $pkg = $Packg::package_list{$package};
+    next unless ($pkg->{FTP});
+    $pkg->check_ftp_path;
+  }
+}
+
+
+# create directories
+mkdir "$prefix";
+mkdir "$vardir";
+
+chdir "$vardir";
+foreach my $dir (qw{log run}) {
+    mkdir $dir;
+}
+
+chdir "$prefix";
+foreach my $dir (qw{share share/aclocal lib bin sbin etc etc/init.d}) {
+    mkdir $dir;
+}
+mkdir $srcdir;
+
 
 $config->set('svn', 'anonymous') if($config->date && !$config->svn);
-
 $config->set('ftp', 0) if ($config->svn ne '');
 
-@packages = sort keys(%Packg::package_list) unless (@packages);
 
 # if machine is 64b and DyALog is installed, activate 32b emulation
 # TODO
@@ -912,7 +954,9 @@ sub initenv {
 	     INCLUDEDIR      => "$prefix/include",
 	     SHAREDIR        => "$prefix/share",
 	     MANDIR          => "$prefix/man",
-	     ACLOCAL         => "$prefix/share/aclocal",
+	     ACLOCAL         => ["$prefix/share/aclocal",
+				 map {"$_/share/aclocal"} 
+				 @{$config->searchdirs}],
 	     ETC             => "$prefix/etc",
 	     VAR             => "$vardir",
 	     PERL5LIB        => "/usr/share/automake-1.10:$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.10:$prefix/share/perl/$perlversion:$prefix/lib/perl/$perlversion:$prefix/lib/perl/5.8:$prefix/lib/share/perl/$perlversion:$prefix/share/perl/5.8:/usr/lib/perl5/vendor_perl/5.8.8",
@@ -927,12 +971,15 @@ sub initenv {
     $ENV{LD_LIBRARY_PATH} = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
     $ENV{LDFLAGS}         = "-L$LENV{LIBDIR}  $ENV{LDFLAGS}";
     $ENV{PERL5LIB}        = "$LENV{PERL5LIB}:$ENV{PERL5LIB}";
-    $ENV{PATH}            = "$LENV{sx}/bin:$LENV{BINDIR}:$ENV{PATH}:/usr/local/bin";
+    foreach my $path (@{$config->searchdirs}) {
+      $ENV{PATH} = "$ENV{PATH}:$path/bin";
+    }
+    $ENV{PATH}            = "$LENV{BINDIR}:$ENV{PATH}";
+    print "PATH is $ENV{PATH}\n";
     $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR}  $ENV{CPPFLAGS}";
     $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};
-    $ENV{sx}              = $LENV{sx};
-    $ENV{sxV}             = $LENV{sxV};
-    $ENV{ACLOCAL}         = "aclocal -I $LENV{ACLOCAL}"; # because option -I is not passed through autoreconf
+    # because option -I is not passed through autoreconf
+    $ENV{ACLOCAL}         = "aclocal ".join(" ",map {"-I $_"} @{$LENV{ACLOCAL}}); 
     $ENV{FTP_PASSIVE}     = 1; # for cpan
 
     #note: $prefix empty at compile time, cannot use it here
@@ -964,6 +1011,8 @@ sub emit_setenv_script {
   ## setenv script
   $setenv_script = $LENV{SBINDIR}."/setenv.sh";
   open(SCRIPT,">$setenv_script") || die "can't open $setenv_script: $!";
+  my $allpathes = join(":",map {"$_/bin"} @{$config->searchdirs});
+  my $alllibs = join(":",map {"$_/lib"} @{$config->searchdirs});
   print SCRIPT <<EOF;
 ## Source this file or add it to your .bash_profile
 
@@ -972,12 +1021,16 @@ export ALPAGE_PREFIX="$LENV{PREFIX}"
 
 ## Following variables should be ok
 #export LC_ALL=fr_FR
-export LD_RUN_PATH="$libpath:\$LD_RUN_PATH"
-export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH"
-export PATH="\$ALPAGE_PREFIX/bin/:\$ALPAGE_PREFIX/share/frmg/:\$ALPAGE_PREFIX/share/biomg/:\$ALPAGE_PREFIX/sbin/:\$PATH"
+export LD_RUN_PATH="$libpath:$alllibs:\$LD_RUN_PATH"
+export LD_LIBRARY_PATH="$libpath:$alllibs:\$LD_LIBRARY_PATH"
+export LIBRARY_PATH="$libpath:$alllibs:\$LIBRARY_PATH"
+export PATH="\$ALPAGE_PREFIX/bin/:\$ALPAGE_PREFIX/share/frmg/:\$ALPAGE_PREFIX/share/biomg/:\$ALPAGE_PREFIX/sbin/:$allpathes:\$PATH"
 export LDFLAGS="-L\${ALPAGE_PREFIX}/lib \$LDFLAGS"
 export PERL5LIB="\${ALPAGE_PREFIX}/lib/perl5/site_perl:\${ALPAGE_PREFIX}/lib/perl5:\${ALPAGE_PREFIX}/lib/perl5/site_perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version/auto:\${ALPAGE_PREFIX}/share/automake-1.10:\${ALPAGE_PREFIX}/share/perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version:\${ALPAGE_PREFIX}/lib/perl:\${ALPAGE_PREFIX}/lib/perl/5.8:\${ALPAGE_PREFIX}/share/perl/5.8:\$PERL5LIB:/usr/lib/perl5/vendor_perl/5.8.8"
 export PKG_CONFIG_PATH="\${ALPAGE_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
+
+## for MacOS
+export DYLD_LIBRARY_PATH="$libpath:\$DYLD_LIBRARY_PATH"
 
 EOF
   close(SCRIPT);
@@ -1079,6 +1132,26 @@ sub cmd
     return $out;
 }
 
+
+sub soft_cmd 
+{
+    my ($self, %info) = @_;
+
+    verbose "\t$info{msg}" if (defined  $info{msg});
+    my $cmd = $info{cmd};
+    my $options = $info{options} || [];
+    my @linux32 = ();
+    push(@linux32,'linux32') if ($config->linux32 && $cmd ne 'xslt-config');
+
+    my $out = '';
+
+    # TODO passer LOG en arg
+    my $ok = run [@linux32,$cmd,@$options], '>', \$out,'2>',\*main::LOG;
+    print( main::LOG $out);
+    return ($ok,$out);
+}
+
+
 ############################################
 # Purpose    : fetch tar.gz from ftp
 # Returns    : 1 if new release was retrieved
@@ -1127,6 +1200,26 @@ sub fetch_from_ftp {
     }
     chdir $self->{NAME};
     return 1;
+}
+
+############################################
+# Purpose    : test existence of ftp file
+# Returns    : 1 if ok, 0 unless
+sub check_ftp_path {
+  my $self = shift;
+  my $url = $self->{FTP};
+  my $name = $self->{NAME};
+  my ($ok,$msg) = $self->soft_cmd( msg => "fetching online",
+				   cmd => "wget",
+				   # last option to be able to download from gforge
+				   options => [$url, "--spider","--no-check-certificate"] 
+				 );
+  if ($ok) {
+    ##    print "Package '$name': ftp path ok\n";
+  } else {
+    print "Package '$name': ftp path NOT ok '$url'\n";
+  }
+  
 }
 
 ############################################
@@ -1306,13 +1399,30 @@ sub version
     my $cmd = @{$self->{VERSION}}[1];
     my @options = split (/ /, @{$self->{VERSION}}[2]);
 
-    return 0 if ((!-x "/usr/bin/$cmd") && (!-x $LENV{BINDIR}."/$cmd") && (!-x $ENV{HOME}."/bin/$cmd") ) ;
-    my $version = $self->cmd( cmd     => $cmd,
+    my @searchdirs = (@{$config->searchdirs},$LENV{BINDIR},$ENV{HOME});
+
+    my $fullcmd='';
+    foreach my $path (@searchdirs) {
+      if (-x "$path/bin/$cmd") {
+	$fullcmd = "$path/bin/$cmd";
+	last;
+      }
+    }
+
+    if (0) {
+      if ($fullcmd) {
+	print "$cmd => $fullcmd\n";
+      } else {
+	print "$cmd => not found in @searchdirs\n";
+      }
+    }
+
+#    return 0 if ((!-x "/usr/bin/$cmd") && (!-x $LENV{BINDIR}."/$cmd") && (!-x $ENV{HOME}."/bin/$cmd") ) ;
+    return 0 unless ($fullcmd);
+    my $version = $self->cmd( cmd     => $fullcmd,
 			      options => [ @options ]);
     chomp $version;
-
-    ($version) = ( $version =~ m/(\d[\.\d]*)/ ) if ($version =~ m/^\D/); # extract version number
-
+    ($version) = ( $version =~ m/(\d[.\d]*)/ ) if ($version =~ m/^\D/); # extract version number
     return $version if($version);
     return 0;
 }
@@ -1335,23 +1445,25 @@ sub uptodate
 
 	$version = $self->version();
 	return 0 if (!$version);
-	my @newversion  = split /\./, ${$self->{VERSION}}[0];
+	my @reqversion  = split /\./, ${$self->{VERSION}}[0];
 	my @instversion = split /\./, $version;
 	
-	foreach my $num (@newversion) {
-	    my $inst = shift @instversion;
-	    return 0 if ($num > $inst);
+	foreach my $num (@reqversion) {
+	  my $inst = shift @instversion;
+	  return 0 if ($num > $inst);
+	  last if ($inst > $num);
 	}
-    }
+      }
 
     # check if a file is missing
     if (exists $self->{INSTALLED}) {
 	my $installed = 1;
 	foreach my $file (@{$self->{INSTALLED}}) {
-	    if (!-e "/usr/$file") {
-		$installed = 0;
-		last;
-	    }
+#	    if (!-e "/usr/$file" && !-e "/usr/local/$file") {
+	  if (!grep {-e "$_/$file"} @{$config->searchdirs}) {
+	    $installed = 0;
+	    last;
+	  }
 	}
 	unless ($installed) {
 	    foreach my $file (@{$self->{INSTALLED}}) {
