@@ -1026,16 +1026,16 @@ export ALPAGE_PREFIX="$LENV{PREFIX}"
 
 ## Following variables should be ok
 #export LC_ALL=fr_FR
-export LD_RUN_PATH="$libpath:$alllibs:\$LD_RUN_PATH"
-export LD_LIBRARY_PATH="$libpath:$alllibs:\$LD_LIBRARY_PATH"
-export LIBRARY_PATH="$libpath:$alllibs:\$LIBRARY_PATH"
+export LD_RUN_PATH="$libpath:\$LD_RUN_PATH:$alllibs"
+export LD_LIBRARY_PATH="$libpath:\$LD_LIBRARY_PATH:$alllibs"
+export LIBRARY_PATH="$libpath:\$LIBRARY_PATH:$alllibs"
 export PATH="\$ALPAGE_PREFIX/bin/:\$ALPAGE_PREFIX/share/frmg/:\$ALPAGE_PREFIX/share/biomg/:\$ALPAGE_PREFIX/sbin/:\$PATH:$allpathes"
 export LDFLAGS="-L\${ALPAGE_PREFIX}/lib \$LDFLAGS"
 export PERL5LIB="\${ALPAGE_PREFIX}/lib/perl5/site_perl:\${ALPAGE_PREFIX}/lib/perl5:\${ALPAGE_PREFIX}/lib/perl5/site_perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version/auto:\${ALPAGE_PREFIX}/share/automake-1.10:\${ALPAGE_PREFIX}/share/perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version:\${ALPAGE_PREFIX}/lib/perl:\${ALPAGE_PREFIX}/lib/perl/5.8:\${ALPAGE_PREFIX}/share/perl/5.8:\$PERL5LIB:/usr/lib/perl5/vendor_perl/5.8.8"
 export PKG_CONFIG_PATH="\${ALPAGE_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
 
 ## for MacOS
-export DYLD_LIBRARY_PATH="$libpath:\$DYLD_LIBRARY_PATH"
+export DYLD_LIBRARY_PATH="\$DYLD_LIBRARY_PATH:$libpath"
 
 EOF
   close(SCRIPT);
@@ -1627,9 +1627,9 @@ sub autoreconf
     # export automake env variable
     $ENV{AUTOMAKE} = "automake-dyalog" if (exists $self->{DEPEND}->{DyALog});
 
-     $self->cmd(msg     => 'autoreconf', 
- 		cmd     => 'autoreconf', 
- 		options => ["-i"]);
+    $self->cmd(msg     => 'autoreconf', 
+	       cmd     => 'autoreconf', 
+	       options => ["-i"]);
 
     delete $ENV{AUTOMAKE};
 }
