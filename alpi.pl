@@ -1029,7 +1029,7 @@ export ALPAGE_PREFIX="$LENV{PREFIX}"
 export LD_RUN_PATH="$libpath:$alllibs:\$LD_RUN_PATH"
 export LD_LIBRARY_PATH="$libpath:$alllibs:\$LD_LIBRARY_PATH"
 export LIBRARY_PATH="$libpath:$alllibs:\$LIBRARY_PATH"
-export PATH="\$ALPAGE_PREFIX/bin/:\$ALPAGE_PREFIX/share/frmg/:\$ALPAGE_PREFIX/share/biomg/:\$ALPAGE_PREFIX/sbin/:$allpathes:\$PATH"
+export PATH="\$ALPAGE_PREFIX/bin/:\$ALPAGE_PREFIX/share/frmg/:\$ALPAGE_PREFIX/share/biomg/:\$ALPAGE_PREFIX/sbin/:\$PATH:$allpathes"
 export LDFLAGS="-L\${ALPAGE_PREFIX}/lib \$LDFLAGS"
 export PERL5LIB="\${ALPAGE_PREFIX}/lib/perl5/site_perl:\${ALPAGE_PREFIX}/lib/perl5:\${ALPAGE_PREFIX}/lib/perl5/site_perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version/auto:\${ALPAGE_PREFIX}/share/automake-1.10:\${ALPAGE_PREFIX}/share/perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version:\${ALPAGE_PREFIX}/lib/perl:\${ALPAGE_PREFIX}/lib/perl/5.8:\${ALPAGE_PREFIX}/share/perl/5.8:\$PERL5LIB:/usr/lib/perl5/vendor_perl/5.8.8"
 export PKG_CONFIG_PATH="\${ALPAGE_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
@@ -1656,7 +1656,9 @@ sub create_make {
     $self->configure();
 
     # change .ma files date when svn checkout (DyALog being bootstrapped)
-    if ($self->{NAME} eq 'DyALog' && $config->svn ne '') {
+    if (($self->{NAME} eq 'DyALog'
+	 || $self->{NAME} eq 'frmg')
+	&& $config->svn) {
 	$self->cmd( msg     => "make postsvn", 
 		    cmd     => "make",
 		    options => [ "postsvn" ]);
