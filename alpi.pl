@@ -33,7 +33,8 @@ my $config = AppConfig->new(
                             "srcdir!"           => {DEFAULT => ''},
     			    "date|d=s",
                             "biotim!"           => {DEFAULT => 0},
-			    "searchdirs=f@"     => {DEFAULT => ['/usr/local','/usr']}
+			    "searchdirs=f@"     => {DEFAULT => ['/usr/local','/usr']},
+			    "update!" => {DEFAULT => 1},
                            );
 
 my $conffile = 'alpi.conf';
@@ -1289,11 +1290,14 @@ sub fetch_from_svn {
 	    }
 
 	}
-	else {
+	elsif ($config->update) {
 	    $self->cmd( msg => "fetching from svn",
 			cmd => 'svn',
 			options => [qw/co /, $rev, "svn://".$self->{SVN}, $self->{NAME}] 
 			);
+	} else {
+	  ## no svn update with option -noupdate
+	  ##	  print "Package '$self->{NAME}': no svn update\n";
 	}
 
 	chdir $self->{NAME};
@@ -1488,10 +1492,19 @@ sub uptodate
     if (exists $self->{INSTALLED}) {
 	my $installed = 1;
 	foreach my $file (@{$self->{INSTALLED}}) {
-#	    if (!-e "/usr/$file" && !-e "/usr/local/$file") {
 	  if (!grep {-e "$_/$file"} @{$config->searchdirs}) {
-	    $installed = 0;
-	    last;
+	    if ($file =~ /\.la$/) {
+	      my $altfile = $file;
+	      my $suff = ($^O =~ /darwin/) ? 'dylib' : 'so';
+	      $altfile =~ s/\.la$/.$suff/o;
+	      if (!grep {-e "$_/$altfile"} @{$config->searchdirs}) {
+		$installed = 0;
+		last;
+	      }
+	    } else {
+	      $installed = 0;
+	      last;
+	    }
 	  }
 	}
 	unless ($installed) {
@@ -2036,6 +2049,16 @@ With this option B<alpi> will run tests before installing
 any package ('make check' for packages using autotools, 'make
 test' for Perl packages). This is recommended if you are a
 developper.
+
+=head2 --searchdirs=<prefix path>
+
+This option may be used to add a new prefix path used to search
+programs and libraries. This option may be used more than once.
+
+=head2 --noupdate
+
+This option may be used to skip the SVN or FTP update phase for the
+packages, when already present.
 
 =head1 Alpage software installed by alpi
 
