@@ -61,6 +61,9 @@ $config->args();
 ##    }
 ##}
 
+my $bit=`uname -m`;
+my $is_64 = ($bit =~ m/64/) ? 1 : 0;
+
 if ($config->user eq '') {
     my $user = `echo \$USER`;
     chomp $user;
@@ -461,7 +464,8 @@ Packg::register( { NAME        => 'graphviz',
 		   TYPE        => $autotools,
 ##		   FTP         => 'http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-2.21.1.tar.gz',
 		 FTP => 'http://www.graphviz.org/pub/graphviz/stable/SOURCES/graphviz-2.26.0.tar.gz',
-		   CONFIGURE => ['--disable-swig',
+		   CONFIGURE => ['--without-freetype2',
+				 '--disable-swig',
 				 '--disable-sharp',
 				 '--disable-guile',
 				 '--disable-io',
@@ -948,7 +952,7 @@ sub initenv {
   my @all_aclocals = ();
   foreach my $path (@{$config->searchdirs}) {
     my $d = "$path/share/aclocal";
-    push(@all_aclocals,$d) if (-d $d);
+    unshift(@all_aclocals,$d) if (-d $d);
   }
 
     %LENV = (
@@ -1118,6 +1122,9 @@ sub cmd
     my $options = $info{options} || [];
     my @linux32 = ();
     push(@linux32,'linux32') if ($config->linux32 && $cmd ne 'xslt-config');
+
+    my $xcmd = `which $cmd`;
+    verbose "Running $cmd as $xcmd\n";
 
     my $out = '';
 
@@ -1418,17 +1425,20 @@ sub version
     my $cmd = @{$self->{VERSION}}[1];
     my @options = split (/ /, @{$self->{VERSION}}[2]);
 
-    my @searchdirs = (@{$config->searchdirs},$LENV{BINDIR},$ENV{HOME});
+    my @searchdirs = (split(/:/,$ENV{PATH}),
+		      (map {"$_/bin"} @{$config->searchdirs}),
+		      $LENV{BINDIR},
+		      "$ENV{HOME}/bin");
 
     my $fullcmd='';
     foreach my $path (@searchdirs) {
-      if (-x "$path/bin/$cmd") {
-	$fullcmd = "$path/bin/$cmd";
+      if (-x "$path/$cmd") {
+	$fullcmd = "$path/$cmd";
 	last;
       }
     }
 
-    if (0) {
+    if (1) {
       if ($fullcmd) {
 	print "$cmd => $fullcmd\n";
       } else {
