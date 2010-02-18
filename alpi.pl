@@ -1,4 +1,4 @@
-#!/usr/bin/perl
+#!/usr/bin/env perl
 use strict;
 use AppConfig qw/:argcount :expand/;
 use File::Basename;
@@ -490,7 +490,7 @@ Packg::register( { NAME        => 'Data-Compare',
 		   NONLOCALDEP => 1,
 		   TYPE        => $perl,
 		   DEPEND      => { 'File-Find-Rule' => 1 },
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCANTRELL/Data-Compare-1.21.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCANTRELL/Data-Compare-1.22.tar.gz',
 		   VERSION     => ["0.13", "Data::Compare"],
 	       });
 
@@ -498,7 +498,7 @@ Packg::register( { NAME        => 'File-Find-Rule',
 		   DESC        => 'compare perl data structures',
 		   NONLOCALDEP => 1,
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/R/RC/RCLAMP/File-Find-Rule-0.30.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/R/RC/RCLAMP/File-Find-Rule-0.32.tar.gz',
 		   VERSION     => ["0.30", "File::Find::Rule"],
 	       });
 
@@ -506,7 +506,7 @@ Packg::register( { NAME        => 'DBI',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TI/TIMB/DBI-1.607.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TI/TIMB/DBI-1.609.tar.gz',
 		   VERSION     => ["1.57", "DBI"],
 	       });
 
@@ -514,7 +514,7 @@ Packg::register( { NAME        => 'Data-Dumper',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/I/IL/ILYAM/Data-Dumper-2.121.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/S/SM/SMUELLER/Data-Dumper-2.125.tar.gz',
 		   VERSION     => ["2.121", "Data::Dumper"],
 	       });
 Packg::register( { NAME        => 'Data-Grove',
@@ -535,14 +535,14 @@ Packg::register( { NAME        => 'File-Temp',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TJ/TJENNESS/File-Temp-0.21.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TJ/TJENNESS/File-Temp-0.22.tar.gz',
 		   VERSION     => ["0.16", "File::Temp"],
 	       });
 Packg::register( { NAME        => 'IO-All',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/I/IN/INGY/IO-All-0.38.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/I/IN/INGY/IO-All-0.39.tar.gz',
 		   VERSION     => ["0.33", "IO::All"],
 	       });
 
@@ -550,18 +550,18 @@ Packg::register( { NAME        => 'IO-Compress-Bzip2',
 		   DESC        => 'Write bzip2 files/buffers',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-2.020.tar.gz',
-		   DEPEND      => { 'Compress-Raw-Bzip2' => "2.020",
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-2.024.tar.gz',
+		   DEPEND      => { 'Compress-Raw-Bzip2' => "2.024",
 		   },
-		   VERSION     => ["2.020", "IO::Compress::Bzip2"],
+		   VERSION     => ["2.024", "IO::Compress::Bzip2"],
 	       });
 
 Packg::register( { NAME        => 'Compress-Raw-Bzip2',
 		   DESC        => 'Low-Level Interface to bzip2 compression library',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.020.tar.gz',
-		   VERSION     => ["2.020", "Compress::Raw::Bzip2"],
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.024.tar.gz',
+		   VERSION     => ["2.024", "Compress::Raw::Bzip2"],
 	       });
 
 
@@ -569,8 +569,8 @@ Packg::register( { NAME        => 'IO-Socket',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/G/GB/GBARR/IO-1.2301.tar.gz',
-		   VERSION     => ["1.29", "IO::Socket"],
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/G/GB/GBARR/IO-1.25.tar.gz',
+		   VERSION     => ["1.25", "IO::Socket"],
 	       });
 
 Packg::register( { NAME        => 'List-Compare',
@@ -600,7 +600,7 @@ Packg::register( { NAME        => 'Parse-RecDescent',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCONWAY/Parse-RecDescent-1.96.0.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCONWAY/Parse-RecDescent-1.964.tar.gz',
 		   DEPEND      => { 'version' => 1 },
 		   ## todo: find other way to check version
 		   #VERSION     => ["1.94", "Parse::RecDescent"],
@@ -610,7 +610,7 @@ Packg::register( { NAME        => 'Parse-Eyapp',
 		   DESC        => 'Extensions for Parse::Yapp',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.154.tar.gz',
+		   FTP => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.157.tar.gz',
 		   DEPEND      => { 'version' => 1 },
 		   DEPEND      => { 'List-MoreUtils' => 1 },
 		   ## todo: find other way to check version
@@ -652,7 +652,7 @@ Packg::register( { NAME        => 'Time-HiRes',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JH/JHI/Time-HiRes-1.9715.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JH/JHI/Time-HiRes-1.9720.tar.gz',
 		   VERSION     => ["1.86", "Time::HiRes"],
 	       });
 
@@ -660,7 +660,7 @@ Packg::register( { NAME        => 'version',
  		   DESC        => '',
  		   NONLOCALDEP => 1,		   
  		   TYPE        => $perl,
- 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPEACOCK/version-0.74.tar.gz',
+ 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPEACOCK/version-0.80.tar.gz',
  		   VERSION     => ["0.71", "version"],
  	       });
 
@@ -668,7 +668,7 @@ Packg::register( { NAME        => 'XML-Generator',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/B/BH/BHOLZMAN/XML-Generator-1.01.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/B/BH/BHOLZMAN/XML-Generator-1.03.tar.gz',
 		   VERSION     => ["1.01", "XML::Generator"],
 	       });
 Packg::register( { NAME        => 'XML-LibXML',
@@ -678,7 +678,7 @@ Packg::register( { NAME        => 'XML-LibXML',
 		   CONFIGURE   => [
 				   'SKIP_SAX_INSTALL=1'
 				  ],
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PA/PAJAS/XML-LibXML-1.69.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PA/PAJAS/XML-LibXML-1.70.tar.gz',
 		   VERSION     => ["1.64", "XML::LibXML"],
 	       });
 Packg::register( { NAME        => 'XML-Parser',
@@ -763,12 +763,14 @@ sub check_cpan {
   ## for all non local Perl modules, check if the FTP path works
   foreach my $package (@packages) {
     my $pkg = $Packg::package_list{$package};
-    next unless ($pkg->{FTP} && ($pkg->{FTP} =~ /cpan/));
+    my $cftp = $pkg->{FTP};
+    next unless ($cftp && ($cftp =~ /cpan/));
     if (my $module = $pkg->module) {
-      my $ftp = $module->cpan_file;
+      my $ftp = $pkg->ftp;
       my $inst_version = $module->inst_version;
       my $cpan_version = $module->cpan_version;
       print "CPAN $pkg->{NAME} inst='$inst_version' cpan='$cpan_version': $ftp\n";
+      print"*** update ftp path in alpi ***\n" unless ($ftp eq $cftp);
     } else {
       print "CPAN $pkg->{NAME} missing\n";
     }
@@ -1776,7 +1778,7 @@ sub ftp {
   my $modname = $name;
   $modname =~ s/-/::/og;
   if (my $mod = CPAN::Shell->expand("Module",$modname)) {
-    return $mod->cpan_file;
+    return "http://search.cpan.org/CPAN/authors/id/".$mod->cpan_file;
   } else {
     return $self->SUPER::ftp;
   }
