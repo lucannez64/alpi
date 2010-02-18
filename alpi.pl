@@ -3,7 +3,7 @@ use strict;
 use AppConfig qw/:argcount :expand/;
 use File::Basename;
 
-our $VERSION = '2.0.1';
+our $VERSION = '3.0.0';
 
 # read configuration file / parse command line arguments
 my $config = AppConfig->new(
@@ -141,40 +141,40 @@ Packg::register( { NAME        => 'pkg-config',
 Packg::register( { NAME        => 'DyALog',
 		   DESC        => 'a parser compiler and logic programming environment',
 		   TYPE        => $autotools,
-		   FTP         => "http://gforge.inria.fr/frs/download.php/5634/DyALog-1.12.0.tar.gz",
+		   FTP         => "http://gforge.inria.fr/frs/download.php/26413/DyALog-1.13.0.tar.gz",
 		   SVN         => "$alpagesvn/dyalog/DyALog/trunk",
 		   CONFIGURE   => ["--includedir=/usr/lib"],
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { 'gc-7.1'      => 1,
 				    'pkg-config' => 1,
 		   },
-		   VERSION     => ["1.12.0", "dyalog-config", "--version"],
+		   VERSION     => ["1.13.0", "dyalog-config", "--version"],
 	       });
 
 Packg::register( { NAME        => 'dyalog-xml',
 		   DESC        => 'A DyALog module to access LibXML',
 		   TYPE        => $autotools,
-		   FTP         => "http://gforge.inria.fr/frs/download.php/5641/dyalog-xml-1.0.4.tar.gz",
+		   FTP         => "http://gforge.inria.fr/frs/download.php/26416/dyalog-xml-1.1.0.tar.gz",
 		   SVN         => "$alpagesvn/dyalog/dyalog-xml/trunk",
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { DyALog       => 1,
 				    libxml2      => 1,
 				    'pkg-config' => 1,
 				    },
-		   VERSION     => ["1.0.4", "dyalog-config", "--pkg=dyalog-xml --version"],
+		   VERSION     => ["1.1.0", "dyalog-config", "--pkg=dyalog-xml --version"],
 	       });
 
 Packg::register( { NAME        => 'dyalog-sqlite',
 		   DESC        => 'A DyALog module to access SQLITE3 databases',
 		   TYPE        => $autotools,
-		   FTP         => "http://gforge.inria.fr/frs/download.php/5637/dyalog-sqlite-1.0.1.tar.gz",
+		   FTP         => "http://gforge.inria.fr/frs/download.php/26432/dyalog-sqlite-1.1.0.tar.gz",
 		   SVN         => "$alpagesvn/dyalog/dyalog-sqlite/trunk",
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { DyALog       => 1,
 				    'sqlite'     => 1,
 				    'pkg-config' => 1,
 				},
-		   VERSION     => ["1.0.1", "dyalog-config", "--pkg=dyalog-sqlite --version"],
+		   VERSION     => ["1.1.0", "dyalog-config", "--pkg=dyalog-sqlite --version"],
 	       });
 
 
@@ -184,7 +184,7 @@ Packg::register( { NAME        => 'dyalog-sqlite',
 Packg::register( { NAME        => 'sxpipe',
 		   DESC        => 'a pre-parsing chain for French including segmentation, spelling corrections, lexicon lookup, named entities detections...',
 		   TYPE        => $autotools,
-		   FTP         => 'http://gforge.inria.fr/frs/download.php/4356/sxpipe-2.0b2.tar.gz',
+		   FTP         => 'http://gforge.inria.fr/frs/download.php/4356/sxpipe-2.1.tar.gz',
 		   SVN         => "$alpagesvn/lingwb/sxpipe/trunk",
 		   PROJECT     => $lingwb,
 		   DEPEND      => { 'syntax'     => 1,
@@ -199,7 +199,7 @@ Packg::register( { NAME        => 'sxpipe',
 				   "--with-syntaxsrc=$LENV{SHAREDIR}/syntax",
 				   "--with-alexinadir=$LENV{SHAREDIR}/alexina",
 				   ],
-		   VERSION     => ["2.0b3", "pkg-config", "--modversion sxpipe"],
+		   VERSION     => ["2.1", "pkg-config", "--modversion sxpipe"],
 	       });
 
 Packg::register( { NAME        => 'Lingua-Features',
@@ -228,7 +228,7 @@ Packg::register( { NAME        => 'Lingua-Matcher',
 Packg::register( { NAME        => 'forest_utils',
 		   DESC        => 'Perl conversion scripts for Shared Derivation Forests',
 		   TYPE        => $perl,
-		   FTP         => "http://gforge.inria.fr/frs/download.php/5678/forest_utils-0.1.tar.gz",
+		   FTP         => "http://gforge.inria.fr/frs/download.php/26423/forest_utils-0.2.tar.gz",
 		   SVN         => "$alpagesvn/lingwb/forest_utils/trunk",
 		   PROJECT     => $lingwb,
 		   DEPEND      => { 'XML-Parser'       => 1,
@@ -236,13 +236,13 @@ Packg::register( { NAME        => 'forest_utils',
 				    'Data-Grove'       => 1,
 				    'Data-Dumper'      => 1
 				    },
-		   VERSION     => ["0.1", "Forest"],
+		   VERSION     => ["0.2", "Forest"],
 	       });
 
 Packg::register( { NAME        => 'parserd',
 		   DESC        => 'A server of parsers with clients',
 		   TYPE        => $autotools,
-		   FTP         => "http://gforge.inria.fr/frs/download.php/5679/parserd-2.2.1.tar.gz",
+		   FTP         => "http://gforge.inria.fr/frs/download.php/26422/parserd-2.3.0.tar.gz",
 		   SVN         => "$alpagesvn/lingwb/parserd/trunk",
 		   PROJECT     => $lingwb,
 		   DEPEND      => {'forest_utils'      => 1 ,
@@ -261,9 +261,8 @@ Packg::register( { NAME        => 'parserd',
 				   "--with-cgidir=$LENV{CGIDIR}",
 				   "--with-initdir=$LENV{INITDIR}",
 				   "--localstatedir=$LENV{VAR}"],
-		   VERSION     => ["2.2.1", "pkg-config", "--modversion parserd"], 
+		   VERSION     => ["2.3.0", "pkg-config", "--modversion parserd"], 
 	       });
-
 
 # project Metagrammar Toolkit
 #################################################################
@@ -271,31 +270,31 @@ Packg::register( { NAME        => 'parserd',
 Packg::register( { NAME        => 'mgcomp',
 		   DESC        => 'A Meta-Grammar compiler written in DyALog',
 		   TYPE        => $autotools,
-		   FTP         => "http://gforge.inria.fr/frs/download.php/4346/mgcomp-1.4.3.tar.gz",
+		   FTP         => "http://gforge.inria.fr/frs/download.php/26420/mgcomp-1.5.0.tar.gz",
 		   SVN         => "$alpagesvn/mgkit/mgcomp/trunk",
 		   PROJECT     => $mgkit,
 		   DEPEND      => { DyALog       => 1,
 				    'pkg-config' => 1,},
-		   VERSION     => ["1.4.3", "pkg-config", "--modversion mgcomp"],
+		   VERSION     => ["1.5.0", "pkg-config", "--modversion mgcomp"],
 	       });
 
 Packg::register( { NAME        => 'mgtools',
 		   DESC        => 'An enviromnent to edit and view Meta-Grammars',
 		   TYPE        => $autotools,
-		   FTP         => "http://gforge.inria.fr/frs/download.php/5683/mgtools-2.2.1.tar.gz",
+		   FTP         => "http://gforge.inria.fr/frs/download.php/26418/mgtools-2.2.2.tar.gz",
 		   SVN         => "$alpagesvn/mgkit/mgtools/trunk",
 		   PROJECT     => $mgkit,
 		   DEPEND      => { libxml2      => 1 ,
 				    'XML-LibXML' => 1,
 				    'Event'      => 1,
 				    'pkg-config' => 1,},
-		   VERSION     => ["2.2.1", "pkg-config", "--modversion mgtools"],
+		   VERSION     => ["2.2.2", "pkg-config", "--modversion mgtools"],
 	       });
 
 Packg::register( { NAME        => 'frmg',
 		   DESC        => 'A French Meta Grammar',
 		   TYPE        => $autotools,
-		   FTP         => "http://gforge.inria.fr/frs/download.php/5681/frmg-1.2.0.tar.gz",
+		   FTP         => "http://gforge.inria.fr/frs/download.php/26421/frmg-2.0.0.tar.gz",
 		   SVN         => "$alpagesvn/mgkit/frmg/trunk",
 		   PROJECT     => $mgkit,
 		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
@@ -314,7 +313,7 @@ Packg::register( { NAME        => 'frmg',
 				    'Parse-Eyapp'      => 1,
 				    'pkg-config'       => 1,
 				   },
-		   VERSION     => ["1.2.0", "pkg-config", "--modversion frmg"],
+		   VERSION     => ["2.0.0", "pkg-config", "--modversion frmg"],
 	       });
 
 
@@ -348,7 +347,7 @@ Packg::register( { NAME        => 'biomg',
 Packg::register( { NAME        => 'tag_utils',
 		   DESC        => 'Perl conversion scripts for Tree Adjoining Grammars',
 		   TYPE        => $perl,
-		   FTP         => "http://gforge.inria.fr/frs/download.php/5687/tag_utils-1.12.tar.gz",
+		   FTP         => "http://gforge.inria.fr/frs/download.php/26433/tag_utils-1.13.tar.gz",
 		   SVN         => "$alpagesvn/mgkit/tag_utils/trunk",
 		   PROJECT     => $mgkit,
 		   DEPEND        => { 
@@ -358,7 +357,7 @@ Packg::register( { NAME        => 'tag_utils',
 				    'Parse-Yapp'     => 1,
 				    'Data-Grove'     => 1,
 				    },
-		   VERSION     => ['1.12', 'TAG'],
+		   VERSION     => ['1.13', 'TAG'],
 		   });
 
 
@@ -367,7 +366,7 @@ Packg::register( { NAME        => 'tag_utils',
 
 Packg::register( { NAME        => 'alexina-tools',
 		   TYPE        => $autotools,
-		   FTP         => "http://gforge.inria.fr/frs/download.php/10762/alexina-tools-1.3b2.tar.gz",
+		   FTP         => "http://gforge.inria.fr/frs/download.php/26425/alexina-tools-1.3.2.tar.gz",
 		   SVN         => "$alpagesvn/alexina/alexina-tools/trunk",
 		   PRIVATE     => 1,
 		   PROJECT     => 'Alexina',
@@ -377,7 +376,7 @@ Packg::register( { NAME        => 'alexina-tools',
 Packg::register( { NAME        => 'lefff',
 		   DESC        => 'A French Morphological and Syntactic Lexicon',
 		   TYPE        => $autotools,		   		   
-		   FTP         => "http://gforge.inria.fr/frs/download.php/4213/lefff-3.0b.tar.gz",
+		   FTP         => "http://gforge.inria.fr/frs/download.php/26426/lefff-3.0.2.tar.gz",
 		   SVN         => "$alpagesvn/alexina/lefff/trunk",
 		   PRIVATE     => 1,
 		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
@@ -390,7 +389,7 @@ Packg::register( { NAME        => 'lefff',
 Packg::register( { NAME        => 'lefff-frmg',
 		   DESC        => 'Adaptation of Lefff for FRMG',
 		   TYPE        =>  $autotools,
-		   FTP         => "http://gforge.inria.fr/frs/download.php/5680/lefff-frmg-0.3.tar.gz",
+		   FTP         => "http://gforge.inria.fr/frs/download.php/26424/lefff-frmg-0.4.tar.gz",
 		   SVN         => "$alpagesvn/alexina/lefff-frmg/trunk",
 		   PRIVATE     => 1,
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff"],
@@ -398,7 +397,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 		   DEPEND      => { lefff        => 1,
 				    'pkg-config' => 1,
 				  },
-		   VERSION     => ["0.3", "pkg-config", "--modversion lefff-frmg"],
+		   VERSION     => ["0.4", "pkg-config", "--modversion lefff-frmg"],
 	           });
 
 
@@ -408,7 +407,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 Packg::register( { NAME        => 'syntax',
 		   DESC        => "To compile tools that rely on SYNTAX",
  		   TYPE        => $autotools,
-		   FTP         => "http://gforge.inria.fr/frs/download.php/4355/syntax-6.0b4.tar.gz",
+		   FTP         => "http://gforge.inria.fr/frs/download.php/25190/syntax-6.0b7.tar.gz",
 		   SVN         => "$alpagesvn/syntax/trunk",
 		   PROJECT     => 'syntax',
  	       });
@@ -973,7 +972,9 @@ sub initenv {
 	     MODPERLDIR      => "$vardir/www/perl",
 	     INITDIR         => "$prefix/etc/init.d",
 	     PKG_CONFIG_PATH => "$prefix/lib/pkgconfig",
-	     );
+	     PERL_MM_OPT     => "PREFIX=$prefix INSTALLSITEBIN=$prefix/bin INSTALLSITESCRIPT=$prefix/bin INSTALLSITEMAN1DIR=$prefix/man/man1 INSTALLSITEMAN3DIR==$prefix/man/man3",
+	     MODULEBUILDRC   => "$prefix/lib/perl5/.modulebuildrc"
+	    );
 
     #$ENV{LC_ALL}         = "fr_FR";
     $ENV{LD_RUN_PATH}     = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
@@ -990,13 +991,26 @@ sub initenv {
     # because option -I is not passed through autoreconf
     $ENV{ACLOCAL}         = "aclocal ".join(" ",map {"-I $_"} @{$LENV{ACLOCAL}}); 
     print "ACLOCAL $ENV{ACLOCAL}\n";
-    $ENV{FTP_PASSIVE}     = 1; # for cpan
+  $ENV{FTP_PASSIVE}     = 1; # for cpan
 
-    #note: $prefix empty at compile time, cannot use it here
-    use lib "$LENV{LIBDIR}/perl5/site_perl"; # to be able to check modules versions
-    use lib "$LENV{LIBDIR}/perl/$perlversion/auto";
-    use lib "$LENV{LIBDIR}/perl5"; # to check modules locally installed with cpan
-    use lib "$ENV{PERL5LIB}"; # to check installed modules
+  $ENV{PERL_MM_OPT} = $LENV{PERL_MM_OPT}; # for cpan
+  $ENV{MODULEBUILDRC} = $LENV{MODULEBUILDRC}; # for cpan
+
+  #note: $prefix empty at compile time, cannot use it here
+  use lib "$LENV{LIBDIR}/perl5/site_perl"; # to be able to check modules versions
+  use lib "$LENV{LIBDIR}/perl/$perlversion/auto";
+  use lib "$LENV{LIBDIR}/perl5"; # to check modules locally installed with cpan
+  use lib "$ENV{PERL5LIB}"; # to check installed modules
+
+  my $modulerc = "$LENV{MODULEBUILDRC}";
+  unless (-f $modulerc) {
+    open(CONFIG,">$modulerc") || die "can't open $modulerc: $!";
+    print CONFIG <<EOF;
+## options for Module::Build
+install  --install_base $prefix
+EOF
+    close(CONFIG);
+  }
 
 }
 
@@ -1038,6 +1052,10 @@ export PATH="\$ALPAGE_PREFIX/bin/:\$ALPAGE_PREFIX/share/frmg/:\$ALPAGE_PREFIX/sh
 export LDFLAGS="-L\${ALPAGE_PREFIX}/lib \$LDFLAGS"
 export PERL5LIB="\${ALPAGE_PREFIX}/lib/perl5/site_perl:\${ALPAGE_PREFIX}/lib/perl5:\${ALPAGE_PREFIX}/lib/perl5/site_perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version/auto:\${ALPAGE_PREFIX}/share/automake-1.10:\${ALPAGE_PREFIX}/share/perl/$version:\${ALPAGE_PREFIX}/lib/perl/$version:\${ALPAGE_PREFIX}/lib/perl:\${ALPAGE_PREFIX}/lib/perl/5.8:\${ALPAGE_PREFIX}/share/perl/5.8:\$PERL5LIB:/usr/lib/perl5/vendor_perl/5.8.8"
 export PKG_CONFIG_PATH="\${ALPAGE_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
+
+## for perl and cpan
+export PERL_MM_OPT="PREFIX=\${ALPAGE_PREFIX} INSTALLSITEBIN=\${ALPAGE_PREFIX}/bin INSTALLSITESCRIPT=\${ALPAGE_PREFIX}/bin INSTALLSITEMAN1DIR=\${ALPAGE_PREFIX}/man/man1 INSTALLSITEMAN3DIR==\${ALPAGE_PREFIX}/man/man3"
+export MODULEBUILDRC="\${ALPAGE_PREFIX}/lib/perl5/.modulebuildrc"
 
 ## for MacOS
 export DYLD_LIBRARY_PATH="\$DYLD_LIBRARY_PATH:$libpath"
@@ -1706,6 +1724,7 @@ package Packg::Perl;
 
 use strict;
 use base qw/Packg/;
+use CPAN;
 
 # this pkg is a perl pkg
 
@@ -1752,6 +1771,24 @@ sub test {
 		options => [ "test" ]);
 }
 
+## not yet activated !
+sub cpan {
+  my $self = shift;
+  my $name = $self->shift;
+  my $modname = $name;
+  $modname =~ s/-/::/og;
+  if (my $mod = CPAN::Shell->expand("Module",$modname)) {
+    return if $mod->uptodate;
+    my $id = $mod->id;
+    my $version = $mod->cpan_version;
+    print "Install from CPAN module $id $version\n";
+    CPAN::Shell->install($modname);
+  } else {
+    warn "Perl module $modname missing on CPAN";
+  }
+}
+
+
 1;
 
 
@@ -1762,20 +1799,22 @@ sub test {
 
 =head1 NAME
 
-alpi.pl -- Alpage Installer (formerly named installatoll)
+alpi.pl -- Alpage Installer
 
 =head1 DESCRIPTION
 
-B<alpi> is a Perl script to help users install locally
-software developped by Alpage project team (INRIA-University 
-of Paris 7). It is quite useful because it detects 
+B<alpi> is a Perl script designed to ease a local installation of
+software developped by Alpage project team (INRIA-University of Paris
+7). While not perfect, it is quite useful because it detects
 dependencies and installs them automatically.
 
-It can also be used to install a full linguistic
-processing chain for French based on DyALog (a parser compiler 
-and logic programming enviromnent), FRMG (a French Meta Grammar),
-Lefff (a French Morphological and Syntactic Lexicon) and
-SxPipe (a pre-parsing chain). A server of parser is also installed.
+It can also be used to install a full linguistic processing chain for
+French based on B<DyALog> (a parser compiler and logic programming
+enviromnent), B<FRMG> (a French Meta Grammar), B<Lefff> (a French
+Morphological and Syntactic Lexicon) and B<SxPipe> (a pre-parsing
+chain). B<Parserd>, a server of parsers, is also installed allowing to
+process whole corpus with the perl scripts B<callparser> or
+B<dispatch.pl>.
 
 =over 4
 
@@ -1788,14 +1827,17 @@ L<http://alpage.inria.fr/parserdemo>
 
 =head1 USAGE
 
-To install Alpage software, you just need to type './alpi.pl
---pkg=packagename' in a terminal. To install the whole 
-linguistic processing chain, just type './alpi.pl'.
-See below for more details and examples. 
+To install a specific Alpage package, you just need to type in a
+terminal:
 
-Note that you should not be root to launch B<alpi> because the software is 
-installed locally. In future development it will be possible to
-install as root.
+   ./alpi.pl --pkg=packagename
+
+To install the whole Alpage linguistic processing chain, just type
+'./alpi.pl'. See below for more details and examples.
+
+Please note that you do not need be root to launch B<alpi> because the
+software is installed locally (by default under F<~/exportbuild>). In
+future development it will be also possible to install as root.
 
 There are three possibilities to download Alpage software
 with B<alpi>:
@@ -1803,7 +1845,7 @@ with B<alpi>:
 1. [Default behaviour] B<alpi> retrieves the stable version
 downloading the tar.gz releases through FTP.
 
-Example : install DyALog with B<alpi> from FTP:
+Example : install B<DyALog> with B<alpi> from FTP:
 
     ./alpi.pl --pkg=DyALog
 
@@ -1815,29 +1857,31 @@ with anonymous checkout.
 
     ./alpi.pl --svn=anonymous --pkg=DyALog
 
-Note: when retrieving the sources anonymously, you will not be
-able to contribute to the code, and the few packages that
-belong to private projects will be downloaded by FTP.
+B<Note>: when retrieving the sources anonymously, you will not be able to
+contribute to the code, and a few packages that belong to private
+projects will be downloaded by FTP.
 
-2.2. You have an INRIA GForge account and are registered to our
-GForge projects. (See information about option svn below for more
-details.)
+2.2. You have an INRIA GForge account and are registered to our GForge
+projects. (See information about option svn below for more details.)
 
     ./alpi.pl --svn=mylogin --pkg=DyALog
 
 When install is finished, B<alpi> sets up your environment variables
-so that you can use Alpage software directly. You can set up that 
+so that you can use Alpage software directly. You can set up that
 environment yourself typing :
 
     source ${PREFIX}/sbin/setenv.sh
 
-This environment is set for that session only. In order to keep
-it permanently, you need to add the content of setenv.sh in
-the file .bashrc (in your homedir).
+This environment is set for that session only. In order to keep it
+permanently, you need to add the content of F<setenv.sh> in the file
+F<.bashrc> (in your homedir).
 
-It is strongly recommended to look at file alpi.log (which is
-in same directory as B<alpi> script) to search for errors,
-because B<alpi> does not explicitly mention them !
+It is strongly recommended to look at file alpi.log (which is in same
+directory as B<alpi> script) to search for errors, because B<alpi>
+does not explicitly mention them !
+
+In case of trouble and when contacting the maintainers of the B<alpi>
+script, please attach a copy of alpi.log.
 
 =head1 OPTIONS
 
@@ -1972,15 +2016,15 @@ connection is impossible 24h later, please, contact the server
 administrators.
 
 Finally you should set up a ssh agent, so that you will not be
-prompted to type your passphrase each time B<alpi>
-accesses the Subversion repository:
-    
+prompted to type your passphrase each time B<alpi> accesses the
+Subversion repository:
+
     eval `ssh-agent`
     cp /etc/ssh/ssh_config .ssh/config # ForwardAgent variable is set to``yes''
     ssh-add
 
-The ssh-agent is started in the beginning of an X-session or a
-login session.
+The ssh-agent is started in the beginning of an X-session or a login
+session.
 
 =head2 --date
 
@@ -2152,7 +2196,13 @@ Optional dependencies:
 
 =back
 
+=head1 PERL MODULES AND CPAN
 
+Installing the Perl modules recursively with all their dependencies
+may be a difficult task, so you may instead consider using B<cpan> as
+a non-root user, possibly after installing B<local::lib>
+L<http://perl.jonallen.info/writing/articles/install-perl-modules-without-root>
+and answering cpan's questions if it is your first use of B<cpan>.
 
 =head1 DOWNLOAD ALPI
 
