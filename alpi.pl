@@ -546,28 +546,15 @@ Packg::register( { NAME        => 'IO-All',
 		   VERSION     => ["0.33", "IO::All"],
 	       });
 
-Packg::register( { NAME        => 'IO-Compress',
+Packg::register( { NAME        => 'IO-Compress-Bzip2',
 		   DESC        => 'Write bzip2 files/buffers',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-2.020.tar.gz',
 		   DEPEND      => { 'Compress-Raw-Bzip2' => "2.020",
 		   },
-		   VERSION     => ["2.020", "IO::Compress"],
+		   VERSION     => ["2.020", "IO::Compress::Bzip2"],
 	       });
-
-
-# now part of IO::Compress since 2.020
-# Packg::register( { NAME        => 'IO-Compress-Bzip2',
-# 		   DESC        => 'Write bzip2 files/buffers',
-# 		   NONLOCALDEP => 1,		   
-# 		   TYPE        => $perl,
-# 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-Bzip2-2.020.tar.gz',
-# 		   DEPEND      => { 'Compress-Raw-Bzip2' => "2.020",
-# ##				    'IO-Uncompress-Base' => "2.020",
-# 		   },
-# 		   VERSION     => ["2.020", "IO::Compress::Bzip2"],
-# 	       });
 
 Packg::register( { NAME        => 'Compress-Raw-Bzip2',
 		   DESC        => 'Low-Level Interface to bzip2 compression library',
@@ -577,14 +564,6 @@ Packg::register( { NAME        => 'Compress-Raw-Bzip2',
 		   VERSION     => ["2.020", "Compress::Raw::Bzip2"],
 	       });
 
-# now part of IO::Compress since 2.020
-# Packg::register( { NAME        => 'IO-Uncompress-Base',
-# 		   DESC        => 'Base Class for IO::Uncompress modules',
-# 		   NONLOCALDEP => 1,		   
-# 		   TYPE        => $perl,
-# 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-Base-2.020.tar.gz',
-# 		   VERSION     => ["2.020", "IO::Uncompress::Base"],
-# 	       });
 
 Packg::register( { NAME        => 'IO-Socket',
 		   DESC        => '',
@@ -765,10 +744,11 @@ if (@ARGV) {
   my $cmd = $ARGV[0];
   if ($cmd eq "check_path") {
     check_path();
+  } elsif ($cmd eq "check_cpan") {
+    check_cpan();
   }
   exit;
 }
-
 
 sub check_path {
   ## for all non local Perl modules, check if the FTP path works
@@ -778,6 +758,23 @@ sub check_path {
     $pkg->check_ftp_path;
   }
 }
+
+sub check_cpan {
+  ## for all non local Perl modules, check if the FTP path works
+  foreach my $package (@packages) {
+    my $pkg = $Packg::package_list{$package};
+    next unless ($pkg->{FTP} && ($pkg->{FTP} =~ /cpan/));
+    if (my $module = $pkg->module) {
+      my $ftp = $module->cpan_file;
+      my $inst_version = $module->inst_version;
+      my $cpan_version = $module->cpan_version;
+      print "CPAN $pkg->{NAME} inst='$inst_version' cpan='$cpan_version': $ftp\n";
+    } else {
+      print "CPAN $pkg->{NAME} missing\n";
+    }
+  }
+}
+
 
 
 # create directories
@@ -1003,7 +1000,7 @@ sub initenv {
   use lib "$ENV{PERL5LIB}"; # to check installed modules
 
   my $modulerc = "$LENV{MODULEBUILDRC}";
-  unless (-f $modulerc) {
+  if (-d $prefix && !-f $modulerc) {
     open(CONFIG,">$modulerc") || die "can't open $modulerc: $!";
     print CONFIG <<EOF;
 ## options for Module::Build
@@ -1187,15 +1184,17 @@ sub soft_cmd
 # Purpose    : fetch tar.gz from ftp
 # Returns    : 1 if new release was retrieved
 
+sub ftp {
+  my $self = shift;
+  return $self->{FTP};
+}
+
 sub fetch_from_ftp {
     my $self = shift;
 
-    my $url;
-    if ($self->{FTP}){
-	$url = $self->{FTP};
-    }
-    else {
-	die "$!\ncannot fetch from FTP: no FTP address provided in main file, stopped";
+    my $url=$self->ftp;
+    unless ($url) {
+      die "$!\ncannot fetch from FTP: no FTP address provided in main file, stopped";
     }
     my $local = basename($url);
     my $localdir = basename($local,'.tar.gz');
@@ -1771,10 +1770,30 @@ sub test {
 		options => [ "test" ]);
 }
 
+sub ftp {
+  my $self = shift;
+  my $name = $self->{NAME};
+  my $modname = $name;
+  $modname =~ s/-/::/og;
+  if (my $mod = CPAN::Shell->expand("Module",$modname)) {
+    return $mod->cpan_file;
+  } else {
+    return $self->SUPER::ftp;
+  }
+}
+
+sub module {
+  my $self = shift;
+  my $name = $self->{NAME};
+  my $modname = $name;
+  $modname =~ s/-/::/og;
+  return CPAN::Shell->expand("Module",$modname);
+}
+
 ## not yet activated !
 sub cpan {
   my $self = shift;
-  my $name = $self->shift;
+  my $name = $self->{NAME};
   my $modname = $name;
   $modname =~ s/-/::/og;
   if (my $mod = CPAN::Shell->expand("Module",$modname)) {
