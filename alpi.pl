@@ -1240,7 +1240,7 @@ sub fetch_from_ftp {
     $self->cmd( msg => "fetching online",
 		cmd => "wget",
 		# last option to be able to download from gforge
-		options => [$url, "-N", "-r", "--no-check-certificate"] 
+		options => [$url, "-nd", "-N", "-r", "--no-check-certificate"] 
 		);   
 
     $self->cmd( msg => "untar",
