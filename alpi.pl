@@ -35,7 +35,8 @@ my $config = AppConfig->new(
                             "biotim!"           => {DEFAULT => 0},
 			    "searchdirs=f@"     => {DEFAULT => ['/usr/local','/usr']},
 			    "update!" => {DEFAULT => 1},
-			    "expat_prefix=f"
+			    "expat_prefix=f",
+			    "use_install_base!" => {DEFAULT => 1}
                            );
 
 my $conffile = 'alpi.conf';
@@ -89,6 +90,7 @@ my $alpagesvn    = "scm.gforge.inria.fr/svn";
 my %LENV;
 my $setenv_script;
 my $parserd_setenv_script;
+my $install_base = $config->use_install_base ? "INSTALL_BASE" : "PREFIX";
 
 initenv();
 
@@ -1003,7 +1005,7 @@ sub initenv {
 	     MODPERLDIR      => "$vardir/www/perl",
 	     INITDIR         => "$prefix/etc/init.d",
 	     PKG_CONFIG_PATH => "$prefix/lib/pkgconfig",
-	     PERL_MM_OPT     => "INSTALL_BASE=$prefix PREFIX=$prefix INSTALLSITEBIN=$prefix/bin INSTALLSITESCRIPT=$prefix/bin INSTALLSITEMAN1DIR=$prefix/man/man1 INSTALLSITEMAN3DIR==$prefix/man/man3",
+	     PERL_MM_OPT     => "${install_base}=$prefix INSTALLSITEBIN=$prefix/bin INSTALLSITESCRIPT=$prefix/bin INSTALLSITEMAN1DIR=$prefix/man/man1 INSTALLSITEMAN3DIR==$prefix/man/man3",
 	     MODULEBUILDRC   => "$prefix/lib/perl5/.modulebuildrc"
 	    );
 
@@ -1075,7 +1077,7 @@ export PERL5LIB="\${ALPAGE_PREFIX}/lib/perl5/site_perl:\${ALPAGE_PREFIX}/lib/per
 export PKG_CONFIG_PATH="\${ALPAGE_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
 
 ## for perl and cpan
-export PERL_MM_OPT="INSTALL_BASE=\${ALPAGE_PREFIX} PREFIX=\${ALPAGE_PREFIX} INSTALLSITEBIN=\${ALPAGE_PREFIX}/bin INSTALLSITESCRIPT=\${ALPAGE_PREFIX}/bin INSTALLSITEMAN1DIR=\${ALPAGE_PREFIX}/man/man1 INSTALLSITEMAN3DIR==\${ALPAGE_PREFIX}/man/man3"
+export PERL_MM_OPT="${install_base}=\${ALPAGE_PREFIX} INSTALLSITEBIN=\${ALPAGE_PREFIX}/bin INSTALLSITESCRIPT=\${ALPAGE_PREFIX}/bin INSTALLSITEMAN1DIR=\${ALPAGE_PREFIX}/man/man1 INSTALLSITEMAN3DIR==\${ALPAGE_PREFIX}/man/man3"
 export MODULEBUILDRC="\${ALPAGE_PREFIX}/lib/perl5/.modulebuildrc"
 
 ## for MacOS
@@ -1774,8 +1776,7 @@ sub create_make {
     $self->cmd( msg => "configure (with Perl)",
 		cmd => "perl",
 		options => ['Makefile.PL',
-			    "INSTALL_BASE=$LENV{PREFIX}",
-			    "PREFIX=$LENV{PREFIX}", 
+			    "${install_base}=$LENV{PREFIX}",
 			    "INSTALLSITEBIN=$LENV{BINDIR}",
 			    "INSTALLSITESCRIPT=$LENV{BINDIR}",
 			    "INSTALLSITEMAN1DIR=$LENV{MANDIR}/man1",
