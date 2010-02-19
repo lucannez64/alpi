@@ -35,6 +35,7 @@ my $config = AppConfig->new(
                             "biotim!"           => {DEFAULT => 0},
 			    "searchdirs=f@"     => {DEFAULT => ['/usr/local','/usr']},
 			    "update!" => {DEFAULT => 1},
+			    "expat_prefix=f"
                            );
 
 my $conffile = 'alpi.conf';
@@ -687,7 +688,26 @@ Packg::register( { NAME        => 'XML-Parser',
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/M/MS/MSERGEANT/XML-Parser-2.36.tar.gz',
 		   VERSION     => ["2.34", "XML::Parser"],
-	       });
+		   CONFIGURE =>  get_expat_params()
+		 });
+
+sub get_expat_params {
+  ## check if expat parameters should be added to compile XML::Parser
+  my $options = [];
+  if ($ENV{EXPATINCPATH}) {
+    push(@$options,"EXPATINCPATH=$ENV{EXPATINCPATH}");
+  }
+  if ($ENV{EXPATLIBPATH}) {
+    push(@$options,"EXPATLIBPATH=$ENV{EXPATLIBPATH}");
+  }
+  if (!@$options && $config->expat_prefix) {
+    my $path = $config->expat_prefix;
+    $options = ["EXPATINCPATH=$prefix/include",
+		"EXPATLIBPATH=$prefix/lib"
+	       ];
+  }
+  return $options;
+}
 
 # ALPI dependencies (if script is run by developper)
 #################################################################
@@ -2241,6 +2261,20 @@ If you have already made a checkout of B<alpi>, in order to
 check that you have the latest version, cd in its directory and type
 
     svn update
+
+=head1 TROUBLESHOOTING
+
+A short FAQ about common problems. Please feel free to send us
+information about your own problems.
+
+=head2 XML::Parser does not compile.
+
+The problem may come from B<expat> not being found. Check that the
+expat shared library is installed, also also the header file
+F<expat.h> (possibly by installing a I<devel> package with your
+distribution). If these files are not installed in a standard place,
+you can use either the B<--expat_prefix> option of B<alpi.pl> or the
+shell environment variable B<EXPATINCPATH> and B<EXPATLIBPATH>.
 
 =head1 AUTHORS
 
