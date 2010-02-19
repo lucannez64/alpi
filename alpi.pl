@@ -789,10 +789,22 @@ foreach my $dir (qw{log run}) {
 }
 
 chdir "$prefix";
-foreach my $dir (qw{share share/aclocal lib bin sbin etc etc/init.d}) {
+foreach my $dir (qw{share share/aclocal lib lib/perl5 bin sbin etc etc/init.d}) {
     mkdir $dir;
 }
 mkdir $srcdir;
+
+
+my $modulerc = "$LENV{MODULEBUILDRC}";
+unless (-f $modulerc) {
+  mkdir "$prefix/lib/perl5";
+  open(CONFIG,">$modulerc") || die "can't open $modulerc: $!";
+  print CONFIG <<EOF;
+## options for Module::Build
+install  --install_base $prefix
+EOF
+  close(CONFIG);
+}
 
 
 $config->set('svn', 'anonymous') if($config->date && !$config->svn);
@@ -1000,17 +1012,6 @@ sub initenv {
   use lib "$LENV{LIBDIR}/perl/$perlversion/auto";
   use lib "$LENV{LIBDIR}/perl5"; # to check modules locally installed with cpan
   use lib "$ENV{PERL5LIB}"; # to check installed modules
-
-  my $modulerc = "$LENV{MODULEBUILDRC}";
-  unless (-f $modulerc) {
-    mkdir "$prefix/lib/perl5";
-    open(CONFIG,">$modulerc") || die "can't open $modulerc: $!";
-    print CONFIG <<EOF;
-## options for Module::Build
-install  --install_base $prefix
-EOF
-    close(CONFIG);
-  }
 
 }
 
