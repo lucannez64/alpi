@@ -1799,7 +1799,11 @@ sub ftp {
   my $name = $self->{NAME};
   my $modname = $name;
   $modname =~ s/-/::/og;
-  if (my $mod = CPAN::Shell->expand("Module",$modname)) {
+  my $mod;
+  eval {
+    $mod = CPAN::Shell->expand("Module",$modname)
+  };
+  if ($mod) {
     return "http://search.cpan.org/CPAN/authors/id/".$mod->cpan_file;
   } else {
     return $self->SUPER::ftp;
@@ -1811,7 +1815,9 @@ sub module {
   my $name = $self->{NAME};
   my $modname = $name;
   $modname =~ s/-/::/og;
-  return CPAN::Shell->expand("Module",$modname);
+  my $mod;
+  eval { $mod = CPAN::Shell->expand("Module",$modname) };
+  return $mod;
 }
 
 ## not yet activated !
@@ -1820,7 +1826,9 @@ sub cpan {
   my $name = $self->{NAME};
   my $modname = $name;
   $modname =~ s/-/::/og;
-  if (my $mod = CPAN::Shell->expand("Module",$modname)) {
+  my $mod;
+  eval { $mod = CPAN::Shell->expand("Module",$modname) };
+  if ($mod) {
     return if $mod->uptodate;
     my $id = $mod->id;
     my $version = $mod->cpan_version;
@@ -2267,7 +2275,7 @@ check that you have the latest version, cd in its directory and type
 A short FAQ about common problems. Please feel free to send us
 information about your own problems.
 
-=head2 XML::Parser does not compile.
+=head2 B<XML::Parser> does not compile.
 
 The problem may come from B<expat> not being found. Check that the
 expat shared library is installed, also also the header file
