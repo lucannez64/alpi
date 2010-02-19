@@ -1002,7 +1002,8 @@ sub initenv {
   use lib "$ENV{PERL5LIB}"; # to check installed modules
 
   my $modulerc = "$LENV{MODULEBUILDRC}";
-  if (-d $prefix && !-f $modulerc) {
+  unless (-f $modulerc) {
+    mkdir "$prefix/lib/perl5";
     open(CONFIG,">$modulerc") || die "can't open $modulerc: $!";
     print CONFIG <<EOF;
 ## options for Module::Build
