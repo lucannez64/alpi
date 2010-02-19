@@ -1142,7 +1142,7 @@ sub cmd
     push(@linux32,'linux32') if ($config->linux32 && $cmd ne 'xslt-config');
 
     my $xcmd = `which $cmd`;
-    verbose "Running $cmd as $xcmd\n";
+##    verbose "Running $cmd as $xcmd\n";
 
     my $out = '';
 
