@@ -702,8 +702,8 @@ sub get_expat_params {
   }
   if (!@$options && $config->expat_prefix) {
     my $path = $config->expat_prefix;
-    $options = ["EXPATINCPATH=$prefix/include",
-		"EXPATLIBPATH=$prefix/lib"
+    $options = ["EXPATINCPATH=$path/include",
+		"EXPATLIBPATH=$path/lib"
 	       ];
   }
   return $options;
