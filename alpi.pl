@@ -187,13 +187,15 @@ Packg::register( { NAME        => 'dyalog-sqlite',
 Packg::register( { NAME        => 'sxpipe',
 		   DESC        => 'a pre-parsing chain for French including segmentation, spelling corrections, lexicon lookup, named entities detections...',
 		   TYPE        => $autotools,
-		   FTP         => 'http://gforge.inria.fr/frs/download.php/26649/sxpipe-2.1.tar.gz',
+#		   FTP         => 'http://gforge.inria.fr/frs/download.php/26649/sxpipe-2.1.tar.gz',
+		   FTP         => 'ftp://ftp.inria.fr/INRIA/Projects/Alpage/sxpipe-2.1.tar.gz',
 		   SVN         => "$alpagesvn/lingwb/sxpipe/trunk",
 		   PROJECT     => $lingwb,
 		   DEPEND      => { 'syntax'     => 1,
 				    'lefff'      => 1,
 				    'pkg-config' => 1,
-				},
+				    'DBD-SQLite' => 1,
+				  },
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff",
 				   "--with-syntaxlib=$LENV{LIBDIR}/syntax/libsx.a",
 				   "--with-syntaxlibdir=$LENV{LIBDIR}/syntax",
@@ -512,6 +514,15 @@ Packg::register( { NAME        => 'DBI',
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TI/TIMB/DBI-1.609.tar.gz',
 		   VERSION     => ["1.57", "DBI"],
 	       });
+
+Packg::register( { NAME      => 'DBD-SQLite',
+		     DESC      => 'driver DBD for SQLite',
+		     NONLOCALDEP => 1,
+		     TYPE      => $perl,
+		     FTP       => 'http://search.cpan.org/CPAN/authors/id/A/AD/ADAMK/DBD-SQLite-1.29.tar.gz',
+		     VERSION   => ['1.29',"DBD::SQLite"]
+		   }
+		 );
 
 Packg::register( { NAME        => 'Data-Dumper',
 		   DESC        => '',
