@@ -1175,7 +1175,7 @@ sub cmd
     print( main::LOG $out);
 
     if (!$ok) {
-	return 0 if ($cmd eq 'pkg-config' || $cmd eq 'dyalog-config'); # don't exit on this error
+	return 0 if ($cmd =~ /(pkg|dyalog)-config$/o); # don't exit on this error
 	my $error = "$srcdir/error_".$self->{NAME};
 	open FILE, ">>$error" or die "$!, stopped"; #keep trace of error for later install
 	close FILE;
