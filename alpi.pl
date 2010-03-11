@@ -1975,7 +1975,7 @@ script, please attach a copy of alpi.log.
 
 =item --skipdep=<package>            (to skip installation of all dependencies)
   	 
-=item --linux32                      (to force 32bit emulation mode on 64bit machines) 	 
+=item --linux32                      (deprecated -- to force 32bit emulation mode on 64bit machines) 	 
   	 
 =item --force|f
   	 
@@ -2135,14 +2135,11 @@ You can specify which packages you don't want to be installed.
     ./alpi --skippkg=mgtools
 
 
-=head2 --linux32
+=head2 --linux32 (deprecated)
 
-Package DyALog is not yet compatible with 64b machines.
-If you have a 64b machine, the solution is to force 32bit 
-emulation mode, activating option --linux32. Command linux32 
-is mandatory.
-
-Type 'uname -m' to check if you have a 64b machine.
+This option may be used to force the 32bit emulation mode on 64b
+machines. The ALPAGE tools are now 64bit-compatible and this option is
+therefore no longer necessary.
 
 =head2 --force|f
 
