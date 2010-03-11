@@ -2285,7 +2285,7 @@ check that you have the latest version, cd in its directory and type
 A short FAQ about common problems. Please feel free to send us
 information about your own problems.
 
-=head2 B<XML::Parser> does not compile.
+=head2 XML::Parser does not compile.
 
 The problem may come from B<expat> not being found. Check that the
 expat shared library is installed, also also the header file
