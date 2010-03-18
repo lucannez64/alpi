@@ -2327,6 +2327,21 @@ distribution). If these files are not installed in a standard place,
 you can use either the B<--expat_prefix> option of B<alpi.pl> or the
 shell environment variable B<EXPATINCPATH> and B<EXPATLIBPATH>.
 
+=head2 lefff is recompiled each time and it is very slow (svn mode)
+
+After B<lefff> has been installed, you may add the option
+B<--skippkg=lefff> to the next invocations of B<alpi.pl> to avoid a
+recompilation of lefff (that induces a recompilation of B<sxpipe> and
+a few other packages).
+
+=head2 frmg doesn't compile or the compilation doesn't finish
+
+You computer may not have enough RAM and the compilation process is
+swapping. In ftp mode, the archive includes an expanded form of the
+grammar and that case should no longer arise. In svn mode, a dump of
+the meta-grammar compilation is provided that should limit this
+problem but you may still need 1Go of RAM (and more is better !).
+
 =head1 AUTHORS
 
 =over 4
