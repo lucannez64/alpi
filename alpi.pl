@@ -36,7 +36,8 @@ my $config = AppConfig->new(
 			    "searchdirs=f@"     => {DEFAULT => ['/usr/local','/usr']},
 			    "update!" => {DEFAULT => 1},
 			    "expat_prefix=f",
-			    "use_install_base!" => {DEFAULT => 1}
+			    "use_install_base!" => {DEFAULT => 1},
+			    "parserd!" => {DEFAULT => 0}
                            );
 
 my $conffile = 'alpi.conf';
@@ -307,8 +308,8 @@ Packg::register( { NAME        => 'frmg',
  		   DEPEND      => { DyALog             => 1,
 				    'dyalog-xml'       => 1,
 				    'dyalog-sqlite'    => 1,
-				    mgcomp             => 1,
-				    mgtools            => 1,
+#				    mgcomp             => 1,
+#				    mgtools            => 1,
 				    'lefff-frmg'       => 1,
 				    'tag_utils'        => 1,
 				    'parserd'          => 1,
@@ -318,6 +319,10 @@ Packg::register( { NAME        => 'frmg',
 				    'Parse-Eyapp'      => 1,
 				    'pkg-config'       => 1,
 				   },
+		   SVNDEPEND => {
+				 mgcomp => 1,
+				 mgtools => 1,
+				},
 		   VERSION     => ["2.0.0", "pkg-config", "--modversion frmg"],
 	       });
 
@@ -760,16 +765,20 @@ Packg::register( { NAME        => 'automake',
 ## We start
 
 my @packages = @{$config->package};
+
 ##todo get revision numbers
 if (@packages) {
-    foreach my $pkg (@packages) {
-	if ((my ($name, $rev)) = $pkg =~ m/(\S*)\-r(\d*)$/ ) {
-	    $pkg = $name;
-	    $Packg::package_list{$pkg}->{REVISION} = $rev;
-	    ## if user forgot to mention svn=anonymous
-	    $config->set('svn', 'anonymous') unless $config->svn;
-	}
+  if ($config->parserd && !grep { $_ eq 'parserd' } @packages) {
+    push(@packages,'parserd');
+  }
+  foreach my $pkg (@packages) {
+    if ((my ($name, $rev)) = $pkg =~ m/(\S*)\-r(\d*)$/ ) {
+      $pkg = $name;
+      $Packg::package_list{$pkg}->{REVISION} = $rev;
+      ## if user forgot to mention svn=anonymous
+      $config->set('svn', 'anonymous') unless $config->svn;
     }
+  }
 }
 @packages = sort keys(%Packg::package_list) unless (@packages);
 
@@ -895,7 +904,9 @@ sub print_nonlocaldep {
 	next if ($pkg->{ALPAGEDEP} && !$config->svn);
 
 	print_nonlocaldep( keys %{$pkg->{DEPEND}} ) if $pkg->{DEPEND};
-
+	print_nonlocaldep( keys %{$pkg->{SVNDEPEND}} ) if ($config->svn 
+							   && $pkg->{SVNDEPEND});
+	
 	if ($pkg->{NONLOCALDEP} && !$pkg->uptodate()) {
 	    my $dep = $pkg->{NAME};
 	    $dep .= ' '.${$pkg->{VERSION}}[0] if $pkg->{VERSION};
@@ -958,14 +969,20 @@ sub check_alpage_dep {
 # Purpose    : Run installation
 
 if ($config->run) {
-    check_alpage_dep() if ($config->svn);
-    emit_setenv_script();
-    update();
+  check_alpage_dep() if ($config->svn);
+  emit_setenv_script();
+  update();
 
-    verbose("\n**** Please type 'source $setenv_script' before using packages");
-    system("$parserd_setenv_script restart")
-    #verbose("**** To run the server of parsers, type '$parserd_setenv_script start'.")
-	if (grep { $_ eq 'parserd' } @packages);
+  verbose("\n----------------------------------------------------------------------");
+  verbose("\n**** Please type 'source $setenv_script' before using the packages");
+  if (grep { $_ eq 'parserd' } @packages) {
+    if ($config->parserd) {
+      system("$parserd_setenv_script restart");
+    } else {
+      verbose("**** If you wish to run the server of parsers, please type\n\t$parserd_setenv_script start")
+    }
+  }
+  
 }
 close(LOG);
 
@@ -1466,7 +1483,13 @@ sub update_depend
 {
   my $self = shift;
 
-  foreach my $dep ( sort keys %{$self->{DEPEND}} ) {
+  my @depend = ();
+
+  if ($config->svn) {
+    @depend = keys %{$self->{SVNDEPEND}};
+  }
+
+  foreach my $dep ( sort (@depend,keys %{$self->{DEPEND}}) ) {
       die "Package '$dep' is not listed in this script" unless ($package_list{$dep});
       $package_list{$dep}->update();
   }
@@ -1896,6 +1919,10 @@ terminal:
 
    ./alpi.pl --pkg=packagename
 
+More than one package with:
+
+   ./alpi.pl --pkg=pkg1 --pkg=pkg2
+
 To install the whole Alpage linguistic processing chain, just type
 './alpi.pl'. See below for more details and examples.
 
@@ -2001,13 +2028,13 @@ You can write a small configuration script called alpi.conf and
 placed in the same directory as alpi.pl. This script could
 look like this:
 
-svn= mylogin
-pkg= DyALog
-pkg= lefff
-force
-prefix= /home/toto/somedir
+  svn= mylogin
+  pkg= DyALog
+  pkg= lefff
+  force
+  prefix= /home/toto/somedir
 
-Then you only need to type ./alpi.pl to run the script. If
+Then you only need to type B<./alpi.pl> to run the script. If
 you want to add an option, place it in this configuration file.
 
 =head2 --prefix
@@ -2164,6 +2191,12 @@ programs and libraries. This option may be used more than once.
 
 This option may be used to skip the SVN or FTP update phase for the
 packages, when already present.
+
+=head2 --parserd
+
+This option may be used to start the server of parsers B<parserd> at
+the end of the installation process. This option adds the B<parserd>
+package to the list of packages to install.
 
 =head1 Alpage software installed by alpi
 
