@@ -378,7 +378,7 @@ Packg::register( { NAME        => 'alexina-tools',
 		   TYPE        => $autotools,
 		   FTP         => "http://gforge.inria.fr/frs/download.php/26425/alexina-tools-1.3.2.tar.gz",
 		   SVN         => "$alpagesvn/alexina/alexina-tools/trunk",
-		   PRIVATE     => 1,
+##		   PRIVATE     => 1,
 		   PROJECT     => 'Alexina',
 		   #INSTALLED   => ["share/alexina-tools",]
 	           });
@@ -388,7 +388,7 @@ Packg::register( { NAME        => 'lefff',
 		   TYPE        => $autotools,		   		   
 		   FTP         => "http://gforge.inria.fr/frs/download.php/26426/lefff-3.0.2.tar.gz",
 		   SVN         => "$alpagesvn/alexina/lefff/trunk",
-		   PRIVATE     => 1,
+##		   PRIVATE     => 1,
 		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
 				   "--enable-rawscripts"],
 		   PROJECT     => 'Alexina',
@@ -401,7 +401,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 		   TYPE        =>  $autotools,
 		   FTP         => "http://gforge.inria.fr/frs/download.php/26424/lefff-frmg-0.4.tar.gz",
 		   SVN         => "$alpagesvn/alexina/lefff-frmg/trunk",
-		   PRIVATE     => 1,
+##		   PRIVATE     => 1,
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff"],
 		   PROJECT     => 'Alexina',
 		   DEPEND      => { lefff        => 1,
@@ -410,6 +410,30 @@ Packg::register( { NAME        => 'lefff-frmg',
 		   VERSION     => ["0.4", "pkg-config", "--modversion lefff-frmg"],
 	           });
 
+
+Packg::register( { NAME        => 'alpino',
+		   DESC        => 'A Dutch Morphological and Syntactic Lexicon',
+		   TYPE        => $autotools,     
+		   FTP         => "",
+		   SVN         => "$alpagesvn/alexina/alpino/trunk",
+		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
+				   "--enable-rawscripts"],
+		   PROJECT     => 'Alexina',
+		   DEPEND      => { 'alexina-tools' => 1,
+				  },
+		 });
+
+Packg::register( { NAME        => 'morph_it',
+		   DESC        => 'An Italian  Morphological and Syntactic Lexicon',
+		   TYPE        => $autotools,     
+		   FTP         => "",
+		   SVN         => "$alpagesvn/alexina/morph_it/trunk",
+		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
+				   "--enable-rawscripts"],
+		   PROJECT     => 'Alexina',
+		   DEPEND      => { 'alexina-tools' => 1,
+				  },
+		 });
 
 # SYNTAX
 #################################################################
@@ -1891,7 +1915,7 @@ alpi.pl -- Alpage Installer
 =head1 DESCRIPTION
 
 B<alpi> is a Perl script designed to ease a local installation of
-software developped by Alpage project team (INRIA-University of Paris
+software developped by Alpage project team (INRIA and University Paris
 7). While not perfect, it is quite useful because it detects
 dependencies and installs them automatically.
 
