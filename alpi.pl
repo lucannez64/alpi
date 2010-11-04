@@ -515,6 +515,15 @@ Packg::register( { NAME        => 'graphviz',
 		   #VERSION     => ['2.8', 'dot', '-V'],
 	       });
 
+# To be activated (maybe)
+# Packg::register({NAME => 'texinfo',
+# 		 DESC => 'Texinfo - The GNU Documentation System',
+# 		 NONLOCALDEP => 1,
+# 		 TYPE => $autotools,
+# 		 FTP => 'http://ftp.gnu.org/gnu/texinfo/texinfo-4.11.tar.gz',
+# 		 INSTALLED => ["bin/makeinfo"]
+# 		}
+# 	       );
 
 # PERL dependencies
 #################################################################
@@ -540,16 +549,16 @@ Packg::register( { NAME        => 'DBI',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TI/TIMB/DBI-1.613.tar.gz',
-		   VERSION     => ["1.57", "DBI"],
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TI/TIMB/DBI-1.615.tar.gz',
+		   VERSION     => ["1.615", "DBI"],
 	       });
 
 Packg::register( { NAME      => 'DBD-SQLite',
 		     DESC      => 'driver DBD for SQLite',
 		     NONLOCALDEP => 1,
 		     TYPE      => $perl,
-		     FTP       => 'http://search.cpan.org/CPAN/authors/id/A/AD/ADAMK/DBD-SQLite-1.29.tar.gz',
-		     VERSION   => ['1.29',"DBD::SQLite"]
+		     FTP       => 'http://search.cpan.org/CPAN/authors/id/A/AD/ADAMK/DBD-SQLite-1.31.tar.gz',
+		     VERSION   => ['1.31',"DBD::SQLite"]
 		   }
 		 );
 
@@ -557,7 +566,7 @@ Packg::register( { NAME        => 'Data-Dumper',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/S/SM/SMUELLER/Data-Dumper-2.126.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/S/SM/SMUELLER/Data-Dumper-2.128.tar.gz',
 		   VERSION     => ["2.121", "Data::Dumper"],
 	       });
 Packg::register( { NAME        => 'Data-Grove',
@@ -589,12 +598,20 @@ Packg::register( { NAME        => 'IO-All',
 		   VERSION     => ["0.33", "IO::All"],
 	       });
 
+Packg::register( { NAME        => 'IO-Pty',
+		   DESC        => '',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TO/TODDR/IO-Tty-1.10.tar.gz',
+		   VERSION     => ["1.07", "IO::Pty"],
+	       });
+
 Packg::register( { NAME        => 'IO-Compress-Bzip2',
 		   DESC        => 'Write bzip2 files/buffers',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-2.030.tar.gz',
-		   DEPEND      => { 'Compress-Raw-Bzip2' => "2.030",
+		   DEPEND      => { 'Compress-Raw-Bzip2' => "2.031",
 		   },
 		   VERSION     => ["2.030", "IO::Compress::Bzip2"],
 	       });
@@ -603,8 +620,8 @@ Packg::register( { NAME        => 'Compress-Raw-Bzip2',
 		   DESC        => 'Low-Level Interface to bzip2 compression library',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.030.tar.gz',
-		   VERSION     => ["2.030", "Compress::Raw::Bzip2"],
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.031.tar.gz',
+		   VERSION     => ["2.031", "Compress::Raw::Bzip2"],
 	       });
 
 
@@ -653,7 +670,7 @@ Packg::register( { NAME        => 'Parse-Eyapp',
 		   DESC        => 'Extensions for Parse::Yapp',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.165.tar.gz',
+		   FTP => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.170.tar.gz',
 		   DEPEND      => { 'version' => 1 },
 		   DEPEND      => { 'List-MoreUtils' => 1 },
 		   ## todo: find other way to check version
@@ -704,7 +721,7 @@ Packg::register( { NAME        => 'version',
  		   DESC        => '',
  		   NONLOCALDEP => 1,		   
  		   TYPE        => $perl,
- 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPEACOCK/version-0.82.tar.gz',
+ 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPEACOCK/version-0.85.tar.gz',
  		   VERSION     => ["0.71", "version"],
  	       });
 
@@ -729,7 +746,7 @@ Packg::register( { NAME        => 'XML-Parser',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/M/MS/MSERGEANT/XML-Parser-2.36.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/C/CH/CHORNY/XML-Parser-2.40.tar.gz',
 		   VERSION     => ["2.34", "XML::Parser"],
 		   CONFIGURE =>  get_expat_params()
 		 });
