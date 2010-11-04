@@ -509,7 +509,8 @@ Packg::register( { NAME        => 'graphviz',
 				 '--disable-php',
 				 '--disable-python',
 				 '--disable-ruby',
-				 '--disable-tcl'
+				 '--disable-tcl',
+				 '--with-expat=no'
 				],
 		   INSTALLED   => ["bin/dot"],
 		   #VERSION     => ['2.8', 'dot', '-V'],
