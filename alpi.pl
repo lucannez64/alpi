@@ -34,6 +34,7 @@ my $config = AppConfig->new(
     			    "date|d=s",
                             "biotim!"           => {DEFAULT => 0},
 			    "searchdirs=f@"     => {DEFAULT => ['/usr/local','/usr']},
+			    "aclocaldirs=f@"     => {DEFAULT => []},
 			    "update!" => {DEFAULT => 1},
 			    "expat_prefix=f",
 			    "use_install_base!" => {DEFAULT => 1},
@@ -1085,9 +1086,8 @@ sub update {
 sub initenv {
 
   my @all_aclocals = ();
-  foreach my $path (@{$config->searchdirs}) {
-    my $d = "$path/share/aclocal";
-    unshift(@all_aclocals,$d) if (-d $d);
+  foreach my $d (@{$config->aclocaldirs}) {
+    (-d $d) and push(@all_aclocals,$d);
   }
 
     %LENV = (
@@ -1099,7 +1099,8 @@ sub initenv {
 	     INCLUDEDIR      => "$prefix/include",
 	     SHAREDIR        => "$prefix/share",
 	     MANDIR          => "$prefix/man",
-	     ACLOCAL         => ["$prefix/share/aclocal",@all_aclocals],
+##	     ACLOCAL         => ["$prefix/share/aclocal",@all_aclocals],
+	     ACLOCAL         => ["$prefix/share/aclocal"],
 	     ETC             => "$prefix/etc",
 	     VAR             => "$vardir",
 	     PERL5LIB        => "/usr/share/automake-1.10:$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.10:$prefix/share/perl/$perlversion:$prefix/lib/perl/$perlversion:$prefix/lib/perl/5.8:$prefix/lib/share/perl/$perlversion:$prefix/share/perl/5.8:/usr/lib/perl5/vendor_perl/5.8.8",
@@ -1123,9 +1124,9 @@ sub initenv {
     print "PATH is $ENV{PATH}\n";
     $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR}  $ENV{CPPFLAGS}";
     $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};
-    # because option -I is not passed through autoreconf
-    $ENV{ACLOCAL}         = "aclocal ".join(" ",map {"-I $_"} @{$LENV{ACLOCAL}}); 
-    print "ACLOCAL $ENV{ACLOCAL}\n";
+    ## because option -I is not always passed through autoreconf
+  $ENV{ACLOCAL}         = "aclocal ".join(" ",map {"-I $_"} @{$LENV{ACLOCAL}}); 
+  ##  print "ACLOCAL $ENV{ACLOCAL}\n";
   $ENV{FTP_PASSIVE}     = 1; # for cpan
 
   $ENV{PERL_MM_OPT} = $LENV{PERL_MM_OPT}; # for cpan
@@ -1802,7 +1803,7 @@ sub autoreconf
 
     $self->cmd(msg     => 'autoreconf', 
 	       cmd     => 'autoreconf', 
-	       options => ["-i"]);
+	       options => ["-i","-f"]);
 
     delete $ENV{AUTOMAKE};
 }
