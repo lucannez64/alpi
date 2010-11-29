@@ -196,6 +196,7 @@ Packg::register( { NAME        => 'sxpipe',
 				    'lefff'      => 1,
 				    'pkg-config' => 1,
 				    'DBD-SQLite' => 1,
+				    'aleda' => 1
 				  },
 		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff",
 				   "--with-syntaxlib=$LENV{LIBDIR}/syntax/libsx.a",
@@ -204,7 +205,8 @@ Packg::register( { NAME        => 'sxpipe',
 				   "--with-syntaxbin=$LENV{BINDIR}",
 				   "--with-syntaxsrc=$LENV{SHAREDIR}/syntax",
 				   "--with-alexinadir=$LENV{SHAREDIR}/alexina",
-				   ],
+				   "--with-aledalibdir=$LENV{LIBDIR}/aleda",
+				  ],
 		   VERSION     => ["2.1", "pkg-config", "--modversion sxpipe"],
 	       });
 
@@ -434,6 +436,19 @@ Packg::register( { NAME        => 'morph_it',
 		   DEPEND      => { 'alexina-tools' => 1,
 				  },
 		 });
+
+
+Packg::register( { NAME        => 'aleda',
+		   DESC        => 'named entity database for sxpipe',
+		   TYPE        => $autotools,
+##		   FTP         => 'ftp://ftp.inria.fr/INRIA/Projects/Alpage/sxpipe-2.1.tar.gz',
+		   SVN         => "$alpagesvn/alexina/aleda/trunk",
+		   PROJECT     => 'Alexina',
+		   DEPEND      => { 'alexina-tools' => 1 },
+		   CONFIGURE   => [],
+##		   VERSION     => ["2.1", "pkg-config", "--modversion sxpipe"],
+		 });
+
 
 # SYNTAX
 #################################################################
@@ -671,7 +686,7 @@ Packg::register( { NAME        => 'Parse-Eyapp',
 		   DESC        => 'Extensions for Parse::Yapp',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.170.tar.gz',
+		   FTP => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.171.tar.gz',
 		   DEPEND      => { 'version' => 1 },
 		   DEPEND      => { 'List-MoreUtils' => 1 },
 		   ## todo: find other way to check version
@@ -682,7 +697,7 @@ Packg::register( { NAME        => 'List-MoreUtils',
 		   DESC        => 'Provide the stuff missing in List::Util',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/V/VP/VPARSEVAL/List-MoreUtils-0.22.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/A/AD/ADAMK/List-MoreUtils-0.26.tar.gz',
 		   VERSION     => ["0.22", "List::MoreUtils"],
 	       });
 
@@ -722,7 +737,7 @@ Packg::register( { NAME        => 'version',
  		   DESC        => '',
  		   NONLOCALDEP => 1,		   
  		   TYPE        => $perl,
- 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPEACOCK/version-0.85.tar.gz',
+ 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPEACOCK/version-0.86.tar.gz',
  		   VERSION     => ["0.71", "version"],
  	       });
 
@@ -846,6 +861,7 @@ sub check_path {
 
 sub check_cpan {
   ## for all non local Perl modules, check if the FTP path works
+  my %toupdate = ();
   foreach my $package (@packages) {
     my $pkg = $Packg::package_list{$package};
     my $cftp = $pkg->{FTP};
@@ -855,9 +871,24 @@ sub check_cpan {
       my $inst_version = $module->inst_version;
       my $cpan_version = $module->cpan_version;
       print "CPAN $pkg->{NAME} inst='$inst_version' cpan='$cpan_version': $ftp\n";
-      print"*** update ftp path in alpi ***\n" unless ($ftp eq $cftp);
+      unless ($ftp eq $cftp) {
+	print"*** update ftp path in alpi ***\n";
+	$toupdate{$pkg->{NAME}} = $ftp;
+      }
     } else {
       print "CPAN $pkg->{NAME} missing\n";
+    }
+  }
+  if (%toupdate) {
+    print <<EOF;
+----------------------------------------------------------------
+The following FTP paths should be updated in alpi.pl
+
+EOF
+    foreach my $m (sort keys %toupdate) {
+      print <<EOF;
+  * $m => $toupdate{$m}
+EOF
     }
   }
 }
@@ -1105,7 +1136,6 @@ sub initenv {
   use lib "$LENV{LIBDIR}/perl/$perlversion/auto";
   use lib "$LENV{LIBDIR}/perl5"; # to check modules locally installed with cpan
   use lib "$ENV{PERL5LIB}"; # to check installed modules
-
 }
 
 ############################################
