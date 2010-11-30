@@ -446,7 +446,9 @@ Packg::register( { NAME        => 'aleda',
 		   SVN         => "$alpagesvn/alexina/aleda/trunk",
 		   PROJECT     => 'Alexina',
 		   DEPEND      => { 'alexina-tools' => 1 },
-		   CONFIGURE   => [],
+		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
+				   "--with-lefffdir=$LENV{SHAREDIR}/lefff"
+				  ],
 ##		   VERSION     => ["2.1", "pkg-config", "--modversion sxpipe"],
 		 });
 
