@@ -689,7 +689,7 @@ Packg::register( { NAME        => 'Parse-Eyapp',
 		   DESC        => 'Extensions for Parse::Yapp',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.171.tar.gz',
+		   FTP => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.173.tar.gz',
 		   DEPEND      => { 'version' => 1 },
 		   DEPEND      => { 'List-MoreUtils' => 1 },
 		   ## todo: find other way to check version
@@ -700,7 +700,7 @@ Packg::register( { NAME        => 'List-MoreUtils',
 		   DESC        => 'Provide the stuff missing in List::Util',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/A/AD/ADAMK/List-MoreUtils-0.26.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/A/AD/ADAMK/List-MoreUtils-0.29.tar.gz',
 		   VERSION     => ["0.22", "List::MoreUtils"],
 	       });
 
@@ -913,7 +913,6 @@ foreach my $dir (qw{share share/aclocal lib lib/perl5 bin sbin etc etc/init.d}) 
 }
 mkdir $srcdir;
 
-
 my $modulerc = "$LENV{MODULEBUILDRC}";
 unless (-f $modulerc) {
   mkdir "$prefix/lib/perl5";
@@ -923,6 +922,22 @@ unless (-f $modulerc) {
 install  --install_base $prefix
 EOF
   close(CONFIG);
+}
+
+my $cpanm="$prefix/bin/cpanm";
+
+## install standalone cpan minus installer
+unless (-f $cpanm) {
+  system("wget -O $cpanm http://cpanmin.us")
+    || die "could not download cpanm";
+  
+}
+
+
+sub install_cpanm {
+  ##  curl -L http://cpanmin.us | perl - App::cpanminus
+  ##  wget -O -  http://cpanmin.us | perl - App::cpanminus
+  ##  http://cpanmin.us | perl - App::cpanminus
 }
 
 
@@ -1111,7 +1126,8 @@ sub initenv {
 	     INITDIR         => "$prefix/etc/init.d",
 	     PKG_CONFIG_PATH => "$prefix/lib/pkgconfig",
 	     PERL_MM_OPT     => "${install_base}=$prefix INSTALLSITEBIN=$prefix/bin INSTALLSITESCRIPT=$prefix/bin INSTALLSITEMAN1DIR=$prefix/man/man1 INSTALLSITEMAN3DIR==$prefix/man/man3",
-	     MODULEBUILDRC   => "$prefix/lib/perl5/.modulebuildrc"
+	     MODULEBUILDRC   => "$prefix/lib/perl5/.modulebuildrc",
+	     PERL_CPANM_HOME => "$prefix/src/cpanm"
 	    );
 
     #$ENV{LC_ALL}         = "fr_FR";
@@ -1133,6 +1149,7 @@ sub initenv {
 
   $ENV{PERL_MM_OPT} = $LENV{PERL_MM_OPT}; # for cpan
   $ENV{MODULEBUILDRC} = $LENV{MODULEBUILDRC}; # for cpan
+  $ENV{PERL_CPANM_HOME} = $LENV{PERL_CPANM_HOME}; # for cpanm
 
   #note: $prefix empty at compile time, cannot use it here
   use lib "$LENV{LIBDIR}/perl5/site_perl"; # to be able to check modules versions
@@ -1440,7 +1457,8 @@ sub fetch_from_svn {
 	elsif ($config->update) {
 	    $self->cmd( msg => "fetching from svn",
 			cmd => 'svn',
-			options => [qw/co /, $rev, "svn://".$self->{SVN}, $self->{NAME}] 
+##			options => [qw/co /, $rev, "svn://".$self->{SVN}, $self->{NAME}] 
+			options => [qw/co /, $rev,'--username','anonsvn',"https://".$self->{SVN}, $self->{NAME}] 
 			);
 	} else {
 	  ## no svn update with option -noupdate
