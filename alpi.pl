@@ -445,7 +445,7 @@ Packg::register( { NAME        => 'aleda',
 ##		   FTP         => 'ftp://ftp.inria.fr/INRIA/Projects/Alpage/sxpipe-2.1.tar.gz',
 		   SVN         => "$alpagesvn/alexina/aleda/trunk",
 		   PROJECT     => 'Alexina',
-		   DEPEND      => { 'alexina-tools' => 1 },
+		   DEPEND      => { 'alexina-tools' => 1, lefff => 1 },
 		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
 				   "--with-alexinadir=$LENV{SHAREDIR}/alexina",
 				   "--with-lefffdir=$LENV{SHAREDIR}/lefff"
