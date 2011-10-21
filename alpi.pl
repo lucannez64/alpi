@@ -497,7 +497,7 @@ Packg::register( { NAME        => 'libxml2',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
 #		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxml2-2.6.26.tar.gz'  ,
-		   FTP         => 'ftp://xmlsoft.org/libxml2/libxml2-2.7.2.tar.gz',
+		   FTP         => 'ftp://xmlsoft.org/libxml2/libxml2-2.7.8.tar.gz',
 		   INSTALLED   => ["include/libxml2/libxml/xmlversion.h",
 				   "lib/libxml2.la",],
 		   #VERSION     => ["2.6.23", "xml2-config", "--version"],
@@ -507,7 +507,8 @@ Packg::register( { NAME        => 'libxslt',
 		   DESC        => 'XSLT C library',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
-		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxslt-1.1.17.tar.gz',
+#		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxslt-1.1.17.tar.gz',
+		   FTP         => 'ftp://xmlsoft.org/libxslt/libxslt-1.1.26.tar.gz',
 		   INSTALLED   => ["include/libexslt/exslt.h"],
 		   VERSION     => ["1.1.9", "xslt-config", "--version"],
 	       });
@@ -1129,7 +1130,8 @@ sub initenv {
 	     PKG_CONFIG_PATH => "$prefix/lib/pkgconfig",
 	     PERL_MM_OPT     => "${install_base}=$prefix INSTALLSITEBIN=$prefix/bin INSTALLSITESCRIPT=$prefix/bin INSTALLSITEMAN1DIR=$prefix/man/man1 INSTALLSITEMAN3DIR==$prefix/man/man3",
 	     MODULEBUILDRC   => "$prefix/lib/perl5/.modulebuildrc",
-	     PERL_CPANM_HOME => "$prefix/src/cpanm"
+	     PERL_CPANM_HOME => "$prefix/src/cpanm",
+	     PYTHONPATH      => "$prefix/lib"
 	    );
 
     #$ENV{LC_ALL}         = "fr_FR";
@@ -1152,6 +1154,8 @@ sub initenv {
   $ENV{PERL_MM_OPT} = $LENV{PERL_MM_OPT}; # for cpan
   $ENV{MODULEBUILDRC} = $LENV{MODULEBUILDRC}; # for cpan
   $ENV{PERL_CPANM_HOME} = $LENV{PERL_CPANM_HOME}; # for cpanm
+
+  $ENV{PYTHONPATH} = "$LENV{PYTHONPATH}:$ENV{PYTHONPATH}"; # for python
 
   #note: $prefix empty at compile time, cannot use it here
   use lib "$LENV{LIBDIR}/perl5/site_perl"; # to be able to check modules versions
@@ -1202,6 +1206,9 @@ export PKG_CONFIG_PATH="\${ALPAGE_PREFIX}/lib/pkgconfig:\$PKG_CONFIG_PATH"
 ## for perl and cpan
 export PERL_MM_OPT="${install_base}=\${ALPAGE_PREFIX} INSTALLSITEBIN=\${ALPAGE_PREFIX}/bin INSTALLSITESCRIPT=\${ALPAGE_PREFIX}/bin INSTALLSITEMAN1DIR=\${ALPAGE_PREFIX}/man/man1 INSTALLSITEMAN3DIR==\${ALPAGE_PREFIX}/man/man3"
 export MODULEBUILDRC="\${ALPAGE_PREFIX}/lib/perl5/.modulebuildrc"
+
+## for python and easy_install
+export PYTHONPATH="\${ALPAGE_PREFIX}/lib:\$PYTHONPATH"
 
 ## for MacOS
 export DYLD_LIBRARY_PATH="\$DYLD_LIBRARY_PATH:$libpath"
