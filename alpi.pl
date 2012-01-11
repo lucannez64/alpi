@@ -476,7 +476,7 @@ Packg::register( { NAME        => 'gc-7.1',
 		   FTP         => "http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc-7.1.tar.gz",
 		   INSTALLED   => ["include/gc/gc.h",
 				   "lib/libgc.la",],
-		   CONFIGURE => ["--disable-threads"] ## some pb when no threads
+		   CONFIGURE => ["--disable-threads","--enable-large-config"] ## some pb when no threads
 
 	       });
 
