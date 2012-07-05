@@ -1467,7 +1467,7 @@ sub fetch_from_svn {
 	    $self->cmd( msg => "fetching from svn",
 			cmd => 'svn',
 ##			options => [qw/co /, $rev, "svn://".$self->{SVN}, $self->{NAME}] 
-			options => [qw/co /, $rev,'--username','anonsvn',"https://".$self->{SVN}, $self->{NAME}] 
+			options => [qw/co /, $rev,'--username','anonsvn','--password','anonsvn',"https://".$self->{SVN}, $self->{NAME}] 
 			);
 	} else {
 	  ## no svn update with option -noupdate
