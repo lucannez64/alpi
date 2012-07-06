@@ -199,14 +199,14 @@ Packg::register( { NAME        => 'sxpipe',
 				    'DBD-SQLite' => 1,
 				    'aleda' => 1
 				  },
-		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff",
+		   CONFIGURE   => [ # "--with-lefffdir=$LENV{SHAREDIR}/lefff",
 				   "--with-syntaxlib=$LENV{LIBDIR}/syntax/libsx.a",
 				   "--with-syntaxlibdir=$LENV{LIBDIR}/syntax",
 				   "--with-syntaxincl=$LENV{INCLUDEDIR}/syntax",
 				   "--with-syntaxbin=$LENV{BINDIR}",
 				   "--with-syntaxsrc=$LENV{SHAREDIR}/syntax",
 				   "--with-alexinadir=$LENV{SHAREDIR}/alexina",
-				   "--with-aledalibdir=$LENV{LIBDIR}/aleda",
+				   # "--with-aledalibdir=$LENV{LIBDIR}/aleda",
 				  ],
 		   VERSION     => ["2.1", "pkg-config", "--modversion sxpipe"],
 	       });
@@ -448,7 +448,7 @@ Packg::register( { NAME        => 'aleda',
 		   DEPEND      => { 'alexina-tools' => 1, lefff => 1 },
 		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
 				   "--with-alexinadir=$LENV{SHAREDIR}/alexina",
-				   "--with-lefffdir=$LENV{SHAREDIR}/lefff"
+#				   "--with-lefffdir=$LENV{SHAREDIR}/lefff"
 				  ],
 ##		   VERSION     => ["2.1", "pkg-config", "--modversion sxpipe"],
 		 });
