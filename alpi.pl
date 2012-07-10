@@ -1988,7 +1988,7 @@ sub cpan {
 
 =head1 NAME
 
-alpi.pl -- Alpage Installer
+alpi -- Alpage Installer
 
 =head1 DESCRIPTION
 
@@ -2019,14 +2019,14 @@ L<http://alpage.inria.fr/parserdemo>
 To install a specific Alpage package, you just need to type in a
 terminal:
 
-   ./alpi.pl --pkg=packagename
+   ./alpi --pkg=packagename
 
 More than one package with:
 
-   ./alpi.pl --pkg=pkg1 --pkg=pkg2
+   ./alpi --pkg=pkg1 --pkg=pkg2
 
 To install the whole Alpage linguistic processing chain, just type
-'./alpi.pl'. See below for more details and examples.
+'./alpi'. See below for more details and examples.
 
 Please note that you do not need be root to launch B<alpi> because the
 software is installed locally (by default under F<~/exportbuild>). In
@@ -2040,7 +2040,7 @@ downloading the tar.gz releases through FTP.
 
 Example : install B<DyALog> with B<alpi> from FTP:
 
-    ./alpi.pl --pkg=DyALog
+    ./alpi --pkg=DyALog
 
 2. OR you can retrieve the version based on the latest sources
 (from our Subversion repositories) 
@@ -2048,7 +2048,7 @@ Example : install B<DyALog> with B<alpi> from FTP:
 2.1. You don't have an INRIA GForge account. You can retrieve the sources 
 with anonymous checkout.
 
-    ./alpi.pl --svn=anonymous --pkg=DyALog
+    ./alpi --svn=anonymous --pkg=DyALog
 
 B<Note>: when retrieving the sources anonymously, you will not be able to
 contribute to the code, and a few packages that belong to private
@@ -2057,7 +2057,7 @@ projects will be downloaded by FTP.
 2.2. You have an INRIA GForge account and are registered to our GForge
 projects. (See information about option svn below for more details.)
 
-    ./alpi.pl --svn=mylogin --pkg=DyALog
+    ./alpi --svn=mylogin --pkg=DyALog
 
 When install is finished, B<alpi> sets up your environment variables
 so that you can use Alpage software directly. You can set up that
@@ -2127,7 +2127,7 @@ script, please attach a copy of alpi.log.
 =head2 --config
 
 You can write a small configuration script called alpi.conf and
-placed in the same directory as alpi.pl. This script could
+placed in the same directory as alpi. This script could
 look like this:
 
   svn= mylogin
@@ -2136,7 +2136,7 @@ look like this:
   force
   prefix= /home/toto/somedir
 
-Then you only need to type B<./alpi.pl> to run the script. If
+Then you only need to type B<./alpi> to run the script. If
 you want to add an option, place it in this configuration file.
 
 =head2 --prefix
@@ -2169,7 +2169,7 @@ are two possibilities.
 
 1. Get the sources anonymously:
 
-    ./alpi.pl --svn=anonymous
+    ./alpi --svn=anonymous
 
 2. If you are a developper among our projects on INRIA GForge, provide
 your gforge login:
@@ -2426,13 +2426,13 @@ The problem may come from B<expat> not being found. Check that the
 expat shared library is installed, also also the header file
 F<expat.h> (possibly by installing a I<devel> package with your
 distribution). If these files are not installed in a standard place,
-you can use either the B<--expat_prefix> option of B<alpi.pl> or the
+you can use either the B<--expat_prefix> option of B<alpi> or the
 shell environment variable B<EXPATINCPATH> and B<EXPATLIBPATH>.
 
 =head2 lefff is recompiled each time and it is very slow (svn mode)
 
 After B<lefff> has been installed, you may add the option
-B<--skippkg=lefff> to the next invocations of B<alpi.pl> to avoid a
+B<--skippkg=lefff> to the next invocations of B<alpi> to avoid a
 recompilation of lefff (that induces a recompilation of B<sxpipe> and
 a few other packages).
 
