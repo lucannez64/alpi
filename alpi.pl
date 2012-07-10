@@ -1147,6 +1147,7 @@ sub initenv {
 	     INITDIR         => "$prefix/etc/init.d",
 	     PKG_CONFIG_PATH => "$prefix/lib/pkgconfig",
 	     PERL_MM_OPT     => "${install_base}=$prefix INSTALLSITEBIN=$prefix/bin INSTALLSITESCRIPT=$prefix/bin INSTALLSITEMAN1DIR=$prefix/man/man1 INSTALLSITEMAN3DIR==$prefix/man/man3",
+	     PERL_MB_OPT => "--install_base $prefix",
 	     MODULEBUILDRC   => "$prefix/lib/perl5/.modulebuildrc",
 	     PERL_CPANM_HOME => "$prefix/src/cpanm",
 	     PYTHONPATH      => "$prefix/lib"
@@ -1170,6 +1171,7 @@ sub initenv {
   $ENV{FTP_PASSIVE}     = 1; # for cpan
 
   $ENV{PERL_MM_OPT} = $LENV{PERL_MM_OPT}; # for cpan
+  $ENV{PERL_MB_OPT} = $LENV{PERL_MB_OPT}; # for cpan
   $ENV{MODULEBUILDRC} = $LENV{MODULEBUILDRC}; # for cpan
   $ENV{PERL_CPANM_HOME} = $LENV{PERL_CPANM_HOME}; # for cpanm
 
