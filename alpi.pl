@@ -1,5 +1,12 @@
 #!/usr/bin/env perl
+
+# DEVELOPERS: Read script/build.PL in the repo how to update this
+# __FATPACK__
 use strict;
+
+## ----------------------------------------------------------------------
+## true start of alpi
+
 use AppConfig qw/:argcount :expand/;
 use File::Basename;
 
@@ -152,7 +159,9 @@ Packg::register( { NAME        => 'DyALog',
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { 'gc-7.1'      => 1,
 				    'pkg-config' => 1,
-		   },
+				    'flex' => 1,
+				    'bison' => 1
+				  },
 		   VERSION     => ["1.13.0", "dyalog-config", "--version"],
 	       });
 
@@ -296,7 +305,10 @@ Packg::register( { NAME        => 'mgtools',
 		   DEPEND      => { libxml2      => 1 ,
 				    'XML-LibXML' => 1,
 				    'Event'      => 1,
-				    'pkg-config' => 1,},
+				    'pkg-config' => 1,
+				    flex => 1,
+				    bison => 1
+				  },
 		   VERSION     => ["2.2.2", "pkg-config", "--modversion mgtools"],
 	       });
 
@@ -321,6 +333,7 @@ Packg::register( { NAME        => 'frmg',
 				    'Data-Compare'     => 1,
 				    'Parse-Eyapp'      => 1,
 				    'pkg-config'       => 1,
+				    'IPC-Run'          => 1
 				   },
 		   SVNDEPEND => {
 				 mgcomp => 1,
@@ -368,6 +381,7 @@ Packg::register( { NAME        => 'tag_utils',
 				    'XML-Generator'  => 1,
 				    'Parse-Yapp'     => 1,
 				    'Data-Grove'     => 1,
+				     AppConfig => 1
 				    },
 		   VERSION     => ['1.13', 'TAG'],
 		   });
@@ -467,6 +481,22 @@ Packg::register( { NAME        => 'syntax',
 
 # non local dependencies
 #################################################################
+
+Packg::register( { NAME        => 'flex',
+		   DESC        => "lexical analyzer",
+		   TYPE        => $autotools,
+		   NONLOCALDEP => 1,
+		   FTP         => "http://downloads.sourceforge.net/project/flex/flex/flex-2.5.35/flex-2.5.35.tar.gz",
+		   VERSION     => ["2.5.4","flex","--version"],
+	       });
+
+Packg::register( { NAME        => 'bison',
+		   DESC        => "lexical analyzer",
+		   TYPE        => $autotools,
+		   NONLOCALDEP => 1,
+		   FTP         => "http://ftp.gnu.org/gnu/bison/bison-2.5.tar.gz",
+		   VERSION     => ["2.3","bison","--version"],
+	       });
 
 Packg::register( { NAME        => 'gc-7.1',
 		   DESC        => "Boehm\'s Garbage Collector",
@@ -762,6 +792,22 @@ Packg::register( { NAME        => 'XML-Parser',
 		   CONFIGURE =>  get_expat_params()
 		 });
 
+Packg::register( { NAME        => 'AppConfig',
+		   DESC        => 'handling cmd options',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/A/AB/ABW/AppConfig-1.66.tar.gz',
+		   VERSION     => ["1.66", "AppConfig"],
+		 });
+
+Packg::register( { NAME        => 'IPC-Run',
+		   DESC        => '',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TO/TODDR/IPC-Run-0.91.tar.gz',
+		   VERSION     => ["0.82", "IPC::Run"],
+		 });
+
 sub get_expat_params {
   ## check if expat parameters should be added to compile XML::Parser
   my $options = [];
@@ -783,11 +829,22 @@ sub get_expat_params {
 # ALPI dependencies (if script is run by developper)
 #################################################################
 
+
+Packg::register( { NAME        => 'm4',
+		   ALPAGEDEP   => 1,
+ 		   NONLOCALDEP => 1,
+		   TYPE        => $autotools,
+		   FTP         => "http://ftp.gnu.org/gnu/m4/m4-latest.tar.gz",
+ 		   VERSION     => ["1.4", "m4", "--version"],
+ 	       });
+
 Packg::register( { NAME        => 'autoconf',
 		   ALPAGEDEP   => 1,
  		   NONLOCALDEP => 1,
-		   TYPE        => '',
+		   TYPE        => $autotools,
+		   FTP         => "http://ftp.gnu.org/gnu/autoconf/autoconf-latest.tar.gz",
  		   VERSION     => ["2.60", "autoconf", "--version"],
+		   DEPEND      => { m4 => 1 }
  	       });
 
 sub which_libtool {
@@ -802,15 +859,18 @@ sub which_libtool {
 Packg::register( { NAME        => 'libtool',
 		   ALPAGEDEP   => 1,
  		   NONLOCALDEP => 1,
-		   TYPE        => '',
+		   TYPE        => $autotools,
+		   FTP         => "http://ftpmirror.gnu.org/libtool/libtool-2.4.2.tar.gz",
  		   VERSION     => which_libtool(),
 		 });
 
 Packg::register( { NAME        => 'automake',
 		   ALPAGEDEP   => 1,
  		   NONLOCALDEP => 1,
-		   TYPE        => '',
+		   TYPE        => $autotools,
+		   FTP         => "http://ftp.gnu.org/gnu/automake/automake-1.11.2.tar.gz",
  		   VERSION     => ["1.10", "automake", "--version"],
+		   DEPEND      => { autoconf => 1 }
  	       });
 
 
@@ -825,7 +885,8 @@ if (@packages) {
     push(@packages,'parserd');
   }
   foreach my $pkg (@packages) {
-    if ((my ($name, $rev)) = $pkg =~ m/(\S*)\-r(\d*)$/ ) {
+    if ((my ($name, $rev)) = $pkg =~ m/(\S*)[~-]r(\d*)$/ ) {
+      # we can ask for a specific SVN revision with <pkg>~<rev>
       $pkg = $name;
       $Packg::package_list{$pkg}->{REVISION} = $rev;
       ## if user forgot to mention svn=anonymous
@@ -833,14 +894,17 @@ if (@packages) {
     }
   }
 }
-@packages = sort keys(%Packg::package_list) unless (@packages);
+@packages = sort grep {!exists $Packg::package_list{$_}{ALPAGEDEP}} keys(%Packg::package_list) unless (@packages);
+
+if ($config->svn) {
+  unshift @packages, grep {exists $Packg::package_list{$_}{ALPAGEDEP}} keys %Packg::package_list;
+  print "package list is @packages\n";
+}
 
 if (@ARGV) {
   my $cmd = $ARGV[0];
   if ($cmd eq "check_path") {
     check_path();
-  } elsif ($cmd eq "check_cpan") {
-    check_cpan();
   }
   exit;
 }
@@ -853,42 +917,6 @@ sub check_path {
     $pkg->check_ftp_path;
   }
 }
-
-sub check_cpan {
-  ## for all non local Perl modules, check if the FTP path works
-  my %toupdate = ();
-  foreach my $package (@packages) {
-    my $pkg = $Packg::package_list{$package};
-    my $cftp = $pkg->{FTP};
-    next unless ($cftp && ($cftp =~ /cpan/));
-    if (my $module = $pkg->module) {
-      my $ftp = $pkg->ftp;
-      my $inst_version = $module->inst_version;
-      my $cpan_version = $module->cpan_version;
-      print "CPAN $pkg->{NAME} inst='$inst_version' cpan='$cpan_version': $ftp\n";
-      unless ($ftp eq $cftp) {
-	print"*** update ftp path in alpi ***\n";
-	$toupdate{$pkg->{NAME}} = $ftp;
-      }
-    } else {
-      print "CPAN $pkg->{NAME} missing\n";
-    }
-  }
-  if (%toupdate) {
-    print <<EOF;
-----------------------------------------------------------------
-The following FTP paths should be updated in alpi.pl
-
-EOF
-    foreach my $m (sort keys %toupdate) {
-      print <<EOF;
-  * $m => $toupdate{$m}
-EOF
-    }
-  }
-}
-
-
 
 # create directories
 mkdir "$prefix";
@@ -1887,7 +1915,6 @@ package Packg::Perl;
 
 use strict;
 use base qw/Packg/;
-use CPAN;
 
 # this pkg is a perl pkg
 
@@ -1934,62 +1961,26 @@ sub test {
 		options => [ "test" ]);
 }
 
-sub ftp {
-  my $self = shift;
-  my $name = $self->{NAME};
-  my $modname = $name;
-  $modname =~ s/-/::/og;
-  my $mod;
-  eval {
-    $mod = CPAN::Shell->expand("Module",$modname)
-  };
-  if ($mod) {
-    return "http://search.cpan.org/CPAN/authors/id/".$mod->cpan_file;
-  } else {
-    return $self->SUPER::ftp;
-  }
-}
-
-sub module {
-  my $self = shift;
-  my $name = $self->{NAME};
-  my $modname = $name;
-  $modname =~ s/-/::/og;
-  my $mod;
-  eval { $mod = CPAN::Shell->expand("Module",$modname) };
-  return $mod;
-}
-
-## not yet activated !
 sub cpan {
   my $self = shift;
   my $name = $self->{NAME};
   my $modname = $name;
-  $modname =~ s/-/::/og;
-  my $mod;
-  eval { $mod = CPAN::Shell->expand("Module",$modname) };
-  if ($mod) {
-    return if $mod->uptodate;
-    my $id = $mod->id;
-    my $version = $mod->cpan_version;
-#    my $cpanm="$prefix/bin/cpanm";
-    if (-X $cpanm) {
-      system("$cpanm --skip-satisfied $modname")
-#	or die "couldn't install CPAN module $modname $version"
-	;
-    } else {
-      print "Install from CPAN module $id $version\n";
-      CPAN::Shell->install($modname);
-    }
+  my $version = undef;
+  my $fullname = undef;
+  if (exists $self->{VERSION}) {
+    $version = $self->{VERSION}[0];
+    $modname = $self->{VERSION}[1];
+    $fullname = "$modname~$version";
   } else {
-    warn "Perl module $modname missing on CPAN";
+    $modname =~ s/-/::/og;
+    $fullname = $modname;
   }
+  system("$cpanm --skip-satisfied $fullname")
+    #	or die "couldn't install CPAN module $modname $version"
+    ;
 }
 
-
 1;
-
-
 
 #################################
 #################################
