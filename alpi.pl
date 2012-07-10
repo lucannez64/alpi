@@ -1137,8 +1137,8 @@ sub initenv {
 	     INCLUDEDIR      => "$prefix/include",
 	     SHAREDIR        => "$prefix/share",
 	     MANDIR          => "$prefix/man",
-##	     ACLOCAL         => ["$prefix/share/aclocal",@all_aclocals],
-	     ACLOCAL         => ["$prefix/share/aclocal"],
+	     ACLOCAL         => ["$prefix/share/aclocal",@all_aclocals],
+##	     ACLOCAL         => ["$prefix/share/aclocal"],
 	     ETC             => "$prefix/etc",
 	     VAR             => "$vardir",
 	     PERL5LIB        => "/usr/share/automake-1.10:$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.10:$prefix/share/perl/$perlversion:$prefix/lib/perl/$perlversion:$prefix/lib/perl/5.8:$prefix/lib/share/perl/$perlversion:$prefix/share/perl/5.8:/usr/lib/perl5/vendor_perl/5.8.8",
@@ -2342,23 +2342,21 @@ package to the list of packages to install.
 
 =item * Perl >= 5.8
 
-=item * AppConfig
+=item * AppConfig (B<now installed by alpi>)
 
-=item * IPC::Run
+=item * IPC::Run (B<now installed by alpi>)
 
-=item * pkg-config 0.15.0
+=item * pkg-config 0.15.0 (B<now installed by alpi>)
 
 =item * g++
 
 =item * perlcc: for Lefff (perlcc is part of Mandriva rpm perl-devel)
 
-=item * recode: for parserd (callparser)...
+=item * xsltproc: for frmg (B<now installed by alpi>)
 
-=item * xsltproc: for frmg
+=item * yacc (bison > 2.3 or byacc): for DyALog (B<now installed by alpi>)
 
-=item * yacc (bison > 2.3 or byacc): for DyALog
-
-=item * flex: for DyALog
+=item * flex: for DyALog (B<now installed by alpi>)
 
 =item * telnet: for parserd, if you need to use callparser
 
@@ -2370,11 +2368,11 @@ If you retrieve the sources from the Subversion repository:
 
 =item * Subversion !
 
-=item * autoconf >= 2.60
+=item * autoconf >= 2.60   (B<now installed by alpi>)
 
-=item * automake >= 1.10
+=item * automake >= 1.10   (B<now installed by alpi>)
 
-=item * libtool >= 1.5
+=item * libtool >= 1.5     (B<now installed by alpi>)
 
 =item * makeinfo: for DyALog (makeinfo is part of Mandriva rpm texinfo)
 
@@ -2383,6 +2381,8 @@ If you retrieve the sources from the Subversion repository:
 Optional dependencies:
 
 =over 4
+
+=item * recode: for parserd (callparser)...
 
 =item * ImageMagick: to display a graph of dependencies (command display or option -dep of callparser (package parserd)
 
