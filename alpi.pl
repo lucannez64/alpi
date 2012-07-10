@@ -350,7 +350,6 @@ Packg::register( { NAME        => 'biomg',
 				    'Lingua-Features' => 1,
 				    'Lingua-Matcher'  => 1,
 				    'Data-Compare'    => 1,
-				    'Parse-RecDescent' => 1,
 				    'pkg-config'      => 1,
 				   },
 		   VERSION     => ["0.0.1", "pkg-config", "--modversion biomg"],
@@ -678,16 +677,6 @@ Packg::register( { NAME        => 'Net-Telnet',
 		   VERSION     => ["3.03", "Net::Telnet"],
 	       });
 
-Packg::register( { NAME        => 'Parse-RecDescent',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCONWAY/Parse-RecDescent-1.965001.tar.gz',
-		   DEPEND      => { 'version' => 1 },
-		   ## todo: find other way to check version
-		   #VERSION     => ["1.94", "Parse::RecDescent"],
-	       });
-
 Packg::register( { NAME        => 'Parse-Eyapp',
 		   DESC        => 'Extensions for Parse::Yapp',
 		   NONLOCALDEP => 1,		   
@@ -930,10 +919,11 @@ EOF
 my $cpanm="$prefix/bin/cpanm";
 
 ## install standalone cpan minus installer
-unless (-f $cpanm) {
+unless (-f $cpanm && -X $cpanm) {
   system("wget -O $cpanm http://cpanmin.us")
-    || die "could not download cpanm";
-  
+##    || die "could not download cpanm"
+      ;
+  system("chmod +x $cpanm");
 }
 
 
@@ -1459,9 +1449,16 @@ sub fetch_from_svn {
 			     options => [qw/co /, $rev, "svn+ssh://".$dev."@".$self->{SVN}, $self->{NAME}] ) 
 		 eq '0' ) {
 		
-		print STDERR "cannot fetch from svn: check gforge name or ssh key\n";
+	      print STDERR "cannot fetch from svn with ssh: check gforge name or ssh key\n";
+	      print STDERR "trying alternate access\n";
+	      
+	      if ( $self->cmd( msg => "fetching from svn with https",
+			       cmd => 'svn',
+			       options => [qw/co /, $rev, '--username',$dev,"https://".$self->{SVN}, $self->{NAME}] ) 
+		   eq '0' ) {
+		print STDERR "cannot fetch from svn with https: check gforge\n";
+	      }
 	    }
-
 	}
 	elsif ($config->update) {
 	    $self->cmd( msg => "fetching from svn",
@@ -1759,16 +1756,20 @@ sub update
     my $error = "$srcdir/error_".$self->{NAME};
 
     # different according to pkg type (Autotools, Perl...)
-    $self->download();
-    $self->create_make(); 
+    if ($self->can("cpan") && $self->{NONLOCALDEP}) {
+      $self->cpan;
+    } else {
+      $self->download();
+      $self->create_make(); 
 
-    if (-f "Makefile") {
+      if (-f "Makefile") {
 	$self->cmd( msg => "make", cmd => 'make');
 	## test alpage packages
 	$self->test() if ($config->test && !$self->{NONLOCALDEP} && ($self->{NAME} ne "syntax"));
 	$self->cmd( msg => "install", cmd => 'make', options => ['install']);
+      }
+      $self->postprocess if ($self->{POSTPROCESS});
     }
-    $self->postprocess if ($self->{POSTPROCESS});
 
     chdir "$config->prefix/";
     $self->{UPDATED} = 1;
@@ -1971,8 +1972,15 @@ sub cpan {
     return if $mod->uptodate;
     my $id = $mod->id;
     my $version = $mod->cpan_version;
-    print "Install from CPAN module $id $version\n";
-    CPAN::Shell->install($modname);
+#    my $cpanm="$prefix/bin/cpanm";
+    if (-X $cpanm) {
+      system("$cpanm --skip-satisfied $modname")
+#	or die "couldn't install CPAN module $modname $version"
+	;
+    } else {
+      print "Install from CPAN module $id $version\n";
+      CPAN::Shell->install($modname);
+    }
   } else {
     warn "Perl module $modname missing on CPAN";
   }
