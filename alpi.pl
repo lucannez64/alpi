@@ -2444,6 +2444,17 @@ grammar and that case should no longer arise. In svn mode, a dump of
 the meta-grammar compilation is provided that should limit this
 problem but you may still need 1Go of RAM (and more is better !).
 
+=head2 configure for dyalog-sqlite or dyalog-xml fails with some message about PKG_CHECK_MODULES
+
+Please check if some m4 files for sqlite or libxml was not installed
+in some aclocal directory not examined by your version of aclocal, for
+instance in F</usr/share/aclocal/> or F</usr/local/share/aclocal>.
+This case may arise if aclocal was installed by alpi, but sqlite or
+libxml was installed by your distribution.
+
+If it is the case, run B<alpi> with option
+B<--aclocaldirs=myextrapath>
+
 =head1 AUTHORS
 
 =over 4
