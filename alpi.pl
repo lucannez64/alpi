@@ -1082,7 +1082,7 @@ sub check_alpage_dep {
 # Purpose    : Run installation
 
 if ($config->run) {
-  check_alpage_dep() if ($config->svn);
+  ##  check_alpage_dep() if ($config->svn);
   emit_setenv_script();
   update();
 
@@ -1977,9 +1977,13 @@ sub cpan {
     $modname =~ s/-/::/og;
     $fullname = $modname;
   }
-  system("$cpanm --skip-satisfied $fullname")
-    #	or die "couldn't install CPAN module $modname $version"
-    ;
+  $self->cmd( msg => "installing with cpanm",
+	      cmd => "$cpanm",
+	      options => ['--skip-satisfied',$fullname]
+	    );
+  #  system("$cpanm --skip-satisfied $fullname")
+  #	or die "couldn't install CPAN module $modname $version"
+  #  ;
 }
 
 1;
