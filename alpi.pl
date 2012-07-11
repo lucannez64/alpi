@@ -1088,6 +1088,7 @@ if ($config->run) {
 
   verbose("\n----------------------------------------------------------------------");
   verbose("\n**** Please type 'source $setenv_script' before using the packages");
+  verbose("\n**** or/and add it to your favorite shell init file (.bashrc, .bash_profile, ...)");
   if (grep { $_ eq 'parserd' } @packages) {
     if ($config->parserd) {
       system("$parserd_setenv_script restart");
@@ -1095,7 +1096,9 @@ if ($config->run) {
       verbose("**** If you wish to run the server of parsers, please type\n\t$parserd_setenv_script start")
     }
   }
-  
+  if (grep { $_ eq 'frmg' } @packages) {
+    verbose("to play with frmg, you can type frmg_shell");
+  }
 }
 close(LOG);
 
@@ -1999,9 +2002,9 @@ alpi -- Alpage Installer
 =head1 DESCRIPTION
 
 B<alpi> is a Perl script designed to ease a local installation of
-software developped by Alpage project team (INRIA and University Paris
+software developed by Alpage project team (INRIA and University Paris
 7). While not perfect, it is quite useful because it detects
-dependencies and installs them automatically.
+dependencies and try to install them automatically.
 
 It can also be used to install a full linguistic processing chain for
 French based on B<DyALog> (a parser compiler and logic programming
@@ -2042,13 +2045,13 @@ There are three possibilities to download Alpage software
 with B<alpi>:
 
 1. [Default behaviour] B<alpi> retrieves the stable version
-downloading the tar.gz releases through FTP.
+downloading the tar.gz releases through FTP
 
 Example : install B<DyALog> with B<alpi> from FTP:
 
     ./alpi --pkg=DyALog
 
-2. OR you can retrieve the version based on the latest sources
+2. OR, preferably, you can retrieve the version based on the latest sources
 (from our Subversion repositories) 
 
 2.1. You don't have an INRIA GForge account. You can retrieve the sources 
@@ -2057,22 +2060,21 @@ with anonymous checkout.
     ./alpi --svn=anonymous --pkg=DyALog
 
 B<Note>: when retrieving the sources anonymously, you will not be able to
-contribute to the code, and a few packages that belong to private
-projects will be downloaded by FTP.
+contribute to the code.
 
 2.2. You have an INRIA GForge account and are registered to our GForge
 projects. (See information about option svn below for more details.)
 
     ./alpi --svn=mylogin --pkg=DyALog
 
-When install is finished, B<alpi> sets up your environment variables
+When the install is finished, B<alpi> sets up your environment variables
 so that you can use Alpage software directly. You can set up that
 environment yourself typing :
 
     source ${PREFIX}/sbin/setenv.sh
 
 This environment is set for that session only. In order to keep it
-permanently, you need to add the content of F<setenv.sh> in the file
+permanently, you may add the content of F<setenv.sh> in the file
 F<.bashrc> (in your homedir).
 
 It is strongly recommended to look at file alpi.log (which is in same
@@ -2170,14 +2172,14 @@ repository (svn) on Inria Gforge.
 
 The stable version is retrieved by default.
 
-To retrieve the last sources from the Subversion repository, there
+To retrieve the latest sources from the Subversion repository, there
 are two possibilities. 
 
 1. Get the sources anonymously:
 
     ./alpi --svn=anonymous
 
-2. If you are a developper among our projects on INRIA GForge, provide
+2. If you are a developper among our projects on INRIA GForge, please provide
 your gforge login:
 
     ./alpi --svn=mylogin
@@ -2398,23 +2400,27 @@ Optional dependencies:
 
 =back
 
-=head1 PERL MODULES AND CPAN
+=head1 PERL MODULES
 
-Installing the Perl modules recursively with all their dependencies
-may be a difficult task, so you may instead consider using B<cpan> as
-a non-root user, possibly after installing B<local::lib>
-L<http://perl.jonallen.info/writing/articles/install-perl-modules-without-root>
-and answering cpan's questions if it is your first use of B<cpan>.
+Installing locally the Perl modules recursively with all their
+dependencies may be a difficult task. Thanks to B<cpanm> and ideas
+inspired from B<local::lib>
+L<http://perl.jonallen.info/writing/articles/install-perl-modules-without-root>,
+things are getting much easier.
 
 =head1 DOWNLOAD ALPI
 
 The latest release can be retrieved from the following WEB page: 
 L<https://gforge.inria.fr/frs/?group_id=481>
 
-The latest version of this script can also be retrieved from the 
-Subversion repository typing:
+Preferably, the latest version of this script can also be retrieved
+from the Subversion repository typing:
 
     svn co svn://scm.gforge.inria.fr/svn/lingwb/alpi/trunk alpi
+
+or, 
+
+    svn co --username=anonsvn --password=anonsvn https://scm.gforge.inria.fr/svn/lingwb/alpi/trunk alpi
 
 If you have already made a checkout of B<alpi>, in order to
 check that you have the latest version, cd in its directory and type
@@ -2423,7 +2429,7 @@ check that you have the latest version, cd in its directory and type
 
 =head1 TROUBLESHOOTING
 
-A short FAQ about common problems. Please feel free to send us
+A short FAQ about some common problems. Please feel free to send us
 information about your own problems.
 
 =head2 XML::Parser does not compile.
@@ -2444,7 +2450,7 @@ a few other packages).
 
 =head2 frmg doesn't compile or the compilation doesn't finish
 
-You computer may not have enough RAM and the compilation process is
+Your computer may not have enough RAM and the compilation process is
 swapping. In ftp mode, the archive includes an expanded form of the
 grammar and that case should no longer arise. In svn mode, a dump of
 the meta-grammar compilation is provided that should limit this
@@ -2460,6 +2466,18 @@ libxml was installed by your distribution.
 
 If it is the case, run B<alpi> with option
 B<--aclocaldirs=myextrapath>
+
+=head2 I would like to add some optional Perl modules required in some scripts provided by the ALPAGE chain
+
+B<alpi> installs the B<cpanm> script
+L<|http://search.cpan.org/dist/App-cpanminus/>, a very useful script
+for locally installing Perl modules. If, for instance, you wish to
+install the non mandatory module B<Term::ReadLine::Gnu> (useful for
+B<frmg_shell>), do type:
+
+    cpanm Term::ReadLine::Gnu
+
+Please look the documentation of B<cpanm> for more details
 
 =head1 AUTHORS
 
@@ -2482,6 +2500,8 @@ B<--aclocaldirs=myextrapath>
 =item B<alpi> mailing list: L<https://gforge.inria.fr/mail/?group_id=481>
 
 =item Alpage home page : L<http://alpage.inria.fr>
+
+=item cpanm home page:  L<|http://search.cpan.org/dist/App-cpanminus>
 
 =back
 
