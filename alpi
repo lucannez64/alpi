@@ -11653,7 +11653,8 @@ Packg::register( { NAME        => 'DyALog',
 		   DEPEND      => { 'gc-7.1'      => 1,
 				    'pkg-config' => 1,
 				    'flex' => 1,
-				    'bison' => 1
+				    'bison' => 1,
+				    'texinfo' => 1
 				  },
 		   VERSION     => ["1.13.0", "dyalog-config", "--version"],
 	       });
@@ -11974,6 +11975,15 @@ Packg::register( { NAME        => 'syntax',
 
 # non local dependencies
 #################################################################
+
+Packg::register( { NAME => 'texinfo',
+		   DESC => "documentation builder",
+		   TYPE => $autotools,
+		   NONLOCALDEP => 1,
+		   FTP => "http://ftp.gnu.org/gnu/texinfo/texinfo-4.13a.tar.gz",
+		   VERSION => ["4.0","makeinfo","--version"]
+		 }
+	       );
 
 Packg::register( { NAME        => 'flex',
 		   DESC        => "lexical analyzer",
