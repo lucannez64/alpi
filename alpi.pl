@@ -10,7 +10,7 @@ use strict;
 use AppConfig qw/:argcount :expand/;
 use File::Basename;
 
-our $VERSION = '3.0.1';
+our $VERSION = '3.1.0';
 
 # read configuration file / parse command line arguments
 my $config = AppConfig->new(
