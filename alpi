@@ -11519,8 +11519,10 @@ my $config = AppConfig->new(
 			    "port|p=s"          => {DEFAULT => 8999},
 			    "user|u=s"          => {DEFAULT => ''},
 			    "group|g=s"         => {DEFAULT => ''},
-			    "gf|svn=s"          => {DEFAULT => ''},
-			    "ftp!"              => {DEFAULT => 1},
+			    "gf|svn=s"          => {DEFAULT => 'anonymous'},
+			    "ftp!"              => {DEFAULT => 0,
+						    ACTION => sub {$_[2] and warn("*** installation via ftp is currently discouraged. Please use -svn option\n\n")}
+						   },
 			    "force|f!"          => {DEFAULT => 0},
 			    "dependencies|dep!" => {DEFAULT => 0},
 			    "version|v!"        => {DEFAULT => 0},
@@ -12393,7 +12395,7 @@ if (@packages) {
       $pkg = $name;
       $Packg::package_list{$pkg}->{REVISION} = $rev;
       ## if user forgot to mention svn=anonymous
-      $config->set('svn', 'anonymous') unless $config->svn;
+      $config->svn or $config->set('svn', 'anonymous');
     }
   }
 }
@@ -12465,8 +12467,8 @@ sub install_cpanm {
 }
 
 
-$config->set('svn', 'anonymous') if($config->date && !$config->svn);
-$config->set('ftp', 0) if ($config->svn ne '');
+($config->date && !$config->svn) and $config->set('svn', 'anonymous');
+($config->svn eq '') or $config->set('ftp', 0);
 
 
 # if machine is 64b and DyALog is installed, activate 32b emulation
