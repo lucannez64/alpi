@@ -11501,6 +11501,7 @@ use strict;
 
 use AppConfig qw/:argcount :expand/;
 use File::Basename;
+use Pod::Usage;
 
 our $VERSION = '3.1.0';
 
@@ -11515,13 +11516,15 @@ my $config = AppConfig->new(
 			    "skipdep!"          => {DEFAULT => 0},
 			    "vardir=f"          => {DEFAULT => ''},
 			    "run!"              => {DEFAULT => 1},
-			    "linux32!"          => {DEFAULT => 0},
+			    "linux32!"          => {DEFAULT => 0,
+						    ACTION => sub {$_[2] and warn("*** the -linux32 option is deprecated")}
+						   },
 			    "port|p=s"          => {DEFAULT => 8999},
 			    "user|u=s"          => {DEFAULT => ''},
 			    "group|g=s"         => {DEFAULT => ''},
 			    "gf|svn=s"          => {DEFAULT => 'anonymous'},
 			    "ftp!"              => {DEFAULT => 0,
-						    ACTION => sub {$_[2] and warn("*** installation via ftp is currently discouraged. Please use -svn option\n\n")}
+						    ACTION => sub {$_[2] and warn("*** installation via ftp is currently discouraged. Please use -svn option instead\n\n")}
 						   },
 			    "force|f!"          => {DEFAULT => 0},
 			    "dependencies|dep!" => {DEFAULT => 0},
@@ -11539,7 +11542,13 @@ my $config = AppConfig->new(
 			    "update!" => {DEFAULT => 1},
 			    "expat_prefix=f",
 			    "use_install_base!" => {DEFAULT => 1},
-			    "parserd!" => {DEFAULT => 0}
+			    "parserd!" => {DEFAULT => 0},
+			    "help|usage!" => { DEFAULT => 0,
+					       ACTION => sub {$_[2] and pod2usage({-exitval => 1,
+										   -verbose => 2,
+#										   -sections => [qw{DESCRIPTION USAGE OPTIONS}]
+										  })}
+					     }
                            );
 
 my $conffile = 'alpi.conf';
@@ -13530,6 +13539,10 @@ L<http://alpage.inria.fr/parserdemo>
 
 =head1 USAGE
 
+To install the full Alpage chain (under F<~/exportbuild>)
+
+   ./alpi
+
 To install a specific Alpage package, you just need to type in a
 terminal:
 
@@ -13542,7 +13555,7 @@ More than one package with:
 To install the whole Alpage linguistic processing chain, just type
 './alpi'. See below for more details and examples.
 
-Please note that you do not need be root to launch B<alpi> because the
+Please note that you do not need to be root to run B<alpi> because the
 software is installed locally (by default under F<~/exportbuild>). In
 future development it will be also possible to install as root.
 
@@ -13592,48 +13605,50 @@ script, please attach a copy of alpi.log.
 =head1 OPTIONS
 
 =over 4 	 
+
+=item --help|--usage                 this help 
+
+=item --config=F<file>               to read a specific config file [default F<alpi.conf>]
+
+=item --prefix=F<path>               default prefix path [default F</home/toto/exportbuild>]
+
+=item --src=F<path>                  default path for sources [default F</home/toto/exportbuild/src>]
   	 
-=item --config=F<file>                  (to read a specific config file [default F<alpi.conf>]) 	 
-
-=item --prefix=F<path>                  [default F</home/toto/exportbuild>]
-
-=item --src=F<path>                     [default F</home/toto/exportbuild/src>]
+=item --vardir=F<path>               default path for dynamic and tmp data [default F</tmp/toto/exportbuild/var>] 	 
   	 
-=item --vardir=F<path>                  [default F</tmp/toto/exportbuild/var>] 	 
+=item --port|p=<number>              default port for the optional parser server [default 8999] 
   	 
-=item --port|p=<number>              [default 8999] 	 
+=item --user|u=<user>                default user for the optional parser server
+
+=item --group|g=<group>              default user for the optional parser server
   	 
-=item --user|u=<user>
+=item --svn=<gforge_login>           to download sources from the svn repository on Gforge
 
-=item --group|g=<group>
+=item --date=<date>                  date to fetch old versions in the subversion repository
   	 
-=item --svn=<gforge_login>           (to download sources from the svn repository on Gforge) 	 
+=item --package|pkg=<package>        to install a specific package
 
-=item --date=<date>                  (date of Subversion repository)
+=item --skippkg=<package>            to skip installation of specified package
+
+=item --skipdep=<package>            to skip installation of all dependencies
   	 
-=item --package|pkg=<package>        (to download a specific package)
-
-=item --skippkg=<package>           (to skip installation of specified package)
-
-=item --skipdep=<package>            (to skip installation of all dependencies)
+=item --linux32                      B<deprecated> -- to force 32bit emulation mode on 64bit machines
   	 
-=item --linux32                      (deprecated -- to force 32bit emulation mode on 64bit machines) 	 
+=item --force|f                      to force the installation of a package, even if already installed
   	 
-=item --force|f
+=item --dependencies|dep             to list the dependencies needed to run this script
   	 
-=item --dependencies|dep             (to list the dependencies needed to run this script) 	 
-  	 
-=item --version|v                    (to print versions of Alpage packages) 
+=item --version|v                    to print versions of Alpage packages
 
-=item --project                      (to print Gforge project name of each package)
+=item --project                      to print Gforge project name of each package
 
-=item --info                         (information about packages installed by B<alpi>)
+=item --info                         to display information about the packages installed by B<alpi>
 
-=item --log=<log file>               [default alpi.log]
+=item --log=<log file>               the log file for B<alpi> [default alpi.log] 
 
-=item --test                         run packages tests [default no]
+=item --test                         to run packages tests with no real installing [default no]
 
-=item --biotim                         install biotim chain [default no]
+=item --biotim                       to install the biotim chain [default no]
   	 
 =back
 
