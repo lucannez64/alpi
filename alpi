@@ -11512,7 +11512,7 @@ my $config = AppConfig->new(
 			    "aclocal=f"         => {DEFAULT => "aclocal-1.10"},
 			    "archive=f"         => {DEFAULT => "frmgchain"},
 			    "package|pkg=s@"    => {DEFAULT => []},
-			    "skippkg=s@"        => {DEFAULT => [qw{biomg alpino morph_it}]}, # tmp forget about biomg
+			    "skippkg=s@"        => {DEFAULT => [qw{biomg alpino morph_it hmg}]}, # tmp forget about biomg
 			    "skipdep!"          => {DEFAULT => 0},
 			    "vardir=f"          => {DEFAULT => ''},
 			    "run!"              => {DEFAULT => 1},
@@ -11871,6 +11871,37 @@ Packg::register( { NAME        => 'biomg',
 				    'pkg-config'      => 1,
 				   },
 		   VERSION     => ["0.0.1", "pkg-config", "--modversion biomg"],
+	       });
+
+
+Packg::register( { NAME        => 'hmg',
+		   DESC        => 'A Greek Meta Grammar',
+		   TYPE        => $autotools,
+#		   FTP         => "http://gforge.inria.fr/frs/download.php/26655/frmg-2.0.1.tar.gz",
+		   SVN         => "$alpagesvn/mgkit/hmg/trunk",
+		   PROJECT     => $mgkit,
+		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
+				   "--sysconfdir=$LENV{ETC}"],
+ 		   DEPEND      => { DyALog             => 1,
+				    'dyalog-xml'       => 1,
+				    'dyalog-sqlite'    => 1,
+#				    mgcomp             => 1,
+#				    mgtools            => 1,
+#				    'lefff-frmg'       => 1,
+				    'tag_utils'        => 1,
+				    'parserd'          => 1,
+				    'libxslt'          => 1,
+				    'Lingua-Features'  => 1,
+				    'Data-Compare'     => 1,
+				    'Parse-Eyapp'      => 1,
+				    'pkg-config'       => 1,
+				    'IPC-Run'          => 1
+				   },
+		   SVNDEPEND => {
+				 mgcomp => 1,
+				 mgtools => 1,
+				},
+		   VERSION     => ["0.0.1", "pkg-config", "--modversion hmg"],
 	       });
 
 
