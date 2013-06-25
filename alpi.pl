@@ -31,6 +31,7 @@ my $config = AppConfig->new(
 			    "user|u=s"          => {DEFAULT => ''},
 			    "group|g=s"         => {DEFAULT => ''},
 			    "gf|svn=s"          => {DEFAULT => 'anonymous'},
+			    "anon_mode_https!"       => {DEFAULT => 1},
 			    "ftp!"              => {DEFAULT => 0,
 						    ACTION => sub {$_[2] and warn("*** installation via ftp is currently discouraged. Please use -svn option instead\n\n")}
 						   },
@@ -1536,7 +1537,7 @@ sub fetch_from_svn {
 		 eq '0' ) {
 		
 	      print STDERR "cannot fetch from svn with ssh: check gforge name or ssh key\n";
-	      print STDERR "trying alternate access\n";
+	      print STDERR "trying alternate access (for instance anonymous access)\n";
 	      
 	      if ( $self->cmd( msg => "fetching from svn with https",
 			       cmd => 'svn',
@@ -1547,11 +1548,22 @@ sub fetch_from_svn {
 	    }
 	}
 	elsif ($config->update) {
+	  ## anonymous access
+	  my $mode = $config->anon_mode_https;
+	  if ($mode) {
+	    # use https://...
 	    $self->cmd( msg => "fetching from svn",
 			cmd => 'svn',
 ##			options => [qw/co /, $rev, "svn://".$self->{SVN}, $self->{NAME}] 
 			options => [qw/co /, $rev,'--username','anonsvn','--password','anonsvn',"https://".$self->{SVN}, $self->{NAME}] 
 			);
+	  } else {
+	    # use svn://..
+	    $self->cmd( msg => "fetching from svn",
+			cmd => 'svn',
+			options => [qw/co /, $rev, "svn://".$self->{SVN}, $self->{NAME}] 
+		      );
+	  }
 	} else {
 	  ## no svn update with option -noupdate
 	  ##	  print "Package '$self->{NAME}': no svn update\n";
