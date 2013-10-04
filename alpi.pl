@@ -1002,7 +1002,7 @@ my $cpanm="$prefix/bin/cpanm";
 
 ## install standalone cpan minus installer
 unless (-f $cpanm && -X $cpanm) {
-  system("wget -O $cpanm http://cpanmin.us")
+  system("wget --no-check-certificate -O $cpanm http://cpanmin.us")
 ##    || die "could not download cpanm"
       ;
   system("chmod +x $cpanm");
@@ -1579,9 +1579,13 @@ sub fetch_from_svn {
 
     elsif (-d "$self->{NAME}/.svn/"){ 
 	chdir $self->{NAME};	
+	my @extra = ();
+	if ($config->anon_mode_https || $config->svn eq 'anonymous') {
+	  push(@extra,'--username','anonsvn','--password','anonsvn');
+	}
 	my $out = $self->cmd( msg => "updating from svn",
 			      cmd => 'svn',
-			      options => [qw/up ./, $rev]
+			      options => [qw/up ./, @extra,$rev]
 			      );
 
 	my $n = () = ($out =~ m/\n/g);
