@@ -568,10 +568,11 @@ Packg::register( { NAME        => 'sqlite',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
 ##		   FTP         => 'http://alpage.inria.fr/~cabrera/download/sqlite-3.3.10.tar.gz',
-		 FTP => 'http://www.sqlite.org/sqlite-amalgamation-3.6.22.tar.gz',
+##		 FTP => 'http://www.sqlite.org/sqlite-amalgamation-3.6.22.tar.gz',
+		   FTP => 'https://sqlite.org/2013/sqlite-autoconf-3080002.tar.gz',
 ##		   CONFIGURE   => ['--disable-tcl'],
  		   INSTALLED   => ["include/sqlite3.h",
-				   "lib/libgc.la",],
+				   "lib/libsqlite3.la",],
 		   #VERSION     => ["3.3.4", "sqlite3", "-version"], 
 	       });
 
