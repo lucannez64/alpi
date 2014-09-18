@@ -664,7 +664,8 @@ Packg::register( { NAME      => 'DBD-SQLite',
 		     NONLOCALDEP => 1,
 		     TYPE      => $perl,
 		     FTP       => 'http://search.cpan.org/CPAN/authors/id/A/AD/ADAMK/DBD-SQLite-1.31.tar.gz',
-		     VERSION   => ['1.31',"DBD::SQLite"]
+		     VERSION   => ['1.31',"DBD::SQLite"],
+		     DEPEND => { 'sqlite' => 1 }
 		   }
 		 );
 
