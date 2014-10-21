@@ -296,6 +296,31 @@ Packg::register( { NAME        => 'parserd',
 		   VERSION     => ["2.3.0", "pkg-config", "--modversion parserd"], 
 	       });
 
+Packg::register( { NAME        => 'MElt',
+		   DESC        => 'a tagger/lemmatizer',
+		   TYPE        => $autotools,
+#		   FTP         => 'http://gforge.inria.fr/frs/download.php/26649/sxpipe-2.1.tar.gz',
+#		   FTP         => 'ftp://ftp.inria.fr/INRIA/Projects/Alpage/sxpipe-2.1.tar.gz',
+		   SVN         => "$alpagesvn/lingwb/MElt/trunk",
+		   PROJECT     => $lingwb,
+		   DEPEND      => { # 'syntax'     => 1,
+				    # 'lefff'      => 1,
+				    # 'pkg-config' => 1,
+				    'DBD-SQLite' => 1,
+				  },
+		   CONFIGURE   => [ # "--with-lefffdir=$LENV{SHAREDIR}/lefff",
+				   #"--with-syntaxlib=$LENV{LIBDIR}/syntax/libsx.a",
+				   #"--with-syntaxlibdir=$LENV{LIBDIR}/syntax",
+				   #"--with-syntaxincl=$LENV{INCLUDEDIR}/syntax",
+				   #"--with-syntaxbin=$LENV{BINDIR}",
+				   #"--with-syntaxsrc=$LENV{SHAREDIR}/syntax",
+				   #"--with-alexinadir=$LENV{SHAREDIR}/alexina",
+				   # "--with-aledalibdir=$LENV{LIBDIR}/aleda",
+				  ],
+		   VERSION     => ["2.0b5"],
+	       });
+
+
 # project Metagrammar Toolkit
 #################################################################
 
