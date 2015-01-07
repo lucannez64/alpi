@@ -969,12 +969,16 @@ Packg::register( { NAME        => 'automake',
 #################################################################
 ## We start
 
+my %required = ();
 my @packages = @{$config->package};
 
 ##todo get revision numbers
 if (@packages) {
   if ($config->parserd && !grep { $_ eq 'parserd' } @packages) {
     push(@packages,'parserd');
+  }
+  foreach my $pkg (@packages) {
+    $required{$pkg} = 1;
   }
   foreach my $pkg (@packages) {
     if ((my ($name, $rev)) = $pkg =~ m/(\S*)[~-]r(\d*)$/ ) {
@@ -1730,8 +1734,9 @@ sub update_depend
   }
 
   foreach my $dep ( sort (@depend,keys %{$self->{DEPEND}}) ) {
-      die "Package '$dep' is not listed in this script" unless ($package_list{$dep});
-      $package_list{$dep}->update();
+    die "Package '$dep' is not listed in this script" unless ($package_list{$dep});
+    $required{$dep} = 1;	# depenencies should be handled even if in the skip list
+    $package_list{$dep}->update();
   }
 }
 
@@ -1884,7 +1889,8 @@ sub update
     my $self = shift;
 
     foreach my $pkg (@{$config->skippkg}) {
-	return if ($pkg && $self->{NAME} eq $pkg);
+      # pkg explicitely required by the user are installed (even if in the skip list)
+      return if ($pkg && $self->{NAME} eq $pkg && !exists $required{$pkg});
     }
 
     return if ($self->{UPDATED} || (($config->ftp || !$self->{SVN}) && $self->uptodate));
