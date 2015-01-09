@@ -617,7 +617,9 @@ Packg::register( { NAME        => 'libxml2',
 		   TYPE        => $autotools,
 		   FTP         => 'ftp://xmlsoft.org/libxml2/libxml2-2.9.2.tar.gz',
 		   INSTALLED   => ["include/libxml2/libxml/xmlversion.h",
-				   "lib/libxml2.la",],
+				   "lib/libxml2.la",
+				   "share/aclocal/libxml.m4"
+				  ],
 		   CONFIGURE => ['--without-python'],
 		   VERSION     => ["2.6.23", "xml2-config", "--version"],
 	       });
@@ -1790,7 +1792,8 @@ sub version
 sub uptodate
 {
     my $self = shift;
-
+    my $name = $self->{NAME};
+    
     return 0 if (($config->force && !$self->{ALPAGEDEP}) ||
 	(!exists $self->{VERSION} && !exists $self->{INSTALLED}));
 
@@ -1813,21 +1816,22 @@ sub uptodate
 
     if (exists $self->{PKGCHECK}) {
       my ($reqpkg,$reqversion) = @{$self->{PKGCHECK}};
-      verbose "pkgcheck $reqpkg $reqversion";
+      verbose "checking installion $name: pkgcheck $reqpkg $reqversion";
       system("pkg-config --exists --print-errors \"$reqpkg >= $reqversion\"") and return 0;
-      verbose "pkgcheck ok";
+      verbose "checking installion $name: pkgcheck ok";
     }
 
     # check if a file is missing
     if (exists $self->{INSTALLED}) {
-	my $installed = 1;
-	foreach my $file (@{$self->{INSTALLED}}) {
-	  if (!grep {-e "$_/$file"} @{$config->searchdirs}) {
+      my $installed = 1;
+      foreach my $file (@{$self->{INSTALLED}}) {
+	my @where=();
+	  if (!(@where = grep {-e "$_/$file"} @{$config->searchdirs})) {
 	    if ($file =~ /\.la$/) {
 	      my $altfile = $file;
 	      my $suff = ($^O =~ /darwin/) ? 'dylib' : 'so';
 	      $altfile =~ s/\.la$/.$suff/o;
-	      if (!grep {-e "$_/$altfile"} @{$config->searchdirs}) {
+	      if (!(@where = grep {-e "$_/$altfile"} @{$config->searchdirs})) {
 		$installed = 0;
 		last;
 	      }
@@ -1836,6 +1840,7 @@ sub uptodate
 	      last;
 	    }
 	  }
+	  verbose("checking installion $name: found file $where[0]/$file");
 	}
 	unless ($installed) {
 	    foreach my $file (@{$self->{INSTALLED}}) {
