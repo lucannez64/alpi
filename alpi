@@ -12124,7 +12124,8 @@ Packg::register( { NAME        => 'sqlite',
 ##		   CONFIGURE   => ['--disable-tcl'],
  		   INSTALLED   => ["include/sqlite3.h",
 				   "lib/libsqlite3.la",],
-		   #VERSION     => ["3.3.4", "sqlite3", "-version"], 
+		   #VERSION     => ["3.3.4", "sqlite3", "-version"],
+		   PKGCHECK => [sqlite3 => "3.0.0"]
 	       });
 
 Packg::register( { NAME        => 'libxml2',
@@ -13324,6 +13325,13 @@ sub uptodate
 	  last if ($inst > $num);
 	}
       }
+
+    if (exists $self->{PKGCHECK}) {
+      my ($reqpkg,$reqversion) = @{$self->{PKGCHECK}};
+      verbose "pkgcheck $reqpkg $reqversion";
+      system("pkg-config --exists --print-errors \"$reqpkg >= $reqversion\"") and return 0;
+      verbose "pkgcheck ok";
+    }
 
     # check if a file is missing
     if (exists $self->{INSTALLED}) {
