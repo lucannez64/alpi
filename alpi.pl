@@ -603,8 +603,6 @@ Packg::register( { NAME        => 'sqlite',
 		   DESC        => 'C library that implements an SQL database engine',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
-##		   FTP         => 'http://alpage.inria.fr/~cabrera/download/sqlite-3.3.10.tar.gz',
-##		 FTP => 'http://www.sqlite.org/sqlite-amalgamation-3.6.22.tar.gz',
 		   FTP => 'https://sqlite.org/2013/sqlite-autoconf-3080002.tar.gz',
 ##		   CONFIGURE   => ['--disable-tcl'],
  		   INSTALLED   => ["include/sqlite3.h",
@@ -617,19 +615,19 @@ Packg::register( { NAME        => 'libxml2',
 		   DESC        => 'XML C parser and toolkit',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
-#		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxml2-2.6.26.tar.gz'  ,
-		   FTP         => 'ftp://xmlsoft.org/libxml2/libxml2-2.7.8.tar.gz',
+		   FTP         => 'ftp://xmlsoft.org/libxml2/libxml2-2.9.2.tar.gz',
 		   INSTALLED   => ["include/libxml2/libxml/xmlversion.h",
 				   "lib/libxml2.la",],
-		   #VERSION     => ["2.6.23", "xml2-config", "--version"],
+		   CONFIGURE => ['--without-python'],
+		   VERSION     => ["2.6.23", "xml2-config", "--version"],
 	       });
 
 Packg::register( { NAME        => 'libxslt',
 		   DESC        => 'XSLT C library',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
-#		   FTP         => 'ftp://fr.rpmfind.net/pub/libxml/libxslt-1.1.17.tar.gz',
-		   FTP         => 'ftp://xmlsoft.org/libxslt/libxslt-1.1.26.tar.gz',
+		   FTP         => 'ftp://xmlsoft.org/libxslt/libxslt-1.1.28.tar.gz',
+		   CONFIGURE => ['--without-python'],
 		   INSTALLED   => ["include/libexslt/exslt.h"],
 		   VERSION     => ["1.1.9", "xslt-config", "--version"],
 	       });
@@ -638,8 +636,7 @@ Packg::register( { NAME        => 'graphviz',
 		   DESC        => 'Graph Visualization',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
-##		   FTP         => 'http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-2.21.1.tar.gz',
-		 FTP => 'http://www.graphviz.org/pub/graphviz/stable/SOURCES/graphviz-2.26.0.tar.gz',
+		   FTP => 'http://www.graphviz.org/pub/graphviz/stable/SOURCES/graphviz-2.26.0.tar.gz',
 		   CONFIGURE => ['--without-freetype2',
 				 '--disable-swig',
 				 '--disable-sharp',
@@ -942,7 +939,9 @@ Packg::register( { NAME        => 'autoconf',
 
 sub which_libtool {
   if ($^O =~ /darwin/) {
-##    print "On Darwin archi\n";
+    ##    print "On Darwin archi\n";
+    verbose "on Mac OS use glibtool and glibtoolize";
+    $ENV{LIBTOOLIZE} = "glibtoolize";
     return ["1.5", "glibtool", "--version"];
   } else {
     return ["1.5", "libtool", "--version"];
@@ -1678,6 +1677,7 @@ sub update_conf
     my $self = shift;
 
     my $conffile = "$LENV{ETC}/parserd.conf";
+    verbose "update_conf $conffile";
     open(CONF,"<$conffile") or die "can't postprocess $conffile: $!, stopped";
 
     my $info;
@@ -1984,7 +1984,7 @@ sub autoreconf
 
     # export automake env variable
     $ENV{AUTOMAKE} = "automake-dyalog" if (exists $self->{DEPEND}->{DyALog});
-
+    
     $self->cmd(msg     => 'autoreconf', 
 	       cmd     => 'autoreconf', 
 	       options => ["-i","-f"]);
