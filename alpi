@@ -11490,15 +11490,17 @@ no strict 'refs';
 
 if ($] < 5.008) {
   *{"${class}::INC"} = sub {
-     if (my $fat = $_[0]{$_[1]}) {
-       return sub {
-         return 0 unless length $fat;
-         $fat =~ s/^([^\n]*\n?)//;
-         $_ = $1;
-         return 1;
-       };
-     }
-     return;
+    if (my $fat = $_[0]{$_[1]}) {
+      my $pos = 0;
+      my $last = length $fat;
+      return (sub {
+        return 0 if $pos == $last;
+        my $next = (1 + index $fat, "\n", $pos) || $last;
+        $_ .= substr $fat, $pos, $next - $pos;
+        $pos = $next;
+        return 1;
+      });
+    }
   };
 }
 
@@ -12082,7 +12084,7 @@ Packg::register( { NAME => 'texinfo',
 		   DESC => "documentation builder",
 		   TYPE => $autotools,
 		   NONLOCALDEP => 1,
-		   FTP => "http://ftp.gnu.org/gnu/texinfo/texinfo-4.13a.tar.gz",
+		   FTP => "http://ftp.gnu.org/gnu/texinfo/texinfo-6.3.tar.gz",
 		   VERSION => ["4.0","makeinfo","--version"]
 		 }
 	       );
@@ -12091,7 +12093,7 @@ Packg::register( { NAME        => 'flex',
 		   DESC        => "lexical analyzer",
 		   TYPE        => $autotools,
 		   NONLOCALDEP => 1,
-		   FTP         => "http://downloads.sourceforge.net/project/flex/flex/flex-2.5.35/flex-2.5.35.tar.gz",
+		   FTP         => "https://github.com/westes/flex/releases/download/v2.6.2/flex-2.6.2.tar.gz",
 		   VERSION     => ["2.5.4","flex","--version"],
 	       });
 
@@ -12099,7 +12101,7 @@ Packg::register( { NAME        => 'bison',
 		   DESC        => "lexical analyzer",
 		   TYPE        => $autotools,
 		   NONLOCALDEP => 1,
-		   FTP         => "http://ftp.gnu.org/gnu/bison/bison-2.5.tar.gz",
+		   FTP         => "http://ftp.gnu.org/gnu/bison/bison-3.0.4.tar.gz",
 		   VERSION     => ["2.3","bison","--version"],
 	       });
 

@@ -567,7 +567,7 @@ Packg::register( { NAME => 'texinfo',
 		   DESC => "documentation builder",
 		   TYPE => $autotools,
 		   NONLOCALDEP => 1,
-		   FTP => "http://ftp.gnu.org/gnu/texinfo/texinfo-4.13a.tar.gz",
+		   FTP => "http://ftp.gnu.org/gnu/texinfo/texinfo-6.3.tar.gz",
 		   VERSION => ["4.0","makeinfo","--version"]
 		 }
 	       );
@@ -576,7 +576,7 @@ Packg::register( { NAME        => 'flex',
 		   DESC        => "lexical analyzer",
 		   TYPE        => $autotools,
 		   NONLOCALDEP => 1,
-		   FTP         => "http://downloads.sourceforge.net/project/flex/flex/flex-2.5.35/flex-2.5.35.tar.gz",
+		   FTP         => "https://github.com/westes/flex/releases/download/v2.6.2/flex-2.6.2.tar.gz",
 		   VERSION     => ["2.5.4","flex","--version"],
 	       });
 
@@ -584,7 +584,7 @@ Packg::register( { NAME        => 'bison',
 		   DESC        => "lexical analyzer",
 		   TYPE        => $autotools,
 		   NONLOCALDEP => 1,
-		   FTP         => "http://ftp.gnu.org/gnu/bison/bison-2.5.tar.gz",
+		   FTP         => "http://ftp.gnu.org/gnu/bison/bison-3.0.4.tar.gz",
 		   VERSION     => ["2.3","bison","--version"],
 	       });
 
