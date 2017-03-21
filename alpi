@@ -11537,7 +11537,7 @@ my $config = AppConfig->new(
 			    "aclocal=f"         => {DEFAULT => "aclocal-1.10"},
 			    "archive=f"         => {DEFAULT => "frmgchain"},
 			    "package|pkg=s@"    => {DEFAULT => []},
-			    "skippkg=s@"        => {DEFAULT => [qw{biomg alpino morph_it hmg MElt dyalog-sr}]}, # tmp forget about biomg
+			    "skippkg=s@"        => {DEFAULT => [qw{biomg alpino morph_it hmg MElt dyalog-sr dyalog-mst}]}, # tmp forget about biomg
 			    "skipdep!"          => {DEFAULT => 0},
 			    "vardir=f"          => {DEFAULT => ''},
 			    "run!"              => {DEFAULT => 1},
@@ -11726,13 +11726,25 @@ Packg::register( { NAME        => 'dyalog-sqlite',
 Packg::register( { NAME        => 'dyalog-sr',
 		   DESC        => 'a transition-based parser on top of DyALog',
 		   TYPE        => $autotools,
-		   FTP         => "http://gforge.inria.fr/frs/download.php/26432/dyalog-sqlite-1.1.0.tar.gz",
-		   SVN         => "$alpagesvn/dyalog/dyalog-sqlite/trunk",
+#		   FTP         => "http://gforge.inria.fr/frs/download.php/26432/dyalog-sqlite-1.1.0.tar.gz",
+		   SVN         => "$alpagesvn/dyalog/dyalog-sr/trunk",
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { DyALog       => 1,
 				    'pkg-config' => 1,
 				},
 		   VERSION     => ["1.0.0", "pkg-config", "--modversion dyalog-sr"],
+	       });
+
+Packg::register( { NAME        => 'dyalog-mst',
+		   DESC        => 'a maximum spanning tree (MST) parser on top of DyALog',
+		   TYPE        => $autotools,
+#		   FTP         => "http://gforge.inria.fr/frs/download.php/26432/dyalog-sqlite-1.1.0.tar.gz",
+		   SVN         => "$alpagesvn/dyalog/dyalog-mst/trunk",
+		   PROJECT     => 'dyalog',
+		   DEPEND      => { DyALog       => 1,
+				    'pkg-config' => 1,
+				},
+		   VERSION     => ["0.0.1", "pkg-config", "--modversion dyalog-mst"],
 	       });
 
 # project ALPAGE Linguistic Workbench
