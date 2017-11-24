@@ -12146,7 +12146,7 @@ Packg::register( { NAME        => 'libxml2',
 		   TYPE        => $autotools,
 		   FTP         => 'ftp://xmlsoft.org/libxml2/libxml2-2.9.2.tar.gz',
 		   INSTALLED   => ["include/libxml2/libxml/xmlversion.h",
-				   "lib/libxml2.la",
+#				   "lib/libxml2.la",
 				   "share/aclocal/libxml.m4"
 				  ],
 		   CONFIGURE => ['--without-python'],
