@@ -128,6 +128,7 @@ verbose(<<EOF);
 Running $0 @SAVEDARGS
 $date
 $info
+rev: \$Rev$ (\$LastChangedDate$)
 ----------------------------------
 EOF
 
