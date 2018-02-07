@@ -589,7 +589,7 @@ Packg::register( { NAME        => 'flex',
 		   DESC        => "lexical analyzer",
 		   TYPE        => $autotools,
 		   NONLOCALDEP => 1,
-		   FTP         => "https://github.com/westes/flex/releases/download/v2.6.2/flex-2.6.2.tar.gz",
+		   FTP         => "https://github.com/westes/flex/releases/download/v2.6.4/flex-2.6.4.tar.gz",
 		   VERSION     => ["2.5.4","flex","--version"],
 	       });
 
@@ -651,7 +651,7 @@ Packg::register( { NAME        => 'graphviz',
 		   DESC        => 'Graph Visualization',
 		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
-		   FTP => 'http://www.graphviz.org/pub/graphviz/stable/SOURCES/graphviz-2.26.0.tar.gz',
+		   FTP => 'https://graphviz.gitlab.io/pub/graphviz/stable/SOURCES/graphviz.tar.gz',
 		   CONFIGURE => ['--without-freetype2',
 				 '--disable-swig',
 				 '--disable-sharp',
@@ -688,7 +688,7 @@ Packg::register( { NAME        => 'Data-Compare',
 		   NONLOCALDEP => 1,
 		   TYPE        => $perl,
 		   DEPEND      => { 'File-Find-Rule' => 1 },
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCANTRELL/Data-Compare-1.22.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCANTRELL/Data-Compare-1.25.tar.gz',
 		   VERSION     => ["0.13", "Data::Compare"],
 	       });
 
@@ -704,7 +704,7 @@ Packg::register( { NAME        => 'DBI',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TI/TIMB/DBI-1.616.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TI/TIMB/DBI-1.640.tar.gz',
 		   VERSION     => ["1.615", "DBI"],
 	       });
 
@@ -712,7 +712,7 @@ Packg::register( { NAME      => 'DBD-SQLite',
 		     DESC      => 'driver DBD for SQLite',
 		     NONLOCALDEP => 1,
 		     TYPE      => $perl,
-		     FTP       => 'http://search.cpan.org/CPAN/authors/id/A/AD/ADAMK/DBD-SQLite-1.31.tar.gz',
+		     FTP       => 'http://search.cpan.org/CPAN/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.54.tar.gz',
 		     VERSION   => ['1.31',"DBD::SQLite"],
 		     DEPEND => { 'sqlite' => 1 }
 		   }
@@ -722,7 +722,7 @@ Packg::register( { NAME        => 'Data-Dumper',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/S/SM/SMUELLER/Data-Dumper-2.131.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/S/SM/SMUELLER/Data-Dumper-2.161.tar.gz',
 		   VERSION     => ["2.121", "Data::Dumper"],
 	       });
 Packg::register( { NAME        => 'Data-Grove',
@@ -750,7 +750,7 @@ Packg::register( { NAME        => 'IO-All',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/I/IN/INGY/IO-All-0.41.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/F/FR/FREW/IO-All-0.87.tar.gz',
 		   VERSION     => ["0.33", "IO::All"],
 	       });
 
@@ -758,7 +758,7 @@ Packg::register( { NAME        => 'IO-Pty',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TO/TODDR/IO-Tty-1.10.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TO/TODDR/IO-Tty-1.12.tar.gz',
 		   VERSION     => ["1.07", "IO::Pty"],
 	       });
 
@@ -793,7 +793,7 @@ Packg::register( { NAME        => 'List-Compare',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JK/JKEENAN/List-Compare-0.37.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JK/JKEENAN/List-Compare-0.53.tar.gz',
 		   VERSION     => ["0.33", "List::Compare"],
 	       });
 
@@ -875,7 +875,7 @@ Packg::register( { NAME        => 'XML-Generator',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/B/BH/BHOLZMAN/XML-Generator-1.03.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/B/BH/BHOLZMAN/XML-Generator-1.04.tar.gz',
 		   VERSION     => ["1.01", "XML::Generator"],
 	       });
 Packg::register( { NAME        => 'XML-LibXML',
@@ -909,7 +909,7 @@ Packg::register( { NAME        => 'IPC-Run',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TO/TODDR/IPC-Run-0.91.tar.gz',
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TO/TODDR/IPC-Run-0.96.tar.gz',
 		   VERSION     => ["0.82", "IPC::Run"],
 		 });
 
@@ -2141,9 +2141,9 @@ alpi -- Alpage Installer
 =head1 DESCRIPTION
 
 B<alpi> is a Perl script designed to ease a local installation of
-software developed by Alpage project team (INRIA and University Paris
-7). While not perfect, it is quite useful because it detects
-dependencies and try to install them automatically.
+software developed by INRIA team Almanach (a follow-up of ALPAGE).
+While not perfect, it is quite useful because it detects dependencies
+and try to install them automatically.
 
 It can also be used to install a full linguistic processing chain for
 French based on B<DyALog> (a parser compiler and logic programming
@@ -2153,14 +2153,21 @@ chain). B<Parserd>, a server of parsers, is also installed allowing to
 process whole corpus with the perl scripts B<callparser> or
 B<dispatch.pl>.
 
+More information may be found at
+
 =over 4
 
 =item * Alpage software: L<http://alpage.inria.fr/software.en.html>
 
-=item * Demo of the linguistic processing chain: 
-L<http://alpage.inria.fr/parserdemo>
+=item * FRMG Wiki: L<http://alpage.inria.fr/frmgwiki>, where FRMG may be tried online
+
+=item * Installing FRMG: L<http://alpage.inria.fr/frmgwiki/wiki/installer-la-chaine-alpage>
+
+=item * Demo of the linguistic processing chain: L<http://alpage.inria.fr/parserdemo>
 
 =back
+
+Please be sure to consult the TROUBLESHOOTING section in case of problems
 
 =head1 USAGE
 
