@@ -253,7 +253,8 @@ Packg::register( { NAME        => 'sxpipe',
 				   "--with-syntaxincl=$LENV{INCLUDEDIR}/syntax",
 				   "--with-syntaxbin=$LENV{BINDIR}",
 				   "--with-syntaxsrc=$LENV{SHAREDIR}/syntax",
-				   "--with-alexinadir=$LENV{SHAREDIR}/alexina",
+#				   "--with-alexinadir=$LENV{SHAREDIR}/alexina",
+#				   "--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
 				   # "--with-aledalibdir=$LENV{LIBDIR}/aleda",
 				  ],
 		   VERSION     => ["2.1", "pkg-config", "--modversion sxpipe"],
@@ -911,6 +912,14 @@ Packg::register( { NAME        => 'IPC-Run',
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TO/TODDR/IPC-Run-0.96.tar.gz',
 		   VERSION     => ["0.82", "IPC::Run"],
+		 });
+
+Packg::register( { NAME        => 'Text::Unaccent::PurePerl',
+		   DESC        => '',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
+		   VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
 		 });
 
 sub get_expat_params {
