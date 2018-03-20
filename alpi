@@ -11537,7 +11537,7 @@ my $config = AppConfig->new(
 			    "aclocal=f"         => {DEFAULT => "aclocal-1.10"},
 			    "archive=f"         => {DEFAULT => "frmgchain"},
 			    "package|pkg=s@"    => {DEFAULT => []},
-			    "skippkg=s@"        => {DEFAULT => [qw{biomg alpino morph_it hmg MElt dyalog-sr dyalog-mst}]}, # tmp forget about biomg
+			    "skippkg=s@"        => {DEFAULT => [qw{biomg alpino morph_it hmg MElt dyalog-sr dyalog-mst DepXML corpus_proc frmgdata}]}, # tmp forget about biomg
 			    "skipdep!"          => {DEFAULT => 0},
 			    "vardir=f"          => {DEFAULT => ''},
 			    "run!"              => {DEFAULT => 1},
@@ -11746,7 +11746,33 @@ Packg::register( { NAME        => 'dyalog-mst',
 				    'pkg-config' => 1,
 				},
 		   VERSION     => ["0.0.1", "pkg-config", "--modversion dyalog-mst"],
-	       });
+		 });
+
+Packg::register( { NAME        => 'corpus_proc',
+		   DESC        => 'various scripts for corpus processing',
+		   TYPE        => $autotools,
+		   SVN         => "$alpagesvn/lingwb/corpus_proc/trunk",
+		   PROJECT     => $lingwb,
+		   DEPEND        => { 
+				    },
+		   NOAUTORECONF => 1,
+		   NOCONFIGURE => 1,
+		   NOMAKE => 1,
+		   VERSION     => [],
+		   });
+
+Packg::register( { NAME        => 'frmgdata',
+		   DESC        => 'big resources used for better performances of FRMG',
+		   TYPE        => $autotools,
+		   # no svn: too big binary files !
+		   #		   SVN         => "$alpagesvn/lingwb/corpus_proc/trunk",
+		   FTP         => "http://alpage.inria.fr/~clerger/frmgdata-0.0.1.tar.gz",
+		   PROJECT     => $mgkit,
+		   DEPEND        => { 
+				    },
+		   VERSION     => [],
+		   });
+
 
 # project ALPAGE Linguistic Workbench
 #################################################################
@@ -11914,7 +11940,8 @@ Packg::register( { NAME        => 'frmg',
 				    'Data-Compare'     => 1,
 				    'Parse-Eyapp'      => 1,
 				    'pkg-config'       => 1,
-				    'IPC-Run'          => 1
+				    'IPC-Run'          => 1,
+				    'Text-Unaccent-PurePerl' => 1
 				   },
 		   SVNDEPEND => {
 				 mgcomp => 1,
@@ -11996,6 +12023,20 @@ Packg::register( { NAME        => 'tag_utils',
 				     AppConfig => 1
 				    },
 		   VERSION     => ['1.13', 'TAG'],
+		   });
+
+Packg::register( { NAME        => 'DepXML',
+		   DESC        => 'Perl module implementing DPath query language over DepXML structures',
+		   TYPE        => $perl,
+		   SVN         => "$alpagesvn/lingwb/corpus_proc/trunk/DepXML",
+		   PROJECT     => $mgkit,
+		   DEPEND        => { 
+				    'XML-Twig'     => 1,
+				    'Devel-Declare'   => 1, 
+				    'B-Hooks-EndOfScope'  => 1,
+				    'Scalar-Util'     => 1,
+				    },
+		   VERSION     => [],
 		   });
 
 
@@ -12431,12 +12472,44 @@ Packg::register( { NAME        => 'IPC-Run',
 		   VERSION     => ["0.82", "IPC::Run"],
 		 });
 
-Packg::register( { NAME        => 'Text::Unaccent::PurePerl',
+Packg::register( { NAME        => 'Text-Unaccent-PurePerl',
 		   DESC        => '',
 		   NONLOCALDEP => 1,		   
 		   TYPE        => $perl,
 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
 		   VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
+		 });
+
+Packg::register( { NAME        => 'XML-Twig',
+		   DESC        => '',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+#		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
+#		   VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
+		 });
+
+Packg::register( { NAME        => 'Devel-Declare',
+		   DESC        => '',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+#		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
+#		   VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
+		 });
+
+Packg::register( { NAME        => 'B-Hooks-EndOfScope',
+		   DESC        => '',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+#		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
+#		   VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
+		 });
+
+Packg::register( { NAME        => 'Scalar-Util',
+		   DESC        => '',
+		   NONLOCALDEP => 1,		   
+		   TYPE        => $perl,
+#		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
+#		   VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
 		 });
 
 sub get_expat_params {
@@ -13460,11 +13533,11 @@ sub update
       $self->download();
       $self->create_make(); 
 
-      if (-f "Makefile") {
+      if (-f "Makefile" && ! exists $self->{NOMAKE}) {
 	$self->cmd( msg => "make", cmd => 'make');
 	## test alpage packages
 	$self->test() if ($config->test && !$self->{NONLOCALDEP} && ($self->{NAME} ne "syntax"));
-	$self->cmd( msg => "install", cmd => 'make', options => ['install']);
+	exists $self->{NOINSTALL} or $self->cmd( msg => "install", cmd => 'make', options => ['install']);
       }
       $self->postprocess if ($self->{POSTPROCESS});
     }
@@ -13504,6 +13577,8 @@ sub autoreconf
 {
     my $self = shift;
 
+    exists $self->{NOAUTORECONF} and return;
+    
     # DyALog has incompatibility with autoconf < 2.60
     # _AC_SRCDIRS replaced by _AC_SRCPATHS in configure.ac
     if($self->{NAME} eq 'DyALog' && $Packg::package_list{autoconf}->version < 2.60) {
@@ -13538,14 +13613,17 @@ sub autoreconf
 
 sub configure
 {
-    my $self = shift;
-    my $prefix = $config->prefix;
-    my @options = ("--prefix=$prefix");
-    push(@options,@{$self->{CONFIGURE}}) if (exists $self->{CONFIGURE});
-    push(@options,'--enable-rawscripts') if ($self->{NAME} eq 'lefff' && $config->linux32);
-    $self->cmd( msg => "configure @options", 
-		cmd => "./configure",
-		options => [ @options ]);
+  my $self = shift;
+
+  exists $self->{NOCONFIGURE} and return;
+  
+  my $prefix = $config->prefix;
+  my @options = ("--prefix=$prefix");
+  push(@options,@{$self->{CONFIGURE}}) if (exists $self->{CONFIGURE});
+  push(@options,'--enable-rawscripts') if ($self->{NAME} eq 'lefff' && $config->linux32);
+  $self->cmd( msg => "configure @options", 
+	      cmd => "./configure",
+	      options => [ @options ]);
 }
 
 ############################################
