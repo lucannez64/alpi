@@ -253,7 +253,7 @@ Packg::register( { NAME        => 'frmgdata',
 		   PROJECT     => $mgkit,
 		   DEPEND        => { 
 				    },
-		   VERSION     => [],
+#		   VERSION     => [],
 		   });
 
 
@@ -1512,7 +1512,7 @@ sub cmd
     push(@linux32,'linux32') if ($config->linux32 && $cmd ne 'xslt-config');
 
     my $xcmd = `which $cmd`;
-##    verbose "Running $cmd as $xcmd\n";
+    verbose "Running $cmd as $xcmd\n";
 
     my $out = '';
 
@@ -1888,7 +1888,7 @@ sub uptodate
 {
     my $self = shift;
     my $name = $self->{NAME};
-    
+
     return 0 if (($config->force && !$self->{ALPAGEDEP}) ||
 	(!exists $self->{VERSION} && !exists $self->{INSTALLED}));
 
@@ -1908,7 +1908,7 @@ sub uptodate
 	  last if ($inst > $num);
 	}
       }
-
+    
     if (exists $self->{PKGCHECK}) {
       my ($reqpkg,$reqversion) = @{$self->{PKGCHECK}};
       verbose "checking installion $name: pkgcheck $reqpkg $reqversion";
@@ -1935,7 +1935,7 @@ sub uptodate
 	      last;
 	    }
 	  }
-	  verbose("checking installion $name: found file $where[0]/$file");
+	  verbose("checking instalation $name: found file $where[0]/$file");
 	}
 	unless ($installed) {
 	    foreach my $file (@{$self->{INSTALLED}}) {
@@ -1948,6 +1948,7 @@ sub uptodate
     $uptodate   .= " ($version)" if ($version);
     verbose $uptodate unless $config->dependencies;
     $self->{UPDATED} = 1;
+
     return 1;
 }
 
@@ -1996,13 +1997,15 @@ sub update
 {
     my $self = shift;
 
+    ##    Packg::verbose "Update $self->{NAME}";
+    
     foreach my $pkg (@{$config->skippkg}) {
       # pkg explicitely required by the user are installed (even if in the skip list)
       return if ($pkg && $self->{NAME} eq $pkg && !exists $required{$pkg});
     }
-
+    
     return if ($self->{UPDATED} || (($config->ftp || !$self->{SVN}) && $self->uptodate));
-
+    
     $self->update_depend() unless ($config->skipdep); # update dependencies first
 
     Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";

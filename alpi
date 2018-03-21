@@ -11770,7 +11770,7 @@ Packg::register( { NAME        => 'frmgdata',
 		   PROJECT     => $mgkit,
 		   DEPEND        => { 
 				    },
-		   VERSION     => [],
+#		   VERSION     => [],
 		   });
 
 
@@ -13029,7 +13029,7 @@ sub cmd
     push(@linux32,'linux32') if ($config->linux32 && $cmd ne 'xslt-config');
 
     my $xcmd = `which $cmd`;
-##    verbose "Running $cmd as $xcmd\n";
+    verbose "Running $cmd as $xcmd\n";
 
     my $out = '';
 
@@ -13405,10 +13405,14 @@ sub uptodate
 {
     my $self = shift;
     my $name = $self->{NAME};
+
+    verbose "uptodate1";
     
     return 0 if (($config->force && !$self->{ALPAGEDEP}) ||
 	(!exists $self->{VERSION} && !exists $self->{INSTALLED}));
 
+    verbose "uptodate2";
+    
     # check version
     my $version;
 
@@ -13426,6 +13430,8 @@ sub uptodate
 	}
       }
 
+    verbose "uptodate3";
+    
     if (exists $self->{PKGCHECK}) {
       my ($reqpkg,$reqversion) = @{$self->{PKGCHECK}};
       verbose "checking installion $name: pkgcheck $reqpkg $reqversion";
@@ -13433,6 +13439,8 @@ sub uptodate
       verbose "checking installion $name: pkgcheck ok";
     }
 
+    verbose "uptodate4";
+    
     # check if a file is missing
     if (exists $self->{INSTALLED}) {
       my $installed = 1;
@@ -13452,7 +13460,7 @@ sub uptodate
 	      last;
 	    }
 	  }
-	  verbose("checking installion $name: found file $where[0]/$file");
+	  verbose("checking instalation $name: found file $where[0]/$file");
 	}
 	unless ($installed) {
 	    foreach my $file (@{$self->{INSTALLED}}) {
@@ -13461,10 +13469,15 @@ sub uptodate
 	}
     }
 
+    verbose "uptodate5";
+    
     my $uptodate = "$self->{NAME} is up to date";
     $uptodate   .= " ($version)" if ($version);
     verbose $uptodate unless $config->dependencies;
     $self->{UPDATED} = 1;
+
+    verbose "uptodate6";
+    
     return 1;
 }
 
@@ -13513,13 +13526,19 @@ sub update
 {
     my $self = shift;
 
+    Packg::verbose "Update $self->{NAME}";
+    
     foreach my $pkg (@{$config->skippkg}) {
       # pkg explicitely required by the user are installed (even if in the skip list)
       return if ($pkg && $self->{NAME} eq $pkg && !exists $required{$pkg});
     }
 
+    Packg::verbose "Update1 $self->{NAME}";
+    
     return if ($self->{UPDATED} || (($config->ftp || !$self->{SVN}) && $self->uptodate));
 
+    Packg::verbose "Update2 $self->{NAME}";
+    
     $self->update_depend() unless ($config->skipdep); # update dependencies first
 
     Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
