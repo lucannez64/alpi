@@ -1049,7 +1049,7 @@ Packg::register( { NAME        => 'libtool',
 		   ALPAGEDEP   => 1,
  		   NONLOCALDEP => 1,
 		   TYPE        => $autotools,
-		   FTP         => "http://ftpmirror.gnu.org/libtool/libtool-2.4.2.tar.gz",
+		   FTP         => "http://ftpmirror.gnu.org/libtool/libtool-2.4.6.tar.gz",
  		   VERSION     => which_libtool(),
 		 });
 
