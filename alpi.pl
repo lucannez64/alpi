@@ -2135,14 +2135,15 @@ sub configure
 sub create_make {
     my $self = shift;
     $self->autoreconf() if ($config->svn && $self->{SVN});
-        
+
+	$self->autoconf();
+    
     $self->configure();
 
     # change .ma files date when svn checkout (DyALog being bootstrapped)
     if (($self->{NAME} eq 'DyALog'
 	 || $self->{NAME} eq 'frmg')
 	&& $config->svn) {
-	$self->autoconf();
 	$self->cmd( msg     => "make postsvn", 
 		    cmd     => "make",
 		    options => [ "postsvn" ]);
