@@ -2063,7 +2063,9 @@ sub autoconf
 
     Packg::verbose "In test function autoconf";
     my $self = shift;
-    $self->cmd(cmd     => 'mkdir m4');
+    $self->cmd(msg     => 'mkdir m4',
+    	cmd     => 'mkdir', 
+       options => ["m4"]);
     $self->cmd(msg     => 'aclocal', 
        cmd     => 'aclocal');
     $self->cmd(msg     => 'autoconf', 
