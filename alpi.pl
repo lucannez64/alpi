@@ -2136,7 +2136,9 @@ sub create_make {
     my $self = shift;
     $self->autoreconf() if ($config->svn && $self->{SVN});
 
-	$self->autoconf();
+    if ($self->{NAME} eq 'DyALog') {
+		$self->autoconf();
+    }
     
     $self->configure();
 
