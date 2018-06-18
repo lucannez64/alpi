@@ -107,7 +107,7 @@ my $vardir      = $config->vardir || "$prefix/var";
 my $log         = $config->log;
 my $perlversion = sprintf("%vd",$^V);
 my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie";
-my $almanach_gitlab    = "gitlab.inria.fr/almanach";
+my $almanach_gitlab = "gitlab.inria.fr/almanach";
 my %LENV;
 my $setenv_script;
 my $parserd_setenv_script;
@@ -168,7 +168,7 @@ Packg::register( { NAME        => 'DyALog',
 		   DESC        => 'a parser compiler and logic programming environment',
 		   TYPE        => $autotools,
 		   FTP         => "http://gitlab.inria.fr/almanach/dyalog/dyalog/-/archive/master/dyalog-master.tar.gz",
-		   SVN         => "$almanach_gitlab/dyalog/dyalog.git",
+		   #SVN         => "$almanach_gitlab/dyalog/dyalog.git",
 		   CONFIGURE   => ["--includedir=/usr/lib"],
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { 'gc'      => 1,
@@ -2058,6 +2058,21 @@ use base qw/Packg/;
 
 # this pkg uses autotools
 
+sub autoconf 
+{
+
+    Packg::verbose "In test function autoconf";
+    my $self = shift;
+    $self->cmd(cmd     => 'mkdir m4');
+    $self->cmd(msg     => 'aclocal', 
+       cmd     => 'aclocal');
+    $self->cmd(msg     => 'autoconf', 
+       cmd     => 'autoconf');
+    $self->cmd(msg     => 'automake --add-missing', 
+       cmd     => 'automake', 
+       options => ["--add-missing"]);
+
+}
 
 sub autoreconf
 {
@@ -2125,6 +2140,7 @@ sub create_make {
     if (($self->{NAME} eq 'DyALog'
 	 || $self->{NAME} eq 'frmg')
 	&& $config->svn) {
+	$self->autoconf();
 	$self->cmd( msg     => "make postsvn", 
 		    cmd     => "make",
 		    options => [ "postsvn" ]);
