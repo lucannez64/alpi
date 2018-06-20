@@ -2020,10 +2020,11 @@ sub update
       $self->create_make(); 
 
       if (-f "Makefile" && ! exists $self->{NOMAKE}) {
-	$self->cmd( msg => "make", cmd => 'make');
-	## test alpage packages
-	$self->test() if ($config->test && !$self->{NONLOCALDEP} && ($self->{NAME} ne "syntax"));
-	exists $self->{NOINSTALL} or $self->cmd( msg => "install", cmd => 'make', options => ['install']);
+      	# TODO: uncomment next line
+		#$self->cmd( msg => "make", cmd => 'make');
+		## test alpage packages
+		$self->test() if ($config->test && !$self->{NONLOCALDEP} && ($self->{NAME} ne "syntax"));
+		exists $self->{NOINSTALL} or $self->cmd( msg => "install", cmd => 'make', options => ['install']);
       }
       $self->postprocess if ($self->{POSTPROCESS});
     }
