@@ -2065,9 +2065,6 @@ sub autoconf
     my $self = shift;
     $self->cmd(msg     => 'libtoolize', 
        cmd     => 'libtoolize');
-    $self->cmd(msg     => 'mkdir m4',
-    	cmd     => 'mkdir', 
-       options => ["m4"]);
     $self->cmd(msg     => 'aclocal', 
        cmd     => 'aclocal');
     $self->cmd(msg     => 'autoconf', 
