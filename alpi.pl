@@ -15,7 +15,7 @@ our $VERSION = '3.1.0';
 
 # read configuration file / parse command line arguments
 my $config = AppConfig->new(
-                            "verbose!"          => {DEFAULT => 1},
+                "verbose!"          => {DEFAULT => 1},
 			    "prefix=f"          => {DEFAULT => "$ENV{HOME}/exportbuild"},
 			    "aclocal=f"         => {DEFAULT => "aclocal-1.10"},
 			    "archive=f"         => {DEFAULT => "frmgchain"},
@@ -2143,13 +2143,13 @@ sub create_make {
     $self->configure();
 
     # change .ma files date when svn checkout (DyALog being bootstrapped)
-    if (($self->{NAME} eq 'DyALog'
-	 || $self->{NAME} eq 'frmg')
-	&& $config->svn) {
-	$self->cmd( msg     => "make postsvn", 
-		    cmd     => "make",
-		    options => [ "postsvn" ]);
-    }
+    #if (($self->{NAME} eq 'DyALog'
+	# || $self->{NAME} eq 'frmg')
+	#&& $config->svn) {
+	#$self->cmd( msg     => "make postsvn", 
+	#	    cmd     => "make",
+	#	    options => [ "postsvn" ]);
+    #}
 
 }
 
