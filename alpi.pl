@@ -2063,6 +2063,8 @@ sub autoconf
 
     Packg::verbose "In test function autoconf";
     my $self = shift;
+    $self->cmd(msg     => 'libtoolize', 
+       cmd     => 'libtoolize');
     $self->cmd(msg     => 'mkdir m4',
     	cmd     => 'mkdir', 
        options => ["m4"]);
@@ -2143,13 +2145,13 @@ sub create_make {
     $self->configure();
 
     # change .ma files date when svn checkout (DyALog being bootstrapped)
-    #if (($self->{NAME} eq 'DyALog'
-	# || $self->{NAME} eq 'frmg')
-	#&& $config->svn) {
-	#$self->cmd( msg     => "make postsvn", 
-	#	    cmd     => "make",
-	#	    options => [ "postsvn" ]);
-    #}
+    if (($self->{NAME} eq 'DyALog'
+	 || $self->{NAME} eq 'frmg')
+	&& $config->svn) {
+	$self->cmd( msg     => "make postsvn", 
+		    cmd     => "make",
+		    options => [ "postsvn" ]);
+    }
 
 }
 
