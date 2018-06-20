@@ -2058,10 +2058,8 @@ use base qw/Packg/;
 
 # this pkg uses autotools
 
-sub autoconf 
+sub preconfigure 
 {
-
-    Packg::verbose "In test function autoconf";
     my $self = shift;
     $self->cmd(msg     => 'libtoolize', 
        cmd     => 'libtoolize');
@@ -2136,7 +2134,7 @@ sub create_make {
     $self->autoreconf() if ($config->svn && $self->{SVN});
 
     if ($self->{NAME} eq 'DyALog') {
-		$self->autoconf();
+		$self->preconfigure();
     }
     
     $self->configure();
