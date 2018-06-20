@@ -2125,12 +2125,18 @@ sub create_make {
     my $self = shift;
     $self->autoreconf() if ($config->svn && $self->{SVN});
 
-    if ($self->{NAME} eq 'DyALog'
-	 || $self->{NAME} eq 'dyalog-xml'
+    if ($self->{NAME} eq 'DyALog') {
+		$self->preconfigure();
+    }
+
+    if ($self->{NAME} eq 'dyalog-xml'
 	 || $self->{NAME} eq 'dyalog-sqlite'
 	 || $self->{NAME} eq 'dyalog-sr'
-	 || $self->{NAME} eq 'dyalog-mst') {
-		$self->preconfigure();
+	 || $self->{NAME} eq 'dyalog-mst'){
+		
+		$self->cmd( msg     => "Run autogen", 
+		    cmd     => "./autogen.sh"
+		    );
     }
     
     $self->configure();
