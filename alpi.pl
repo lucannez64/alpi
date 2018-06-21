@@ -2016,7 +2016,7 @@ sub update
       $self->download();
       $self->create_make(); 
 
-      if (-f "Makefile" && ! exists $self->{NOMAKE} && ($self->{NAME} ne 'DyALog')) {
+      if (-f "Makefile" && ! exists $self->{NOMAKE}) {
       	$self->cmd( msg => "make", cmd => 'make');
 		## test alpage packages
 		$self->test() if ($config->test && !$self->{NONLOCALDEP} && ($self->{NAME} ne "syntax"));
@@ -2133,7 +2133,6 @@ sub create_make {
 		    cmd     => "make",
 		    options => [ "postsvn" ]);
     }
-
 }
 
 sub test {
