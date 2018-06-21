@@ -2083,8 +2083,14 @@ sub autoreconf
     }
 
     # export automake env variable
+    #    $ENV{AUTOMAKE} = ((exists $self->{DEPEND}->{DyALog}) ? "automake-dyalog" : "automake" );
 
-    $ENV{AUTOMAKE} = ((exists $self->{DEPEND}->{DyALog}) ? "automake-dyalog" : "automake" );
+    if (exists $self->{DEPEND}->{DyALog}){
+    	print "\n Depend de DyALog"
+    	$ENV{AUTOMAKE} = "automake-dyalog" 
+    } else {
+    	$ENV{AUTOMAKE} = "automake"
+    }
     #$self->cmd(msg     => 'autoreconf', 
 	#       cmd     => 'autoreconf', 
 	#       options => ["-i","-f"]);
