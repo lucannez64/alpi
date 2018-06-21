@@ -2055,21 +2055,6 @@ use base qw/Packg/;
 
 # this pkg uses autotools
 
-sub preconfigure 
-{
-    my $self = shift;
-    $self->cmd(msg     => 'libtoolize', 
-       cmd     => 'libtoolize');
-    $self->cmd(msg     => 'aclocal', 
-       cmd     => 'aclocal');
-    $self->cmd(msg     => 'autoconf', 
-       cmd     => 'autoconf');
-    $self->cmd(msg     => 'automake --add-missing', 
-       cmd     => 'automake', 
-       options => ["--add-missing"]);
-
-}
-
 sub autoreconf
 {
     my $self = shift;
@@ -2100,9 +2085,18 @@ sub autoreconf
     # export automake env variable
     $ENV{AUTOMAKE} = "automake-dyalog" if (exists $self->{DEPEND}->{DyALog});
     
-    $self->cmd(msg     => 'autoreconf', 
-	       cmd     => 'autoreconf', 
-	       options => ["-i","-f"]);
+    #$self->cmd(msg     => 'autoreconf', 
+	#       cmd     => 'autoreconf', 
+	#       options => ["-i","-f"]);
+    $self->cmd(msg     => 'libtoolize', 
+       cmd     => 'libtoolize');
+    $self->cmd(msg     => 'aclocal', 
+       cmd     => 'aclocal');
+    $self->cmd(msg     => 'autoconf', 
+       cmd     => 'autoconf');
+    $self->cmd(msg     => 'automake --add-missing', 
+       cmd     => 'automake', 
+       options => ["--add-missing"]);
 
     delete $ENV{AUTOMAKE};
 }
@@ -2128,20 +2122,6 @@ sub configure
 sub create_make {
     my $self = shift;
     $self->autoreconf() if (exists $self->{AUTORECONF});
-
-    #if ($self->{NAME} eq 'DyALog') {
-	#	$self->preconfigure();
-    #}
-
-    #if ($self->{NAME} eq 'dyalog-xml'
-	# || $self->{NAME} eq 'dyalog-sqlite'
-	# || $self->{NAME} eq 'dyalog-sr'
-	# || $self->{NAME} eq 'dyalog-mst'){
-	#		
-	#	$self->cmd( msg     => "Run automake-dyalog", 
-	#		    cmd     => "automake-dyalog"
-	#	    );
-    #}
     
     $self->configure();
 
