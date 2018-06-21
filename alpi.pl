@@ -2084,13 +2084,12 @@ sub autoreconf
 
     # export automake env variable
     $ENV{AUTOMAKE} = ((exists $self->{DEPEND}->{DyALog}) ? "automake-dyalog" : "automake" );
-    print "$ENV{AUTOMAKE}";
-
-    $self->cmd(msg     => 'libtoolize', 
-       cmd     => 'libtoolize');
+    print "$ENV{AUTOMAKE} \n";
     $self->cmd(msg     => 'autoreconf', 
 	       cmd     => 'autoreconf', 
-	       options => ["-i","-f"]);
+	       options => ["-i", "-v", "-f"]);
+    #$self->cmd(msg     => 'libtoolize', 
+    #   cmd     => 'libtoolize');
     #$self->cmd(msg     => 'aclocal', 
     #   cmd     => 'aclocal');
     #$self->cmd(msg     => 'autoconf', 
