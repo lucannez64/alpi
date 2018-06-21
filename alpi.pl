@@ -186,9 +186,9 @@ Packg::register( { NAME        => 'dyalog-xml',
 		   FTP         => "http://gitlab.inria.fr/almanach/dyalog/dyalog-xml/-/archive/master/dyalog-xml-master.tar.gz",
 		   PROJECT     => 'dyalog',
 		   DEPEND      => { DyALog       => 1,
-				    libxml2      => 1,
-				    'pkg-config' => 1,
-				    },
+				    		libxml2      => 1,
+				    		'pkg-config' => 1,
+				    	},
 		   VERSION     => ["1.1.0", "dyalog-config", "--pkg=dyalog-xml --version"],
 		   AUTORECONF => 1,
 	       });
@@ -2083,7 +2083,12 @@ sub autoreconf
     }
 
     # export automake env variable
+
     $ENV{AUTOMAKE} = (exists $self->{DEPEND}->{DyALog}) ? "automake-dyalog" : "automake";
+    print exists $self->{DEPEND}->{DyALog}
+    print exists $self->{DEPEND}
+    print $self->{DEPEND}
+    print $self->{DEPEND}->{DyALog}
     
     #$self->cmd(msg     => 'autoreconf', 
 	#       cmd     => 'autoreconf', 
