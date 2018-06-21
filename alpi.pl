@@ -2083,7 +2083,7 @@ sub autoreconf
     }
 
     # export automake env variable
-    $ENV{AUTOMAKE} = "automake-dyalog" if (exists $self->{DEPEND}->{DyALog});
+    $ENV{AUTOMAKE} = (exists $self->{DEPEND}->{DyALog}) ? "automake-dyalog" : "automake";
     
     #$self->cmd(msg     => 'autoreconf', 
 	#       cmd     => 'autoreconf', 
@@ -2094,8 +2094,8 @@ sub autoreconf
        cmd     => 'aclocal');
     $self->cmd(msg     => 'autoconf', 
        cmd     => 'autoconf');
-    $self->cmd(msg     => '$ENV{AUTOMAKE} --add-missing ', 
-       cmd     => '$ENV{AUTOMAKE}', 
+    $self->cmd(msg     => "$ENV{AUTOMAKE} --add-missing ", 
+       cmd     => "$ENV{AUTOMAKE}", 
        options => ["--add-missing"]);
 
     delete $ENV{AUTOMAKE};
