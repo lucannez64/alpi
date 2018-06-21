@@ -2087,7 +2087,7 @@ sub autoreconf
     print "$ENV{AUTOMAKE} \n";
     $self->cmd(msg     => 'autoreconf', 
 	       cmd     => 'autoreconf', 
-	       options => ["-i", "-v", "-f"]);
+	       options => ["-i", "-v"]); #, "-f"
     #$self->cmd(msg     => 'libtoolize', 
     #   cmd     => 'libtoolize');
     #$self->cmd(msg     => 'aclocal', 
