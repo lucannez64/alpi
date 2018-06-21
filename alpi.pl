@@ -2084,7 +2084,7 @@ sub autoreconf
 
     # export automake env variable
 
-    $ENV{AUTOMAKE} = (exists $self->{DEPEND}->{DyALog} == 1) ? "automake-dyalog" : "automake";
+    $ENV{AUTOMAKE} = ($self->{DEPEND}->{DyALog} == 1) ? "automake-dyalog" : "automake";
     print "\n exists: " ;
     print (exists $self->{DEPEND}->{DyALog});
     print "\n exists: " ;
@@ -2093,6 +2093,8 @@ sub autoreconf
     print $self->{DEPEND};
     print "\n value: " ;
     print $self->{DEPEND}->{DyALog};
+    print "\n try result: ";
+    print ($self->{DEPEND}->{DyALog} == 1);
     
     #$self->cmd(msg     => 'autoreconf', 
 	#       cmd     => 'autoreconf', 
