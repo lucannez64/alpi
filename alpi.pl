@@ -2085,10 +2085,10 @@ sub autoreconf
     # export automake env variable
 
     $ENV{AUTOMAKE} = (exists $self->{DEPEND}->{DyALog}) ? "automake-dyalog" : "automake";
-    print exists $self->{DEPEND}->{DyALog}
-    print exists $self->{DEPEND}
-    print $self->{DEPEND}
-    print $self->{DEPEND}->{DyALog}
+    print exists $self->{DEPEND}->{DyALog};
+    print exists $self->{DEPEND};
+    print $self->{DEPEND};
+    print $self->{DEPEND}->{DyALog};
     
     #$self->cmd(msg     => 'autoreconf', 
 	#       cmd     => 'autoreconf', 
