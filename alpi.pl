@@ -2074,23 +2074,22 @@ sub autoreconf
     # DyALog has incompatibility with autoconf < 2.60
     # _AC_SRCDIRS replaced by _AC_SRCPATHS in configure.ac
     if($self->{NAME} eq 'DyALog' && $Packg::package_list{autoconf}->version < 2.60) {
-	my $dir = fileparse("$srcdir/DyAlog/");
-	my $old = $dir."configure.ac";
-	my $new = $dir."configure.ac.new";
-	open(OLD, "<", $old) or die "can't open $old: $!";
-	open(NEW, ">", $new) or die "can't open $new: $!";
-	while (<OLD>) {
-	    if (/^_AC_SRCDIRS/) {
-		print NEW "_AC_SRCPATHS([\".\"])";
-	    }
-	    else {
-		print NEW $_;
-	    }
-	}
-	close(OLD)                or die "can't close $old: $!";
-	close(NEW)                or die "can't close $new: $!";
-	rename($old, "$old.orig") or die "can't rename $old to $old.orig: $!";
-	rename($new, $old)        or die "can't rename $new to $old: $!";
+		my $dir = fileparse("$srcdir/DyAlog/");
+		my $old = $dir."configure.ac";
+		my $new = $dir."configure.ac.new";
+		open(OLD, "<", $old) or die "can't open $old: $!";
+		open(NEW, ">", $new) or die "can't open $new: $!";
+		while (<OLD>) {
+		    if (/^_AC_SRCDIRS/) {
+				print NEW "_AC_SRCPATHS([\".\"])";
+		    } else {
+				print NEW $_;
+		    }
+		}
+		close(OLD)                or die "can't close $old: $!";
+		close(NEW)                or die "can't close $new: $!";
+		rename($old, "$old.orig") or die "can't rename $old to $old.orig: $!";
+		rename($new, $old)        or die "can't rename $new to $old: $!";
     }
 
     # export automake env variable
@@ -2123,21 +2122,21 @@ sub configure
 
 sub create_make {
     my $self = shift;
-    $self->autoreconf() if ($config->svn && $self->{SVN});
+    $self->autoreconf();
 
     if ($self->{NAME} eq 'DyALog') {
 		$self->preconfigure();
     }
 
-    if ($self->{NAME} eq 'dyalog-xml'
-	 || $self->{NAME} eq 'dyalog-sqlite'
-	 || $self->{NAME} eq 'dyalog-sr'
-	 || $self->{NAME} eq 'dyalog-mst'){
-		
-		$self->cmd( msg     => "Run autogen", 
-		    cmd     => "./autogen.sh"
-		    );
-    }
+    #if ($self->{NAME} eq 'dyalog-xml'
+	# || $self->{NAME} eq 'dyalog-sqlite'
+	# || $self->{NAME} eq 'dyalog-sr'
+	# || $self->{NAME} eq 'dyalog-mst'){
+	#		
+	#	$self->cmd( msg     => "Run automake-dyalog", 
+	#	    cmd     => "automake-dyalog"
+	#	    );
+    #}
     
     $self->configure();
 
