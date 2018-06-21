@@ -177,6 +177,7 @@ Packg::register( { NAME        => 'DyALog',
 				    'texinfo' => 1
 				  },
 		   VERSION     => ["1.13.0", "dyalog-config", "--version"],
+		   AUTORECONF => 1,
 	       });
 
 Packg::register( { NAME        => 'dyalog-xml',
@@ -189,6 +190,7 @@ Packg::register( { NAME        => 'dyalog-xml',
 				    'pkg-config' => 1,
 				    },
 		   VERSION     => ["1.1.0", "dyalog-config", "--pkg=dyalog-xml --version"],
+		   AUTORECONF => 1,
 	       });
 
 Packg::register( { NAME        => 'dyalog-sqlite',
@@ -201,6 +203,7 @@ Packg::register( { NAME        => 'dyalog-sqlite',
 				    'pkg-config' => 1,
 				},
 		   VERSION     => ["1.1.0", "dyalog-config", "--pkg=dyalog-sqlite --version"],
+		   AUTORECONF => 1,
 	       });
 
 
@@ -213,6 +216,7 @@ Packg::register( { NAME        => 'dyalog-sr',
 				    'pkg-config' => 1,
 				},
 		   VERSION     => ["1.0.0", "pkg-config", "--modversion dyalog-sr"],
+		   AUTORECONF => 1,
 	       });
 
 Packg::register( { NAME        => 'dyalog-mst',
@@ -224,6 +228,7 @@ Packg::register( { NAME        => 'dyalog-mst',
 				    'pkg-config' => 1,
 				},
 		   VERSION     => ["0.0.1", "pkg-config", "--modversion dyalog-mst"],
+		   AUTORECONF => 1,
 		 });
 
 Packg::register( { NAME        => 'corpus_proc',
@@ -2122,11 +2127,11 @@ sub configure
 
 sub create_make {
     my $self = shift;
-    $self->autoreconf();
+    $self->autoreconf() if (exists $self->{AUTORECONF});
 
-    if ($self->{NAME} eq 'DyALog') {
-		$self->preconfigure();
-    }
+    #if ($self->{NAME} eq 'DyALog') {
+	#	$self->preconfigure();
+    #}
 
     #if ($self->{NAME} eq 'dyalog-xml'
 	# || $self->{NAME} eq 'dyalog-sqlite'
@@ -2134,7 +2139,7 @@ sub create_make {
 	# || $self->{NAME} eq 'dyalog-mst'){
 	#		
 	#	$self->cmd( msg     => "Run automake-dyalog", 
-	#	    cmd     => "automake-dyalog"
+	#		    cmd     => "automake-dyalog"
 	#	    );
     #}
     
