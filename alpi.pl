@@ -231,6 +231,7 @@ Packg::register( { NAME        => 'dyalog-mst',
 				},
 		   VERSION     => ["0.0.1", "pkg-config", "--modversion dyalog-mst"],
 		   AUTORECONF => 1,
+		   NEEDLIBTOOL => 1,
 		 });
 
 Packg::register( { NAME        => 'corpus_proc',
@@ -238,8 +239,6 @@ Packg::register( { NAME        => 'corpus_proc',
 		   TYPE        => $autotools,
 		   FTP         => "http://gitlab.inria.fr/almanach/lingwb/corpus_proc/-/archive/master/corpus_proc-master.tar.gz",
 		   PROJECT     => $lingwb,
-		   DEPEND        => { 
-				    },
 		   NOAUTORECONF => 1,
 		   NOCONFIGURE => 1,
 		   NOMAKE => 1,
@@ -251,8 +250,6 @@ Packg::register( { NAME        => 'frmgdata',
 		   TYPE        => $autotools,
 		   FTP         => "http://gitlab.inria.fr/almanach/mgkit/frmg/-/archive/master/frmg-master.tar.gz",
 		   PROJECT     => $mgkit,
-		   DEPEND        => { 
-				    },
 		   });
 
 
