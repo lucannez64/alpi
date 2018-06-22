@@ -252,6 +252,7 @@ Packg::register( { NAME        => 'frmgdata',
 		   PROJECT     => $mgkit,
 		   DEPEND      => { 'mgtools'       => 1,
 		   					'dyalog-xml'    => 1, 
+		   					'dyalog-sqlite'    => 1, 
 				},
 		   AUTORECONF => 1,
 		   });
