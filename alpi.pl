@@ -250,6 +250,7 @@ Packg::register( { NAME        => 'frmgdata',
 		   TYPE        => $autotools,
 		   FTP         => "http://gitlab.inria.fr/almanach/mgkit/frmg/-/archive/master/frmg-master.tar.gz",
 		   PROJECT     => $mgkit,
+		   AUTORECONF => 1,
 		   });
 
 
