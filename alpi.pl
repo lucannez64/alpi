@@ -2063,7 +2063,7 @@ sub autoreconf
 
     exists $self->{NOAUTORECONF} and return;
     
-    if($self->{NAME} eq 'DyALog') && ($Packg::package_list{autoconf}->version < 2.60){	
+    if(($self->{NAME} eq 'DyALog') && ($Packg::package_list{autoconf}->version < 2.60)){	
 	    # DyALog has incompatibility with autoconf < 2.60
 	    # _AC_SRCDIRS replaced by _AC_SRCPATHS in configure.ac
 		my $dir = fileparse("$srcdir/DyAlog/");
