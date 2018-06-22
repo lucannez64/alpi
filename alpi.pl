@@ -2089,8 +2089,8 @@ sub autoreconf
 	       cmd     => 'aclocal');
 	    $self->cmd(msg     => 'autoconf', 
 	       cmd     => 'autoconf');
-	    $self->cmd(msg     => "$ENV{AUTOMAKE} --add-missing ", 
-	       cmd     => "$ENV{AUTOMAKE}", 
+	    $self->cmd(msg     => "automake --add-missing ", 
+	       cmd     => "automake", 
 	       options => ["--add-missing"]);
 	    return;
     } else {
