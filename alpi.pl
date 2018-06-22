@@ -178,6 +178,7 @@ Packg::register( { NAME        => 'DyALog',
 				  },
 		   VERSION     => ["1.13.0", "dyalog-config", "--version"],
 		   AUTORECONF => 1,
+		   NEEDLIBTOOL => 1,
 	       });
 
 Packg::register( { NAME        => 'dyalog-xml',
@@ -217,6 +218,7 @@ Packg::register( { NAME        => 'dyalog-sr',
 				},
 		   VERSION     => ["1.0.0", "pkg-config", "--modversion dyalog-sr"],
 		   AUTORECONF => 1,
+		   NEEDLIBTOOL => 1,
 	       });
 
 Packg::register( { NAME        => 'dyalog-mst',
@@ -2061,28 +2063,31 @@ sub autoreconf
 
     exists $self->{NOAUTORECONF} and return;
     
-    if($self->{NAME} eq 'DyALog') {	
+    if($self->{NAME} eq 'DyALog') && ($Packg::package_list{autoconf}->version < 2.60){	
 	    # DyALog has incompatibility with autoconf < 2.60
 	    # _AC_SRCDIRS replaced by _AC_SRCPATHS in configure.ac
-    	if ($Packg::package_list{autoconf}->version < 2.60){
-			my $dir = fileparse("$srcdir/DyAlog/");
-			my $old = $dir."configure.ac";
-			my $new = $dir."configure.ac.new";
-			open(OLD, "<", $old) or die "can't open $old: $!";
-			open(NEW, ">", $new) or die "can't open $new: $!";
-			while (<OLD>) {
-			    if (/^_AC_SRCDIRS/) {
-					print NEW "_AC_SRCPATHS([\".\"])";
-			    } else {
-					print NEW $_;
-			    }
-			}
-			close(OLD)                or die "can't close $old: $!";
-			close(NEW)                or die "can't close $new: $!";
-			rename($old, "$old.orig") or die "can't rename $old to $old.orig: $!";
-			rename($new, $old)        or die "can't rename $new to $old: $!";
+		my $dir = fileparse("$srcdir/DyAlog/");
+		my $old = $dir."configure.ac";
+		my $new = $dir."configure.ac.new";
+		open(OLD, "<", $old) or die "can't open $old: $!";
+		open(NEW, ">", $new) or die "can't open $new: $!";
+		while (<OLD>) {
+		    if (/^_AC_SRCDIRS/) {
+				print NEW "_AC_SRCPATHS([\".\"])";
+		    } else {
+				print NEW $_;
+		    }
 		}
-	    
+		close(OLD)                or die "can't close $old: $!";
+		close(NEW)                or die "can't close $new: $!";
+		rename($old, "$old.orig") or die "can't rename $old to $old.orig: $!";
+		rename($new, $old)        or die "can't rename $new to $old: $!";
+    } 
+    ## For all other projects:
+    # export automake env variable
+    $ENV{AUTOMAKE} = ((exists $self->{DEPEND}->{DyALog}) ? "automake-dyalog" : "automake" );
+
+	if(exists $self->{NEEDLIBTOOL}) {	
 	    $self->cmd(msg     => 'libtoolize', 
 	    	cmd     => 'libtoolize');
 	    $self->cmd(msg     => 'aclocal', 
@@ -2094,16 +2099,12 @@ sub autoreconf
 	       options => ["--add-missing"]);
 	    return;
     } else {
-	    ## For all other projects:
-	    # export automake env variable
-	    $ENV{AUTOMAKE} = ((exists $self->{DEPEND}->{DyALog}) ? "automake-dyalog" : "automake" );
-
 	    $self->cmd(msg     => 'autoreconf', 
-		       cmd     => 'autoreconf', 
-	    	   options => [ "-f", "-i", "-v"]); #,
-	    
-	    delete $ENV{AUTOMAKE};
-	}
+	       cmd     => 'autoreconf', 
+    	   options => [ "-f", "-i", "-v"]); #,
+    }
+
+    delete $ENV{AUTOMAKE};
 }
 
 sub configure
