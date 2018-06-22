@@ -2090,19 +2090,19 @@ sub autoreconf
 	if(exists $self->{NEEDLIBTOOL}) {	
 	    $self->cmd(msg     => 'libtoolize', 
 	    	cmd     => 'libtoolize');
-	    $self->cmd(msg     => 'aclocal', 
-	       cmd     => 'aclocal');
-	    $self->cmd(msg     => 'autoconf', 
-	       cmd     => 'autoconf');
-	    $self->cmd(msg     => "$ENV{AUTOMAKE} --add-missing ", 
-	       cmd     => "$ENV{AUTOMAKE}", 
-	       options => ["--add-missing"]);
-	    return;
-    } else {
-	    $self->cmd(msg     => 'autoreconf', 
-	       cmd     => 'autoreconf', 
-    	   options => [ "-f", "-i", "-v"]); #,
-    }
+	    #$self->cmd(msg     => 'aclocal', 
+	    #   cmd     => 'aclocal');
+	    #$self->cmd(msg     => 'autoconf', 
+	    #   cmd     => 'autoconf');
+	    #$self->cmd(msg     => "$ENV{AUTOMAKE} --add-missing ", 
+	    #   cmd     => "$ENV{AUTOMAKE}", 
+	    #   options => ["--add-missing"]);
+	    #return;
+    } #else {
+    $self->cmd(msg     => 'autoreconf', 
+       cmd     => 'autoreconf', 
+	   options => [ "-f", "-i", "-v"]); #,
+    #}
 
     delete $ENV{AUTOMAKE};
 }
