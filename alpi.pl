@@ -398,6 +398,7 @@ Packg::register( { NAME        => 'mgtools',
 				    flex => 1,
 				    bison => 1
 				  },
+		   AUTORECONF => 1,
 		   VERSION     => ["2.2.2", "pkg-config", "--modversion mgtools"],
 	       });
 
