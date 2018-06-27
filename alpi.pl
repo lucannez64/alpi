@@ -628,6 +628,7 @@ Packg::register( { NAME        => 'aleda',
            SVN         => "$alpagesvn/alexina/aleda/trunk",
            PROJECT     => 'Alexina',
            DEPEND      => { 'alexina-tools' => 1, lefff => 1 },
+           AUTORECONF => 1,
            CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
                    "--with-alexinadir=$LENV{SHAREDIR}/alexina",
 #                   "--with-lefffdir=$LENV{SHAREDIR}/lefff"
