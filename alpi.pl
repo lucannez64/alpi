@@ -560,6 +560,7 @@ Packg::register( { NAME        => 'alexina-tools',
            SVN         => "$alpagesvn/alexina/alexina-tools/trunk",
 ##           PRIVATE     => 1,
            PROJECT     => 'Alexina',
+           AUTORECONF => 1,
            #INSTALLED   => ["share/alexina-tools",]
                });
 
