@@ -16,48 +16,48 @@ our $VERSION = '3.1.0';
 # read configuration file / parse command line arguments
 my $config = AppConfig->new(
                 "verbose!"          => {DEFAULT => 1},
-			    "prefix=f"          => {DEFAULT => "$ENV{HOME}/exportbuild"},
-			    "aclocal=f"         => {DEFAULT => "aclocal-1.10"},
-			    "archive=f"         => {DEFAULT => "frmgchain"},
-			    "package|pkg=s@"    => {DEFAULT => []},
-			    "skippkg=s@"        => {DEFAULT => [qw{biomg alpino morph_it hmg MElt dyalog-sr dyalog-mst DepXML corpus_proc frmgdata}]}, # tmp forget about biomg
-			    "skipdep!"          => {DEFAULT => 0},
-			    "vardir=f"          => {DEFAULT => ''},
-			    "run!"              => {DEFAULT => 1},
-			    "linux32!"          => {DEFAULT => 0,
-						    ACTION => sub {$_[2] and warn("*** the -linux32 option is deprecated")}
-						   },
-			    "port|p=s"          => {DEFAULT => 8999},
-			    "user|u=s"          => {DEFAULT => ''},
-			    "group|g=s"         => {DEFAULT => ''},
-			    "gf|svn=s"          => {DEFAULT => 'anonymous'},
-			    "anon_mode_https!"       => {DEFAULT => 1},
-			    "ftp!"              => {DEFAULT => 0,
-						    ACTION => sub {$_[2] and warn("*** installation via ftp is currently discouraged. Please use -svn option instead\n\n")}
-						   },
-			    "force|f!"          => {DEFAULT => 0},
-			    "dependencies|dep!" => {DEFAULT => 0},
-			    "version|v!"        => {DEFAULT => 0},
-			    "project!"          => {DEFAULT => 0},
-			    "makedist!"         => {DEFAULT => 0},
-			    "info|i!"           => {DEFAULT => 0},
-			    "log=s"             => {DEFAULT => 'alpi.log'},
-			    "test!"             => {DEFAULT => 0},
+                "prefix=f"          => {DEFAULT => "$ENV{HOME}/exportbuild"},
+                "aclocal=f"         => {DEFAULT => "aclocal-1.10"},
+                "archive=f"         => {DEFAULT => "frmgchain"},
+                "package|pkg=s@"    => {DEFAULT => []},
+                "skippkg=s@"        => {DEFAULT => [qw{biomg alpino morph_it hmg MElt dyalog-sr dyalog-mst DepXML corpus_proc frmgdata}]}, # tmp forget about biomg
+                "skipdep!"          => {DEFAULT => 0},
+                "vardir=f"          => {DEFAULT => ''},
+                "run!"              => {DEFAULT => 1},
+                "linux32!"          => {DEFAULT => 0,
+                            ACTION => sub {$_[2] and warn("*** the -linux32 option is deprecated")}
+                           },
+                "port|p=s"          => {DEFAULT => 8999},
+                "user|u=s"          => {DEFAULT => ''},
+                "group|g=s"         => {DEFAULT => ''},
+                "gf|svn=s"          => {DEFAULT => 'anonymous'},
+                "anon_mode_https!"       => {DEFAULT => 1},
+                "ftp!"              => {DEFAULT => 0,
+                            ACTION => sub {$_[2] and warn("*** installation via ftp is currently discouraged. Please use -svn option instead\n\n")}
+                           },
+                "force|f!"          => {DEFAULT => 0},
+                "dependencies|dep!" => {DEFAULT => 0},
+                "version|v!"        => {DEFAULT => 0},
+                "project!"          => {DEFAULT => 0},
+                "makedist!"         => {DEFAULT => 0},
+                "info|i!"           => {DEFAULT => 0},
+                "log=s"             => {DEFAULT => 'alpi.log'},
+                "test!"             => {DEFAULT => 0},
                             "srcdir!"           => {DEFAULT => ''},
-    			    "date|d=s",
+                    "date|d=s",
                             "biotim!"           => {DEFAULT => 0},
-			    "searchdirs=f@"     => {DEFAULT => ['/usr/local','/usr']},
-			    "aclocaldirs=f@"     => {DEFAULT => []},
-			    "update!" => {DEFAULT => 1},
-			    "expat_prefix=f",
-			    "use_install_base!" => {DEFAULT => 1},
-			    "parserd!" => {DEFAULT => 0},
-			    "help|usage!" => { DEFAULT => 0,
-					       ACTION => sub {$_[2] and pod2usage({-exitval => 1,
-										   -verbose => 2,
-#										   -sections => [qw{DESCRIPTION USAGE OPTIONS}]
-										  })}
-					     }
+                "searchdirs=f@"     => {DEFAULT => ['/usr/local','/usr']},
+                "aclocaldirs=f@"     => {DEFAULT => []},
+                "update!" => {DEFAULT => 1},
+                "expat_prefix=f",
+                "use_install_base!" => {DEFAULT => 1},
+                "parserd!" => {DEFAULT => 0},
+                "help|usage!" => { DEFAULT => 0,
+                           ACTION => sub {$_[2] and pod2usage({-exitval => 1,
+                                           -verbose => 2,
+#                                           -sections => [qw{DESCRIPTION USAGE OPTIONS}]
+                                          })}
+                         }
                            );
 
 my $conffile = 'alpi.conf';
@@ -71,7 +71,7 @@ if (@ARGV && $ARGV[0] =~ m/^--config/) {
 
 if (-r $conffile) {
     $config->file("$conffile")
-	|| die "can't open or process configuration file $conffile";
+    || die "can't open or process configuration file $conffile";
 }
 
 $config->args();
@@ -108,6 +108,7 @@ my $log         = $config->log;
 my $perlversion = sprintf("%vd",$^V);
 my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie";
 my $almanach_gitlab = "gitlab.inria.fr/almanach";
+my $alpagesvn    = "scm.gforge.inria.fr/svn";
 my %LENV;
 my $setenv_script;
 my $parserd_setenv_script;
@@ -150,14 +151,14 @@ my $mgkit     = 'Metagrammar Toolkit';
 
 
 Packg::register( { NAME        => 'pkg-config',
-		   DESC        => 'For querying installed libraries',
- 		   NONLOCALDEP => 1,
-		   TYPE        => $autotools,
-		   FTP         => 'http://pkgconfig.freedesktop.org/releases/pkg-config-0.27.tar.gz',
-		   INSTALLED   => ['bin/pkg-config'],
- 		   VERSION     => ["0.15", "pkg-config", "--version"],
-		   CONFIGURE => [qw{--with-internal-glib}]
- 	       });
+           DESC        => 'For querying installed libraries',
+            NONLOCALDEP => 1,
+           TYPE        => $autotools,
+           FTP         => 'http://pkgconfig.freedesktop.org/releases/pkg-config-0.27.tar.gz',
+           INSTALLED   => ['bin/pkg-config'],
+            VERSION     => ["0.15", "pkg-config", "--version"],
+           CONFIGURE => [qw{--with-internal-glib}]
+            });
 
 # create and register ALPAGE packages:
 
@@ -165,853 +166,865 @@ Packg::register( { NAME        => 'pkg-config',
 #################################################################
 
 Packg::register( { NAME        => 'DyALog',
-		   DESC        => 'a parser compiler and logic programming environment',
-		   TYPE        => $autotools,
-		   FTP         => "http://gitlab.inria.fr/almanach/dyalog/dyalog/-/archive/master/dyalog-master.tar.gz",
-		   CONFIGURE   => ["--includedir=/usr/lib"],
-		   PROJECT     => 'dyalog',
-		   DEPEND      => { 'gc'      => 1,
-				    'pkg-config' => 1,
-				    'flex' => 1,
-				    'bison' => 1,
-				    'texinfo' => 1
-				  },
-		   VERSION     => ["1.13.0", "dyalog-config", "--version"],
-		   AUTORECONF => 1,
-		   NEEDLIBTOOL => 1,
-	       });
+           DESC        => 'a parser compiler and logic programming environment',
+           TYPE        => $autotools,
+           GIT         => "http://gitlab.inria.fr/almanach/dyalog/dyalog/-/archive/master/dyalog-master.tar.gz",
+           FTP         => "http://gforge.inria.fr/frs/download.php/26413/DyALog-1.13.0.tar.gz",
+           SVN         => "$alpagesvn/dyalog/DyALog/trunk",
+           CONFIGURE   => ["--includedir=/usr/lib"],
+           PROJECT     => 'dyalog',
+           DEPEND      => { 'gc'      => 1,
+                    'pkg-config' => 1,
+                    'flex' => 1,
+                    'bison' => 1,
+                    'texinfo' => 1
+                  },
+           VERSION     => ["1.13.0", "dyalog-config", "--version"],
+           AUTORECONF => 1,
+           NEEDLIBTOOL => 1,
+           });
 
 Packg::register( { NAME        => 'dyalog-xml',
-		   DESC        => 'A DyALog module to access LibXML',
-		   TYPE        => $autotools,
-		   FTP         => "http://gitlab.inria.fr/almanach/dyalog/dyalog-xml/-/archive/master/dyalog-xml-master.tar.gz",
-		   PROJECT     => 'dyalog',
-		   DEPEND      => { DyALog       => 1,
-				    		libxml2      => 1,
-				    		'pkg-config' => 1,
-				    	},
-		   VERSION     => ["1.1.0", "dyalog-config", "--pkg=dyalog-xml --version"],
-		   AUTORECONF => 1,
-	       });
+           DESC        => 'A DyALog module to access LibXML',
+           TYPE        => $autotools,
+           GIT         => "http://gitlab.inria.fr/almanach/dyalog/dyalog-xml/-/archive/master/dyalog-xml-master.tar.gz",
+           FTP         => "http://gforge.inria.fr/frs/download.php/26413/DyALog-1.13.0.tar.gz",
+           SVN         => "$alpagesvn/dyalog/DyALog/trunk",
+           PROJECT     => 'dyalog',
+           DEPEND      => { DyALog       => 1,
+                            libxml2      => 1,
+                            'pkg-config' => 1,
+                        },
+           VERSION     => ["1.1.0", "dyalog-config", "--pkg=dyalog-xml --version"],
+           AUTORECONF => 1,
+           });
 
 Packg::register( { NAME        => 'dyalog-sqlite',
-		   DESC        => 'A DyALog module to access SQLITE3 databases',
-		   TYPE        => $autotools,
-		   FTP         => "http://gitlab.inria.fr/almanach/dyalog/dyalog-sqlite/-/archive/master/dyalog-sqlite-master.tar.gz",
-		   PROJECT     => 'dyalog',
-		   DEPEND      => { DyALog       => 1,
-				    'sqlite'     => 1,
-				    'pkg-config' => 1,
-				},
-		   VERSION     => ["1.1.0", "dyalog-config", "--pkg=dyalog-sqlite --version"],
-		   AUTORECONF => 1,
-	       });
+           DESC        => 'A DyALog module to access SQLITE3 databases',
+           TYPE        => $autotools,
+           GIT         => "http://gitlab.inria.fr/almanach/dyalog/dyalog-sqlite/-/archive/master/dyalog-sqlite-master.tar.gz",
+           FTP         => "http://gforge.inria.fr/frs/download.php/26432/dyalog-sqlite-1.1.0.tar.gz",
+           SVN         => "$alpagesvn/dyalog/dyalog-sqlite/trunk",
+           PROJECT     => 'dyalog',
+           DEPEND      => { DyALog       => 1,
+                    'sqlite'     => 1,
+                    'pkg-config' => 1,
+                },
+           VERSION     => ["1.1.0", "dyalog-config", "--pkg=dyalog-sqlite --version"],
+           AUTORECONF => 1,
+           });
 
 
 Packg::register( { NAME        => 'dyalog-sr',
-		   DESC        => 'a transition-based parser on top of DyALog',
-		   TYPE        => $autotools,
-		   FTP         => "http://gitlab.inria.fr/almanach/dyalog/dyalog-sr/-/archive/master/dyalog-sr-master.tar.gz",
-		   PROJECT     => 'dyalog',
-		   DEPEND      => { DyALog       => 1,
-				    'pkg-config' => 1,
-				},
-		   VERSION     => ["1.0.0", "pkg-config", "--modversion dyalog-sr"],
-		   AUTORECONF => 1,
-		   NEEDLIBTOOL => 1,
-	       });
+           DESC        => 'a transition-based parser on top of DyALog',
+           TYPE        => $autotools,
+           FTP         => "http://gforge.inria.fr/frs/download.php/26432/dyalog-sqlite-1.1.0.tar.gz",
+           SVN         => "$alpagesvn/dyalog/dyalog-sr/trunk",
+           GIT         => "http://gitlab.inria.fr/almanach/dyalog/dyalog-sr/-/archive/master/dyalog-sr-master.tar.gz",
+           PROJECT     => 'dyalog',
+           DEPEND      => { DyALog       => 1,
+                    'pkg-config' => 1,
+                },
+           VERSION     => ["1.0.0", "pkg-config", "--modversion dyalog-sr"],
+           AUTORECONF => 1,
+           NEEDLIBTOOL => 1,
+           });
 
 Packg::register( { NAME        => 'dyalog-mst',
-		   DESC        => 'a maximum spanning tree (MST) parser on top of DyALog',
-		   TYPE        => $autotools,
-		   FTP         => "http://gitlab.inria.fr/almanach/dyalog/dyalog-mst/-/archive/master/dyalog-mst-master.tar.gz",
-		   PROJECT     => 'dyalog',
-		   DEPEND      => { DyALog       => 1,
-				    'pkg-config' => 1,
-				},
-		   VERSION     => ["0.0.1", "pkg-config", "--modversion dyalog-mst"],
-		   AUTORECONF => 1,
-		   NEEDLIBTOOL => 1,
-		 });
+           DESC        => 'a maximum spanning tree (MST) parser on top of DyALog',
+           TYPE        => $autotools,
+           FTP         => "http://gforge.inria.fr/frs/download.php/26432/dyalog-sqlite-1.1.0.tar.gz",
+           SVN         => "$alpagesvn/dyalog/dyalog-mst/trunk",
+           GIT         => "http://gitlab.inria.fr/almanach/dyalog/dyalog-mst/-/archive/master/dyalog-mst-master.tar.gz",
+           PROJECT     => 'dyalog',
+           DEPEND      => { DyALog       => 1,
+                    'pkg-config' => 1,
+                },
+           VERSION     => ["0.0.1", "pkg-config", "--modversion dyalog-mst"],
+           AUTORECONF => 1,
+           NEEDLIBTOOL => 1,
+         });
 
 Packg::register( { NAME        => 'corpus_proc',
-		   DESC        => 'various scripts for corpus processing',
-		   TYPE        => $autotools,
-		   FTP         => "http://gitlab.inria.fr/almanach/lingwb/corpus_proc/-/archive/master/corpus_proc-master.tar.gz",
-		   PROJECT     => $lingwb,
-		   NOAUTORECONF => 1,
-		   NOCONFIGURE => 1,
-		   NOMAKE => 1,
-		   VERSION     => [],
-		   });
+           DESC        => 'various scripts for corpus processing',
+           TYPE        => $autotools,
+           SVN         => "$alpagesvn/lingwb/corpus_proc/trunk",
+           GIT         => "http://gitlab.inria.fr/almanach/lingwb/corpus_proc/-/archive/master/corpus_proc-master.tar.gz",
+           PROJECT     => $lingwb,
+           NOAUTORECONF => 1,
+           NOCONFIGURE => 1,
+           NOMAKE => 1,
+           VERSION     => [],
+           });
 
 Packg::register( { NAME        => 'frmgdata',
-		   DESC        => 'big resources used for better performances of FRMG',
-		   TYPE        => $autotools,
-		   FTP         => "http://gitlab.inria.fr/almanach/mgkit/frmg/-/archive/master/frmg-master.tar.gz",
-		   PROJECT     => $mgkit,
-		   DEPEND      => { 'mgtools'       => 1,
-		   					'dyalog-xml'    => 1, 
-		   					'dyalog-sqlite'    => 1, 
-				},
-		   AUTORECONF => 1,
-		   });
+           DESC        => 'big resources used for better performances of FRMG',
+           TYPE        => $autotools,
+           FTP         => "http://alpage.inria.fr/~clerger/frmgdata-0.0.1.tar.gz",
+           GIT         => "http://gitlab.inria.fr/almanach/mgkit/frmg/-/archive/master/frmg-master.tar.gz",
+           PROJECT     => $mgkit,
+           DEPEND      => { 'mgtools'       => 1,
+                               'dyalog-xml'    => 1, 
+                               'dyalog-sqlite'    => 1, 
+                },
+           AUTORECONF => 1,
+           });
 
 
 # project ALPAGE Linguistic Workbench
 #################################################################
 
 Packg::register( { NAME        => 'sxpipe',
-		   DESC        => 'a pre-parsing chain for French including segmentation, spelling corrections, lexicon lookup, named entities detections...',
-		   TYPE        => $autotools,
-#		   FTP         => 'http://gforge.inria.fr/frs/download.php/26649/sxpipe-2.1.tar.gz',
-#		   FTP         => 'ftp://ftp.inria.fr/INRIA/Projects/Alpage/sxpipe-2.1.tar.gz',
-		   FTP 		   => "https://gitlab.inria.fr/almanach/alTextProcessing/sxpipe/-/archive/master/sxpipe-master.tar.gz",
-		   SVN         => "$almanach_gitlab/lingwb/sxpipe/trunk",
-		   PROJECT     => $lingwb,
-		   DEPEND      => { 'syntax'     => 1,
-				    'lefff'      => 1,
-				    'pkg-config' => 1,
-				    'DBD-SQLite' => 1,
-				    'aleda' => 1
-				  },
-		   CONFIGURE   => [ # "--with-lefffdir=$LENV{SHAREDIR}/lefff",
-				   "--with-syntaxlib=$LENV{LIBDIR}/syntax/libsx.a",
-				   "--with-syntaxlibdir=$LENV{LIBDIR}/syntax",
-				   "--with-syntaxincl=$LENV{INCLUDEDIR}/syntax",
-				   "--with-syntaxbin=$LENV{BINDIR}",
-				   "--with-syntaxsrc=$LENV{SHAREDIR}/syntax",
-#				   "--with-alexinadir=$LENV{SHAREDIR}/alexina",
-#				   "--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
-				   # "--with-aledalibdir=$LENV{LIBDIR}/aleda",
-				  ],
-		   VERSION     => ["2.1", "pkg-config", "--modversion sxpipe"],
-	       });
+           DESC        => 'a pre-parsing chain for French including segmentation, spelling corrections, lexicon lookup, named entities detections...',
+           TYPE        => $autotools,
+#           FTP         => 'http://gforge.inria.fr/frs/download.php/26649/sxpipe-2.1.tar.gz',
+           FTP         => 'ftp://ftp.inria.fr/INRIA/Projects/Alpage/sxpipe-2.1.tar.gz',
+           GIT            => "https://gitlab.inria.fr/almanach/alTextProcessing/sxpipe/-/archive/master/sxpipe-master.tar.gz",
+           SVN         => "$alpagesvn/lingwb/sxpipe/trunk",
+           PROJECT     => $lingwb,
+           DEPEND      => { 'syntax'     => 1,
+                    'lefff'      => 1,
+                    'pkg-config' => 1,
+                    'DBD-SQLite' => 1,
+                    'aleda' => 1
+                  },
+           CONFIGURE   => [ # "--with-lefffdir=$LENV{SHAREDIR}/lefff",
+                   "--with-syntaxlib=$LENV{LIBDIR}/syntax/libsx.a",
+                   "--with-syntaxlibdir=$LENV{LIBDIR}/syntax",
+                   "--with-syntaxincl=$LENV{INCLUDEDIR}/syntax",
+                   "--with-syntaxbin=$LENV{BINDIR}",
+                   "--with-syntaxsrc=$LENV{SHAREDIR}/syntax",
+#                   "--with-alexinadir=$LENV{SHAREDIR}/alexina",
+#                   "--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
+                   # "--with-aledalibdir=$LENV{LIBDIR}/aleda",
+                  ],
+           VERSION     => ["2.1", "pkg-config", "--modversion sxpipe"],
+           });
 
 Packg::register( { NAME        => 'Lingua-Features',
-		   DESC        => 'Natural languages features',
-		   TYPE        => $perl,
-		   #FTP         => "$atollftp/TAG/Lingua-Features-0.3.1.tar.gz",
-		   #SVN         => "$almanach_gitlab/lingwb/Lingua-Features/trunk",
-		   FTP			=> "https://gitlab.inria.fr/almanach/alOldies/perlmod/lingua-features/-/archive/master/lingua-features-master.tar.gz",
-		   PROJECT     => $lingwb,
-		   DEPEND      => {'XML-Generator' => 1,
-				   'Tie-IxHash'    => 1,
-				   'List-Compare'  => 1, },
-		   VERSION     => ["0.3", "Lingua::Features"],
-	       });
+           DESC        => 'Natural languages features',
+           TYPE        => $perl,
+           FTP         => "$atollftp/TAG/Lingua-Features-0.3.1.tar.gz",
+           SVN         => "$alpagesvn/lingwb/Lingua-Features/trunk",
+           GIT            => "https://gitlab.inria.fr/almanach/alOldies/perlmod/lingua-features/-/archive/master/lingua-features-master.tar.gz",
+           PROJECT     => $lingwb,
+           DEPEND      => {'XML-Generator' => 1,
+                   'Tie-IxHash'    => 1,
+                   'List-Compare'  => 1, },
+           VERSION     => ["0.3", "Lingua::Features"],
+           });
 
 Packg::register( { NAME        => 'Lingua-Matcher',
-		   DESC        => 'Data-based named entity matcher',
-		   TYPE        => $perl,
-#		   FTP         => "$atollftp/TAG/Lingua-Matcher-0.1.tar.gz",
-#		   SVN         => "$almanach_gitlab/lingwb/Lingua-Matcher/trunk",
-		   FTP			=> "https://gitlab.inria.fr/almanach/alOldies/perlmod/lingua-matcher/-/archive/master/lingua-matcher-master.tar.gz",
-		   PROJECT     => $lingwb,
-		   #CPAN        => ['Regexp::Assemble'],
-		   INSTALLED   => ["lib/perl5/site_perl/$perlversion/Lingua/Matcher.pm"],
-		   #VERSION     => ["0.1", "Lingua::Matcher"],
-	       });
+           DESC        => 'Data-based named entity matcher',
+           TYPE        => $perl,
+           FTP         => "$atollftp/TAG/Lingua-Matcher-0.1.tar.gz",
+           SVN         => "$alpagesvn/lingwb/Lingua-Matcher/trunk",
+           GIT            => "https://gitlab.inria.fr/almanach/alOldies/perlmod/lingua-matcher/-/archive/master/lingua-matcher-master.tar.gz",
+           PROJECT     => $lingwb,
+           #CPAN        => ['Regexp::Assemble'],
+           INSTALLED   => ["lib/perl5/site_perl/$perlversion/Lingua/Matcher.pm"],
+           #VERSION     => ["0.1", "Lingua::Matcher"],
+           });
 
 Packg::register( { NAME        => 'forest_utils',
-		   DESC        => 'Perl conversion scripts for Shared Derivation Forests',
-		   TYPE        => $perl,
-#		   FTP         => "http://gforge.inria.fr/frs/download.php/26423/forest_utils-0.2.tar.gz",
-		   FTP 		   => "https://gitlab.inria.fr/almanach/mgkit/forest_utils/-/archive/master/forest_utils-master.tar.gz",
-		   SVN         => "$almanach_gitlab/lingwb/forest_utils/trunk",
-		   PROJECT     => $lingwb,
-		   DEPEND      => { 'XML-Parser'       => 1,
-				    'XML-Generator'    => 1,
-				    'Data-Grove'       => 1,
-				    'Data-Dumper'      => 1
-				    },
-		   VERSION     => ["0.2", "Forest"],
-	       });
+           DESC        => 'Perl conversion scripts for Shared Derivation Forests',
+           TYPE        => $perl,
+           FTP         => "http://gforge.inria.fr/frs/download.php/26423/forest_utils-0.2.tar.gz",
+           GIT            => "https://gitlab.inria.fr/almanach/mgkit/forest_utils/-/archive/master/forest_utils-master.tar.gz",
+           SVN         => "$alpagesvn/lingwb/forest_utils/trunk",
+           PROJECT     => $lingwb,
+           DEPEND      => { 'XML-Parser'       => 1,
+                    'XML-Generator'    => 1,
+                    'Data-Grove'       => 1,
+                    'Data-Dumper'      => 1
+                    },
+           VERSION     => ["0.2", "Forest"],
+           });
 
 Packg::register( { NAME        => 'parserd',
-		   DESC        => 'A server of parsers with clients',
-		   TYPE        => $autotools,
-#		   FTP         => "http://gforge.inria.fr/frs/download.php/26422/parserd-2.3.0.tar.gz",
-#		   SVN         => "$almanach_gitlab/lingwb/parserd/trunk",
-		   FTP 		   => "https://gitlab.inria.fr/almanach/mgkit/parserd/-/archive/master/parserd-master.tar.gz",
-		   PROJECT     => $lingwb,
-		   DEPEND      => {'forest_utils'      => 1 ,
-				   'IO-Socket'         => 1,
-				   'File-Temp'         => 1,
-				   'Net-Server'        => 1,
-				   'Net-Telnet'        => 1,
-				   'IO-All'            => 1,
-				   'IO-Compress-Bzip2' => 1,
-				   'Term-Report'       => 1,
-				   'Time-HiRes'        => 1,
-				   'pkg-config'        => 1,
-				    },
-		   POSTPROCESS => { update_conf    => 1 },
-		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
-				   "--with-cgidir=$LENV{CGIDIR}",
-				   "--with-initdir=$LENV{INITDIR}",
-				   "--localstatedir=$LENV{VAR}"],
-		   VERSION     => ["2.3.0", "pkg-config", "--modversion parserd"], 
-	       });
+           DESC        => 'A server of parsers with clients',
+           TYPE        => $autotools,
+           FTP         => "http://gforge.inria.fr/frs/download.php/26422/parserd-2.3.0.tar.gz",
+           SVN         => "$alpagesvn/lingwb/parserd/trunk",
+           GIT            => "https://gitlab.inria.fr/almanach/mgkit/parserd/-/archive/master/parserd-master.tar.gz",
+           PROJECT     => $lingwb,
+           DEPEND      => {'forest_utils'      => 1 ,
+                   'IO-Socket'         => 1,
+                   'File-Temp'         => 1,
+                   'Net-Server'        => 1,
+                   'Net-Telnet'        => 1,
+                   'IO-All'            => 1,
+                   'IO-Compress-Bzip2' => 1,
+                   'Term-Report'       => 1,
+                   'Time-HiRes'        => 1,
+                   'pkg-config'        => 1,
+                    },
+           POSTPROCESS => { update_conf    => 1 },
+           CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
+                   "--with-cgidir=$LENV{CGIDIR}",
+                   "--with-initdir=$LENV{INITDIR}",
+                   "--localstatedir=$LENV{VAR}"],
+           VERSION     => ["2.3.0", "pkg-config", "--modversion parserd"], 
+           });
 
 Packg::register( { NAME        => 'MElt',
-		   DESC        => 'a tagger/lemmatizer',
-		   TYPE        => $autotools,
-#		   FTP         => 'https://gforge.inria.fr/frs/download.php/file/33721/melt-2.0b5.tar.gz',
-#		   SVN         => "$almanach_gitlab/lingwb/MElt/trunk",
-		   FTP 		   => "https://gitlab.inria.fr/almanach/alTextProcessing/melt/-/archive/master/melt-master.tar.gz",
-		   PROJECT     => $lingwb,
-		   DEPEND      => { # 'syntax'     => 1,
-				    # 'lefff'      => 1,
-				    # 'pkg-config' => 1,
-				    'DBD-SQLite' => 1,
-				  },
-		   CONFIGURE   => [ # "--with-lefffdir=$LENV{SHAREDIR}/lefff",
-				   #"--with-syntaxlib=$LENV{LIBDIR}/syntax/libsx.a",
-				   #"--with-syntaxlibdir=$LENV{LIBDIR}/syntax",
-				   #"--with-syntaxincl=$LENV{INCLUDEDIR}/syntax",
-				   #"--with-syntaxbin=$LENV{BINDIR}",
-				   #"--with-syntaxsrc=$LENV{SHAREDIR}/syntax",
-				   #"--with-alexinadir=$LENV{SHAREDIR}/alexina",
-				   # "--with-aledalibdir=$LENV{LIBDIR}/aleda",
-				  ],
-		   VERSION     => ["2.0b5"],
-	       });
+           DESC        => 'a tagger/lemmatizer',
+           TYPE        => $autotools,
+           FTP         => 'https://gforge.inria.fr/frs/download.php/file/33721/melt-2.0b5.tar.gz',
+           SVN         => "$alpagesvn/lingwb/MElt/trunk",
+           GIT            => "https://gitlab.inria.fr/almanach/alTextProcessing/melt/-/archive/master/melt-master.tar.gz",
+           PROJECT     => $lingwb,
+           DEPEND      => { # 'syntax'     => 1,
+                    # 'lefff'      => 1,
+                    # 'pkg-config' => 1,
+                    'DBD-SQLite' => 1,
+                  },
+           CONFIGURE   => [ # "--with-lefffdir=$LENV{SHAREDIR}/lefff",
+                   #"--with-syntaxlib=$LENV{LIBDIR}/syntax/libsx.a",
+                   #"--with-syntaxlibdir=$LENV{LIBDIR}/syntax",
+                   #"--with-syntaxincl=$LENV{INCLUDEDIR}/syntax",
+                   #"--with-syntaxbin=$LENV{BINDIR}",
+                   #"--with-syntaxsrc=$LENV{SHAREDIR}/syntax",
+                   #"--with-alexinadir=$LENV{SHAREDIR}/alexina",
+                   # "--with-aledalibdir=$LENV{LIBDIR}/aleda",
+                  ],
+           VERSION     => ["2.0b5"],
+           });
 
 
 # project Metagrammar Toolkit
 #################################################################
 
 Packg::register( { NAME        => 'mgcomp',
-		   DESC        => 'A Meta-Grammar compiler written in DyALog',
-		   TYPE        => $autotools,
-#		   FTP         => "http://gforge.inria.fr/frs/download.php/26420/mgcomp-1.5.0.tar.gz",
-#		   SVN         => "$almanach_gitlab/mgkit/mgcomp/trunk",
-		   FTP 		   => "https://gitlab.inria.fr/almanach/mgkit/mgcomp/-/archive/master/mgcomp-master.tar.gz",
-		   PROJECT     => $mgkit,
-		   DEPEND      => { DyALog       => 1,
-				    'pkg-config' => 1,},
-		   VERSION     => ["1.5.0", "pkg-config", "--modversion mgcomp"],
-	       });
+           DESC        => 'A Meta-Grammar compiler written in DyALog',
+           TYPE        => $autotools,
+           FTP         => "http://gforge.inria.fr/frs/download.php/26420/mgcomp-1.5.0.tar.gz",
+           SVN         => "$alpagesvn/mgkit/mgcomp/trunk",
+           GIT            => "https://gitlab.inria.fr/almanach/mgkit/mgcomp/-/archive/master/mgcomp-master.tar.gz",
+           PROJECT     => $mgkit,
+           DEPEND      => { DyALog       => 1,
+                    'pkg-config' => 1,},
+           VERSION     => ["1.5.0", "pkg-config", "--modversion mgcomp"],
+           });
 
 Packg::register( { NAME        => 'mgtools',
-		   DESC        => 'An enviromnent to edit and view Meta-Grammars',
-		   TYPE        => $autotools,
-		   FTP         => "https://gitlab.inria.fr/almanach/mgkit/mgtools/-/archive/master/mgtools-master.tar.gz",
-		   #SVN         => "$almanach_gitlab/mgkit/mgtools/trunk",
-		   PROJECT     => $mgkit,
-		   DEPEND      => { libxml2      => 1 ,
-				    'XML-LibXML' => 1,
-				    'Event'      => 1,
-				    'pkg-config' => 1,
-				    flex => 1,
-				    bison => 1
-				  },
-		   AUTORECONF => 1,
-		   VERSION     => ["2.2.2", "pkg-config", "--modversion mgtools"],
-	       });
+           DESC        => 'An enviromnent to edit and view Meta-Grammars',
+           TYPE        => $autotools,
+           GIT         => "https://gitlab.inria.fr/almanach/mgkit/mgtools/-/archive/master/mgtools-master.tar.gz",
+           SVN         => "$alpagesvn/mgkit/mgtools/trunk",
+           PROJECT     => $mgkit,
+           DEPEND      => { libxml2      => 1 ,
+                    'XML-LibXML' => 1,
+                    'Event'      => 1,
+                    'pkg-config' => 1,
+                    flex => 1,
+                    bison => 1
+                  },
+           AUTORECONF => 1,
+           VERSION     => ["2.2.2", "pkg-config", "--modversion mgtools"],
+           });
 
 Packg::register( { NAME        => 'frmg',
-		   DESC        => 'A French Meta Grammar',
-		   TYPE        => $autotools,
-#		   FTP         => "http://gforge.inria.fr/frs/download.php/26655/frmg-2.0.1.tar.gz",
-#		   SVN         => "$almanach_gitlab/mgkit/frmg/trunk",
-		   FTP         => "https://gitlab.inria.fr/almanach/mgkit/frmg/-/archive/master/frmg-master.tar.gz",
-		   PROJECT     => $mgkit,
-		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
-				   "--sysconfdir=$LENV{ETC}"],
- 		   DEPEND      => { DyALog             => 1,
-				    'dyalog-xml'       => 1,
-				    'dyalog-sqlite'    => 1,
-#				    mgcomp             => 1,
-#				    mgtools            => 1,
-				    'lefff-frmg'       => 1,
-				    'tag_utils'        => 1,
-				    'parserd'          => 1,
-				    'libxslt'          => 1,
-				    'Lingua-Features'  => 1,
-				    'Data-Compare'     => 1,
-				    'Parse-Eyapp'      => 1,
-				    'pkg-config'       => 1,
-				    'IPC-Run'          => 1,
-				    'Text-Unaccent-PurePerl' => 1
-				   },
-		   SVNDEPEND => {
-				 mgcomp => 1,
-				 mgtools => 1,
-				},
-		   VERSION     => ["2.0.0", "pkg-config", "--modversion frmg"],
-	       });
+           DESC        => 'A French Meta Grammar',
+           TYPE        => $autotools,
+           FTP         => "http://gforge.inria.fr/frs/download.php/26655/frmg-2.0.1.tar.gz",
+           SVN         => "$alpagesvn/mgkit/frmg/trunk",
+           GIT         => "https://gitlab.inria.fr/almanach/mgkit/frmg/-/archive/master/frmg-master.tar.gz",
+           PROJECT     => $mgkit,
+           CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
+                   "--sysconfdir=$LENV{ETC}"],
+            DEPEND      => { DyALog             => 1,
+                    'dyalog-xml'       => 1,
+                    'dyalog-sqlite'    => 1,
+#                    mgcomp             => 1,
+#                    mgtools            => 1,
+                    'lefff-frmg'       => 1,
+                    'tag_utils'        => 1,
+                    'parserd'          => 1,
+                    'libxslt'          => 1,
+                    'Lingua-Features'  => 1,
+                    'Data-Compare'     => 1,
+                    'Parse-Eyapp'      => 1,
+                    'pkg-config'       => 1,
+                    'IPC-Run'          => 1,
+                    'Text-Unaccent-PurePerl' => 1
+                   },
+           SVNDEPEND => {
+                 mgcomp => 1,
+                 mgtools => 1,
+                },
+           VERSION     => ["2.0.0", "pkg-config", "--modversion frmg"],
+           });
 
 
 Packg::register( { NAME        => 'biomg',
-		   DESC        => 'A French Meta Grammar for botanical descriptions',
-		   TYPE        => $autotools,
-#		   FTP         => "http://alpage.inria.fr/~cabrera/download/biomg-0.0.1.tar.gz",
-#		   SVN         => "$almanach_gitlab/mgkit/biomg/trunk",
-		   FTP         => "https://gitlab.inria.fr/almanach/mgkit/biomg/-/archive/master/biomg-master.tar.gz",
-		   PROJECT     => $mgkit,
-		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
-				   "--sysconfdir=$LENV{ETC}"],
- 		   DEPEND      => { DyALog            => 1,
-				    'dyalog-xml'      => 1,
-				    'dyalog-sqlite'   => 1,
-				    mgcomp            => 1,
-				    mgtools           => 1,
-				    'lefff-frmg'      => 1,
-				    'tag_utils'       => 1,
-				    'parserd'         => 1,
-				    'libxslt'         => 1,
-				    'Lingua-Features' => 1,
-				    'Lingua-Matcher'  => 1,
-				    'Data-Compare'    => 1,
-				    'pkg-config'      => 1,
-				   },
-		   VERSION     => ["0.0.1", "pkg-config", "--modversion biomg"],
-	       });
+           DESC        => 'A French Meta Grammar for botanical descriptions',
+           TYPE        => $autotools,
+           FTP         => "http://alpage.inria.fr/~cabrera/download/biomg-0.0.1.tar.gz",
+           SVN         => "$alpagesvn/mgkit/biomg/trunk",
+           GIT         => "https://gitlab.inria.fr/almanach/mgkit/biomg/-/archive/master/biomg-master.tar.gz",
+           PROJECT     => $mgkit,
+           CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
+                   "--sysconfdir=$LENV{ETC}"],
+           DEPEND      => { DyALog            => 1,
+                    'dyalog-xml'      => 1,
+                    'dyalog-sqlite'   => 1,
+                    mgcomp            => 1,
+                    mgtools           => 1,
+                    'lefff-frmg'      => 1,
+                    'tag_utils'       => 1,
+                    'parserd'         => 1,
+                    'libxslt'         => 1,
+                    'Lingua-Features' => 1,
+                    'Lingua-Matcher'  => 1,
+                    'Data-Compare'    => 1,
+                    'pkg-config'      => 1,
+                   },
+           VERSION     => ["0.0.1", "pkg-config", "--modversion biomg"],
+           });
 
 
 Packg::register( { NAME        => 'hmg',
-		   DESC        => 'A Greek Meta Grammar',
-		   TYPE        => $autotools,
-#		   FTP         => "http://gforge.inria.fr/frs/download.php/26655/frmg-2.0.1.tar.gz",
-#		   SVN         => "$almanach_gitlab/mgkit/hmg/trunk",
-		   FTP         => "https://gitlab.inria.fr/almanach/mgkit/hmg/-/archive/master/hmg-master.tar.gz",
-		   PROJECT     => $mgkit,
-		   CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
-				   "--sysconfdir=$LENV{ETC}"],
- 		   DEPEND      => { DyALog             => 1,
-				    'dyalog-xml'       => 1,
-				    'dyalog-sqlite'    => 1,
-#				    mgcomp             => 1,
-#				    mgtools            => 1,
-#				    'lefff-frmg'       => 1,
-				    'tag_utils'        => 1,
-				    'parserd'          => 1,
-				    'libxslt'          => 1,
-				    'Lingua-Features'  => 1,
-				    'Data-Compare'     => 1,
-				    'Parse-Eyapp'      => 1,
-				    'pkg-config'       => 1,
-				    'IPC-Run'          => 1
-				   },
-		   SVNDEPEND => {
-				 mgcomp => 1,
-				 mgtools => 1,
-				},
-		   VERSION     => ["0.0.1", "pkg-config", "--modversion hmg"],
-	       });
+           DESC        => 'A Greek Meta Grammar',
+           TYPE        => $autotools,
+           FTP         => "http://gforge.inria.fr/frs/download.php/26655/frmg-2.0.1.tar.gz",
+           SVN         => "$alpagesvn/mgkit/hmg/trunk",
+           GIT         => "https://gitlab.inria.fr/almanach/mgkit/hmg/-/archive/master/hmg-master.tar.gz",
+           PROJECT     => $mgkit,
+           CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
+                   "--sysconfdir=$LENV{ETC}"],
+            DEPEND      => { DyALog             => 1,
+                    'dyalog-xml'       => 1,
+                    'dyalog-sqlite'    => 1,
+#                    mgcomp             => 1,
+#                    mgtools            => 1,
+#                    'lefff-frmg'       => 1,
+                    'tag_utils'        => 1,
+                    'parserd'          => 1,
+                    'libxslt'          => 1,
+                    'Lingua-Features'  => 1,
+                    'Data-Compare'     => 1,
+                    'Parse-Eyapp'      => 1,
+                    'pkg-config'       => 1,
+                    'IPC-Run'          => 1
+                   },
+           SVNDEPEND => {
+                 mgcomp => 1,
+                 mgtools => 1,
+                },
+           VERSION     => ["0.0.1", "pkg-config", "--modversion hmg"],
+           });
 
 
 Packg::register( { NAME        => 'tag_utils',
-		   DESC        => 'Perl conversion scripts for Tree Adjoining Grammars',
-		   TYPE        => $perl,
-#		   FTP         => "http://gforge.inria.fr/frs/download.php/26433/tag_utils-1.13.tar.gz",
-#		   SVN         => "$almanach_gitlab/mgkit/tag_utils/trunk",
-		   FTP         => "https://gitlab.inria.fr/almanach/mgkit/tag-utils/-/archive/master/tag-utils-master.tar.gz",
-		   PROJECT     => $mgkit,
-		   DEPEND        => { 
-				    'XML-Parser'     => 1,
-				    'DBI'            => 1, 
-				    'XML-Generator'  => 1,
-				    'Parse-Yapp'     => 1,
-				    'Data-Grove'     => 1,
-				     AppConfig => 1
-				    },
-		   VERSION     => ['1.13', 'TAG'],
-		   });
+           DESC        => 'Perl conversion scripts for Tree Adjoining Grammars',
+           TYPE        => $perl,
+           FTP         => "http://gforge.inria.fr/frs/download.php/26433/tag_utils-1.13.tar.gz",
+           SVN         => "$alpagesvn/mgkit/tag_utils/trunk",
+           GIT         => "https://gitlab.inria.fr/almanach/mgkit/tag-utils/-/archive/master/tag-utils-master.tar.gz",
+           PROJECT     => $mgkit,
+           DEPEND        => { 
+                    'XML-Parser'     => 1,
+                    'DBI'            => 1, 
+                    'XML-Generator'  => 1,
+                    'Parse-Yapp'     => 1,
+                    'Data-Grove'     => 1,
+                     AppConfig => 1
+                    },
+           VERSION     => ['1.13', 'TAG'],
+           });
 
 Packg::register( { NAME        => 'DepXML',
-		   DESC        => 'Perl module implementing DPath query language over DepXML structures',
-		   TYPE        => $perl,
-#		   SVN         => "$almanach_gitlab/lingwb/corpus_proc/trunk/DepXML",
-		   FTP         => "https://gitlab.inria.fr/almanach/alCorpusManagement/corpus_proc/-/archive/master/corpus_proc-master.tar.gz",
-		   PROJECT     => $mgkit,
-		   DEPEND        => { 
-				    'XML-Twig'     => 1,
-				    'Devel-Declare'   => 1, 
-				    'B-Hooks-EndOfScope'  => 1,
-				    'Scalar-Util'     => 1,
-				    },
-		   VERSION     => [],
-		   });
+           DESC        => 'Perl module implementing DPath query language over DepXML structures',
+           TYPE        => $perl,
+           SVN         => "$alpagesvn/lingwb/corpus_proc/trunk/DepXML",
+           GIT         => "https://gitlab.inria.fr/almanach/alCorpusManagement/corpus_proc/-/archive/master/corpus_proc-master.tar.gz",
+           PROJECT     => $mgkit,
+           DEPEND        => { 
+                    'XML-Twig'     => 1,
+                    'Devel-Declare'   => 1, 
+                    'B-Hooks-EndOfScope'  => 1,
+                    'Scalar-Util'     => 1,
+                    },
+           VERSION     => [],
+           });
 
 
 # project Alexina
 #################################################################
 
 Packg::register( { NAME        => 'alexina-tools',
-		   TYPE        => $autotools,
-#		   FTP         => "http://gforge.inria.fr/frs/download.php/26425/alexina-tools-1.3.2.tar.gz",
-		   FTP         => "https://gitlab.inria.fr/almanach/alexina/alexina-tools/-/archive/master/alexina-tools-master.tar.gz",
-		   SVN         => "$almanach_gitlab/alexina/alexina-tools/trunk",
-##		   PRIVATE     => 1,
-		   PROJECT     => 'Alexina',
-		   #INSTALLED   => ["share/alexina-tools",]
-	           });
+           TYPE        => $autotools,
+           FTP         => "http://gforge.inria.fr/frs/download.php/26425/alexina-tools-1.3.2.tar.gz",
+           GIT         => "https://gitlab.inria.fr/almanach/alexina/alexina-tools/-/archive/master/alexina-tools-master.tar.gz",
+           SVN         => "$alpagesvn/alexina/alexina-tools/trunk",
+##           PRIVATE     => 1,
+           PROJECT     => 'Alexina',
+           #INSTALLED   => ["share/alexina-tools",]
+               });
 
 Packg::register( { NAME        => 'lefff',
-		   DESC        => 'A French Morphological and Syntactic Lexicon',
-		   TYPE        => $autotools,		   		   
-#		   FTP         => "http://gforge.inria.fr/frs/download.php/26426/lefff-3.0.2.tar.gz",
-		   FTP         => "https://gitlab.inria.fr/almanach/alexina/lefff/-/archive/master/lefff-master.tar.gz",
-		   SVN         => "$almanach_gitlab/alexina/lefff/trunk",
-##		   PRIVATE     => 1,
-		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
-				   "--enable-rawscripts"],
-		   PROJECT     => 'Alexina',
-		   DEPEND      => { 'alexina-tools' => 1,
-				    },
-	           });
+           DESC        => 'A French Morphological and Syntactic Lexicon',
+           TYPE        => $autotools,                      
+           FTP         => "http://gforge.inria.fr/frs/download.php/26426/lefff-3.0.2.tar.gz",
+           GIT         => "https://gitlab.inria.fr/almanach/alexina/lefff/-/archive/master/lefff-master.tar.gz",
+           SVN         => "$alpagesvn/alexina/lefff/trunk",
+##           PRIVATE     => 1,
+           CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
+                   "--enable-rawscripts"],
+           PROJECT     => 'Alexina',
+           DEPEND      => { 'alexina-tools' => 1,
+                    },
+               });
 
 Packg::register( { NAME        => 'lefff-frmg',
-		   DESC        => 'Adaptation of Lefff for FRMG',
-		   TYPE        =>  $autotools,
-#		   FTP         => "http://gforge.inria.fr/frs/download.php/26424/lefff-frmg-0.4.tar.gz",
-		   FTP         => "https://gitlab.inria.fr/almanach/alexina/lefff-frmg/-/archive/master/lefff-frmg-master.tar.gz",
-		   SVN         => "$almanach_gitlab/alexina/lefff-frmg/trunk",
-##		   PRIVATE     => 1,
-		   CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff"],
-		   PROJECT     => 'Alexina',
-		   DEPEND      => { lefff        => 1,
-				    'pkg-config' => 1,
-				  },
-		   VERSION     => ["0.4", "pkg-config", "--modversion lefff-frmg"],
-	           });
+           DESC        => 'Adaptation of Lefff for FRMG',
+           TYPE        =>  $autotools,
+           FTP         => "http://gforge.inria.fr/frs/download.php/26424/lefff-frmg-0.4.tar.gz",
+           GIT         => "https://gitlab.inria.fr/almanach/alexina/lefff-frmg/-/archive/master/lefff-frmg-master.tar.gz",
+           SVN         => "$alpagesvn/alexina/lefff-frmg/trunk",
+##           PRIVATE     => 1,
+           CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff"],
+           PROJECT     => 'Alexina',
+           DEPEND      => { lefff        => 1,
+                    'pkg-config' => 1,
+                  },
+           VERSION     => ["0.4", "pkg-config", "--modversion lefff-frmg"],
+               });
 
 
 Packg::register( { NAME        => 'alpino',
-		   DESC        => 'A Dutch Morphological and Syntactic Lexicon',
-		   TYPE        => $autotools,     
-		   FTP         => "https://gitlab.inria.fr/almanach/alexina/alpino/-/archive/master/alpino-master.tar.gz",
-		   SVN         => "$almanach_gitlab/alexina/alpino/trunk",
-		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
-				   "--enable-rawscripts"],
-		   PROJECT     => 'Alexina',
-		   DEPEND      => { 'alexina-tools' => 1,
-				  },
-		 });
+           DESC        => 'A Dutch Morphological and Syntactic Lexicon',
+           TYPE        => $autotools,     
+           GIT         => "https://gitlab.inria.fr/almanach/alexina/alpino/-/archive/master/alpino-master.tar.gz",
+           SVN         => "$alpagesvn/alexina/alpino/trunk",
+           CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
+                   "--enable-rawscripts"],
+           PROJECT     => 'Alexina',
+           DEPEND      => { 'alexina-tools' => 1,
+                  },
+         });
 
 Packg::register( { NAME        => 'morph_it',
-		   DESC        => 'An Italian  Morphological and Syntactic Lexicon',
-		   TYPE        => $autotools,     
-		   FTP         => "https://gitlab.inria.fr/almanach/alexina/morph_it/-/archive/master/morph_it-master.tar.gz",
-		   SVN         => "$almanach_gitlab/alexina/morph_it/trunk",
-		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
-				   "--enable-rawscripts"],
-		   PROJECT     => 'Alexina',
-		   DEPEND      => { 'alexina-tools' => 1,
-				  },
-		 });
+           DESC        => 'An Italian  Morphological and Syntactic Lexicon',
+           TYPE        => $autotools,     
+           GIT         => "https://gitlab.inria.fr/almanach/alexina/morph_it/-/archive/master/morph_it-master.tar.gz",
+           SVN         => "$alpagesvn/alexina/morph_it/trunk",
+           CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
+                   "--enable-rawscripts"],
+           PROJECT     => 'Alexina',
+           DEPEND      => { 'alexina-tools' => 1,
+                  },
+         });
 
 
 Packg::register( { NAME        => 'aleda',
-		   DESC        => 'named entity database for sxpipe',
-		   TYPE        => $autotools,
-##		   FTP         => 'ftp://ftp.inria.fr/INRIA/Projects/Alpage/sxpipe-2.1.tar.gz',
-		   FTP         => "https://gitlab.inria.fr/almanach/alexina/aleda/-/archive/master/aleda-master.tar.gz",
-		   SVN         => "$almanach_gitlab/alexina/aleda/trunk",
-		   PROJECT     => 'Alexina',
-		   DEPEND      => { 'alexina-tools' => 1, lefff => 1 },
-		   CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
-				   "--with-alexinadir=$LENV{SHAREDIR}/alexina",
-#				   "--with-lefffdir=$LENV{SHAREDIR}/lefff"
-				  ],
-##		   VERSION     => ["2.1", "pkg-config", "--modversion sxpipe"],
-		 });
+           DESC        => 'named entity database for sxpipe',
+           TYPE        => $autotools,
+           FTP         => 'ftp://ftp.inria.fr/INRIA/Projects/Alpage/sxpipe-2.1.tar.gz',
+           GIT         => "https://gitlab.inria.fr/almanach/alexina/aleda/-/archive/master/aleda-master.tar.gz",
+           SVN         => "$alpagesvn/alexina/aleda/trunk",
+           PROJECT     => 'Alexina',
+           DEPEND      => { 'alexina-tools' => 1, lefff => 1 },
+           CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
+                   "--with-alexinadir=$LENV{SHAREDIR}/alexina",
+#                   "--with-lefffdir=$LENV{SHAREDIR}/lefff"
+                  ],
+##           VERSION     => ["2.1", "pkg-config", "--modversion sxpipe"],
+         });
 
 
 # SYNTAX
 #################################################################
 
 Packg::register( { NAME        => 'syntax',
-		   DESC        => "To compile tools that rely on SYNTAX",
- 		   TYPE        => $autotools,
-		   FTP         => "http://gforge.inria.fr/frs/download.php/25190/syntax-6.0b7.tar.gz",
-		   #tSVN         => "$almanach_gitlab/syntax/trunk",
-		   PROJECT     => 'syntax',
- 	       });
+           DESC        => "To compile tools that rely on SYNTAX",
+           TYPE        => $autotools,
+           FTP         => "http://gforge.inria.fr/frs/download.php/25190/syntax-6.0b7.tar.gz",
+           #tSVN         => "$alpagesvn/syntax/trunk",
+           PROJECT     => 'syntax',
+            });
 
 
 # non local dependencies
 #################################################################
 
 Packg::register( { NAME => 'texinfo',
-		   DESC => "documentation builder",
-		   TYPE => $autotools,
-		   NONLOCALDEP => 1,
-		   FTP => "http://ftp.gnu.org/gnu/texinfo/texinfo-6.3.tar.gz",
-		   VERSION => ["4.0","makeinfo","--version"]
-		 }
-	       );
+           DESC => "documentation builder",
+           TYPE => $autotools,
+           NONLOCALDEP => 1,
+           FTP => "http://ftp.gnu.org/gnu/texinfo/texinfo-6.3.tar.gz",
+           VERSION => ["4.0","makeinfo","--version"]
+         }
+           );
 
 Packg::register( { NAME        => 'flex',
-		   DESC        => "lexical analyzer",
-		   TYPE        => $autotools,
-		   NONLOCALDEP => 1,
-		   FTP         => "https://github.com/westes/flex/releases/download/v2.6.4/flex-2.6.4.tar.gz",
-		   VERSION     => ["2.5.4","flex","--version"],
-	       });
+           DESC        => "lexical analyzer",
+           TYPE        => $autotools,
+           NONLOCALDEP => 1,
+           FTP         => "https://github.com/westes/flex/releases/download/v2.6.4/flex-2.6.4.tar.gz",
+           VERSION     => ["2.5.4","flex","--version"],
+           });
 
 Packg::register( { NAME        => 'bison',
-		   DESC        => "lexical analyzer",
-		   TYPE        => $autotools,
-		   NONLOCALDEP => 1,
-		   FTP         => "http://ftp.gnu.org/gnu/bison/bison-3.0.4.tar.gz",
-		   VERSION     => ["2.3","bison","--version"],
-	       });
+           DESC        => "lexical analyzer",
+           TYPE        => $autotools,
+           NONLOCALDEP => 1,
+           FTP         => "http://ftp.gnu.org/gnu/bison/bison-3.0.4.tar.gz",
+           VERSION     => ["2.3","bison","--version"],
+           });
 
 Packg::register( { NAME        => 'gc',
-		   DESC        => "Boehm\'s Garbage Collector",
-		   TYPE        => $autotools,
-		   NONLOCALDEP => 1,
-		   FTP         => "http://www.hboehm.info/gc/gc_source/gc-7.2f.tar.gz",
-		   INSTALLED   => ["include/gc/gc.h",
-				   "lib/libgc.la",],
-		   CONFIGURE => ["--disable-threads","--enable-large-config"] ## some pb when no threads
+           DESC        => "Boehm\'s Garbage Collector",
+           TYPE        => $autotools,
+           NONLOCALDEP => 1,
+           FTP         => "http://www.hboehm.info/gc/gc_source/gc-7.2f.tar.gz",
+           INSTALLED   => ["include/gc/gc.h",
+                   "lib/libgc.la",],
+           CONFIGURE => ["--disable-threads","--enable-large-config"] ## some pb when no threads
 
-	       });
+           });
 
 Packg::register( { NAME        => 'sqlite',
-		   DESC        => 'C library that implements an SQL database engine',
-		   NONLOCALDEP => 1,
-		   TYPE        => $autotools,
-		   FTP => 'https://sqlite.org/2013/sqlite-autoconf-3080002.tar.gz',
-##		   CONFIGURE   => ['--disable-tcl'],
- 		   INSTALLED   => ["include/sqlite3.h",
-				   "lib/libsqlite3.la",],
-		   #VERSION     => ["3.3.4", "sqlite3", "-version"],
-		   PKGCHECK => [sqlite3 => "3.0.0"]
-	       });
+           DESC        => 'C library that implements an SQL database engine',
+           NONLOCALDEP => 1,
+           TYPE        => $autotools,
+           FTP => 'https://sqlite.org/2013/sqlite-autoconf-3080002.tar.gz',
+##           CONFIGURE   => ['--disable-tcl'],
+            INSTALLED   => ["include/sqlite3.h",
+                   "lib/libsqlite3.la",],
+           #VERSION     => ["3.3.4", "sqlite3", "-version"],
+           PKGCHECK => [sqlite3 => "3.0.0"]
+           });
 
 Packg::register( { NAME        => 'libxml2',
-		   DESC        => 'XML C parser and toolkit',
-		   NONLOCALDEP => 1,
-		   TYPE        => $autotools,
-		   FTP         => 'ftp://xmlsoft.org/libxml2/libxml2-2.9.2.tar.gz',
-		   INSTALLED   => ["include/libxml2/libxml/xmlversion.h",
-#				   "lib/libxml2.la",
-				   "share/aclocal/libxml.m4"
-				  ],
-		   CONFIGURE => ['--without-python'],
-		   VERSION     => ["2.6.23", "xml2-config", "--version"],
-	       });
+           DESC        => 'XML C parser and toolkit',
+           NONLOCALDEP => 1,
+           TYPE        => $autotools,
+           FTP         => 'ftp://xmlsoft.org/libxml2/libxml2-2.9.2.tar.gz',
+           INSTALLED   => ["include/libxml2/libxml/xmlversion.h",
+#                   "lib/libxml2.la",
+                   "share/aclocal/libxml.m4"
+                  ],
+           CONFIGURE => ['--without-python'],
+           VERSION     => ["2.6.23", "xml2-config", "--version"],
+           });
 
 Packg::register( { NAME        => 'libxslt',
-		   DESC        => 'XSLT C library',
-		   NONLOCALDEP => 1,
-		   TYPE        => $autotools,
-		   FTP         => 'ftp://xmlsoft.org/libxslt/libxslt-1.1.28.tar.gz',
-		   CONFIGURE => ['--without-python'],
-		   INSTALLED   => ["include/libexslt/exslt.h"],
-		   VERSION     => ["1.1.9", "xslt-config", "--version"],
-	       });
+           DESC        => 'XSLT C library',
+           NONLOCALDEP => 1,
+           TYPE        => $autotools,
+           FTP         => 'ftp://xmlsoft.org/libxslt/libxslt-1.1.28.tar.gz',
+           CONFIGURE => ['--without-python'],
+           INSTALLED   => ["include/libexslt/exslt.h"],
+           VERSION     => ["1.1.9", "xslt-config", "--version"],
+           });
 
 Packg::register( { NAME        => 'graphviz',
-		   DESC        => 'Graph Visualization',
-		   NONLOCALDEP => 1,
-		   TYPE        => $autotools,
-		   FTP => 'https://graphviz.gitlab.io/pub/graphviz/stable/SOURCES/graphviz.tar.gz',
-		   CONFIGURE => ['--without-freetype2',
-				 '--disable-swig',
-				 '--disable-sharp',
-				 '--disable-guile',
-				 '--disable-io',
-				 '--disable-java',
-				 '--disable-lua',
-				 '--disable-ocaml',
-				 '--disable-php',
-				 '--disable-python',
-				 '--disable-ruby',
-				 '--disable-tcl',
-				 '--with-expat=no'
-				],
-		   INSTALLED   => ["bin/dot"],
-		   #VERSION     => ['2.8', 'dot', '-V'],
-	       });
+           DESC        => 'Graph Visualization',
+           NONLOCALDEP => 1,
+           TYPE        => $autotools,
+           FTP => 'https://graphviz.gitlab.io/pub/graphviz/stable/SOURCES/graphviz.tar.gz',
+           CONFIGURE => ['--without-freetype2',
+                 '--disable-swig',
+                 '--disable-sharp',
+                 '--disable-guile',
+                 '--disable-io',
+                 '--disable-java',
+                 '--disable-lua',
+                 '--disable-ocaml',
+                 '--disable-php',
+                 '--disable-python',
+                 '--disable-ruby',
+                 '--disable-tcl',
+                 '--with-expat=no'
+                ],
+           INSTALLED   => ["bin/dot"],
+           #VERSION     => ['2.8', 'dot', '-V'],
+           });
 
 # To be activated (maybe)
 # Packg::register({NAME => 'texinfo',
-# 		 DESC => 'Texinfo - The GNU Documentation System',
-# 		 NONLOCALDEP => 1,
-# 		 TYPE => $autotools,
-# 		 FTP => 'http://ftp.gnu.org/gnu/texinfo/texinfo-4.11.tar.gz',
-# 		 INSTALLED => ["bin/makeinfo"]
-# 		}
-# 	       );
+#          DESC => 'Texinfo - The GNU Documentation System',
+#          NONLOCALDEP => 1,
+#          TYPE => $autotools,
+#          FTP => 'http://ftp.gnu.org/gnu/texinfo/texinfo-4.11.tar.gz',
+#          INSTALLED => ["bin/makeinfo"]
+#         }
+#            );
 
 # PERL dependencies
 #################################################################
 
 Packg::register( { NAME        => 'Data-Compare',
-		   DESC        => 'compare perl data structures',
-		   NONLOCALDEP => 1,
-		   TYPE        => $perl,
-		   DEPEND      => { 'File-Find-Rule' => 1 },
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCANTRELL/Data-Compare-1.25.tar.gz',
-		   VERSION     => ["0.13", "Data::Compare"],
-	       });
+           DESC        => 'compare perl data structures',
+           NONLOCALDEP => 1,
+           TYPE        => $perl,
+           DEPEND      => { 'File-Find-Rule' => 1 },
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/D/DC/DCANTRELL/Data-Compare-1.25.tar.gz',
+           VERSION     => ["0.13", "Data::Compare"],
+           });
 
 Packg::register( { NAME        => 'File-Find-Rule',
-		   DESC        => 'compare perl data structures',
-		   NONLOCALDEP => 1,
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/R/RC/RCLAMP/File-Find-Rule-0.32.tar.gz',
-		   VERSION     => ["0.30", "File::Find::Rule"],
-	       });
+           DESC        => 'compare perl data structures',
+           NONLOCALDEP => 1,
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/R/RC/RCLAMP/File-Find-Rule-0.32.tar.gz',
+           VERSION     => ["0.30", "File::Find::Rule"],
+           });
 
 Packg::register( { NAME        => 'DBI',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TI/TIMB/DBI-1.640.tar.gz',
-		   VERSION     => ["1.615", "DBI"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TI/TIMB/DBI-1.640.tar.gz',
+           VERSION     => ["1.615", "DBI"],
+           });
 
 Packg::register( { NAME      => 'DBD-SQLite',
-		     DESC      => 'driver DBD for SQLite',
-		     NONLOCALDEP => 1,
-		     TYPE      => $perl,
-		     FTP       => 'http://search.cpan.org/CPAN/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.54.tar.gz',
-		     VERSION   => ['1.31',"DBD::SQLite"],
-		     DEPEND => { 'sqlite' => 1 }
-		   }
-		 );
+             DESC      => 'driver DBD for SQLite',
+             NONLOCALDEP => 1,
+             TYPE      => $perl,
+             FTP       => 'http://search.cpan.org/CPAN/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.54.tar.gz',
+             VERSION   => ['1.31',"DBD::SQLite"],
+             DEPEND => { 'sqlite' => 1 }
+           }
+         );
 
 Packg::register( { NAME        => 'Data-Dumper',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/S/SM/SMUELLER/Data-Dumper-2.161.tar.gz',
-		   VERSION     => ["2.121", "Data::Dumper"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/S/SM/SMUELLER/Data-Dumper-2.161.tar.gz',
+           VERSION     => ["2.121", "Data::Dumper"],
+           });
 Packg::register( { NAME        => 'Data-Grove',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/K/KM/KMACLEOD/libxml-perl-0.08.tar.gz',
-		   VERSION     => ["0.08", "Data::Grove"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/K/KM/KMACLEOD/libxml-perl-0.08.tar.gz',
+           VERSION     => ["0.08", "Data::Grove"],
+           });
 Packg::register( { NAME        => 'Event',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPRIT/Event-1.18.tar.gz',
-		   VERSION     => ["1.08", "Event"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPRIT/Event-1.18.tar.gz',
+           VERSION     => ["1.08", "Event"],
+           });
 Packg::register( { NAME        => 'File-Temp',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TJ/TJENNESS/File-Temp-0.22.tar.gz',
-		   VERSION     => ["0.16", "File::Temp"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TJ/TJENNESS/File-Temp-0.22.tar.gz',
+           VERSION     => ["0.16", "File::Temp"],
+           });
 Packg::register( { NAME        => 'IO-All',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/F/FR/FREW/IO-All-0.87.tar.gz',
-		   VERSION     => ["0.33", "IO::All"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/F/FR/FREW/IO-All-0.87.tar.gz',
+           VERSION     => ["0.33", "IO::All"],
+           });
 
 Packg::register( { NAME        => 'IO-Pty',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TO/TODDR/IO-Tty-1.12.tar.gz',
-		   VERSION     => ["1.07", "IO::Pty"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TO/TODDR/IO-Tty-1.12.tar.gz',
+           VERSION     => ["1.07", "IO::Pty"],
+           });
 
 Packg::register( { NAME        => 'IO-Compress-Bzip2',
-		   DESC        => 'Write bzip2 files/buffers',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-2.034.tar.gz',
-		   DEPEND      => { 'Compress-Raw-Bzip2' => "2.031",
-		   },
-		   VERSION     => ["2.030", "IO::Compress::Bzip2"],
-	       });
+           DESC        => 'Write bzip2 files/buffers',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-2.034.tar.gz',
+           DEPEND      => { 'Compress-Raw-Bzip2' => "2.031",
+           },
+           VERSION     => ["2.030", "IO::Compress::Bzip2"],
+           });
 
 Packg::register( { NAME        => 'Compress-Raw-Bzip2',
-		   DESC        => 'Low-Level Interface to bzip2 compression library',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.034.tar.gz',
-		   VERSION     => ["2.031", "Compress::Raw::Bzip2"],
-	       });
+           DESC        => 'Low-Level Interface to bzip2 compression library',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.034.tar.gz',
+           VERSION     => ["2.031", "Compress::Raw::Bzip2"],
+           });
 
 
 Packg::register( { NAME        => 'IO-Socket',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/G/GB/GBARR/IO-1.25.tar.gz',
-		   VERSION     => ["1.25", "IO::Socket"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/G/GB/GBARR/IO-1.25.tar.gz',
+           VERSION     => ["1.25", "IO::Socket"],
+           });
 
 Packg::register( { NAME        => 'List-Compare',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JK/JKEENAN/List-Compare-0.53.tar.gz',
-		   VERSION     => ["0.33", "List::Compare"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JK/JKEENAN/List-Compare-0.53.tar.gz',
+           VERSION     => ["0.33", "List::Compare"],
+           });
 
 Packg::register( { NAME        => 'Net-Server',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/R/RH/RHANDOM/Net-Server-0.99.tar.gz',
-		   VERSION     => ["0.97", "Net::Server"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/R/RH/RHANDOM/Net-Server-0.99.tar.gz',
+           VERSION     => ["0.97", "Net::Server"],
+           });
 Packg::register( { NAME        => 'Net-Telnet',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JR/JROGERS/Net-Telnet-3.03.tar.gz',
-		   VERSION     => ["3.03", "Net::Telnet"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JR/JROGERS/Net-Telnet-3.03.tar.gz',
+           VERSION     => ["3.03", "Net::Telnet"],
+           });
 
 Packg::register( { NAME        => 'Parse-Eyapp',
-		   DESC        => 'Extensions for Parse::Yapp',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.181.tar.gz',
-		   DEPEND      => { 'version' => 1 },
-		   DEPEND      => { 'List-MoreUtils' => 1 },
-		   ## todo: find other way to check version
-		   VERSION     => ["1.147", "Parse::Eyapp"],
-	       });
+           DESC        => 'Extensions for Parse::Yapp',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP => 'http://search.cpan.org/CPAN/authors/id/C/CA/CASIANO/Parse-Eyapp-1.181.tar.gz',
+           DEPEND      => { 'version' => 1 },
+           DEPEND      => { 'List-MoreUtils' => 1 },
+           ## todo: find other way to check version
+           VERSION     => ["1.147", "Parse::Eyapp"],
+           });
 
 Packg::register( { NAME        => 'List-MoreUtils',
-		   DESC        => 'Provide the stuff missing in List::Util',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/A/AD/ADAMK/List-MoreUtils-0.30.tar.gz',
-		   VERSION     => ["0.22", "List::MoreUtils"],
-	       });
+           DESC        => 'Provide the stuff missing in List::Util',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/A/AD/ADAMK/List-MoreUtils-0.30.tar.gz',
+           VERSION     => ["0.22", "List::MoreUtils"],
+           });
 
 Packg::register( { NAME        => 'Parse-Yapp',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/F/FD/FDESAR/Parse-Yapp-1.05.tar.gz',
-		   ## todo: find other way to check version
-		   #VERSION     => ["0.38", "Parse::Yapp"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/F/FD/FDESAR/Parse-Yapp-1.05.tar.gz',
+           ## todo: find other way to check version
+           #VERSION     => ["0.38", "Parse::Yapp"],
+           });
 
 Packg::register( { NAME        => 'Term-Report',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/S/SH/SHAYH/Term-Report-1.18.tar.gz',
-		   VERSION     => ["1.18", "Term::Report"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/S/SH/SHAYH/Term-Report-1.18.tar.gz',
+           VERSION     => ["1.18", "Term::Report"],
+           });
 Packg::register( { NAME        => 'Tie-IxHash',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP => 'http://search.cpan.org/CPAN/authors/id/C/CH/CHORNY/Tie-IxHash-1.22.tar.gz',
-		   ##  FTP         => 'http://search.cpan.org/CPAN/authors/id/G/GS/GSAR/Tie-IxHash-1.22.tar.gz',
-		   VERSION     => ["1.21", "Tie::IxHash"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP => 'http://search.cpan.org/CPAN/authors/id/C/CH/CHORNY/Tie-IxHash-1.22.tar.gz',
+           ##  FTP         => 'http://search.cpan.org/CPAN/authors/id/G/GS/GSAR/Tie-IxHash-1.22.tar.gz',
+           VERSION     => ["1.21", "Tie::IxHash"],
+           });
 Packg::register( { NAME        => 'Time-HiRes',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JH/JHI/Time-HiRes-1.9721.tar.gz',
-		   VERSION     => ["1.86", "Time::HiRes"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JH/JHI/Time-HiRes-1.9721.tar.gz',
+           VERSION     => ["1.86", "Time::HiRes"],
+           });
 
 Packg::register( { NAME        => 'version',
- 		   DESC        => '',
- 		   NONLOCALDEP => 1,		   
- 		   TYPE        => $perl,
- 		   FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPEACOCK/version-0.88.tar.gz',
- 		   VERSION     => ["0.71", "version"],
- 	       });
+            DESC        => '',
+            NONLOCALDEP => 1,           
+            TYPE        => $perl,
+            FTP         => 'http://search.cpan.org/CPAN/authors/id/J/JP/JPEACOCK/version-0.88.tar.gz',
+            VERSION     => ["0.71", "version"],
+            });
 
 Packg::register( { NAME        => 'XML-Generator',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/B/BH/BHOLZMAN/XML-Generator-1.04.tar.gz',
-		   VERSION     => ["1.01", "XML::Generator"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/B/BH/BHOLZMAN/XML-Generator-1.04.tar.gz',
+           VERSION     => ["1.01", "XML::Generator"],
+           });
 Packg::register( { NAME        => 'XML-LibXML',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   CONFIGURE   => [
-				   'SKIP_SAX_INSTALL=1'
-				  ],
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PA/PAJAS/XML-LibXML-1.70.tar.gz',
-		   VERSION     => ["1.64", "XML::LibXML"],
-	       });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           CONFIGURE   => [
+                   'SKIP_SAX_INSTALL=1'
+                  ],
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PA/PAJAS/XML-LibXML-1.70.tar.gz',
+           VERSION     => ["1.64", "XML::LibXML"],
+           });
 Packg::register( { NAME        => 'XML-Parser',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/C/CH/CHORNY/XML-Parser-2.40.tar.gz',
-		   VERSION     => ["2.34", "XML::Parser"],
-		   CONFIGURE =>  get_expat_params()
-		 });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/C/CH/CHORNY/XML-Parser-2.40.tar.gz',
+           VERSION     => ["2.34", "XML::Parser"],
+           CONFIGURE =>  get_expat_params()
+         });
 
 Packg::register( { NAME        => 'AppConfig',
-		   DESC        => 'handling cmd options',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/A/AB/ABW/AppConfig-1.66.tar.gz',
-		   VERSION     => ["1.66", "AppConfig"],
-		 });
+           DESC        => 'handling cmd options',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/A/AB/ABW/AppConfig-1.66.tar.gz',
+           VERSION     => ["1.66", "AppConfig"],
+         });
 
 Packg::register( { NAME        => 'IPC-Run',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TO/TODDR/IPC-Run-0.96.tar.gz',
-		   VERSION     => ["0.82", "IPC::Run"],
-		 });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TO/TODDR/IPC-Run-0.96.tar.gz',
+           VERSION     => ["0.82", "IPC::Run"],
+         });
 
 Packg::register( { NAME        => 'Text-Unaccent-PurePerl',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
-		   VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
-		 });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+           FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
+           VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
+         });
 
 Packg::register( { NAME        => 'XML-Twig',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-#		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
-#		   VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
-		 });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+#           FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
+#           VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
+         });
 
 Packg::register( { NAME        => 'Devel-Declare',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-#		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
-#		   VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
-		 });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+#           FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
+#           VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
+         });
 
 Packg::register( { NAME        => 'B-Hooks-EndOfScope',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-#		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
-#		   VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
-		 });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+#           FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
+#           VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
+         });
 
 Packg::register( { NAME        => 'Scalar-Util',
-		   DESC        => '',
-		   NONLOCALDEP => 1,		   
-		   TYPE        => $perl,
-#		   FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
-#		   VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
-		 });
+           DESC        => '',
+           NONLOCALDEP => 1,           
+           TYPE        => $perl,
+#           FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
+#           VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
+         });
 
 sub get_expat_params {
   ## check if expat parameters should be added to compile XML::Parser
@@ -1025,8 +1038,8 @@ sub get_expat_params {
   if (!@$options && $config->expat_prefix) {
     my $path = $config->expat_prefix;
     $options = ["EXPATINCPATH=$path/include",
-		"EXPATLIBPATH=$path/lib"
-	       ];
+        "EXPATLIBPATH=$path/lib"
+           ];
   }
   return $options;
 }
@@ -1036,21 +1049,21 @@ sub get_expat_params {
 
 
 Packg::register( { NAME        => 'm4',
-		   ALPAGEDEP   => 1,
- 		   NONLOCALDEP => 1,
-		   TYPE        => $autotools,
-		   FTP         => "http://ftp.gnu.org/gnu/m4/m4-latest.tar.gz",
- 		   VERSION     => ["1.4", "m4", "--version"],
- 	       });
+           ALPAGEDEP   => 1,
+            NONLOCALDEP => 1,
+           TYPE        => $autotools,
+           FTP         => "http://ftp.gnu.org/gnu/m4/m4-latest.tar.gz",
+            VERSION     => ["1.4", "m4", "--version"],
+            });
 
 Packg::register( { NAME        => 'autoconf',
-		   ALPAGEDEP   => 1,
- 		   NONLOCALDEP => 1,
-		   TYPE        => $autotools,
-		   FTP         => "http://ftp.gnu.org/gnu/autoconf/autoconf-latest.tar.gz",
- 		   VERSION     => ["2.60", "autoconf", "--version"],
-		   DEPEND      => { m4 => 1 }
- 	       });
+           ALPAGEDEP   => 1,
+            NONLOCALDEP => 1,
+           TYPE        => $autotools,
+           FTP         => "http://ftp.gnu.org/gnu/autoconf/autoconf-latest.tar.gz",
+            VERSION     => ["2.60", "autoconf", "--version"],
+           DEPEND      => { m4 => 1 }
+            });
 
 sub which_libtool {
   if ($^O =~ /darwin/) {
@@ -1064,21 +1077,21 @@ sub which_libtool {
 }
 
 Packg::register( { NAME        => 'libtool',
-		   ALPAGEDEP   => 1,
- 		   NONLOCALDEP => 1,
-		   TYPE        => $autotools,
-		   FTP         => "http://ftpmirror.gnu.org/libtool/libtool-2.4.6.tar.gz",
- 		   VERSION     => which_libtool(),
-		 });
+           ALPAGEDEP   => 1,
+            NONLOCALDEP => 1,
+           TYPE        => $autotools,
+           FTP         => "http://ftpmirror.gnu.org/libtool/libtool-2.4.6.tar.gz",
+            VERSION     => which_libtool(),
+         });
 
 Packg::register( { NAME        => 'automake',
-		   ALPAGEDEP   => 1,
- 		   NONLOCALDEP => 1,
-		   TYPE        => $autotools,
-		   FTP         => "http://ftp.gnu.org/gnu/automake/automake-1.11.2.tar.gz",
- 		   VERSION     => ["1.10", "automake", "--version"],
-		   DEPEND      => { autoconf => 1 }
- 	       });
+           ALPAGEDEP   => 1,
+            NONLOCALDEP => 1,
+           TYPE        => $autotools,
+           FTP         => "http://ftp.gnu.org/gnu/automake/automake-1.11.2.tar.gz",
+            VERSION     => ["1.10", "automake", "--version"],
+           DEPEND      => { autoconf => 1 }
+            });
 
 
 #################################################################
@@ -1182,32 +1195,32 @@ sub install_cpanm {
 # if (!$config->linux32) {
 #     my $bit = `uname -m`;
 #     if ($bit =~ m/64/) {
-# 	foreach my $pkg (@packages) {
-# 	    if ($pkg eq "DyALog") {
-# 		$config->linux32(1);
-# 		return;
-# 	    }
-# 	    else {
-# 		foreach
-# 	    }
-# 	}
+#     foreach my $pkg (@packages) {
+#         if ($pkg eq "DyALog") {
+#         $config->linux32(1);
+#         return;
+#         }
+#         else {
+#         foreach
+#         }
+#     }
 #     }
 # }
 
 if ($config->info) {
     foreach my $package (@packages) {
-	my $pkg = $Packg::package_list{$package};
-	if (exists $pkg->{DESC}) {
-	    print $pkg->{NAME}, "\t\t", $pkg->{DESC}, "\n";
-	}
+    my $pkg = $Packg::package_list{$package};
+    if (exists $pkg->{DESC}) {
+        print $pkg->{NAME}, "\t\t", $pkg->{DESC}, "\n";
+    }
     }
     exit;
 }
 
 if ($config->makedist) {
     foreach my $package (@packages) {
-	my $pkg = $Packg::package_list{$package};
-	$pkg->makedist;
+    my $pkg = $Packg::package_list{$package};
+    $pkg->makedist;
     }
     exit;
 }
@@ -1222,21 +1235,21 @@ if ($config->dependencies) {
 sub print_nonlocaldep {
 
     foreach my $package (@_) {
-	my $pkg = $Packg::package_list{$package};
-	
-	next if ($pkg->{DEPCHECK});
-	next if ($pkg->{ALPAGEDEP} && !$config->svn);
+    my $pkg = $Packg::package_list{$package};
+    
+    next if ($pkg->{DEPCHECK});
+    next if ($pkg->{ALPAGEDEP} && !$config->svn);
 
-	print_nonlocaldep( keys %{$pkg->{DEPEND}} ) if $pkg->{DEPEND};
-	print_nonlocaldep( keys %{$pkg->{SVNDEPEND}} ) if ($config->svn 
-							   && $pkg->{SVNDEPEND});
-	
-	if ($pkg->{NONLOCALDEP} && !$pkg->uptodate()) {
-	    my $dep = $pkg->{NAME};
-	    $dep .= ' '.${$pkg->{VERSION}}[0] if $pkg->{VERSION};
-	    print $dep, "\n";
-	}
-	$pkg->{DEPCHECK} = 1;
+    print_nonlocaldep( keys %{$pkg->{DEPEND}} ) if $pkg->{DEPEND};
+    print_nonlocaldep( keys %{$pkg->{SVNDEPEND}} ) if ($config->svn 
+                               && $pkg->{SVNDEPEND});
+    
+    if ($pkg->{NONLOCALDEP} && !$pkg->uptodate()) {
+        my $dep = $pkg->{NAME};
+        $dep .= ' '.${$pkg->{VERSION}}[0] if $pkg->{VERSION};
+        print $dep, "\n";
+    }
+    $pkg->{DEPCHECK} = 1;
     }
 
 }
@@ -1245,18 +1258,18 @@ sub print_nonlocaldep {
 if ($config->version) {
 
     foreach my $package (@packages) {
-	if(!exists $Packg::package_list{$package}) {
-	    verbose "Package '$package' does not exist.";
-	    die;
-	}
-	else {
-	    my $pkg = $Packg::package_list{$package};
-	    next if ($pkg->{NONLOCALDEP}); # only print versions of ALPAGE pkg
-	    if (exists $pkg->{VERSION}) {
-		my $version = $pkg->version();
-		verbose $pkg->{NAME}, " $version" if ($version) ;
-	    }
-	}
+    if(!exists $Packg::package_list{$package}) {
+        verbose "Package '$package' does not exist.";
+        die;
+    }
+    else {
+        my $pkg = $Packg::package_list{$package};
+        next if ($pkg->{NONLOCALDEP}); # only print versions of ALPAGE pkg
+        if (exists $pkg->{VERSION}) {
+        my $version = $pkg->version();
+        verbose $pkg->{NAME}, " $version" if ($version) ;
+        }
+    }
     }
     exit;
 }
@@ -1264,9 +1277,9 @@ if ($config->version) {
 if ($config->project) {
 
     foreach my $pkg_name (@packages) {
-	my $pkg = $Packg::package_list{$pkg_name};
-	print $pkg->{NAME}, " => ", $pkg->{PROJECT}, "\n"
-	    if (!$pkg->{NONLOCALDEP} && $pkg->{PROJECT});
+    my $pkg = $Packg::package_list{$pkg_name};
+    print $pkg->{NAME}, " => ", $pkg->{PROJECT}, "\n"
+        if (!$pkg->{NONLOCALDEP} && $pkg->{PROJECT});
     }
     exit;
 }
@@ -1278,13 +1291,13 @@ sub check_alpage_dep {
     my @packages = values (%Packg::package_list);
     my $message = '';
     foreach my $pkg (@packages) {
-	if ($pkg->{ALPAGEDEP}) {
-	    $message .= "$pkg->{NAME} @{$pkg->{VERSION}}[0]\n" if (!$pkg->uptodate) ;
-	}
+    if ($pkg->{ALPAGEDEP}) {
+        $message .= "$pkg->{NAME} @{$pkg->{VERSION}}[0]\n" if (!$pkg->uptodate) ;
+    }
     }
     if ($message) {
-	print "In order to run $0 you need:\n", $message;
-	exit;
+    print "In order to run $0 you need:\n", $message;
+    exit;
     }
 
 }
@@ -1320,14 +1333,14 @@ close(LOG);
 sub update {
 
     foreach my $package (@packages) {
-	if(!exists $Packg::package_list{$package}) {
-	    verbose "\nPackage '$package' does not exist...\n";
-	    die;
-	}
-	else {
-	    $Packg::package_list{$package}->update()
-		if ($Packg::package_list{$package}->{TYPE});
-	}
+    if(!exists $Packg::package_list{$package}) {
+        verbose "\nPackage '$package' does not exist...\n";
+        die;
+    }
+    else {
+        $Packg::package_list{$package}->update()
+        if ($Packg::package_list{$package}->{TYPE});
+    }
     }
 
 }
@@ -1343,29 +1356,29 @@ sub initenv {
   }
 
     %LENV = (
-	     PREFIX          => "$prefix",
-	     BINDIR          => "$prefix/bin",
-	     SBINDIR         => "$prefix/sbin",
-	     LIBDIR          => "$prefix/lib",
-	     DYALOGLIBDIR    => "$prefix/lib/DyALog",
-	     INCLUDEDIR      => "$prefix/include",
-	     SHAREDIR        => "$prefix/share",
-	     MANDIR          => "$prefix/man",
-	     ACLOCAL         => ["$prefix/share/aclocal",@all_aclocals],
-##	     ACLOCAL         => ["$prefix/share/aclocal"],
-	     ETC             => "$prefix/etc",
-	     VAR             => "$vardir",
-	     PERL5LIB        => "/usr/share/automake-1.10:$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.10:$prefix/share/perl/$perlversion:$prefix/lib/perl/$perlversion:$prefix/lib/perl/5.8:$prefix/lib/share/perl/$perlversion:$prefix/share/perl/5.8:/usr/lib/perl5/vendor_perl/5.8.8",
-	     CGIDIR          => "$vardir/www/cgi-bin",
-	     MODPERLDIR      => "$vardir/www/perl",
-	     INITDIR         => "$prefix/etc/init.d",
-	     PKG_CONFIG_PATH => "$prefix/lib/pkgconfig",
-	     PERL_MM_OPT     => "${install_base}=$prefix INSTALLSITEBIN=$prefix/bin INSTALLSITESCRIPT=$prefix/bin INSTALLSITEMAN1DIR=$prefix/man/man1 INSTALLSITEMAN3DIR==$prefix/man/man3",
-	     PERL_MB_OPT => "--install_base $prefix",
-	     MODULEBUILDRC   => "$prefix/lib/perl5/.modulebuildrc",
-	     PERL_CPANM_HOME => "$prefix/src/cpanm",
-	     PYTHONPATH      => "$prefix/lib"
-	    );
+         PREFIX          => "$prefix",
+         BINDIR          => "$prefix/bin",
+         SBINDIR         => "$prefix/sbin",
+         LIBDIR          => "$prefix/lib",
+         DYALOGLIBDIR    => "$prefix/lib/DyALog",
+         INCLUDEDIR      => "$prefix/include",
+         SHAREDIR        => "$prefix/share",
+         MANDIR          => "$prefix/man",
+         ACLOCAL         => ["$prefix/share/aclocal",@all_aclocals],
+##         ACLOCAL         => ["$prefix/share/aclocal"],
+         ETC             => "$prefix/etc",
+         VAR             => "$vardir",
+         PERL5LIB        => "/usr/share/automake-1.10:$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.10:$prefix/share/perl/$perlversion:$prefix/lib/perl/$perlversion:$prefix/lib/perl/5.8:$prefix/lib/share/perl/$perlversion:$prefix/share/perl/5.8:/usr/lib/perl5/vendor_perl/5.8.8",
+         CGIDIR          => "$vardir/www/cgi-bin",
+         MODPERLDIR      => "$vardir/www/perl",
+         INITDIR         => "$prefix/etc/init.d",
+         PKG_CONFIG_PATH => "$prefix/lib/pkgconfig",
+         PERL_MM_OPT     => "${install_base}=$prefix INSTALLSITEBIN=$prefix/bin INSTALLSITESCRIPT=$prefix/bin INSTALLSITEMAN1DIR=$prefix/man/man1 INSTALLSITEMAN3DIR==$prefix/man/man3",
+         PERL_MB_OPT => "--install_base $prefix",
+         MODULEBUILDRC   => "$prefix/lib/perl5/.modulebuildrc",
+         PERL_CPANM_HOME => "$prefix/src/cpanm",
+         PYTHONPATH      => "$prefix/lib"
+        );
 
     #$ENV{LC_ALL}         = "fr_FR";
     $ENV{LD_RUN_PATH}     = "$LENV{LIBDIR}:$LENV{DYALOGLIBDIR}";
@@ -1408,12 +1421,12 @@ sub emit_setenv_script {
   ## Some of the following paths should not be necessary thanks to libtool
   ## but we just add them in case of !
   my $libpath = join(':',
-		       qw{$ALPAGE_PREFIX/lib/
-			  $ALPAGE_PREFIX/lib/DyALog/
-			  $ALPAGE_PREFIX/lib/DyALog/dyalog-xml
-			  $ALPAGE_PREFIX/lib/DyALog/dyalog-sqlite
-			}
-		      );
+               qw{$ALPAGE_PREFIX/lib/
+              $ALPAGE_PREFIX/lib/DyALog/
+              $ALPAGE_PREFIX/lib/DyALog/dyalog-xml
+              $ALPAGE_PREFIX/lib/DyALog/dyalog-sqlite
+            }
+              );
   my $version = sprintf("%vd",$^V);
 
   ## setenv script
@@ -1492,7 +1505,7 @@ sub new
 
     # store revision number if present in rev.conf
     if (!$self->{NONLOCALDEP}){
-	my $name = $self->{NAME};
+    my $name = $self->{NAME};
     }
 
     return $self;
@@ -1539,12 +1552,12 @@ sub cmd
     print( main::LOG $out);
 
     if (!$ok) {
-	return 0 if ($cmd =~ /(pkg|dyalog)-config$/o); # don't exit on this error
-	my $error = "$srcdir/error_".$self->{NAME};
-	open FILE, ">>$error" or die "$!, stopped"; #keep trace of error for later install
-	close FILE;
-	my $log = $config->log;
-	die "$self->{NAME} not installed, check $log for details, stopped";
+    return 0 if ($cmd =~ /(pkg|dyalog)-config$/o); # don't exit on this error
+    my $error = "$srcdir/error_".$self->{NAME};
+    open FILE, ">>$error" or die "$!, stopped"; #keep trace of error for later install
+    close FILE;
+    my $log = $config->log;
+    die "$self->{NAME} not installed, check $log for details, stopped";
     }
 
     return $out;
@@ -1591,8 +1604,8 @@ sub fetch_from_ftp {
 
     # fetch tarball unless it is already there
     if (-e $local && !$config->force) {
-	chdir $self->{NAME};
-	return 0;
+    chdir $self->{NAME};
+    return 0;
     }
 
     # remove directory (otherwise there is a pb with rename, and if previous 
@@ -1604,15 +1617,15 @@ sub fetch_from_ftp {
     
 
     $self->cmd( msg => "fetching online",
-		cmd => "wget",
-		# last option to be able to download from gforge
-		options => [$url, "-nd", "-N", "-r", "--no-check-certificate"] 
-		);   
+        cmd => "wget",
+        # last option to be able to download from gforge
+        options => [$url, "-nd", "-N", "-r", "--no-check-certificate"] 
+        );   
 
     $self->cmd( msg => "untar",
-		cmd => "tar",
-		options => ["xzvf","$local"]
-		);
+        cmd => "tar",
+        options => ["xzvf","$local"]
+        );
     
     if (!-e $localdir) {
       verbose "Default localdir=$localdir not found for package '$self->{NAME}'";
@@ -1620,17 +1633,17 @@ sub fetch_from_ftp {
       ## some strange name (eg. sqlite)
       my @candidates = glob("$self->{NAME}*");
       foreach my $x (@candidates) {
-	if (-d $x) {
-	  $localdir = $x;
-	  verbose "Using localdir=$x for package '$self->{NAME}'";
-	  last;
-	}
+    if (-d $x) {
+      $localdir = $x;
+      verbose "Using localdir=$x for package '$self->{NAME}'";
+      last;
+    }
       }
     }
 
     # just keep the package name (without the version number)
     if (-e $localdir && $localdir ne $self->{NAME}) {
-	rename($localdir, $self->{NAME}) or die "can't rename: $!, stopped";
+    rename($localdir, $self->{NAME}) or die "can't rename: $!, stopped";
     }
     chdir $self->{NAME};
     return 1;
@@ -1644,10 +1657,10 @@ sub check_ftp_path {
   my $url = $self->{FTP};
   my $name = $self->{NAME};
   my ($ok,$msg) = $self->soft_cmd( msg => "fetching online",
-				   cmd => "wget",
-				   # last option to be able to download from gforge
-				   options => [$url, "--spider","--no-check-certificate"] 
-				 );
+                   cmd => "wget",
+                   # last option to be able to download from gforge
+                   options => [$url, "--spider","--no-check-certificate"] 
+                 );
   if ($ok) {
     ##    print "Package '$name': ftp path ok\n";
   } else {
@@ -1667,95 +1680,181 @@ sub fetch_from_svn {
     # revision: number specified by the developper or last revision (HEAD)
     my $rev = '-r';
     if (exists $self->{REVISION}) {
-	$rev .= "$self->{REVISION}";
+    $rev .= "$self->{REVISION}";
     }
     elsif ($config->date) {
-	my $date = $config->date;
-	$rev .= "{$date}";
+    my $date = $config->date;
+    $rev .= "{$date}";
     }
     else {
-	$rev .= 'HEAD';
+    $rev .= 'HEAD';
     }
 
     # if there is no working copy, then checkout
     if (!-d "$self->{NAME}/.svn/") {
 
-	# remove directory if previous version was fetched from ftp
-	# (if pkg directory exists and there is no .svn/ directory in it,
+    # remove directory if previous version was fetched from ftp
+    # (if pkg directory exists and there is no .svn/ directory in it,
         # then it means the previous version was fetched from ftp)
-	die "Please remove previous version of $self->{NAME} (not a working copy)."
-	    if (-d $self->{NAME});
+    die "Please remove previous version of $self->{NAME} (not a working copy)."
+        if (-d $self->{NAME});
 
-	if ($dev ne 'anonymous') {
+    if ($dev ne 'anonymous') {
 
-	    if ( $self->cmd( msg => "fetching from svn+ssh",
-			     cmd => 'svn',
-			     options => [qw/co /, $rev, "svn+ssh://".$dev."@".$self->{SVN}, $self->{NAME}] ) 
-		 eq '0' ) {
-		
-	      print STDERR "cannot fetch from svn with ssh: check gforge name or ssh key\n";
-	      print STDERR "trying alternate access (for instance anonymous access)\n";
-	      
-	      if ( $self->cmd( msg => "fetching from svn with https",
-			       cmd => 'svn',
-			       options => [qw/co /, $rev, '--username',$dev,"https://".$self->{SVN}, $self->{NAME}] ) 
-		   eq '0' ) {
-		print STDERR "cannot fetch from svn with https: check gforge\n";
-	      }
-	    }
-	}
-	elsif ($config->update) {
-	  ## anonymous access
-	  my $mode = $config->anon_mode_https;
-	  if ($mode) {
-	    # use https://...
-	    $self->cmd( msg => "fetching from svn",
-			cmd => 'svn',
-##			options => [qw/co /, $rev, "svn://".$self->{SVN}, $self->{NAME}] 
-			options => [qw/co /, $rev,'--username','anonsvn','--password','anonsvn',"https://".$self->{SVN}, $self->{NAME}] 
-			);
-	  } else {
-	    # use svn://..
-	    $self->cmd( msg => "fetching from svn",
-			cmd => 'svn',
-			options => [qw/co /, $rev, "svn://".$self->{SVN}, $self->{NAME}] 
-		      );
-	  }
-	} else {
-	  ## no svn update with option -noupdate
-	  ##	  print "Package '$self->{NAME}': no svn update\n";
-	}
+        if ( $self->cmd( msg => "fetching from svn+ssh",
+                 cmd => 'svn',
+                 options => [qw/co /, $rev, "svn+ssh://".$dev."@".$self->{SVN}, $self->{NAME}] ) 
+         eq '0' ) {
+        
+          print STDERR "cannot fetch from svn with ssh: check gforge name or ssh key\n";
+          print STDERR "trying alternate access (for instance anonymous access)\n";
+          
+          if ( $self->cmd( msg => "fetching from svn with https",
+                   cmd => 'svn',
+                   options => [qw/co /, $rev, '--username',$dev,"https://".$self->{SVN}, $self->{NAME}] ) 
+           eq '0' ) {
+        print STDERR "cannot fetch from svn with https: check gforge\n";
+          }
+        }
+    }
+    elsif ($config->update) {
+      ## anonymous access
+      my $mode = $config->anon_mode_https;
+      if ($mode) {
+        # use https://...
+        $self->cmd( msg => "fetching from svn",
+            cmd => 'svn',
+##            options => [qw/co /, $rev, "svn://".$self->{SVN}, $self->{NAME}] 
+            options => [qw/co /, $rev,'--username','anonsvn','--password','anonsvn',"https://".$self->{SVN}, $self->{NAME}] 
+            );
+      } else {
+        # use svn://..
+        $self->cmd( msg => "fetching from svn",
+            cmd => 'svn',
+            options => [qw/co /, $rev, "svn://".$self->{SVN}, $self->{NAME}] 
+              );
+      }
+    } else {
+      ## no svn update with option -noupdate
+      ##      print "Package '$self->{NAME}': no svn update\n";
+    }
 
-	chdir $self->{NAME};
-	my $v = $self->cmd( cmd => 'svnversion',
-			    options => ["."]
-			    );
-	chomp $v;
-	$self->{V} = $v;
+    chdir $self->{NAME};
+    my $v = $self->cmd( cmd => 'svnversion',
+                options => ["."]
+                );
+    chomp $v;
+    $self->{V} = $v;
     }
 
     elsif (-d "$self->{NAME}/.svn/"){ 
-	chdir $self->{NAME};	
-	my @extra = ();
-	if ($config->anon_mode_https || $config->svn eq 'anonymous') {
-	  push(@extra,'--username','anonsvn','--password','anonsvn');
-	}
-	my $out = $self->cmd( msg => "updating from svn",
-			      cmd => 'svn',
-			      options => [qw/up ./, @extra,$rev]
-			      );
+    chdir $self->{NAME};    
+    my @extra = ();
+    if ($config->anon_mode_https || $config->svn eq 'anonymous') {
+      push(@extra,'--username','anonsvn','--password','anonsvn');
+    }
+    my $out = $self->cmd( msg => "updating from svn",
+                  cmd => 'svn',
+                  options => [qw/up ./, @extra,$rev]
+                  );
 
-	my $n = () = ($out =~ m/\n/g);
+    my $n = () = ($out =~ m/\n/g);
 
-	my $v = $self->cmd( cmd => 'svnversion',
-			    options => ["."]
-			    );
-	chomp $v;
-	$self->{V} = $v;
+    my $v = $self->cmd( cmd => 'svnversion',
+                options => ["."]
+                );
+    chomp $v;
+    $self->{V} = $v;
 
-	return 0 if ($n == 1 && !$config->force);
+    return 0 if ($n == 1 && !$config->force);
     }
     return 1;
+}
+
+
+############################################
+# Purpose    : fetch tar.gz from ftp
+# Returns    : 1 if new release was retrieved
+
+sub git {
+  my $self = shift;
+  return $self->{GIT};
+}
+
+sub fetch_from_git {
+    my $self = shift;
+
+    my $url=$self->git;
+    unless ($url) {
+      die "$!\ncannot fetch from Git: no Git address provided in main file, stopped";
+    }
+    my $local = basename($url);
+    my $localdir = basename($local,'.tar.gz');
+
+    #fetch tarball unless it is already there
+    if (-e $local && !$config->force) {
+    chdir $self->{NAME};
+    return 0;
+    }
+
+    # remove directory (otherwise there is a pb with rename, and if previous 
+    # version was fetched from svn, .svn/ needs to be deleted anyway)
+    if (-d "$self->{NAME}") {
+      my $backup = "bak.$$";
+      rename($self->{NAME},"$self->{NAME}.$backup") || die "Can't rename previous version of $self->{NAME}: $!";
+    }
+    
+
+    $self->cmd( msg => "fetching online",
+        cmd => "wget",
+        options => [$url, "-nd", "-N", "-r", "--no-check-certificate"] 
+        );     
+
+    $self->cmd( msg => "untar",
+        cmd => "tar",
+        options => ["xzvf","$local"]
+        );
+    
+    if (!-e $localdir) {
+      verbose "Default localdir=$localdir not found for package '$self->{NAME}'";
+      ## a problem with the tar or the package was un-tarred under
+      ## some strange name (eg. sqlite)
+      my @candidates = glob("$self->{NAME}*");
+      foreach my $x (@candidates) {
+    if (-d $x) {
+      $localdir = $x;
+      verbose "Using localdir=$x for package '$self->{NAME}'";
+      last;
+    }
+      }
+    }
+
+    # just keep the package name (without the version number)
+    if (-e $localdir && $localdir ne $self->{NAME}) {
+    rename($localdir, $self->{NAME}) or die "can't rename: $!, stopped";
+    }
+    chdir $self->{NAME};
+    return 1;
+}
+
+############################################
+# Purpose    : test existence of ftp file
+# Returns    : 1 if ok, 0 unless
+sub check_git_path {
+  my $self = shift;
+  my $url = $self->{GIT};
+  my $name = $self->{NAME};
+  my ($ok,$msg) = $self->soft_cmd( msg => "fetching online",
+                   cmd => "wget",
+                   # last option to be able to download from gforge
+                   options => [$url, "--spider","--no-check-certificate"] 
+                 );
+  if ($ok) {
+    ##    print "Package '$name': ftp path ok\n";
+  } else {
+    print "Package '$name': git path NOT ok '$url'\n";
+  }
+  
 }
 
 ############################################
@@ -1768,17 +1867,22 @@ sub download
 
     chdir $srcdir;
 
+
+    if ($self->{GIT}) {
+    	return $self->fetch_from_git;
+    }
+
     if ($config->svn && $self->{SVN} 
-	&& !(exists $self->{PRIVATE} && $config->svn eq 'anonymous')
-	){
-	return $self->fetch_from_svn;
+    && !(exists $self->{PRIVATE} && $config->svn eq 'anonymous')
+    ){
+        return $self->fetch_from_svn;
     }
     else {
-	if (!$self->{FTP}) {
-	    print "There is no release for this package.";
-	    return 0;
-	}
-	return $self->fetch_from_ftp;
+	    if ($self->{FTP}) {
+	        return $self->fetch_from_ftp;
+        }
+        print "There is no release for this package.";
+        return 0;    
     }
 }
 
@@ -1798,18 +1902,18 @@ sub update_conf
     my $info;
     my $parsers;
     while(<CONF>) {
-	#$content .= "$_" unless (/^\#\# Local options/ || /^port/ || /^user/ || 
-		#		 /^group/ || /^log_file/ || /pid_file/ || /^path/);
+    #$content .= "$_" unless (/^\#\# Local options/ || /^port/ || /^user/ || 
+        #         /^group/ || /^log_file/ || /pid_file/ || /^path/);
 
-	unless (/^\#\# Local options/ || /^port/ || /^user/ || 
-		/^group/ || /^log_file/ || /pid_file/ || /^path/) {
-	    if (/^\# /) {
-		$info .= "$_";
-	    }
-	    else{
-		$parsers .= "$_";
-	    }
-	}
+    unless (/^\#\# Local options/ || /^port/ || /^user/ || 
+        /^group/ || /^log_file/ || /pid_file/ || /^path/) {
+        if (/^\# /) {
+        $info .= "$_";
+        }
+        else{
+        $parsers .= "$_";
+        }
+    }
     }
 
     close(CONF);
@@ -1851,7 +1955,7 @@ sub update_depend
 
   foreach my $dep ( sort (@depend,keys %{$self->{DEPEND}}) ) {
     die "Package '$dep' is not listed in this script" unless ($package_list{$dep});
-    $required{$dep} = 1;	# depenencies should be handled even if in the skip list
+    $required{$dep} = 1;    # depenencies should be handled even if in the skip list
     $package_list{$dep}->update();
   }
 }
@@ -1868,30 +1972,30 @@ sub version
     my @options = split (/ /, @{$self->{VERSION}}[2]);
 
     my @searchdirs = (split(/:/,$ENV{PATH}),
-		      (map {"$_/bin"} @{$config->searchdirs}),
-		      $LENV{BINDIR},
-		      "$ENV{HOME}/bin");
+              (map {"$_/bin"} @{$config->searchdirs}),
+              $LENV{BINDIR},
+              "$ENV{HOME}/bin");
 
     my $fullcmd='';
     foreach my $path (@searchdirs) {
       if (-x "$path/$cmd") {
-	$fullcmd = "$path/$cmd";
-	last;
+    $fullcmd = "$path/$cmd";
+    last;
       }
     }
 
     if (1) {
       if ($fullcmd) {
-	print "$cmd => $fullcmd\n";
+    print "$cmd => $fullcmd\n";
       } else {
-	print "$cmd => not found in @searchdirs\n";
+    print "$cmd => not found in @searchdirs\n";
       }
     }
 
 #    return 0 if ((!-x "/usr/bin/$cmd") && (!-x $LENV{BINDIR}."/$cmd") && (!-x $ENV{HOME}."/bin/$cmd") ) ;
     return 0 unless ($fullcmd);
     my $version = $self->cmd( cmd     => $fullcmd,
-			      options => [ @options ]);
+                  options => [ @options ]);
     chomp $version;
     ($version) = ( $version =~ m/(\d[.\d]*)/ ) if ($version =~ m/^\D/); # extract version number
     return $version if($version);
@@ -1908,23 +2012,23 @@ sub uptodate
     my $name = $self->{NAME};
 
     return 0 if (($config->force && !$self->{ALPAGEDEP}) ||
-	(!exists $self->{VERSION} && !exists $self->{INSTALLED}));
+    (!exists $self->{VERSION} && !exists $self->{INSTALLED}));
 
     # check version
     my $version;
 
     if (exists $self->{VERSION}) {
 
-	$version = $self->version();
-	return 0 if (!$version);
-	my @reqversion  = split /\./, ${$self->{VERSION}}[0];
-	my @instversion = split /\./, $version;
-	
-	foreach my $num (@reqversion) {
-	  my $inst = shift @instversion;
-	  return 0 if ($num > $inst);
-	  last if ($inst > $num);
-	}
+    $version = $self->version();
+    return 0 if (!$version);
+    my @reqversion  = split /\./, ${$self->{VERSION}}[0];
+    my @instversion = split /\./, $version;
+    
+    foreach my $num (@reqversion) {
+      my $inst = shift @instversion;
+      return 0 if ($num > $inst);
+      last if ($inst > $num);
+    }
       }
     
     if (exists $self->{PKGCHECK}) {
@@ -1938,28 +2042,28 @@ sub uptodate
     if (exists $self->{INSTALLED}) {
       my $installed = 1;
       foreach my $file (@{$self->{INSTALLED}}) {
-	my @where=();
-	  if (!(@where = grep {-e "$_/$file"} @{$config->searchdirs})) {
-	    if ($file =~ /\.la$/) {
-	      my $altfile = $file;
-	      my $suff = ($^O =~ /darwin/) ? 'dylib' : 'so';
-	      $altfile =~ s/\.la$/.$suff/o;
-	      if (!(@where = grep {-e "$_/$altfile"} @{$config->searchdirs})) {
-		$installed = 0;
-		last;
-	      }
-	    } else {
-	      $installed = 0;
-	      last;
-	    }
-	  }
-	  verbose("checking instalation $name: found file $where[0]/$file");
-	}
-	unless ($installed) {
-	    foreach my $file (@{$self->{INSTALLED}}) {
-		return 0 if (!-e "$LENV{PREFIX}/$file");
-	    }
-	}
+    my @where=();
+      if (!(@where = grep {-e "$_/$file"} @{$config->searchdirs})) {
+        if ($file =~ /\.la$/) {
+          my $altfile = $file;
+          my $suff = ($^O =~ /darwin/) ? 'dylib' : 'so';
+          $altfile =~ s/\.la$/.$suff/o;
+          if (!(@where = grep {-e "$_/$altfile"} @{$config->searchdirs})) {
+        $installed = 0;
+        last;
+          }
+        } else {
+          $installed = 0;
+          last;
+        }
+      }
+      verbose("checking instalation $name: found file $where[0]/$file");
+    }
+    unless ($installed) {
+        foreach my $file (@{$self->{INSTALLED}}) {
+        return 0 if (!-e "$LENV{PREFIX}/$file");
+        }
+    }
     }
 
     my $uptodate = "$self->{NAME} is up to date";
@@ -1980,31 +2084,31 @@ sub postprocess
 
     while ( my ($process, $args) = each( %{$self->{POSTPROCESS}} ) ) {
 
-	if    ($process eq 'bininstall') {
-	    foreach my $binary (@$args) {
-		$self->cmd( msg => "install $binary",
-			    cmd => 'install',
-			    options => ["$binary","$LENV{BINDIR}/$binary"]
-			    );
-	    }
-	}
-	elsif ($process eq 'pkgshareinstall') {
-	    my $pkgsharedir = "$LENV{SHAREDIR}/$self->{NAME}";
-	    mkdir $pkgsharedir;
+    if    ($process eq 'bininstall') {
+        foreach my $binary (@$args) {
+        $self->cmd( msg => "install $binary",
+                cmd => 'install',
+                options => ["$binary","$LENV{BINDIR}/$binary"]
+                );
+        }
+    }
+    elsif ($process eq 'pkgshareinstall') {
+        my $pkgsharedir = "$LENV{SHAREDIR}/$self->{NAME}";
+        mkdir $pkgsharedir;
 
-	    foreach my $file (@$args) {
-		$self->cmd( msg => "install $file",
-			    cmd => 'install',
-			    options => ["$file","$pkgsharedir/$file"]
-			    );
-	    }
-	}
-	elsif ($process eq 'cmd') {
-	    $self->cmd(%$args);
-	}
-	elsif ($process eq 'update_conf') {
-	    $self->update_conf();
-	}
+        foreach my $file (@$args) {
+        $self->cmd( msg => "install $file",
+                cmd => 'install',
+                options => ["$file","$pkgsharedir/$file"]
+                );
+        }
+    }
+    elsif ($process eq 'cmd') {
+        $self->cmd(%$args);
+    }
+    elsif ($process eq 'update_conf') {
+        $self->update_conf();
+    }
     }
 }
 
@@ -2038,10 +2142,10 @@ sub update
       $self->create_make(); 
 
       if (-f "Makefile" && ! exists $self->{NOMAKE}) {
-      	$self->cmd( msg => "make", cmd => 'make');
-		## test alpage packages
-		$self->test() if ($config->test && !$self->{NONLOCALDEP} && ($self->{NAME} ne "syntax"));
-		exists $self->{NOINSTALL} or $self->cmd( msg => "install", cmd => 'make', options => ['install']);
+          $self->cmd( msg => "make", cmd => 'make');
+        ## test alpage packages
+        $self->test() if ($config->test && !$self->{NONLOCALDEP} && ($self->{NAME} ne "syntax"));
+        exists $self->{NOINSTALL} or $self->cmd( msg => "install", cmd => 'make', options => ['install']);
       }
       $self->postprocess if ($self->{POSTPROCESS});
     }
@@ -2082,45 +2186,45 @@ sub autoreconf
 
     exists $self->{NOAUTORECONF} and return;
     
-    if(($self->{NAME} eq 'DyALog') && ($Packg::package_list{autoconf}->version < 2.60)){	
-	    # DyALog has incompatibility with autoconf < 2.60
-	    # _AC_SRCDIRS replaced by _AC_SRCPATHS in configure.ac
-		my $dir = fileparse("$srcdir/DyAlog/");
-		my $old = $dir."configure.ac";
-		my $new = $dir."configure.ac.new";
-		open(OLD, "<", $old) or die "can't open $old: $!";
-		open(NEW, ">", $new) or die "can't open $new: $!";
-		while (<OLD>) {
-		    if (/^_AC_SRCDIRS/) {
-				print NEW "_AC_SRCPATHS([\".\"])";
-		    } else {
-				print NEW $_;
-		    }
-		}
-		close(OLD)                or die "can't close $old: $!";
-		close(NEW)                or die "can't close $new: $!";
-		rename($old, "$old.orig") or die "can't rename $old to $old.orig: $!";
-		rename($new, $old)        or die "can't rename $new to $old: $!";
+    if(($self->{NAME} eq 'DyALog') && ($Packg::package_list{autoconf}->version < 2.60)){    
+        # DyALog has incompatibility with autoconf < 2.60
+        # _AC_SRCDIRS replaced by _AC_SRCPATHS in configure.ac
+        my $dir = fileparse("$srcdir/DyAlog/");
+        my $old = $dir."configure.ac";
+        my $new = $dir."configure.ac.new";
+        open(OLD, "<", $old) or die "can't open $old: $!";
+        open(NEW, ">", $new) or die "can't open $new: $!";
+        while (<OLD>) {
+            if (/^_AC_SRCDIRS/) {
+                print NEW "_AC_SRCPATHS([\".\"])";
+            } else {
+                print NEW $_;
+            }
+        }
+        close(OLD)                or die "can't close $old: $!";
+        close(NEW)                or die "can't close $new: $!";
+        rename($old, "$old.orig") or die "can't rename $old to $old.orig: $!";
+        rename($new, $old)        or die "can't rename $new to $old: $!";
     } 
     ## For all other projects:
     # export automake env variable
     $ENV{AUTOMAKE} = ((exists $self->{DEPEND}->{DyALog}) ? "automake-dyalog" : "automake" );
 
-	if(exists $self->{NEEDLIBTOOL}) {	
-	    $self->cmd(msg     => 'libtoolize', 
-	    	cmd     => 'libtoolize');
-	    #$self->cmd(msg     => 'aclocal', 
-	    #   cmd     => 'aclocal');
-	    #$self->cmd(msg     => 'autoconf', 
-	    #   cmd     => 'autoconf');
-	    #$self->cmd(msg     => "$ENV{AUTOMAKE} --add-missing ", 
-	    #   cmd     => "$ENV{AUTOMAKE}", 
-	    #   options => ["--add-missing"]);
-	    #return;
+    if(exists $self->{NEEDLIBTOOL}) {    
+        $self->cmd(msg     => 'libtoolize', 
+            cmd     => 'libtoolize');
+        #$self->cmd(msg     => 'aclocal', 
+        #   cmd     => 'aclocal');
+        #$self->cmd(msg     => 'autoconf', 
+        #   cmd     => 'autoconf');
+        #$self->cmd(msg     => "$ENV{AUTOMAKE} --add-missing ", 
+        #   cmd     => "$ENV{AUTOMAKE}", 
+        #   options => ["--add-missing"]);
+        #return;
     } #else {
     $self->cmd(msg     => 'autoreconf', 
        cmd     => 'autoreconf', 
-	   options => [ "-f", "-i", "-v"]); #,
+       options => [ "-f", "-i", "-v"]); #,
     #}
 
     delete $ENV{AUTOMAKE};
@@ -2137,8 +2241,8 @@ sub configure
   push(@options,@{$self->{CONFIGURE}}) if (exists $self->{CONFIGURE});
   push(@options,'--enable-rawscripts') if ($self->{NAME} eq 'lefff' && $config->linux32);
   $self->cmd( msg => "configure @options", 
-	      cmd => "./configure",
-	      options => [ @options ]);
+          cmd => "./configure",
+          options => [ @options ]);
 }
 
 ############################################
@@ -2152,19 +2256,19 @@ sub create_make {
 
     # change .ma files date when svn checkout (DyALog being bootstrapped)
     if (($self->{NAME} eq 'DyALog'
-	 || $self->{NAME} eq 'frmg')
-	&& $config->svn) {
-	$self->cmd( msg     => "make postsvn", 
-		    cmd     => "make",
-		    options => [ "postsvn" ]);
+     || $self->{NAME} eq 'frmg')
+    && $config->svn) {
+    $self->cmd( msg     => "make postsvn", 
+            cmd     => "make",
+            options => [ "postsvn" ]);
     }
 }
 
 sub test {
     my $self = shift;
     $self->cmd( msg     => "make check", 
-		cmd     => "make",
-		options => [ "check" ]);
+        cmd     => "make",
+        options => [ "check" ]);
 }
 
 1;
@@ -2201,26 +2305,26 @@ sub create_make {
 
     # create Makefile
     $self->cmd( msg => "configure (with Perl)",
-		cmd => "perl",
-		options => ['Makefile.PL',
-			    "${install_base}=$LENV{PREFIX}",
-			    "INSTALLSITEBIN=$LENV{BINDIR}",
-			    "INSTALLSITESCRIPT=$LENV{BINDIR}",
-			    "INSTALLSITEMAN1DIR=$LENV{MANDIR}/man1",
-			    "INSTALLSITEMAN3DIR=$LENV{MANDIR}/man3",
-			    @{$self->{CONFIGURE} || []}
-			    ]
-		); 
+        cmd => "perl",
+        options => ['Makefile.PL',
+                "${install_base}=$LENV{PREFIX}",
+                "INSTALLSITEBIN=$LENV{BINDIR}",
+                "INSTALLSITESCRIPT=$LENV{BINDIR}",
+                "INSTALLSITEMAN1DIR=$LENV{MANDIR}/man1",
+                "INSTALLSITEMAN3DIR=$LENV{MANDIR}/man3",
+                @{$self->{CONFIGURE} || []}
+                ]
+        ); 
 }
 
 sub test {
     my $self = shift;
     $self->cmd( msg     => "make manifest", 
-		cmd     => "make",
-		options => [ "manifest" ]);
+        cmd     => "make",
+        options => [ "manifest" ]);
     $self->cmd( msg     => "make test", 
-		cmd     => "make",
-		options => [ "test" ]);
+        cmd     => "make",
+        options => [ "test" ]);
 }
 
 sub cpan {
@@ -2238,11 +2342,11 @@ sub cpan {
     $fullname = $modname;
   }
   $self->cmd( msg => "installing with cpanm",
-	      cmd => "$cpanm",
-	      options => ['--skip-satisfied',$fullname]
-	    );
+          cmd => "$cpanm",
+          options => ['--skip-satisfied',$fullname]
+        );
   #  system("$cpanm --skip-satisfied $fullname")
-  #	or die "couldn't install CPAN module $modname $version"
+  #    or die "couldn't install CPAN module $modname $version"
   #  ;
 }
 
@@ -2354,7 +2458,7 @@ script, please attach a copy of alpi.log.
 
 =head1 OPTIONS
 
-=over 4 	 
+=over 4      
 
 =item --help|--usage                 this help 
 
@@ -2363,31 +2467,31 @@ script, please attach a copy of alpi.log.
 =item --prefix=F<path>               default prefix path [default F</home/toto/exportbuild>]
 
 =item --src=F<path>                  default path for sources [default F</home/toto/exportbuild/src>]
-  	 
-=item --vardir=F<path>               default path for dynamic and tmp data [default F</tmp/toto/exportbuild/var>] 	 
-  	 
+       
+=item --vardir=F<path>               default path for dynamic and tmp data [default F</tmp/toto/exportbuild/var>]      
+       
 =item --port|p=<number>              default port for the optional parser server [default 8999] 
-  	 
+       
 =item --user|u=<user>                default user for the optional parser server
 
 =item --group|g=<group>              default user for the optional parser server
-  	 
+       
 =item --svn=<gforge_login>           to download sources from the svn repository on Gforge
 
 =item --date=<date>                  date to fetch old versions in the subversion repository
-  	 
+       
 =item --package|pkg=<package>        to install a specific package
 
 =item --skippkg=<package>            to skip installation of specified package
 
 =item --skipdep=<package>            to skip installation of all dependencies
-  	 
+       
 =item --linux32                      B<deprecated> -- to force 32bit emulation mode on 64bit machines
-  	 
+       
 =item --force|f                      to force the installation of a package, even if already installed
-  	 
+       
 =item --dependencies|dep             to list the dependencies needed to run this script
-  	 
+       
 =item --version|v                    to print versions of Alpage packages
 
 =item --project                      to print Gforge project name of each package
@@ -2399,7 +2503,7 @@ script, please attach a copy of alpi.log.
 =item --test                         to run packages tests with no real installing [default no]
 
 =item --biotim                       to install the biotim chain [default no]
-  	 
+       
 =back
 
 =head2 --config
