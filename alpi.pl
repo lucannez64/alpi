@@ -574,6 +574,7 @@ Packg::register( { NAME        => 'lefff',
            CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
                    "--enable-rawscripts"],
            PROJECT     => 'Alexina',
+           AUTORECONF => 1,
            DEPEND      => { 'alexina-tools' => 1,
                     },
                });
