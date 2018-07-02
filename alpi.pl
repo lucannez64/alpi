@@ -154,9 +154,9 @@ Packg::register( { NAME        => 'pkg-config',
            DESC        => 'For querying installed libraries',
             NONLOCALDEP => 1,
            TYPE        => $autotools,
-           FTP         => 'http://pkgconfig.freedesktop.org/releases/pkg-config-0.27.tar.gz',
+           FTP         => 'http://pkgconfig.freedesktop.org/releases/pkg-config-0.29.2.tar.gz',
            INSTALLED   => ['bin/pkg-config'],
-            VERSION     => ["0.15", "pkg-config", "--version"],
+            VERSION     => ["0.29.2", "pkg-config", "--version"],
            CONFIGURE => [qw{--with-internal-glib}]
             });
 
