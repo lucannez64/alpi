@@ -1089,8 +1089,8 @@ sub which_libtool {
 Packg::register( { NAME        => 'libtool',
            ALPAGEDEP   => 1,
             NONLOCALDEP => 1,
-           TYPE        => $autotools,
-           FTP         => "http://ftpmirror.gnu.org/libtool/libtool-2.4.6.tar.gz",
+            TYPE        => $autotools,
+            FTP         => "http://ftpmirror.gnu.org/libtool/libtool-2.4.6.tar.gz",
             VERSION     => which_libtool(),
          });
 
@@ -2220,9 +2220,14 @@ sub autoreconf
     # export automake env variable
     $ENV{AUTOMAKE} = ((exists $self->{DEPEND}->{DyALog}) ? "automake-dyalog" : "automake" );
 
-    if(exists $self->{NEEDLIBTOOL}) {    
-        $self->cmd(msg     => 'libtoolize', 
-            cmd     => 'libtoolize');
+    if(exists $self->{NEEDLIBTOOL}) {
+    	if ($self->is_libtool() == "glibtool") {
+   			$self->cmd(msg     => 'glibtoolize', 
+            		   cmd     => 'glibtoolize');
+   		} else {
+        	$self->cmd(msg     => 'libtoolize', 
+            		   cmd     => 'libtoolize');
+   		}
         #$self->cmd(msg     => 'aclocal', 
         #   cmd     => 'aclocal');
         #$self->cmd(msg     => 'autoconf', 
@@ -2233,11 +2238,19 @@ sub autoreconf
         #return;
     } #else {
     $self->cmd(msg     => 'autoreconf', 
-       cmd     => 'autoreconf', 
-       options => [ "-f", "-i", "-v"]); #,
+       		   cmd     => 'autoreconf', 
+       		   options => [ "-f", "-i", "-v"]); #,
     #}
 
     delete $ENV{AUTOMAKE};
+}
+
+sub is_libtool {
+  if ($^O =~ /darwin/) {
+    return "glibtool";
+  } else {
+    return "libtool";
+  }
 }
 
 sub configure
