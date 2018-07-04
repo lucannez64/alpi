@@ -2222,12 +2222,15 @@ sub autoreconf
     $ENV{AUTOMAKE} = ((exists $self->{DEPEND}->{DyALog}) ? "automake-dyalog" : "automake" );
 
     if(exists $self->{NEEDLIBTOOL}) {
+      print "$self->is_libtool()";
     	if ($self->is_libtool() == "glibtool") {
+        print "In glibtool";
    			$self->cmd(msg     => 'glibtoolize', 
             		   cmd     => 'glibtoolize');
    		} else {
-        	$self->cmd(msg     => 'libtoolize', 
-            		   cmd     => 'libtoolize');
+        print "In libtool";
+      	$self->cmd(msg     => 'libtoolize', 
+          		    cmd     => 'libtoolize');
    		}
         #$self->cmd(msg     => 'aclocal', 
         #   cmd     => 'aclocal');
