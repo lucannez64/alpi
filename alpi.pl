@@ -2224,7 +2224,7 @@ sub autoreconf
     if(exists $self->{NEEDLIBTOOL}) {
       my $res = $self->is_libtool();
       print "$res";
-    	if ($self->is_libtool() == "glibtool") {
+    	if ($res == "glibtool") {
         print "In glibtool";
    			$self->cmd(msg     => 'glibtoolize', 
             		   cmd     => 'glibtoolize');
