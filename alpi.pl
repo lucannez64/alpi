@@ -452,7 +452,8 @@ Packg::register( { NAME        => 'frmg',
                     'Parse-Eyapp'      => 1,
                     'pkg-config'       => 1,
                     'IPC-Run'          => 1,
-                    'Text-Unaccent-PurePerl' => 1
+                    'Text-Unaccent-PurePerl' => 1,
+                    'sxpipe' => 1,
                    },
            SVNDEPEND => {
                  mgcomp => 1,
