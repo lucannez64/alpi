@@ -2247,11 +2247,11 @@ sub autoreconf
 }
 
 sub is_libtool {
+  print "$^O\n";
   if ($^O =~ /darwin/) {
     return "glibtool";
-  } else {
-    return "libtool";
-  }
+  } 
+  return "libtool";
 }
 
 sub configure
