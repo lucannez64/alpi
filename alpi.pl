@@ -151,14 +151,15 @@ my $mgkit     = 'Metagrammar Toolkit';
 
 
 Packg::register( { NAME        => 'pkg-config',
-           DESC        => 'For querying installed libraries',
-            NONLOCALDEP => 1,
-           TYPE        => $autotools,
-           FTP         => 'http://pkgconfig.freedesktop.org/releases/pkg-config-0.29.2.tar.gz',
-           INSTALLED   => ['bin/pkg-config'],
-            VERSION     => ["0.29.2", "pkg-config", "--version"],
-           CONFIGURE => [qw{--with-internal-glib}]
-            });
+                   DESC        => 'For querying installed libraries',
+                   NONLOCALDEP => 1,
+                   TYPE        => $autotools,
+                   FTP         => 'http://pkgconfig.freedesktop.org/releases/pkg-config-0.29.2.tar.gz',
+                   INSTALLED   => ['bin/pkg-config'],
+                   VERSION     => ["0.29.2", "pkg-config", "--version"],
+                   CONFIGURE => [qw{--with-internal-glib}],
+                   AUTORECONF => 1,
+                  });
 
 # create and register ALPAGE packages:
 
@@ -417,11 +418,11 @@ Packg::register( { NAME        => 'mgtools',
            SVN         => "$alpagesvn/mgkit/mgtools/trunk",
            PROJECT     => $mgkit,
            DEPEND      => { libxml2      => 1 ,
-                    'XML-LibXML' => 1,
-                    'Event'      => 1,
-                    'pkg-config' => 1,
-                    flex => 1,
-                    bison => 1
+                    	'XML-LibXML' => 1,
+                    	'Event'      => 1,
+                    	'pkg-config' => 1,
+                    	flex => 1,
+                    	bison => 1
                   },
            AUTORECONF => 1,
            VERSION     => ["2.2.2", "pkg-config", "--modversion mgtools"],
