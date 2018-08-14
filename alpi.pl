@@ -734,28 +734,28 @@ Packg::register( { NAME        => 'libxslt',
            VERSION     => ["1.1.9", "xslt-config", "--version"],
            });
 
-Packg::register( { NAME        => 'graphviz',
-           DESC        => 'Graph Visualization',
-           NONLOCALDEP => 1,
-           TYPE        => $autotools,
-           FTP => 'https://graphviz.gitlab.io/pub/graphviz/stable/SOURCES/graphviz.tar.gz',
-           CONFIGURE => ['--without-freetype2',
-                 '--disable-swig',
-                 '--disable-sharp',
-                 '--disable-guile',
-                 '--disable-io',
-                 '--disable-java',
-                 '--disable-lua',
-                 '--disable-ocaml',
-                 '--disable-php',
-                 '--disable-python',
-                 '--disable-ruby',
-                 '--disable-tcl',
-                 '--with-expat=no'
-                ],
-           INSTALLED   => ["bin/dot"],
-           #VERSION     => ['2.8', 'dot', '-V'],
-           });
+#Packg::register( { NAME        => 'graphviz',
+#           DESC        => 'Graph Visualization',
+#           NONLOCALDEP => 1,
+#           TYPE        => $autotools,
+#           FTP => 'https://graphviz.gitlab.io/pub/graphviz/stable/SOURCES/graphviz.tar.gz',
+#           CONFIGURE => ['--without-freetype2',
+#                 '--disable-swig',
+#                 '--disable-sharp',
+#                 '--disable-guile',
+#                 '--disable-io',
+#                 '--disable-java',
+#                 '--disable-lua',
+#                 '--disable-ocaml',
+#                 '--disable-php',
+#                 '--disable-python',
+#                 '--disable-ruby',
+#                 '--disable-tcl',
+#                 '--with-expat=no'
+#                ],
+#           INSTALLED   => ["bin/dot"],
+#           #VERSION     => ['2.8', 'dot', '-V'],
+#           });
 
 # To be activated (maybe)
 # Packg::register({NAME => 'texinfo',
@@ -2141,7 +2141,8 @@ sub update
     }
     
     return if ($self->{UPDATED} || (($config->ftp || !$self->{SVN}) && $self->uptodate));
-    
+    #return if ($self->{GIT} && $self->uptodate);
+
     $self->update_depend() unless ($config->skipdep); # update dependencies first
 
     Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
