@@ -781,22 +781,9 @@ Packg::register( { NAME        => 'graphviz',
            NONLOCALDEP => 1,
            TYPE        => $autotools,
            FTP => 'https://graphviz.gitlab.io/pub/graphviz/stable/SOURCES/graphviz.tar.gz',
-           CONFIGURE => ['--without-freetype2',
-                 '--disable-swig',
-                 '--disable-sharp',
-                 '--disable-guile',
-                 '--disable-io',
-                 '--disable-java',
-                 '--disable-lua',
-                 '--disable-ocaml',
-                 '--disable-php',
-                 '--disable-python',
-                 '--disable-ruby',
-                 '--disable-tcl',
-                 '--with-expat=no'
-                ],
+           CONFIGURE => ["--with-pnglibdir=/usr/local/lib/"], 
            INSTALLED   => ["bin/dot"],
-           #VERSION     => ['2.8', 'dot', '-V'],
+           VERSION     => ['2.40.1', 'dot', '-V'],
            });
 
 # To be activated (maybe)
@@ -2183,7 +2170,8 @@ sub update
     }
     
     return if ($self->{UPDATED} || (($config->ftp || !$self->{SVN}) && $self->uptodate));
-    
+    #return if ($self->{GIT} && $self->uptodate);
+
     $self->update_depend() unless ($config->skipdep); # update dependencies first
 
     Packg::verbose "----------------\nHandling package $self->{NAME}\n----------------";
