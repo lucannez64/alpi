@@ -1,6 +1,11 @@
 before_script:
+  - cpan App:cpanminus
+  - cpanm App::FatPacker
+  - cpanm AppConfig
+  - cpanm IPC::Run
+  - cpanm Variable::Magic
   - perl alpi.builder.pl
-  - rm -rf /builds/exportbuild || true
+#  - rm -rf /builds/exportbuild || true
   
 build_from_dockerfile:
   script:
