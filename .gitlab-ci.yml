@@ -1,3 +1,8 @@
+stages:
+  - build_from_dockerfile_ubuntu14
+  - build_from_dockerfile_ubuntu16
+  - build_from_dockerfile_ubuntu18
+
 build_from_dockerfile_ubuntu14:
   image: ubuntu:14.04
   before_script:
