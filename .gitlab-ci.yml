@@ -9,6 +9,8 @@ build_from_dockerfile_ubuntu14:
     - perl alpi.builder.pl
   script:
     - ./alpi
+  tags:
+    - docker
     
 build_from_dockerfile_ubuntu16:
   image: ubuntu:16.04
@@ -21,6 +23,8 @@ build_from_dockerfile_ubuntu16:
     - perl alpi.builder.pl
   script:
     - ./alpi
+  tags:
+    - docker
     
 build_from_dockerfile_ubuntu18:
   image: ubuntu:18.04
@@ -33,3 +37,14 @@ build_from_dockerfile_ubuntu18:
     - perl alpi.builder.pl
   script:
     - ./alpi
+  tags:
+    - docker
+    
+build_from_dockerfile_shell:
+  before_script:
+    - perl alpi.builder.pl
+    - rm -rf /builds/exportbuild || true
+  script:
+    - ./alpi
+  tags:
+    - shell
