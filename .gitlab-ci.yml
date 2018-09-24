@@ -1,0 +1,6 @@
+before_script:
+  - perl alpi.builder.pl
+
+build_from_dockerfile:
+  script:
+    - ./alpi
