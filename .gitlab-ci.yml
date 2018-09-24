@@ -1,6 +1,6 @@
 before_script:
   - perl alpi.builder.pl
-  - rm -rf /builds/exportbuild
+  - rm -rf /builds/exportbuild; exit 0
 
 build_from_dockerfile:
   script:
