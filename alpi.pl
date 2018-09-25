@@ -106,6 +106,7 @@ my $srcdir      = $config->srcdir || "$prefix/src";
 my $vardir      = $config->vardir || "$prefix/var";
 my $log         = $config->log;
 my $perlversion = sprintf("%vd",$^V);
+my $gitversion = `git --version`;
 my $atollftp    = "ftp://ftp.inria.fr/INRIA/Projects/Atoll/Eric.Clergerie";
 my $almanach_gitlab = "gitlab.inria.fr/almanach";
 my $alpagesvn    = "scm.gforge.inria.fr/svn";
@@ -1804,7 +1805,8 @@ sub fetch_from_git {
 
     $self->cmd( msg => "installing with git",
         cmd => "git",
-        options => ["clone", "--single-branch", "--no-tags", $url] 
+        options => ["clone", $url] 
+        #options => ["clone", "--single-branch", "--no-tags", $url] 
         );     
     chdir $self->{NAME};
 
@@ -1825,7 +1827,8 @@ sub fetch_from_git {
       }
       $self->cmd( msg => "reinstalling with git",
           cmd => "git",
-          options => ["clone", "--single-branch", "--no-tags", $url] 
+          options => ["clone", $url] 
+         #options => ["clone", "--single-branch", "--no-tags", $url] 
           );    
       chdir $self->{NAME}; 
     }
