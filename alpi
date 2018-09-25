@@ -445,7 +445,7 @@ Packg::register( { NAME        => 'mgcomp',
            TYPE        => $autotools,
            FTP         => "http://gforge.inria.fr/frs/download.php/26420/mgcomp-1.5.0.tar.gz",
            SVN         => "$alpagesvn/mgkit/mgcomp/trunk",
-           GIT            => "https://gitlab.inria.fr/almanach/mgkit/mgcomp/", #-/archive/master/mgcomp-master.tar.gz",
+           GIT            => "https://gitlab.inria.fr/almanach/mgkit/mgcomp.git", #-/archive/master/mgcomp-master.tar.gz",
            PROJECT     => $mgkit,
            AUTORECONF => 1,
            DEPEND      => { DyALog       => 1,
@@ -456,7 +456,7 @@ Packg::register( { NAME        => 'mgcomp',
 Packg::register( { NAME        => 'mgtools',
            DESC        => 'An enviromnent to edit and view Meta-Grammars',
            TYPE        => $autotools,
-           GIT         => "https://gitlab.inria.fr/almanach/mgkit/mgtools/", #-/archive/master/mgtools-master.tar.gz",
+           GIT         => "https://gitlab.inria.fr/almanach/mgkit/mgtools.git", #-/archive/master/mgtools-master.tar.gz",
            SVN         => "$alpagesvn/mgkit/mgtools/trunk",
            PROJECT     => $mgkit,
            DEPEND      => { libxml2      => 1 ,
@@ -476,7 +476,7 @@ Packg::register( { NAME        => 'frmg',
            FTP         => "http://gforge.inria.fr/frs/download.php/26655/frmg-2.0.1.tar.gz",
            SVN         => "$alpagesvn/mgkit/frmg/trunk",
            #GIT         => "https://gitlab.inria.fr/almanach/mgkit/frmg/-/archive/Release-2-0-0/frmg-Release-2-0-0.tar.gz",
-           GIT         => "https://gitlab.inria.fr/almanach/mgkit/frmg/", #-/archive/master/frmg-master.tar.gz",
+           GIT         => "https://gitlab.inria.fr/almanach/mgkit/frmg.git", #-/archive/master/frmg-master.tar.gz",
            PROJECT     => $mgkit,
            AUTORECONF => 1,
            NEEDLIBTOOL => 1,
@@ -512,7 +512,7 @@ Packg::register( { NAME        => 'biomg',
            TYPE        => $autotools,
            FTP         => "http://alpage.inria.fr/~cabrera/download/biomg-0.0.1.tar.gz",
            SVN         => "$alpagesvn/mgkit/biomg/trunk",
-           GIT         => "https://gitlab.inria.fr/almanach/mgkit/biomg/", #-/archive/master/biomg-master.tar.gz",
+           GIT         => "https://gitlab.inria.fr/almanach/mgkit/biomg.git", #-/archive/master/biomg-master.tar.gz",
            PROJECT     => $mgkit,
            CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
                    "--sysconfdir=$LENV{ETC}"],
@@ -540,7 +540,7 @@ Packg::register( { NAME        => 'hmg',
            TYPE        => $autotools,
            FTP         => "http://gforge.inria.fr/frs/download.php/26655/frmg-2.0.1.tar.gz",
            SVN         => "$alpagesvn/mgkit/hmg/trunk",
-           GIT         => "https://gitlab.inria.fr/almanach/mgkit/hmg/", #-/archive/master/hmg-master.tar.gz",
+           GIT         => "https://gitlab.inria.fr/almanach/mgkit/hmg.git", #-/archive/master/hmg-master.tar.gz",
            PROJECT     => $mgkit,
            AUTORECONF => 1,
            CONFIGURE   => ["--with-modperldir=$LENV{MODPERLDIR}",
@@ -573,7 +573,7 @@ Packg::register( { NAME        => 'tag_utils',
            TYPE        => $perl,
            FTP         => "http://gforge.inria.fr/frs/download.php/26433/tag_utils-1.13.tar.gz",
            SVN         => "$alpagesvn/mgkit/tag_utils/trunk",
-           GIT         => "https://gitlab.inria.fr/almanach/mgkit/tag-utils/", #-/archive/master/tag-utils-master.tar.gz",
+           GIT         => "https://gitlab.inria.fr/almanach/mgkit/tag-utils.git", #-/archive/master/tag-utils-master.tar.gz",
            PROJECT     => $mgkit,
            DEPEND        => { 
                     'XML-Parser'     => 1,
@@ -608,7 +608,7 @@ Packg::register( { NAME        => 'DepXML',
 Packg::register( { NAME        => 'alexina-tools',
            TYPE        => $autotools,
            FTP         => "http://gforge.inria.fr/frs/download.php/26425/alexina-tools-1.3.2.tar.gz",
-           GIT         => "https://gitlab.inria.fr/almanach/alexina/alexina-tools/", #-/archive/master/alexina-tools-master.tar.gz",
+           GIT         => "https://gitlab.inria.fr/almanach/alexina/alexina-tools.git", #-/archive/master/alexina-tools-master.tar.gz",
            SVN         => "$alpagesvn/alexina/alexina-tools/trunk",
 ##           PRIVATE     => 1,
            PROJECT     => 'Alexina',
@@ -620,7 +620,7 @@ Packg::register( { NAME        => 'lefff',
            DESC        => 'A French Morphological and Syntactic Lexicon',
            TYPE        => $autotools,                      
            FTP         => "http://gforge.inria.fr/frs/download.php/26426/lefff-3.0.2.tar.gz",
-           GIT         => "https://gitlab.inria.fr/almanach/alexina/lefff/", #-/archive/master/lefff-master.tar.gz",
+           GIT         => "https://gitlab.inria.fr/almanach/alexina/lefff.git", #-/archive/master/lefff-master.tar.gz",
            SVN         => "$alpagesvn/alexina/lefff/trunk",
 ##           PRIVATE     => 1,
            CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
@@ -635,7 +635,7 @@ Packg::register( { NAME        => 'lefff-frmg',
            DESC        => 'Adaptation of Lefff for FRMG',
            TYPE        =>  $autotools,
            FTP         => "http://gforge.inria.fr/frs/download.php/26424/lefff-frmg-0.4.tar.gz",
-           GIT         => "https://gitlab.inria.fr/almanach/alexina/lefff-frmg/", #-/archive/master/lefff-frmg-master.tar.gz",
+           GIT         => "https://gitlab.inria.fr/almanach/alexina/lefff-frmg.git", #-/archive/master/lefff-frmg-master.tar.gz",
            SVN         => "$alpagesvn/alexina/lefff-frmg/trunk",
 ##           PRIVATE     => 1,
            CONFIGURE   => ["--with-lefffdir=$LENV{SHAREDIR}/lefff"],
@@ -651,7 +651,7 @@ Packg::register( { NAME        => 'lefff-frmg',
 Packg::register( { NAME        => 'alpino',
            DESC        => 'A Dutch Morphological and Syntactic Lexicon',
            TYPE        => $autotools,     
-           GIT         => "https://gitlab.inria.fr/almanach/alexina/alpino/", #-/archive/master/alpino-master.tar.gz",
+           GIT         => "https://gitlab.inria.fr/almanach/alexina/alpino.git", #-/archive/master/alpino-master.tar.gz",
            SVN         => "$alpagesvn/alexina/alpino/trunk",
            CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
                    "--enable-rawscripts"],
@@ -663,7 +663,7 @@ Packg::register( { NAME        => 'alpino',
 Packg::register( { NAME        => 'morph_it',
            DESC        => 'An Italian  Morphological and Syntactic Lexicon',
            TYPE        => $autotools,     
-           GIT         => "https://gitlab.inria.fr/almanach/alexina/morph_it/", #-/archive/master/morph_it-master.tar.gz",
+           GIT         => "https://gitlab.inria.fr/almanach/alexina/morph_it.git", #-/archive/master/morph_it-master.tar.gz",
            SVN         => "$alpagesvn/alexina/morph_it/trunk",
            CONFIGURE   => ["--with-alexinatoolsdir=$LENV{SHAREDIR}/alexina-tools",
                    "--enable-rawscripts"],
@@ -677,7 +677,7 @@ Packg::register( { NAME        => 'aleda',
            DESC        => 'named entity database for sxpipe',
            TYPE        => $autotools,
            FTP         => 'ftp://ftp.inria.fr/INRIA/Projects/Alpage/sxpipe-2.1.tar.gz',
-           GIT         => "https://gitlab.inria.fr/almanach/alexina/aleda/", #-/archive/master/aleda-master.tar.gz",
+           GIT         => "https://gitlab.inria.fr/almanach/alexina/aleda.git", #-/archive/master/aleda-master.tar.gz",
            SVN         => "$alpagesvn/alexina/aleda/trunk",
            PROJECT     => 'Alexina',
            DEPEND      => { 'alexina-tools' => 1, lefff => 1 },
@@ -1825,20 +1825,17 @@ sub git {
 }
 
 sub fetch_from_git {
-    my $self = shift;
+  my $self = shift;
+  my $url=$self->git;
 
-    my $url=$self->git;
-    unless ($url) {
-      die "$!\ncannot fetch from Git: no Git address provided in main file, stopped";
-    }
-    my $local = basename($url);
-    my $localdir = basename($local,'.tar.gz');
+  # if there is no git working copy, we clone the project
+  if (!-d "$self->{NAME}/.git/") {
 
-    #fetch tarball unless it is already there
-    if (-e $local && !$config->force) {
-    chdir $self->{NAME};
-    return 0;
-    }
+    # remove directory if previous version was fetched from ftp
+    # (if pkg directory exists and there is no .git/ directory in it,
+    # then it means the previous version was fetched from ftp or svn)
+    die "Please remove previous version of $self->{NAME} (not a working copy)."
+        if (-d $self->{NAME});
 
     # remove directory (otherwise there is a pb with rename, and if previous 
     # version was fetched from svn, .svn/ needs to be deleted anyway)
@@ -1846,43 +1843,36 @@ sub fetch_from_git {
       my $backup = "bak.$$";
       rename($self->{NAME},"$self->{NAME}.$backup") || die "Can't rename previous version of $self->{NAME}: $!";
     }
-    
 
     $self->cmd( msg => "installing with git",
         cmd => "git",
         options => ["clone", $url] 
         );     
-
-    #$self->cmd( msg => "fetching online",
-    #    cmd => "wget",
-    #    options => [$url, "-nd", "-N", "-r", "--no-check-certificate"] 
-    #    );     
-
-#    $self->cmd( msg => "untar",
-#        cmd => "tar",
-#        options => ["xzvf","$local"]
-#        );
-    
-    if (!-e $localdir) {
-      verbose "Default localdir=$localdir not found for package '$self->{NAME}'";
-      ## a problem with the tar or the package was un-tarred under
-      ## some strange name (eg. sqlite)
-      my @candidates = glob("$self->{NAME}*");
-      foreach my $x (@candidates) {
-    if (-d $x) {
-      $localdir = $x;
-      verbose "Using localdir=$x for package '$self->{NAME}'";
-      last;
-    }
-      }
-    }
-
-    # just keep the package name (without the version number)
-    if (-e $localdir && $localdir ne $self->{NAME}) {
-    rename($localdir, $self->{NAME}) or die "can't rename: $!, stopped";
-    }
     chdir $self->{NAME};
-    return 1;
+
+  # If there is a git working copy
+  } else {
+    # We update the existing projet
+    if ($config->update) {
+      chdir $self->{NAME};
+      $self->cmd( msg => "updating with git",
+        cmd => "git",
+        options => ["pull"] 
+        );         
+    # We reclone the project
+    } else {
+      if (-d "$self->{NAME}") {
+        my $backup = "bak.$$";
+        rename($self->{NAME},"$self->{NAME}.$backup") || die "Can't rename previous version of $self->{NAME}: $!";
+      }
+      $self->cmd( msg => "installing with git",
+          cmd => "git",
+          options => ["clone", $url] 
+          );    
+      chdir $self->{NAME}; 
+    }
+  }
+  return 1;
 }
 
 ############################################
