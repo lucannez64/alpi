@@ -1846,7 +1846,7 @@ sub fetch_from_git {
 
     $self->cmd( msg => "installing with git",
         cmd => "git",
-        options => ["clone", $url] 
+        options => ["clone", "--single-branch", "--no-tags", $url] 
         );     
     chdir $self->{NAME};
 
@@ -1865,9 +1865,9 @@ sub fetch_from_git {
         my $backup = "bak.$$";
         rename($self->{NAME},"$self->{NAME}.$backup") || die "Can't rename previous version of $self->{NAME}: $!";
       }
-      $self->cmd( msg => "installing with git",
+      $self->cmd( msg => "reinstalling with git",
           cmd => "git",
-          options => ["clone", $url] 
+          options => ["clone", "--single-branch", "--no-tags", $url] 
           );    
       chdir $self->{NAME}; 
     }
