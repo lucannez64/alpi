@@ -1,6 +1,7 @@
 build_from_dockerfile_ubuntu14:
   image: ubuntu:14.04
   before_script:
+    - apt-get update
     - apt-get install build-essential
     - cpan App:cpanminus
     - cpanm App::FatPacker
@@ -16,6 +17,7 @@ build_from_dockerfile_ubuntu14:
 build_from_dockerfile_ubuntu16:
   image: ubuntu:16.04
   before_script:
+    - apt-get update
     - apt-get install build-essential
     - cpan App:cpanminus
     - cpanm App::FatPacker
@@ -31,6 +33,7 @@ build_from_dockerfile_ubuntu16:
 build_from_dockerfile_ubuntu18:
   image: ubuntu:18.04
   before_script:
+    - apt-get update
     - apt-get install build-essential
     - cpan App:cpanminus
     - cpanm App::FatPacker
