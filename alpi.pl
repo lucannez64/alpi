@@ -1833,6 +1833,9 @@ sub fetch_from_git {
       chdir $self->{NAME}; 
     }
   }
+
+  print `pwd`;
+  
   return 1;
 }
 
