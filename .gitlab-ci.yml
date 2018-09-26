@@ -2,7 +2,7 @@ build_from_dockerfile_ubuntu14:
   image: ubuntu:14.04
   before_script:
     - apt-get update
-    - apt-get install -y build-essential
+    - apt-get install -y build-essential wget
     - cpan App:cpanminus
     - cpanm App::FatPacker
     - cpanm AppConfig
@@ -18,7 +18,7 @@ build_from_dockerfile_ubuntu16:
   image: ubuntu:16.04
   before_script:
     - apt-get update
-    - apt-get install -y build-essential
+    - apt-get install -y build-essential wget
     - cpan App:cpanminus
     - cpanm App::FatPacker
     - cpanm AppConfig
@@ -34,7 +34,7 @@ build_from_dockerfile_ubuntu18:
   image: ubuntu:18.04
   before_script:
     - apt-get update
-    - apt-get install -y build-essential
+    - apt-get install -y build-essential wget
     - cpan App:cpanminus
     - cpanm App::FatPacker
     - cpanm AppConfig
@@ -49,7 +49,7 @@ build_from_dockerfile_ubuntu18:
 build_from_dockerfile_shell:
   before_script:
     - perl alpi.builder.pl
-    - rm -rf /builds/exportbuild || true
+    - rm -rf /builds/exportbuild/. || true
   script:
     - ./alpi
   tags:
