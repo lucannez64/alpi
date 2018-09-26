@@ -42,3 +42,6 @@ build_from_dockerfile_shell:
     - ./alpi
   tags:
     - shell
+
+after_script:
+  - tail -n200 alpi.log
