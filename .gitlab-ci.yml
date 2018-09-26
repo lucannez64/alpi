@@ -36,7 +36,7 @@ build_from_dockerfile_ubuntu18:
     
 build_from_dockerfile_shell:
   before_script:
-    - rm -rf /builds/exportbuild/. || true
+    - rm -rf /builds/exportbuild/* || true
   script:
     - perl alpi.builder.pl
     - ./alpi
