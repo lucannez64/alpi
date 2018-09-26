@@ -1,10 +1,10 @@
 # For dockers
 before_script:
   - apt-get update
-  - apt-get install -yes build-essential apt-utils
-  - apt-get install -yes perl git wget subversion
-  - apt-get install -yes autotools-dev autoconf libxml-libxml-perl
-  - apt-get install -yes graphviz libtool cpanminus
+  - apt-get install -y build-essential apt-utils
+  - apt-get install -y perl git wget subversion
+  - apt-get install -y autotools-dev autoconf libxml-libxml-perl
+  - apt-get install -y graphviz libtool cpanminus
   - cpanm App::FatPacker
   - cpanm AppConfig
   - cpanm IPC::Run
