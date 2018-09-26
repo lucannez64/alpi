@@ -1805,7 +1805,7 @@ sub fetch_from_git {
 
     $self->cmd( msg => "installing with git",
         cmd => "git",
-        options => ["clone", $url] 
+        options => ["clone", $url, $self->{NAME}] 
         #options => ["clone", "--single-branch", "--no-tags", $url] 
         );     
     chdir $self->{NAME};
@@ -1827,7 +1827,7 @@ sub fetch_from_git {
       }
       $self->cmd( msg => "reinstalling with git",
           cmd => "git",
-          options => ["clone", $url] 
+          options => ["clone", $url, $self->{NAME}] 
          #options => ["clone", "--single-branch", "--no-tags", $url] 
           );    
       chdir $self->{NAME}; 
