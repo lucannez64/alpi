@@ -1,56 +1,44 @@
+# For dockers
+before_script:
+  - apt-get update
+  - apt-get install -yes build-essential apt-utils
+  - apt-get install -yes perl git wget subversion
+  - apt-get install -yes autotools-dev autoconf libxml-libxml-perl
+  - apt-get install -yes graphviz libtool cpanminus
+  - cpanm App::FatPacker
+  - cpanm AppConfig
+  - cpanm IPC::Run
+  - cpanm Variable::Magic
+
 build_from_dockerfile_ubuntu14:
   image: ubuntu:14.04
-  before_script:
-    - apt-get update
-    - apt-get install -y build-essential wget
-    - cpan App:cpanminus
-    - cpanm App::FatPacker
-    - cpanm AppConfig
-    - cpanm IPC::Run
-    - cpanm Variable::Magic
-    - perl alpi.builder.pl
   script:
+    - perl alpi.builder.pl
     - ./alpi
   tags:
     - docker
     
 build_from_dockerfile_ubuntu16:
   image: ubuntu:16.04
-  before_script:
-    - apt-get update
-    - apt-get install -y build-essential wget
-    - cpan App:cpanminus
-    - cpanm App::FatPacker
-    - cpanm AppConfig
-    - cpanm IPC::Run
-    - cpanm Variable::Magic
-    - perl alpi.builder.pl
   script:
+    - perl alpi.builder.pl
     - ./alpi
   tags:
     - docker
     
 build_from_dockerfile_ubuntu18:
   image: ubuntu:18.04
-  before_script:
-    - apt-get update
-    - apt-get install -y build-essential wget
-    - cpan App:cpanminus
-    - cpanm App::FatPacker
-    - cpanm AppConfig
-    - cpanm IPC::Run
-    - cpanm Variable::Magic
-    - perl alpi.builder.pl
   script:
+    - perl alpi.builder.pl
     - ./alpi
   tags:
     - docker
     
 build_from_dockerfile_shell:
   before_script:
-    - perl alpi.builder.pl
     - rm -rf /builds/exportbuild/. || true
   script:
+    - perl alpi.builder.pl
     - ./alpi
   tags:
     - shell
