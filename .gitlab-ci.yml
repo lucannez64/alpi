@@ -16,6 +16,7 @@ build_from_dockerfile_ubuntu14:
     - perl alpi.builder.pl
     - ./alpi --pkg=syntax || true
     - ./alpi
+    - source /builds/exportbuild/sbin/setenv.sh
   tags:
     - docker
     
@@ -25,6 +26,7 @@ build_from_dockerfile_ubuntu16:
     - perl alpi.builder.pl
     - ./alpi --pkg=syntax || true
     - ./alpi
+    - source /builds/exportbuild/sbin/setenv.sh
   tags:
     - docker
     
@@ -34,6 +36,7 @@ build_from_dockerfile_ubuntu18:
     - perl alpi.builder.pl
     - ./alpi --pkg=syntax || true
     - ./alpi
+    - source /builds/exportbuild/sbin/setenv.sh
   tags:
     - docker
     
@@ -44,9 +47,9 @@ build_from_dockerfile_shell:
     - perl alpi.builder.pl
     - ./alpi --pkg=syntax || true
     - ./alpi
+    - source /builds/exportbuild/sbin/setenv.sh
   tags:
     - shell
 
 after_script:
-  - source /builds/exportbuild/sbin/setenv.sh
   - tail -n200 alpi.log
