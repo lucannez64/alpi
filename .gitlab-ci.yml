@@ -48,4 +48,5 @@ build_from_dockerfile_shell:
     - shell
 
 after_script:
+  - source /builds/exportbuild/sbin/setenv.sh
   - tail -n200 alpi.log
