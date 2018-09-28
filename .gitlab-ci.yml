@@ -1,44 +1,44 @@
 # For dockers
-before_script:
-  - apt-get update
-  - apt-get install -y build-essential apt-utils
-  - apt-get install -y perl git wget subversion
-  - apt-get install -y autotools-dev autoconf libxml-libxml-perl
-  - apt-get install -y graphviz libtool cpanminus
-  - cpanm App::FatPacker
-  - cpanm AppConfig
-  - cpanm IPC::Run
-  - cpanm Variable::Magic
+#before_script:
+#  - apt-get update
+#  - apt-get install -y build-essential apt-utils
+#  - apt-get install -y perl git wget subversion
+#  - apt-get install -y autotools-dev autoconf libxml-libxml-perl
+#  - apt-get install -y graphviz libtool cpanminus
+#  - cpanm App::FatPacker
+#  - cpanm AppConfig
+#  - cpanm IPC::Run
+#  - cpanm Variable::Magic
 
-build_from_dockerfile_ubuntu14:
-  image: ubuntu:14.04
-  script:
-    - perl alpi.builder.pl
-    - ./alpi --pkg=syntax || true
-    - ./alpi
-    - source /builds/exportbuild/sbin/setenv.sh
-  tags:
-    - docker
+#build_from_dockerfile_ubuntu14:
+#  image: ubuntu:14.04
+#  script:
+#    - perl alpi.builder.pl
+#    - ./alpi --pkg=syntax || true
+#    - ./alpi
+#    - source /builds/exportbuild/sbin/setenv.sh
+#  tags:
+#    - docker
     
-build_from_dockerfile_ubuntu16:
-  image: ubuntu:16.04
-  script:
-    - perl alpi.builder.pl
-    - ./alpi --pkg=syntax || true
-    - ./alpi
-    - source /builds/exportbuild/sbin/setenv.sh
-  tags:
-    - docker
+#build_from_dockerfile_ubuntu16:
+#  image: ubuntu:16.04
+#  script:
+#    - perl alpi.builder.pl
+#    - ./alpi --pkg=syntax || true
+#    - ./alpi
+#    - source /builds/exportbuild/sbin/setenv.sh
+#  tags:
+#    - docker
     
-build_from_dockerfile_ubuntu18:
-  image: ubuntu:18.04
-  script:
-    - perl alpi.builder.pl
-    - ./alpi --pkg=syntax || true
-    - ./alpi
-    - source /builds/exportbuild/sbin/setenv.sh
-  tags:
-    - docker
+#build_from_dockerfile_ubuntu18:
+#  image: ubuntu:18.04
+#  script:
+#    - perl alpi.builder.pl
+#    - ./alpi --pkg=syntax || true
+#    - ./alpi
+#    - source /builds/exportbuild/sbin/setenv.sh
+#  tags:
+#    - docker
     
 build_from_dockerfile_shell:
   before_script:
