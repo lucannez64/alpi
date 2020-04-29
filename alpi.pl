@@ -146,6 +146,7 @@ sub verbose {
 #define objects types (defines the way they will be compiled)
 my $autotools = 'Autotools';
 my $perl      = 'Perl';
+my $conda     = 'conda';
 
 my $lingwb    = 'ALPAGE Linguistic Workbench';
 my $mgkit     = 'Metagrammar Toolkit';
@@ -973,11 +974,13 @@ Packg::register( { NAME        => 'XML-Parser',
          });
 
 Packg::register( { NAME        => 'AppConfig',
-           DESC        => 'handling cmd options',
-           NONLOCALDEP => 1,           
-           TYPE        => $perl,
-           FTP         => 'http://search.cpan.org/CPAN/authors/id/A/AB/ABW/AppConfig-1.66.tar.gz',
-           VERSION     => ["1.66", "AppConfig"],
+           DESC          => 'handling cmd options',
+           NONLOCALDEP   => 1,           
+           CONDA         => 'perl-appconfig'
+           CONDA_CHANNEL => 'bioconda'
+           TYPE          => $perl,
+           FTP           => 'http://search.cpan.org/CPAN/authors/id/A/AB/ABW/AppConfig-1.66.tar.gz',
+           VERSION       => ["1.66", "AppConfig"],
          });
 
 Packg::register( { NAME        => 'IPC-Run',
@@ -1773,9 +1776,37 @@ sub fetch_from_svn {
     return 1;
 }
 
+############################################
+sub conda {
+  my $self = shift;
+  return $self->{CONDA};
+}
+
+sub conda_channel {
+  my $self = shift;
+  return $self->{CONDA_CHANNEL};
+}
+
+sub fetch_from_conda {
+  my $self = shift;
+  my $name=$self->conda;
+  my $channel=$self->conda_channel;
+
+  # add test to verify if package already there
+
+  $self->cmd( msg => "installing with conda",
+      cmd => "conda",
+      options => ["install", $name, "--channel", $channel] 
+      );     
+  chdir $self->{NAME};
+
+  print `pwd`;
+  
+  return 1;
+}
 
 ############################################
-# Purpose    : fetch tar.gz from ftp
+# Purpose    : fetch git
 # Returns    : 1 if new release was retrieved
 
 sub git {
@@ -1869,6 +1900,9 @@ sub download
 
     chdir $srcdir;
 
+    if ($self->(CONDA)){
+    	return $self->fetch_from_conda
+    }
 
     if ($self->{GIT}) {
     	return $self->fetch_from_git;
