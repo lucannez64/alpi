@@ -1,0 +1,19 @@
+--- /tmp/Text-Scan-0.31/Scan.xs	2010-04-15 21:44:27.000000000 +0200
++++ /home/hirew/exportbuild/src/cpanm/work/1775397757.245183/Text-Scan-0.31/Scan.xs	2026-04-05 16:05:25.228830090 +0200
+@@ -39,6 +39,7 @@
+ // mutually recursive functions
+ int _eat_wild_chars(fsm this, int matchlen, trans p);
+ int _find_match(fsm this, int matchlen, trans p);
++int _cue(fsm this, char *s);
+ 
+ 
+ // For vector records
+@@ -57,7 +58,7 @@
+ 
+ 
+ 
+-_malloc(fsm m) {
++void _malloc(fsm m) {
+     av_clear(m->found_keys);
+     av_clear(m->found_offsets);
+     av_clear(m->found_vals);

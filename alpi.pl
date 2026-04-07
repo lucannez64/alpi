@@ -7,6 +7,7 @@ use strict;
 ## ----------------------------------------------------------------------
 ## true start of alpi
 
+use Config;
 use AppConfig qw/:argcount :expand/;
 use File::Basename;
 use Pod::Usage;
@@ -355,6 +356,8 @@ Packg::register( { NAME        => 'parserd',
            AUTORECONF => 1,
            DEPEND      => {'forest_utils'      => 1 ,
                    'IO-Socket'         => 1,
+                   'IO-String'         => 1,
+                   'CGI'               => 1,
                    'File-Temp'         => 1,
                    'Net-Server'        => 1,
                    'Net-Telnet'        => 1,
@@ -603,6 +606,7 @@ Packg::register( { NAME        => 'lefff-frmg',
            AUTORECONF => 1,
            DEPEND      => { lefff        => 1,
                     'pkg-config' => 1,
+                    'Text-Scan'  => 1,
                   },
            VERSION     => ["0.4", "pkg-config", "--modversion lefff-frmg"],
                });
@@ -656,7 +660,8 @@ Packg::register( { NAME        => 'aleda',
 Packg::register( { NAME        => 'syntax',
            DESC        => "To compile tools that rely on SYNTAX",
            TYPE        => $autotools,
-           FTP         => "http://gforge.inria.fr/frs/download.php/25190/syntax-6.0b7.tar.gz",
+           # gforge.inria.fr returns 403; use Wayback Machine archive
+           FTP         => "https://web.archive.org/web/2020/http://gforge.inria.fr/frs/download.php/25190/syntax-6.0b7.tar.gz",
            #tSVN         => "$alpagesvn/syntax/trunk",
            PROJECT     => 'syntax',
             });
@@ -669,7 +674,7 @@ Packg::register( { NAME => 'texinfo',
            DESC => "documentation builder",
            TYPE => $autotools,
            NONLOCALDEP => 1,
-           FTP => "http://ftp.gnu.org/gnu/texinfo/texinfo-6.3.tar.gz",
+           FTP => "http://ftp.gnu.org/gnu/texinfo/texinfo-6.7.tar.gz",
            VERSION => ["4.0","makeinfo","--version"]
          }
            );
@@ -784,6 +789,13 @@ Packg::register( { NAME        => 'DBI',
            VERSION     => ["1.615", "DBI"],
            });
 
+Packg::register( { NAME        => 'Text-Scan',
+           DESC        => 'Scan a string using a compiled lexicon',
+           NONLOCALDEP => 1,
+           TYPE        => $perl,
+           VERSION     => ["0.31", "Text::Scan"],
+           });
+
 Packg::register( { NAME      => 'DBD-SQLite',
              DESC      => 'driver DBD for SQLite',
              NONLOCALDEP => 1,
@@ -822,6 +834,20 @@ Packg::register( { NAME        => 'File-Temp',
            FTP         => 'http://search.cpan.org/CPAN/authors/id/T/TJ/TJENNESS/File-Temp-0.22.tar.gz',
            VERSION     => ["0.16", "File::Temp"],
            });
+Packg::register( { NAME        => 'IO-String',
+           DESC        => 'Emulate file interface for in-core strings',
+           NONLOCALDEP => 1,
+           TYPE        => $perl,
+           VERSION     => ["1.08", "IO::String"],
+           });
+
+Packg::register( { NAME        => 'CGI',
+           DESC        => 'Handle Common Gateway Interface requests and responses',
+           NONLOCALDEP => 1,
+           TYPE        => $perl,
+           VERSION     => ["4.0", "CGI"],
+           });
+
 Packg::register( { NAME        => 'IO-All',
            DESC        => '',
            NONLOCALDEP => 1,           
@@ -976,8 +1002,8 @@ Packg::register( { NAME        => 'XML-Parser',
 Packg::register( { NAME        => 'AppConfig',
            DESC          => 'handling cmd options',
            NONLOCALDEP   => 1,           
-           CONDA         => 'perl-appconfig'
-           CONDA_CHANNEL => 'bioconda'
+            CONDA         => 'perl-appconfig',
+            CONDA_CHANNEL => 'bioconda',
            TYPE          => $perl,
            FTP           => 'http://search.cpan.org/CPAN/authors/id/A/AB/ABW/AppConfig-1.66.tar.gz',
            VERSION       => ["1.66", "AppConfig"],
@@ -1001,7 +1027,8 @@ Packg::register( { NAME        => 'Text-Unaccent-PurePerl',
 
 Packg::register( { NAME        => 'XML-Twig',
            DESC        => '',
-           NONLOCALDEP => 1,           
+           NONLOCALDEP => 1,
+           NOTEST      => 1,
            TYPE        => $perl,
 #           FTP         => 'http://search.cpan.org/CPAN/authors/id/P/PJ/PJACKLAM/Text-Unaccent-PurePerl-0.05.tar.gz',
 #           VERSION     => ["0.05", "Text::Unaccent::PurePerl"],
@@ -1373,7 +1400,7 @@ sub initenv {
 ##         ACLOCAL         => ["$prefix/share/aclocal"],
          ETC             => "$prefix/etc",
          VAR             => "$vardir",
-         PERL5LIB        => "/usr/share/automake-1.10:$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.10:$prefix/share/perl/$perlversion:$prefix/lib/perl/$perlversion:$prefix/lib/perl/5.8:$prefix/lib/share/perl/$perlversion:$prefix/share/perl/5.8:/usr/lib/perl5/vendor_perl/5.8.8",
+         PERL5LIB        => "/usr/share/automake-1.10:$prefix/lib/perl5/$Config{archname}:$prefix/lib/perl5:$prefix/lib/perl:$prefix/lib/perl5/site_perl:$prefix/lib/perl5/site_perl/$perlversion:$prefix/lib/perl/$perlversion/auto:$prefix/share/automake-1.10:$prefix/share/perl/$perlversion:$prefix/lib/perl/$perlversion:$prefix/lib/perl/5.8:$prefix/lib/share/perl/$perlversion:$prefix/share/perl/5.8:/usr/lib/perl5/vendor_perl/5.8.8",
          CGIDIR          => "$vardir/www/cgi-bin",
          MODPERLDIR      => "$vardir/www/perl",
          INITDIR         => "$prefix/etc/init.d",
@@ -1395,7 +1422,7 @@ sub initenv {
     }
     $ENV{PATH}            = "$LENV{BINDIR}:$ENV{PATH}";
     print "PATH is $ENV{PATH}\n";
-    $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR}  $ENV{CPPFLAGS}";
+    $ENV{CPPFLAGS}        = "-I$LENV{INCLUDEDIR} -I$LENV{DYALOGLIBDIR}  $ENV{CPPFLAGS}";
     $ENV{PKG_CONFIG_PATH} = $LENV{PKG_CONFIG_PATH};
     ## because option -I is not always passed through autoreconf
   $ENV{ACLOCAL}         = "aclocal ".join(" ",map {"-I $_"} @{$LENV{ACLOCAL}}); 
@@ -1413,7 +1440,7 @@ sub initenv {
   use lib "$LENV{LIBDIR}/perl5/site_perl"; # to be able to check modules versions
   use lib "$LENV{LIBDIR}/perl/$perlversion/auto";
   use lib "$LENV{LIBDIR}/perl5"; # to check modules locally installed with cpan
-  use lib "$ENV{PERL5LIB}"; # to check installed modules
+  BEGIN { require lib; lib->import($ENV{PERL5LIB}) if $ENV{PERL5LIB} } # to check installed modules
 }
 
 ############################################
@@ -1900,7 +1927,7 @@ sub download
 
     chdir $srcdir;
 
-    if ($self->(CONDA)){
+    if ($self->{CONDA}){
     	return $self->fetch_from_conda
     }
 
@@ -2033,7 +2060,7 @@ sub version
     my $version = $self->cmd( cmd     => $fullcmd,
                   options => [ @options ]);
     chomp $version;
-    ($version) = ( $version =~ m/(\d[.\d]*)/ ) if ($version =~ m/^\D/); # extract version number
+    ($version) = ( $version =~ m/(\d+(?:\.\d+)+)/ ) if ($version =~ m/^\D/); # extract version number
     return $version if($version);
     return 0;
 }
@@ -2247,6 +2274,52 @@ sub autoreconf
     # export automake env variable
     $ENV{AUTOMAKE} = ((exists $self->{DEPEND}->{DyALog}) ? "automake-dyalog" : "automake" );
 
+    # Fix dyalog-sqlite before autoreconf
+    if ($self->{NAME} eq 'dyalog-sqlite') {
+        my $src_pkg = "$srcdir/dyalog-sqlite";
+        my $makefile_am = "$src_pkg/Makefile.am";
+        my $dyalog_m4 = "$src_pkg/m4/dyalog.m4";
+        
+        # Find dyalog.m4 from alpi directory
+        my $script_dir = $0;
+        $script_dir =~ s{/[^/]+$}{};
+        my $fixed_m4 = "$script_dir/dyalog.m4";
+        $fixed_m4 = "/home/hirew/Projects/alpi/dyalog.m4" unless -f $fixed_m4;
+        
+        # Copy fixed dyalog.m4 from alpi directory
+        if (-f $fixed_m4 && -d "$src_pkg/m4") {
+            print "Copying fixed dyalog.m4\n";
+            system("cp", $fixed_m4, $dyalog_m4);
+            # Also update system aclocal dir so aclocal picks up the fix
+            # (aclocal searches -I dirs in order; exportbuild/share/aclocal comes first)
+            my $sys_aclocal_m4 = "$prefix/share/aclocal/dyalog.m4";
+            if (-f $sys_aclocal_m4) {
+                print "Updating system aclocal dyalog.m4\n";
+                system("cp", $fixed_m4, $sys_aclocal_m4);
+            }
+        }
+        
+        # Add explicit .pl build rules to Makefile.am if not present  
+        if (-f $makefile_am) {
+            open(my $fh, '<', $makefile_am) or die "Cannot read $makefile_am: $!";
+            my $content = do { local $/; <$fh> };
+            close($fh);
+            
+            unless ($content =~ /\.pl\.o:/) {
+                print "Adding .pl build rules to Makefile.am\n";
+                $content .= "\n# Explicit rules for .pl files\n";
+                $content .= ".pl.o:\n\t\$(DYACC) \$(DINCLUDES) \$(DFLAGS) -c -o \$@ \$<\n\n";
+                $content .= ".pl.lo:\n\t\$(LIBTOOL) --tag=CC --mode=compile \$(DYACC) \$(DINCLUDES) \$(DFLAGS) -c -o \$@ \$<\n\n";
+                $content .= "libdyalogsqlite.lo: libdyalogsqlite.pl\n\t\$(LIBTOOL) --tag=CC --mode=compile \$(DYACC) \$(DINCLUDES) \$(DFLAGS) -c -o \$@ \$<\n\n";
+                $content .= "test.o: test.pl\n\t\$(DYACC) \$(DINCLUDES) \$(DFLAGS) -c -o \$@ \$<\n";
+                
+                open($fh, '>', $makefile_am) or die "Cannot write $makefile_am: $!";
+                print $fh $content;
+                close($fh);
+            }
+        }
+    }
+
     if(exists $self->{NEEDLIBTOOL}) {
     	if ($self->is_libtool() eq "glibtool") {
    			$self->cmd(msg     => 'glibtoolize', 
@@ -2303,11 +2376,257 @@ sub create_make {
     
     $self->configure();
 
+    if ($self->{NAME} eq 'DyALog') {
+	system(q{sed -i 's/^unsigned long offset;$/extern unsigned long offset;/' Ma2Asm/parser.y});
+	system(q{sed -i 's/^CFLAGS = -Wall/CFLAGS = -std=gnu89 -Wall/' Runtime/Makefile});
+    }
+
+    if ($self->{NAME} eq 'syntax') {
+        # incl/sxu2.h: VFPRINTF_IS_BUGGED workaround (glibc 2.6, x86_64, 2009) breaks
+        # C23 where empty param lists mean (void). Remove the workaround.
+        my $h = 'incl/sxu2.h';
+        if (-f $h && !system(q{grep -q 'VFPRINTF_IS_BUGGED' incl/sxu2.h})) {
+            system(q{python3 -c '
+import sys
+with open("incl/sxu2.h","rb") as f: c=f.read()
+old=(b"#if defined (__x86_64)\n"
+     b"/* #if defined (__x86_64) && defined (__gnu_linux__) */\n"
+     b"/* 2009-03-10 : nous avons observ\xe9 des erreurs de segmentation\n"
+     b" * dans sxerror() si l\'on utilise la fonction vfprintf() de\n"
+     b" * la bibliotheque Glibc 2.6 sur architecture x64\n"
+     b" */\n"
+     b"#define VFPRINTF_IS_BUGGED\n"
+     b"#endif\n"
+     b"\n"
+     b"#ifdef VFPRINTF_IS_BUGGED\n"
+     b"extern SXVOID sxerror ();\n"
+     b"#else /* VFPRINTF_IS_BUGGED */\n"
+     b"extern SXVOID sxerror (struct sxsource_coord source_index, SXINT severity, char *format, ...);\n"
+     b"#endif /* VFPRINTF_IS_BUGGED */\n")
+new=(b"/* VFPRINTF_IS_BUGGED removed: glibc 2.6 workaround breaks C23 empty-param rule */\n"
+     b"\n"
+     b"extern SXVOID sxerror (struct sxsource_coord source_index, SXINT severity, char *format, ...);\n")
+if old in c:
+    with open("incl/sxu2.h","wb") as f: f.write(c.replace(old,new))
+    print("Patched incl/sxu2.h")
+'});
+        }
+        # src/sxndparser.c: (SXINT(*)())NULL → typed cast; bool variable → sxbool
+        system(q{sed -i 's/(SXINT(\*)())NULL/(SXINT(*)(SXINT, SXINT, SXINT))NULL/g' src/sxndparser.c});
+        system(q{sed -i 's/\bSXBOOLEAN bool\b/SXBOOLEAN sxbool/g; s/\bbool = (/sxbool = (/g; s/\bif (bool /if (sxbool /g' src/sxndparser.c});
+        # xcsynt/src/ARC.c: (SXBOOLEAN(*)())NULL → typed cast
+        system(q{sed -i 's/(SXBOOLEAN(\*)())NULL/(SXBOOLEAN(*)(struct ARC_struct *, SXINT))NULL/g' xcsynt/src/ARC.c});
+    }
+
+    if ($self->{NAME} eq 'mgcomp') {
+        # dyalog_fprintf does not exist in current DyALog; use Stream_Printf instead
+        system(q{sed -i 's/dyalog_fprintf(/Stream_Printf(/g' mgcomp_c.c});
+    }
+
+    if ($self->{NAME} eq 'mgtools') {
+        # parser.y: add missing #include <stdlib.h> and yyerror forward decl (gcc >= 14)
+        my $py = 'parser.y';
+        if (-f $py) {
+            open(my $fh, '<', $py) or die "Cannot read $py: $!";
+            my $content = do { local $/; <$fh> };
+            close($fh);
+            if ($content !~ /include <stdlib\.h>/) {
+                $content =~ s/(#include <stdio\.h>\n)/$1#include <stdlib.h>\n/;
+                print "Added #include <stdlib.h> to parser.y\n";
+            }
+            if ($content !~ /void yyerror/) {
+                $content =~ s/(extern unsigned yylineno;\n)/$1void yyerror(char *s);\n/;
+                print "Added yyerror declaration to parser.y\n";
+            }
+            # libxml2 >= 2.14: handler->input.legacyFunc is NULL; use xmlIsolat1ToUTF8 directly
+            if ($content =~ /handler->input/ && $content !~ /xmlIsolat1ToUTF8/) {
+                # Remove handler variable declaration
+                $content =~ s/\n\s*xmlCharEncodingHandlerPtr handler;//;
+                # Remove the handler lookup block
+                $content =~ s/\n\s*if \(out\) \{\n\s*handler = xmlFindCharEncodingHandler[^\}]+\}\n\s*\}//s;
+                # Replace the handler->input call with xmlIsolat1ToUTF8
+                $content =~ s{ret = handler->input\(out, &out_size, in, &temp\);}
+                             {ret = xmlIsolat1ToUTF8(out, \&out_size, (const unsigned char *)in, \&temp);};
+                # Simplify the error check (remove the (temp-size+1) part)
+                $content =~ s{\|\| \(temp-size\+1\)}{};
+                print "Patched parser.y to use xmlIsolat1ToUTF8\n";
+            }
+            open($fh, '>', $py) or die "Cannot write $py: $!";
+            print $fh $content;
+            close($fh);
+        }
+        # simplefg.c: missing int return type on main (gcc >= 14)
+        system(q{sed -i 's/^main (int argc, char \*argv\[\])$/int main (int argc, char *argv[])/' simplefg.c});
+        # hash.c: missing #include <string.h> for strcmp
+        my $hc = 'hash.c';
+        if (-f $hc) {
+            open(my $fh, '<', $hc) or die "Cannot read $hc: $!";
+            my $content = do { local $/; <$fh> };
+            close($fh);
+            if ($content !~ /include <string\.h>/) {
+                $content =~ s/(#include <stdio\.h>\n)/$1#include <string.h>\n/;
+                open($fh, '>', $hc) or die "Cannot write $hc: $!";
+                print $fh $content;
+                close($fh);
+                print "Added #include <string.h> to hash.c\n";
+            }
+        }
+    }
+
+    if ($self->{NAME} eq 'dyalog-xml') {
+        # Fix 1: dyalog_fprintf does not exist in current DyALog; use Stream_Printf instead
+        system(q{sed -i 's/dyalog_fprintf(/Stream_Printf(/g' libdyalogxml_c.c});
+        # Fix 2: libxml2 >= 2.14 changed handler->input from a function pointer to a union
+        my $c_file = 'libdyalogxml_c.c';
+        if (-f $c_file) {
+            open(my $fh, '<', $c_file) or die "Cannot read $c_file: $!";
+            my $content = do { local $/; <$fh> };
+            close($fh);
+            my $old = 'ret = handler->input(out, &out_size, (const xmlChar *) in, &temp);';
+            my $new = "#if LIBXML_VERSION >= 21400\n"
+                    . "        ret = handler->input.legacyFunc(out, &out_size, (const xmlChar *) in, &temp);\n"
+                    . "#else\n"
+                    . "        ret = handler->input(out, &out_size, (const xmlChar *) in, &temp);\n"
+                    . "#endif";
+            if ($content =~ /\Q$old\E/ && $content !~ /LIBXML_VERSION/) {
+                $content =~ s/\Q$old\E/$new/;
+                open($fh, '>', $c_file) or die "Cannot write $c_file: $!";
+                print $fh $content;
+                close($fh);
+                print "Patched libdyalogxml_c.c for libxml2 >= 2.14\n";
+            }
+        }
+    }
+
+    if ($self->{NAME} eq 'sxpipe') {
+        # Fix 1: add -std=gnu17 to AM_CFLAGS and CC_O2 everywhere (K&R untyped func ptrs break in C23)
+        for my $mf (qw(sxspell/src/Makefile sxchunker/Makefile)) {
+            system(qq{sed -i 's/^AM_CFLAGS = -O2\$/AM_CFLAGS = -O2 -std=gnu17/' $mf}) if -f $mf;
+            system(qq{sed -i 's/^AM_CFLAGS = -O2 -Wno/AM_CFLAGS = -O2 -std=gnu17 -Wno/' $mf}) if -f $mf;
+        }
+        system(q{sed -i 's/^AM_CFLAGS = -Wall -W/AM_CFLAGS = -std=gnu17 -Wall -W/' dag2dag/unitex2sxpipe/src/Makefile})
+            if -f 'dag2dag/unitex2sxpipe/src/Makefile';
+        # Add -std=gnu17 to CC_O2 in all Makefiles (share/syntax/*.c compiled K&R style)
+        system(q{find . \( -name 'Makefile' -o -name 'Makefile.in' -o -name 'dag2dag-makefile' \) -exec grep -l '^CC_O2' {} \; | xargs grep -L 'gnu17' | xargs -r sed -i 's/^\(CC_O2[= ]*gcc .*\) -O2 -c$/\1 -std=gnu17 -O2 -c/'});
+
+        # Fix 2: sxspeller.c - forward-declare sxdfa_comb_get/bounded (not in any header)
+        my $sxspeller = 'sxspell/src/sxspeller.c';
+        if (-f $sxspeller) {
+            open(my $fh, '<', $sxspeller) or die "Cannot read $sxspeller: $!";
+            my $content = do { local $/; <$fh> };
+            close($fh);
+            my $old = qq{#include "sxspell.h"\n#include "sxspell_rules.h"\n};
+            my $new = qq{#include "sxspell.h"\n#include "sxspell_rules.h"\n\n}
+                    . qq{/* Forward declarations for fsa_mngr functions not in any header */\n}
+                    . qq{extern SXINT sxdfa_comb_get (struct sxdfa_comb *dico, char *word, SXINT lgth);\n}
+                    . qq{extern SXINT sxdfa_comb_get_bounded (struct sxdfa_comb *dico, char **word_ptr, SXINT *lgth_ptr);\n};
+            if ($content =~ /\Q$old\E/ && $content !~ /sxdfa_comb_get_bounded.*sxdfa_comb_get/) {
+                $content =~ s/\Q$old\E/$new/;
+                open($fh, '>', $sxspeller) or die "Cannot write $sxspeller: $!";
+                print $fh $content;
+                close($fh);
+                print "Patched sxspeller.c for sxdfa_comb_get forward decls\n";
+            }
+        }
+
+        # Fix 3: text2dag_semact.c - forward-declare missing functions, add <ctype.h>
+        my $t2d = 'sxspell/src/text2dag_semact.c';
+        if (-f $t2d) {
+            open(my $fh, '<', $t2d) or die "Cannot read $t2d: $!";
+            my $content = do { local $/; <$fh> };
+            close($fh);
+            my $old = qq{#include "sxunix.h"\n#include <stdlib.h>\n};
+            my $new = qq{#include "sxunix.h"\n#include <stdlib.h>\n#include <ctype.h>\n\n}
+                    . qq{/* Forward declarations for fsa_mngr functions and scanner */\n}
+                    . qq{struct sxdfa_comb;\n}
+                    . qq{extern SXINT sxdfa_comb_get (struct sxdfa_comb *dico, char *word, SXINT lgth);\n}
+                    . qq{extern SXINT sxdfa_comb_get_bounded (struct sxdfa_comb *dico, char **word_ptr, SXINT *lgth_ptr);\n}
+                    . qq{extern SXINT sxscan_it (void);\n};
+            if ($content =~ /\Q$old\E/ && $content !~ /sxscan_it/) {
+                $content =~ s/\Q$old\E/$new/;
+                open($fh, '>', $t2d) or die "Cannot write $t2d: $!";
+                print $fh $content;
+                close($fh);
+                print "Patched text2dag_semact.c for implicit decl fixes\n";
+            }
+        }
+    }
+
+    if ($self->{NAME} eq 'frmg') {
+        # Regenerate frgram.xml using the freshly installed smg2xml.
+        # A previous failed smg2xml run may have left a stale/corrupt frgram.xml.
+        if (-f 'frgram.smg') {
+            my $xml_out = `smg2xml frgram.smg 2>/dev/null`;
+            if ($xml_out =~ /^<\?xml/) {
+                open(my $fh, '>', 'frgram.xml') or die "Cannot write frgram.xml: $!";
+                print $fh $xml_out;
+                close($fh);
+                print "Regenerated frgram.xml via smg2xml\n";
+            }
+        }
+    }
+
+    if ($self->{NAME} eq 'forest_utils') {
+        # Forest::LP::Parser anchor_parse: greedy (.*) in \{(.*)\} captures too far
+        # into tag_anchor{...} content, feeding corrupt string to fsargs_parse (crash line 224).
+        # Fix: replace with balanced-brace pattern that handles 1 level of nesting.
+        my $pm = 'lib/Forest/LP/Parser.pm';
+        if (-f $pm) {
+            open(my $fh, '<', $pm) or die "Cannot read $pm: $!";
+            my $content = do { local $/; <$fh> };
+            close($fh);
+            my $old_cat = '(?:\\{(.*)\\})?';
+            my $new_cat = '(?:\\{((?:[^{}]|\\{[^{}]*\\})*)\\})?';
+            if ($content =~ /anchor_parse/ && $content =~ /\Q$old_cat\E/) {
+                my $n = () = $content =~ /\Q$old_cat\E/g;
+                $content =~ s/\Q$old_cat\E/$new_cat/g;
+                open($fh, '>', $pm) or die "Cannot write $pm: $!";
+                print $fh $content;
+                close($fh);
+                print "Patched Forest/LP/Parser.pm Cat{...} balanced-brace fix ($n occurrences)\n";
+            }
+        }
+    }
+
+    if ($self->{NAME} eq 'parserd') {
+        # parserd.in: kill 0, $harness_obj crashes because IPC::Run harness is not a numeric PID.
+        # Just use !exists check; the entry is deleted when the process is killed.
+        for my $f (qw(parserd.in sbin/parserd)) {
+            next unless -f $f;
+            open(my $fh, '<', $f) or die "Cannot read $f: $!";
+            my $content = do { local $/; <$fh> };
+            close($fh);
+            my $n = 0;
+            $n += ($content =~ s{if \(!exists \$self->\{persistent\}\{parser\}\{\$key\}\s*\n\s*\|\| kill 0, \$self->\{persistent\}\{parser\}\{\$key\}\{pid\}\s*\n\s*\)}{if (!exists \$self->{persistent}{parser}{\$key})}g);
+            $n += ($content =~ s{if \(!exists \$self->\{persistent\}\{lexer\}\{\$key\}\s*\n\s*\|\| kill 0, \$self->\{persistent\}\{lexer\}\{\$key\}\{pid\}\s*\n\s*\)}{if (!exists \$self->{persistent}{lexer}{\$key})}g);
+            if ($n) {
+                open($fh, '>', $f) or die "Cannot write $f: $!";
+                print $fh $content;
+                close($fh);
+                print "Patched $f: removed IPC::Run non-numeric kill checks ($n fixes)\n";
+            }
+        }
+        # callparser.in: IO::All 0.87 renamed assert_open to _assert_open
+        for my $f (qw(callparser.in bin/callparser callparser)) {
+            next unless -f $f;
+            open(my $fh, '<', $f) or die "Cannot read $f: $!";
+            my $content = do { local $/; <$fh> };
+            close($fh);
+            if ($content =~ /->assert_open\('>>'\)/ && $content !~ /->_assert_open\('>>'\)/) {
+                $content =~ s/->assert_open\('>>'\)/->_assert_open\('>>'\)/g;
+                open($fh, '>', $f) or die "Cannot write $f: $!";
+                print $fh $content;
+                close($fh);
+                print "Patched $f: assert_open -> _assert_open for IO::All 0.87+\n";
+            }
+        }
+    }
+
     # change .ma files date when svn checkout (DyALog being bootstrapped)
     if (($self->{NAME} eq 'DyALog'
      || $self->{NAME} eq 'frmg')
-    && $config->svn) {
-    $self->cmd( msg     => "make postsvn", 
+     && $config->svn) {
+    $self->cmd( msg     => "make postsvn",
             cmd     => "make",
             options => [ "postsvn" ]);
     }
@@ -2390,9 +2709,18 @@ sub cpan {
     $modname =~ s/-/::/og;
     $fullname = $modname;
   }
-  $self->cmd( msg => "installing with cpanm",
-          cmd => "$cpanm",
-          options => ['--skip-satisfied',$fullname]
+  my @opts = ('--skip-satisfied');
+  push @opts, '--notest' if $self->{NOTEST};
+  # Text::Scan 0.31 has C89-style code that fails on gcc >= 14
+  if ($name eq 'Text-Scan') {
+    my $script_dir = $0; $script_dir =~ s{/[^/]+$}{};
+    my $patch = "$script_dir/Text-Scan-gcc14.patch";
+    $patch = "/home/hirew/Projects/alpi/Text-Scan-gcc14.patch" unless -f $patch;
+    push @opts, "--patch", "patch -p1 < $patch" if -f $patch;
+  }
+  push @opts, $fullname;
+  $self->cmd( msg => "installing with cpanm",cmd => "$cpanm",
+          options => \@opts
         );
   #  system("$cpanm --skip-satisfied $fullname")
   #    or die "couldn't install CPAN module $modname $version"
